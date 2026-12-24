@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Trek vogelapp
  * Description: Leer vogels langs de trekroute van de grutto en vink af wat je buiten ziet. De app staat na activeren op /trek/.
- * Version: 5.3.1
+ * Version: 5.3.2
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Update URI: https://github.com/vankleefsven/trek-vogels
@@ -10,7 +10,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-const TREK_VERSIE = '5.3.1';
+const TREK_VERSIE = '5.3.2';
 
 function trek_url() { return home_url('/trek/'); }
 
