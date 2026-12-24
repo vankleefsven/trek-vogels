@@ -1,1 +1,22 @@
-# trek-vogels
+# Trek
+
+Een app om vogels te leren en te spotten langs de trekroute van de grutto, als WordPress-plugin. De app staat na activeren op `/trek/` en werkt offline op een iPhone.
+
+- `trek-vogels/`: de plugin met de app.
+- `trek-vogels-<versie>.zip`: het bestand om in WordPress te uploaden.
+- `versie.json`: de nieuwste versie met controlecode. De plugin leest dit en werkt zichzelf bij.
+- `gereedschap/uitgeven.py`: maakt een nieuwe versie klaar.
+- `gereedschap/fotos-maken.py`: het script waarmee de foto's en gegevens zijn gemaakt. De bronbestanden daarvoor zitten hier niet bij.
+- `test/`: doorlooptests met Playwright tegen een lokale WordPress.
+
+## Nieuwe versie uitgeven
+
+```bash
+python3 gereedschap/uitgeven.py 4.2.0
+```
+
+Commit daarna alles en push naar `main`.
+
+## Foto's en geluiden
+
+Makers en licenties staan in de app bij elke soort en in `trek-vogels/app/fotos.js` (CC0, CC BY en CC BY-SA). Foto's zijn bijgesneden en verkleind. Lettertypen: Bebas Neue en Manrope, SIL Open Font License 1.1.
