@@ -3,6 +3,8 @@
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BIJ=Object.fromEntries(VOGELS.map(v=>[v.id,v]));
+// iOS 26 legt in een app op het beginscherm zelf een waas over de bovenste strook. Dat is niet uit te zetten, dus daar begint alles net eronder.
+if(navigator.standalone&&CSS.supports('anchor-name:--a'))document.documentElement.classList.add('waas');
 const dagStr=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const DAG=864e5,schud=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mv=(n,e,m)=>`${n} ${n===1?e:m}`;

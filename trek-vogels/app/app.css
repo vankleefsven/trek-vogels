@@ -756,3 +756,14 @@ body::before{content:none!important}
 /* Onderrand: wat onder de menubalk door schuift, vervaagt en verdwijnt */
 #voet{position:fixed;inset:auto 0 0;height:calc(94px + var(--veilig));z-index:4;pointer-events:none;--w:light-dark(#f3ead4,#1c2216);background:linear-gradient(transparent,color-mix(in srgb,var(--w) 72%,transparent) 34%,var(--w) 78%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(#0000,#000 36%);mask:linear-gradient(#0000,#000 36%)}
 .slang{margin-top:calc(0px - var(--op,0px))}
+
+/* iOS 26: de waas reikt 38 punten onder de statusbalk. Die strook blijft effen, daaronder is alles scherp. */
+.waas{--boven:calc(env(safe-area-inset-top,0px) + 34px)}
+#rand{transition:opacity .25s}
+.waas body:has(.einde,.welkom,.vel:not(.groots)) #rand{opacity:0}
+.waas .top{padding-top:calc(8px + var(--boven))}
+.waas .top:has(.horizon):not(.lijstkop){padding-bottom:44px}
+.waas .lijstkop{padding-top:calc(4px + var(--boven))!important;padding-bottom:42px!important}.waas .lijstkop em{font-size:56px}
+.waas .einde .qin{padding-top:calc(14px + var(--boven))}
+.waas .vel:not(.groots){max-height:calc(100% - 8px - var(--boven))}
+.waas .stopkop img{width:98px;height:98px;border-radius:26px}.waas .stopkop+.deel,.waas .stopkop{margin-bottom:12px}
