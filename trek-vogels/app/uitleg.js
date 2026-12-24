@@ -42,3 +42,54 @@ su2:{n:'Wie zorgt voor de jongen?',t:'Vaders, metselaars en bouwvakkers.',d:[
  ['hamerkop','m','Bouwvakker','Een paar bouwt drie tot vijf enorme nesten per jaar. Ook als ze niet broeden.','Wie bouwt elk jaar meerdere reusachtige nesten?',['zwartereiger','zeearend','jacana'],'Een nest kan uit zo\'n 10.000 takjes bestaan.'],
  ['sporenkievit','m','Bewapende ouder','In elke vleugel zit een kleine spoor. Die gebruikt hij soms om dieren bij zijn jongen weg te jagen.','Wie heeft sporen in zijn vleugels?',['tok','malachiet','pelikaan'],'De sporenkievit gebruikt ze soms tegen dieren die te dicht bij zijn jongen komen.']]}
 };
+// Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
+const KORT=Object.fromEntries(`grutto;Zwarte dwarsbandjes op de buik|~Zwarte staartband|~Lange, rechte snavel;grut-to
+rosse;Steenrood tot onder de staart|~Snavel licht omhoog|~Kortere poten dan de grutto;ros-se -grut-to
+tureluur;~Fel oranjerode poten|~Witte achterrand aan de vleugel|~Rode snavelbasis;tu-re-luur
+kemphaan;Enorme kraag in het voorjaar|Oorpluimen in het voorjaar|~Geschubde rug;kemp-haan
+kievit;~Lange, dunne kuif|~Groen-paarse glans op de rug|~Diepzwarte borst en keel;kie-vit
+wulp;Roept aanzwellend "kuur-lie"|~Lange snavel, omlaag gebogen|~Groot en bruingestreept;
+scholekster;Roept schel "te-piet, te-piet"|~Lange oranjerode snavel|~Roze poten;schol-ek-ster
+watersnip;Gele lengtestrepen op de rug|~Gestreepte kop|~Zeer lange, rechte snavel;wa-ter-snip
+kluut;~Dunne snavel die omhoog krult|~Blauwgrijze poten|~Zwarte kap op een wit lijf;
+bontbek;~Zwarte borstband|~Oranje snavel met zwarte punt|~Oranje poten;bont-bek-ple-vier
+strandloper;Zwarte buikvlek in de zomer|~Roestbruine rug in de zomer|~Prikt onafgebroken;bon-te -strand-lo-per
+slobeend;Snavel langer dan de kop, en heel breed|~Kastanjebruine flank|~Groene kop;slob-eend
+wintertaling;Groene oogvlek op een bruine kop|Geel driehoekje onder de staart|~Klein, smal snaveltje;win-ter-ta-ling
+lepelaar;Snavel als een platte lepel|~Gele snavelpunt|~Zwarte poten;le-pe-laar
+kiekendief;Grijs, zwart en bruin op de vleugel|~Zweeft laag, vleugels in een V|~Lichte kop;brui-ne -kie-ken-dief
+blauwborst;Staalblauwe keel met witte ster|Zwarte en roestrode band onder de keel|~Roestrood aan de staartbasis;blauw-borst
+paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
+tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
+leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik
+visdief;~Zwarte kap, oranjerode snavel|~Gevorkte staart|~Duikt in het water;vis-dief
+bijeneter;Gele keel, turquoise buik|Verlengde middelste staartpennen|~Slanke, gebogen snavel;bij-en-e-ter
+hop;Kuif als een waaier|Roept dof "hoep-hoep-hoep"|~Zwart-wit gebandeerde vleugels;
+scharrelaar;~Kaneelbruine rug|~Vleugels die paarsblauw opvlammen|~Rechte staart;schar-re-laar
+grijzewouw;Zwarte schoudervlek op grijs|~Dieprode ogen|~Bidt als een torenvalk;grij-ze -wouw
+valegier;Donzige witte kop en kraag|~Reusachtig en zandbruin|~Korte staart;va-le -gier
+grotetrap;Witte snorharen|~Roestbruine borst|~Zwaar, horizontaal lijf;gro-te -trap
+kraanvogel;Sierveren hangen over de staart|~Rode kruinvlek|~Vliegt met gestrekte nek;kraan-vo-gel
+blauweekster;~Zwarte kap, witte keel|~Hemelsblauwe vleugels|~Lange staart;
+steltkluut;~Extreem lange roze poten|~Naalddunne, rechte snavel|~Zwart van boven, wit van onder;stelt-kluut
+klauwier;~Kastanjerode kruin|~Breed zwart masker|~Witte schoudervlek;rood-kop-klau-wier
+heremiet;Kale rode kop|Warrige nekkraag|~Kromme snavel;he-re-miet-i-bis
+marmereend;Zandkleurig met crème vlekken|~Donkere vlek rond het oog|~Klein kuifje in de nek;mar-mer-eend
+flamingo;Geknikte snavel|Bleekroze met felroze vleugels|~Extreem lange hals en poten;
+diadeem;~Brede witte streep boven elk oog|~Witte vleugelvlek|~Vuuroranje onderkant;dia-deem-rood-staart
+tjagra;Zwarte kruin boven een crème wenkbrauw|~Roestrode vleugels|~Kruipt laag door struiken;zwart-kruin-tja-gra
+buulbuul;~Egaal grijsbruin|~Donkere, licht kuivende kop|~Witte onderstaart;grau-we -buul-buul
+casarca;Helemaal vuuroranje|Smalle zwarte halsring in de broedtijd|~Groot en gansachtig;ca-sar-ca
+huisgors;Grijze, fijn gestreepte kop|Kegelsnavel met geel|~Ongestreepte borst;huis-gors
+witkruin;Witte kruin op een zwart lijf|~Witte stuit en onderstaart|~Zwarte borst en buik;wit-kruin-ta-puit
+renvogel;Zwart-witte streep achter het oog|~Zandkleurig|~Geen borstband;ren-vo-gel
+jacana;Gigantische tenen|Lichtblauw voorhoofdsschild|Loopt over drijvende bladeren;
+pelikaan;Gele keelzak|~Enorme snavel|~Kort op de poten;ro-ze -pe-li-kaan
+bonteijs;~Zwart-wit met een kuif|~Druk, schril gekwetter|~Veel groter dan de malachietijsvogel;bon-te -ijs-vo-gel
+sahel;Roept hard en schor "gaaark"|~Wit voorhoofd|~Lange, dunne staartpennen;sa-hel-schar-re-laar
+sporenkievit;Roept "did-he-do-it"|~Helderwitte wangen|~Zandbruine rug;spo-ren-kie-vit
+hamerkop;Snavel en kuif vormen samen een hamer|~Egaal bruin|~Zware, rechte snavel;ha-mer-kop
+malachiet;Ultramarijn boven, oranje onder|Turquoise kuifje|~Rode snavel;ma-la-chiet-ijs-vo-gel
+zwartereiger;Maakt een paraplu van zijn vleugels|~Gele tenen onder zwarte poten|~Rechte dolksnavel;zwar-te -rei-ger
+tok;Zware rode, gebogen snavel|~Wit-zwart gevlekt|~Lange staart, geen waaierkuif;
+zeearend;Jodelt met zijn kop achterover|~Sneeuwwitte kop en borst|~Kastanjebruine buik;`.split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}));

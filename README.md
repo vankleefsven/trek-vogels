@@ -7,12 +7,17 @@ Een app om vogels te leren en te spotten langs de trekroute van de grutto, als W
 - `versie.json`: de nieuwste versie met controlecode. De plugin leest dit en werkt zichzelf bij.
 - `gereedschap/uitgeven.py`: maakt een nieuwe versie klaar.
 - `gereedschap/fotos-maken.py`: het script waarmee de foto's en gegevens zijn gemaakt. De bronbestanden daarvoor zitten hier niet bij.
-- `test/`: doorlooptests met Playwright tegen een lokale WordPress. `rest4.js` heeft een willekeurige foto `test/eigen.jpg` nodig.
+- `gereedschap/vogel-vinden.py` en `uitsnijden.py`: zoeken de vogel in elke bronfoto en snijden er ruim omheen. `vogelvak.json` is het vak van de vogel per foto.
+- `test/`: tests met Playwright tegen een lokale WordPress op poort 8099. `functies5.js` test voortgang, uitstapje, levenslijst, back-up en offline. `beeld5.js` meet of op elk scherm de hele vogel in beeld is. `kijk5.js` en `breed5.js` maken schermafbeeldingen.
+
+## Concept
+
+Drie schermen: Leren, Spotten en Levenslijst. Wat daar niet aan bijdraagt, komt er niet in.
 
 ## Nieuwe versie uitgeven
 
 ```bash
-python3 gereedschap/uitgeven.py 4.2.0
+python3 gereedschap/uitgeven.py 5.1.0
 ```
 
 Commit daarna alles en push naar `main`.
