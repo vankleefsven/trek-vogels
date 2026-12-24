@@ -1,0 +1,3 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1000,height:420}});
+const u=f=>'data:image/svg+xml;base64,'+fs.readFileSync(__dirname+'/'+f).toString('base64');const l=process.argv.slice(2);
+await p.setContent(`<body style="margin:0;background:linear-gradient(#b9c7d6,#e6d9c8);display:flex;gap:30px;padding:30px">${l.map(f=>`<div>${[230,60,29].map(s=>`<img src="${u(f)}" style="width:${s}px;height:${s}px;border-radius:22.5%;margin:0 14px 14px 0;vertical-align:top">`).join('')}</div>`).join('')}`);await p.waitForTimeout(300);await p.screenshot({path:__dirname+'/proef.png'});await b.close()})()

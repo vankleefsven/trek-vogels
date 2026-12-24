@@ -44,7 +44,7 @@ add_action('init', function () {
         header('Content-Type: application/javascript; charset=utf-8');
         $lijst = [$pagina];
         foreach (['app.css', 'vogels.js', 'teken.js', 'fotos.js', 'uitleg.js', 'app.js'] as $b) $lijst[] = $map . $b . '?v=' . TREK_VERSIE;
-        foreach (['bebas.woff2', 'manrope.woff2', 'icoon-180.png', 'icoon-192.png'] as $b) $lijst[] = $map . $b;
+        foreach (['manrope.woff2', 'trek-180.png', 'trek-192.png'] as $b) $lijst[] = $map . $b;
         echo 'const V=' . wp_json_encode(TREK_VERSIE) . ',APP=' . wp_json_encode($map) . ',PAGINA=' . wp_json_encode($pagina) . ',LIJST=' . wp_json_encode($lijst) . ";\n";
         echo trek_bestand('sw.js');
         exit;
@@ -55,8 +55,8 @@ add_action('init', function () {
             'name' => 'Trek', 'short_name' => 'Trek', 'lang' => 'nl', 'id' => $pagina, 'start_url' => $pagina, 'scope' => $pagina,
             'display' => 'standalone', 'background_color' => '#0d0907', 'theme_color' => '#0d0907',
             'icons' => [
-                ['src' => $map . 'icoon-192.png', 'sizes' => '192x192', 'type' => 'image/png'],
-                ['src' => $map . 'icoon-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable'],
+                ['src' => $map . 'trek-192.png', 'sizes' => '192x192', 'type' => 'image/png'],
+                ['src' => $map . 'trek-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable'],
             ],
         ]);
         exit;

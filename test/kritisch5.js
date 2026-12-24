@@ -1,0 +1,23 @@
+// Kritische ronde: 50 soortpagina's, alle lessoorten, tikvlakken, afgekapte tekst en vloeiendheid.
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch(),{defaultBrowserType,...ip}=devices['iPhone 13'],err=[],meld=new Set();
+const maak=async(w=390)=>{const c=await b.newContext({...ip,viewport:{width:w,height:w===320?568:745},deviceScaleFactor:1,serviceWorkers:'block'}),p=await c.newPage();p.setDefaultTimeout(6000);p.on('pageerror',e=>err.push(e.message));p.on('response',r=>r.status()>=400&&err.push(r.status()+' '+r.url()));await c.route(/app\.js/,async r=>{const a=await r.fetch(),t=await a.text(),i=t.lastIndexOf('}');await r.fulfill({response:a,body:t.slice(0,i)+';Object.assign(window,{VOGELS,BIJ,GEENVRAAG,soort,speelKnoop,PAD});Object.defineProperty(window,"Q",{get:()=>Q});'+t.slice(i)})});await p.addInitScript(()=>{if(!localStorage['trek-v1'])localStorage['trek-v1']=JSON.stringify({ob:1,piep:false})});await p.goto('http://localhost:8099/trek/');await p.waitForSelector('.route');return p};
+const meet=(p,waar)=>p.evaluate(waar=>{const r=[],z=e=>{const x=e.getBoundingClientRect();return x.width&&x.height?x:null};
+ for(const e of document.querySelectorAll('button,summary,label.kn,input,a.kn')){const x=z(e);if(x&&(x.height<43||x.width<43)&&!e.closest('.jaar'))r.push(`${waar}: klein tikvlak ${e.className||e.dataset.a||e.tagName} ${Math.round(x.width)}x${Math.round(x.height)}`)}
+ for(const e of document.querySelectorAll('h1,h2,h3,b,small,dd,dt,button span,button,.kenm li,p')){const x=z(e);if(x&&!e.closest('.rol,.feitrol,.chips,.strook')&&(x.right>innerWidth+1||x.left<-1||e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).display!=='inline'&&!e.querySelector('svg,img')))r.push(`${waar}: afgekapt "${e.textContent.trim().slice(0,30)}"`)}
+ return r},waar).then(l=>l.forEach(x=>meld.add(x)));
+await Promise.all([
+...[390,320].map(async w=>{const p=await maak(w);const ids=await p.evaluate(()=>VOGELS.map(v=>v.id));for(const id of ids){await p.evaluate(i=>soort(i),id);await p.waitForTimeout(60);await meet(p,w+' '+id)}}),
+...(await (async()=>{const p=await maak();const l=await p.evaluate(()=>['l','d','m'].map(x=>PAD.find(k=>k.s===x)?.id).filter(Boolean).concat(PAD[1].id));await p.close();return l})()).map(async(k,i)=>{const p=await maak(i?390:320);await p.evaluate(k=>speelKnoop(k),k).catch(e=>err.push(k+e.message.slice(0,80)));const gez=new Set();let n=0;
+ for(;n<70&&await p.locator('.quiz:not(.einde)').count();n++){await p.evaluate(()=>{const st=Q.st[Q.i];if(Q.fase!=='kies'||GEENVRAAG.includes(st.t))return;const kl=s=>document.querySelector(s)?.click();
+  if(st.t==='paren')for(const x of st.l){kl(`[data-w="l${x}"]`);kl(`[data-w="r${x}"]`)}
+  else if(st.t==='volgorde')for(const x of [...st.o].sort((a,b)=>BIJ[a].cm-BIJ[b].cm))kl(`[data-a=rij][data-w="${x}"]`);
+  else if(st.t==='drie')st.o.forEach((x,i)=>st.goed.includes(x)&&kl(`[data-a=leg][data-w="${i}"]`));
+  else if(st.t==='spel'){let r=BIJ[st.sp].nl.toLowerCase();const vrij=st.o.map((x,i)=>i);const zoek=(r,v)=>{if(!r)return [];for(const i of v){const s=st.o[i].toLowerCase();if(r.startsWith(s)){const q=zoek(r.slice(s.length),v.filter(j=>j!==i));if(q)return [i,...q]}}return null};(zoek(r,vrij)||[]).forEach(i=>kl(`.woorden [data-w="${i}"]`))}
+  else kl(`.opties [data-w="${st.t==='klopt'?(st.waar?'ja':'nee'):st.sp}"]`)});
+  await p.waitForTimeout(120);const t=await p.evaluate(()=>Q&&Q.st[Q.i].t);if(!gez.has(t)){gez.add(t);await p.waitForTimeout(700);await meet(p,k+' '+t);
+   const over=await p.evaluate(()=>{const q=document.querySelector('.qin');return q.scrollHeight-q.clientHeight});if(over>4&&i)meld.add(`${k} ${t}: ${over}px scrollen nodig`)}
+  if(await p.locator('[data-a=controleer]').count())await p.click('[data-a=controleer]');await p.click('[data-a=verder]')}
+ const pc=await p.locator('.einde .cijfers b').first().innerText().catch(()=>'geen einde');if(pc!=='100%')err.push(`${k}: goed gespeeld maar uitslag ${pc}`);console.log(k,n,'stappen',pc,[...gez].join(' '))}),
+]);
+{const p=await maak(),cd=await p.context().newCDPSession(p);await cd.send('Emulation.setCPUThrottlingRate',{rate:4});const f=await p.evaluate(()=>new Promise(k=>{const l=[];let v=performance.now(),n=0;const t=x=>{l.push(x-v);v=x;scrollBy(0,18);++n<150?requestAnimationFrame(t):k(l)};requestAnimationFrame(t)}));f.sort((a,b)=>a-b);console.log('scrollen, 4x trager: mediaan',f[75].toFixed(0),'ms, traagste 5%',f[142].toFixed(0),'ms')}
+console.log('meldingen',meld.size);const g={};for(const m of meld){const k=m.replace(/^\S+ [^:]*: /,'');(g[k]||=[]).push(m.split(':')[0])}for(const [k,l] of Object.entries(g).slice(0,45))console.log(k,'|',l.length,l[0]);console.log('fouten',err.slice(0,8));await b.close()})()
