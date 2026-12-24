@@ -1,7 +1,7 @@
 ooievaar m:m27 j:j9
 monniksgier m:xm28
 kuifkoekoek m:xm43 j:j0
-vorkstaart m:m9 j:j7
+vorkstaart m:m14 j:j7
 rotslijster m:xm1 v:xv1
 visarend m:m17 j:j10
 kroonkraan m:xm11
