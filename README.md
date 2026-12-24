@@ -20,7 +20,9 @@ Drie schermen: Leren, Spotten en Levenslijst. Wat daar niet aan bijdraagt, komt 
 python3 gereedschap/uitgeven.py 5.1.0
 ```
 
-Commit daarna alles en push naar `main`.
+Commit daarna alles en push naar `main`. Doe dit alleen als de eigenaar om een update vraagt: elke versie op `main` komt vanzelf op de site.
+
+De site kijkt hooguit eens per vijf minuten, zodra iemand `/trek/` opent.
 
 ## Foto's en geluiden
 
