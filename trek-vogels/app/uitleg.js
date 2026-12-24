@@ -1,5 +1,5 @@
 // Uitleglessen: per dia een vogel, een kop, een tekst en een vraag met uitleg. d: [soort, kleed, kop, tekst, vraag, foute antwoorden, uitleg]
-const GROEP={n1:'Weide en wad',n2:'Steltlopers',n3:'Water en riet',n4:'Zangers en een stern',e1:'Kleur en klauwen',e2:'Steppe en steeneik',m1:'Kust en struiken',m2:'Stad en woestijn',s1:'Rond de lagune',s2:'Vissers en bouwers'};
+const GROEP={n1:'Weide en wad',n2:'Steltlopers',n3:'Water en riet',n4:'Zangers en een stern',e1:'Kleur en klauwen',e2:'Steppe en steeneik',e3:'Rotsen en ruige nesten',m1:'Kust en struiken',m2:'Stad en woestijn',s1:'Rond de lagune',s2:'Vissers en bouwers',s3:'Reuzen van de delta'};
 const UITLEG={
 nu1:{n:'De snavel verklapt het menu',t:'Kijk eerst naar de snavel, dan weet je hoe hij eet.',d:[
  ['slobeend','m','Een zeef','Langs de brede snavel zitten fijne lamellen. Daarmee zeeft hij plankton en zaadjes uit het water.','Wie zeeft zijn eten uit het water?',['kievit','visdief','wulp'],'De slobeend heeft fijne lamellen langs zijn snavel.'],
@@ -73,7 +73,12 @@ kraanvogel;Sierveren hangen over de staart|~Rode kruinvlek|~Vliegt met gestrekte
 blauweekster;~Zwarte kap, witte keel|~Hemelsblauwe vleugels|~Lange staart;
 steltkluut;~Extreem lange roze poten|~Naalddunne, rechte snavel|~Zwart van boven, wit van onder;stelt-kluut
 klauwier;~Kastanjerode kruin|~Breed zwart masker|~Witte schoudervlek;rood-kop-klau-wier
-heremiet;Kale rode kop|Warrige nekkraag|~Kromme snavel;he-re-miet-i-bis
+ooievaar;~Rode snavel en rode poten|~Wit met zwarte slagpennen|Klepperen met de snavel;ooi-e-vaar
+monniksgier;Van ver bijna helemaal zwart|~Blauwgrijze huid in de hals|~Enorme, brede vleugels;mon-niks-gier
+kuifkoekoek;~Grijze kuif, gelige keel|Witte stippen op een grijsbruine rug|~Heel lange staart;kuif-koe-koek
+vorkstaart;Okergele keel met een smalle zwarte rand|~Diep gevorkte staart|~Vliegt als een zwaluw;vork-staart-ple-vier
+rotslijster;Helemaal dof blauw|~Donkere vleugels|~Zit op rotsen;blau-we -rots-lijs-ter
+heremiet;~Kale rode kop|Warrige nekkraag|~Kromme snavel;he-re-miet-i-bis
 marmereend;Zandkleurig met crème vlekken|~Donkere vlek rond het oog|~Klein kuifje in de nek;mar-mer-eend
 flamingo;Geknikte snavel|Bleekroze met felroze vleugels|~Extreem lange hals en poten;
 diadeem;~Brede witte streep boven elk oog|~Witte vleugelvlek|~Vuuroranje onderkant;dia-deem-rood-staart
@@ -92,4 +97,9 @@ hamerkop;Snavel en kuif vormen samen een hamer|~Egaal bruin|~Zware, rechte snave
 malachiet;Ultramarijn boven, oranje onder|Turquoise kuifje|~Rode snavel;ma-la-chiet-ijs-vo-gel
 zwartereiger;Maakt een paraplu van zijn vleugels|~Gele tenen onder zwarte poten|~Rechte dolksnavel;zwar-te -rei-ger
 tok;Zware rode, gebogen snavel|~Wit-zwart gevlekt|~Lange staart, geen waaierkuif;
-zeearend;Jodelt met zijn kop achterover|~Sneeuwwitte kop en borst|~Kastanjebruine buik;`.split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}));
+zeearend;Jodelt met zijn kop achterover|~Sneeuwwitte kop en borst|~Kastanjebruine buik;
+visarend;Witte kop met een donkere streep door het oog|~Helderwitte buik|~Duikt met zijn poten naar voren;vis-a-rend
+kroonkraan;Kroon van gouden veren|Rood-witte wang|~Veel wit in de vleugel;zwar-te -kroon-kraan
+slangenhals;Zwemt met alleen kop en hals boven water|~Smalle witte streep langs de hals|~Dunne, spitse snavel;
+goliath;~Reusachtig|~Kastanjebruine kop en hals|~Leigrijze rug;reu-zen-rei-ger
+nimmerzat;Kaal rood gezicht en een gele snavel|~Roze waas in de broedtijd|~Zwarte staart;`.split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}));

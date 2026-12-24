@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageOps, ImageFilter
 APP = sys.argv[1]; UIT = APP + '/fotos'
 K = json.load(open('vogelkaders.json'))
-SAMEN = {'flamingo-g13', 'hop-j1', 'slobeend-j5', 'lepelaar-j1', 'scholekster-j2', 'valegier-g12'}   # meer dieren of dubbel gevonden
+SAMEN = {'kroonkraan-xm11', 'flamingo-g13', 'hop-j1', 'slobeend-j5', 'lepelaar-j1', 'scholekster-j2', 'valegier-g12'}   # meer dieren of dubbel gevonden
 HAND = {'visdief-j0': (.27, .27, .74, .68), 'bontbek-j11': (.02, .08, .98, .95)}
 RUIM = {'steltkluut-j4': (0, 0, 0, .3), 'flamingo-j0': (0, 0, 0, .22), 'sahel-g0': (.5, 0, 0, .3), 'kluut-j1': (0, 0, 0, .15)}  # poten of staart die buiten het kader vielen
 

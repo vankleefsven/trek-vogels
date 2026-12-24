@@ -13,6 +13,8 @@ const mv=(n,e,m)=>`${n} ${n===1?e:m}`;
 const SLEUTEL='trek-v1',LEEG=()=>({v:1,z:[],l:{},dag:{},pad:{},rust:{},str:{n:0,last:'',best:0,vrij:1},uit:[],nu:null,plek:'',gps:false,land:'n',piep:true,ob:0});
 let D=LEEG(),opslagStuk=false;
 try{const r=localStorage.getItem(SLEUTEL);if(r)D={...D,...JSON.parse(r)}}catch(e){opslagStuk=true}
+// een eigen naam die later een soort in de app wordt, schuift mee
+for(const z of D.z||[])if(z.eigen&&!z.sp){const v=VOGELS.find(v=>v.nl.toLowerCase()===z.eigen.trim().toLowerCase());if(v){z.sp=v.id;delete z.eigen}}
 function bewaar(){try{localStorage.setItem(SLEUTEL,JSON.stringify(D))}catch(e){opslagStuk=true;toast('Bewaren lukt niet: de opslag van je telefoon is vol of staat uit.')}}
 navigator.storage?.persist?.().catch(()=>{});
 const FOTO={
