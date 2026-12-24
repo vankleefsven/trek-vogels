@@ -7,7 +7,7 @@ Een app om vogels te leren en te spotten langs de trekroute van de grutto, als W
 - `versie.json`: de nieuwste versie met controlecode. De plugin leest dit en werkt zichzelf bij.
 - `gereedschap/uitgeven.py`: maakt een nieuwe versie klaar.
 - `gereedschap/fotos-maken.py`: het script waarmee de foto's en gegevens zijn gemaakt. De bronbestanden daarvoor zitten hier niet bij.
-- `test/`: doorlooptests met Playwright tegen een lokale WordPress.
+- `test/`: doorlooptests met Playwright tegen een lokale WordPress. `rest4.js` heeft een willekeurige foto `test/eigen.jpg` nodig.
 
 ## Nieuwe versie uitgeven
 

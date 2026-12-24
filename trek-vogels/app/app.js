@@ -433,6 +433,7 @@ function jij(){const k=D.zk,zt=k.zg+k.zf,gt=k.gg+k.gf,pc=(a,b)=>b?Math.round(a/b
  <h2 class="kop" id="inst">Instellingen</h2><h3>Dagdoel</h3>${doelKeus('doel')}<button class="schakel" role="switch" aria-checked="${!!D.piep}" data-a="piep"><span>Geluidjes bij antwoorden</span><i></i></button>
  <h3>Offline</h3><p id="offl">${offTekst()}</p>
  <h3>Back-up</h3><p>Alles staat alleen op dit toestel. Bewaar af en toe een kopie, bijvoorbeeld in Bestanden.</p><div class="acties"><button class="kn" data-a="export">Back-up maken</button><label class="kn licht" for="imp">Back-up terugzetten<input id="imp" type="file" accept=".json,application/json"></label></div>
+ <h3>Versie</h3><p id="versie">Je hebt Trek ${TREK.v}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>
  <h3>Puntentelling</h3><p class="tel">Nieuwe soort in het echt 100, eigen foto 50, dezelfde soort op een andere dag 20, veldmissie 75, dagopdracht 20. Een goed antwoord 6 tot 10.</p>
  <h3>Bronnen</h3><p class="tel">Foto's en opnames zijn van natuurfotografen op Wikimedia Commons en iNaturalist, met een vrije licentie. De tekstbronnen staan onder elke soort. Maandgrafieken: GBIF. De maker staat bij elke foto. Foto's zijn bijgesneden, ook die van de ${laag(BIJ.grutto)} in het app-icoon (${esc(FOTOS.grutto.m.a)}, ${esc(FOTOS.grutto.m.l)}). Rode Lijst: IUCN via GBIF. Lettertypen: Bebas Neue en Manrope (OFL). Trek ${esc(TREK.v)}.</p></div>`)}
 

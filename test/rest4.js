@@ -1,4 +1,4 @@
-const {chromium,devices}=require('playwright');const fs=require('fs');const V=require('../plugin/trek-vogels/app/vogels.js');const N=Object.fromEntries(V.map(v=>[v.id,v]));
+const {chromium,devices}=require('playwright');const fs=require('fs');const V=require('../trek-vogels/app/vogels.js');const N=Object.fromEntries(V.map(v=>[v.id,v]));
 (async()=>{const b=await chromium.launch(),{defaultBrowserType,...ip}=devices['iPhone 13'];const err=[];
 const nieuw=async()=>{const c=await b.newContext({...ip,deviceScaleFactor:2,acceptDownloads:true});await c.addInitScript(()=>{if(!localStorage['trek-v1'])localStorage['trek-v1']='{"ob":1}'});const p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>err.push(e.message));await p.goto('http://localhost:8099/trek/');return p};
 const p=await nieuw();
