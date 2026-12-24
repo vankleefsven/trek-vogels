@@ -497,3 +497,4 @@ body{--c:light-dark(#dcf5b4,#2f5a1c)}[data-th=e]{--c:light-dark(#ffe08c,#6b4a10)
 .slang li:has(.hier){margin-top:46px}.slang li:has(+li .hier) .spoor{height:calc(100% + 68px)}
 @media(max-width:350px){.stopkop h2{font-size:29px}}
 .galerij button{aspect-ratio:auto}.galerij img{height:auto}
+#nav{background:light-dark(#ffffffbd,#151c20c7)}.slang .straks{background:light-dark(#fff,#1d2529)}
