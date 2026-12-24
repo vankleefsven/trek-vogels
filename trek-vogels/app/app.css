@@ -767,3 +767,17 @@ body::before{content:none!important}
 .waas .einde .qin{padding-top:calc(14px + var(--boven))}
 .waas .vel:not(.groots){max-height:calc(100% - 8px - var(--boven))}
 .waas .stopkop img{width:98px;height:98px;border-radius:26px}.waas .stopkop+.deel,.waas .stopkop{margin-bottom:12px}
+
+/* =====================================================================
+   Levende lucht: landschap per stop, zon of maan, vogels die er horen
+   ===================================================================== */
+.land{position:absolute;left:0;right:0;bottom:0;height:300px;opacity:0;transition:opacity 1.2s;color:var(--licht)}
+.land svg{position:absolute;left:0;bottom:0;width:100%;height:260px;fill:currentColor}
+.land .l0{opacity:light-dark(.09,.1);opacity:.1;transform:translateY(calc(var(--sy,0)*-26px))}.land .l1{opacity:.13;transform:translateY(calc(18px - var(--sy,0)*52px))}
+body[data-th=n] .land-n,body[data-th=l] .land-n,body[data-th=e] .land-e,body[data-th=m] .land-m,body[data-th=s] .land-s{opacity:1}
+.land path[style]{animation:wuif 5s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes wuif{from{transform:rotate(-1.6deg)}to{transform:rotate(3deg)}}
+body:not([data-th=n],[data-th=l]) .land-n path,body:not([data-th=m]) .land-m path,body:not([data-th=s]) .land-s path{animation-play-state:paused}
+.zon{position:absolute;left:var(--x);top:var(--y);width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle,#fffdf4 0 27%,#fffdf499 28%,#fffdf400 70%)}
+.maan{display:none;position:absolute;right:26px;top:47%;width:46px;height:46px;fill:#f3ecd2;opacity:.36;overflow:visible;filter:drop-shadow(0 0 14px #f3ecd299)}
+@media(prefers-color-scheme:dark){.zon{display:none}.maan{display:block}}
+@media(prefers-reduced-motion:reduce){.land path[style]{animation:none}}

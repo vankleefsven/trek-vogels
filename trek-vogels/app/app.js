@@ -71,25 +71,77 @@ function nav(){const n=$('#nav'),nu=tab==='welke'?'spotten':tab;if(!n.firstChild
  n.style.setProperty('--n',Object.keys(TABS).indexOf(nu));$$('button',n).forEach(b=>{const k=b.dataset.w;k===nu?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('em',b)?.remove();if(k==='spotten'&&D.nu)b.insertAdjacentHTML('beforeend','<em aria-label="Je bent aan het spotten"></em>')})}
 // De lucht kleurt mee met de plek op de route: Friesland, Extremadura, Marokko, Senegal.
 // Een vliegende grutto, elk beeld opnieuw getekend: arm en hand bewegen los van elkaar, de hand sleept na.
-function tekenVogel(c,x,y,g,fase,kracht,helling=0){const S=Math.sin,C=Math.cos,ph=fase+.35*S(fase),wip=-S(ph-.5)*.035*kracht;
- const arm=.16+.5*(1-kracht)+.62*kracht*S(ph),hand=arm-.10+.62*kracht*S(ph-1.05),vouw=1-.34*kracht*Math.max(0,C(ph-.35)),yw=.5,pt=.42;
- const P=(px,h,z)=>[px*C(yw)-z*S(yw)*.9,-(h*C(pt))+z*S(pt)*.55];
+function tekenVogel(c,x,y,g,fase,kracht,helling=0,soort='grutto'){const [L,K,rust]=soort==='pelikaan'?[1.22,1.5,.02]:soort==='flamingo'?[.98,1.02,.16]:[1,1,.66];const S=Math.sin,C=Math.cos,ph=fase+.35*S(fase),wip=-S(ph-.5)*.035*kracht;
+ const arm=.16+(rust-.16)*(1-kracht)+.62*kracht*S(ph),hand=arm-.10+.62*kracht*S(ph-1.05),vouw=1-.34*kracht*Math.max(0,C(ph-.35)),yw=.5,pt=.42;
+ const P=(px,h,z)=>[px*K*C(yw)-z*S(yw)*.9,-(h*C(pt))+z*S(pt)*.55];
  c.save();c.translate(x,y+wip*g);c.rotate(helling);c.scale(g,g);const a=c.globalAlpha;
- const vleugel=k=>{const z1=.37*C(arm),h1=.37*S(arm),z2=z1+.62*vouw*C(hand),h2=h1+.62*vouw*S(hand),zm=z1+.34*vouw*C(hand),hm=h1+.34*vouw*S(hand),b=.03;
+ const vleugel=k=>{const z1=.37*L*C(arm),h1=.37*L*S(arm),z2=z1+.62*L*vouw*C(hand),h2=h1+.62*L*vouw*S(hand),zm=z1+.34*L*vouw*C(hand),hm=h1+.34*L*vouw*S(hand),b=.03;
   const v=[P(.17,b,k*.04),P(.21,b+h1,k*z1),P(.13-.05*vouw,b+hm,k*zm),P(-.16-.12*(1-vouw),b+h2,k*z2),P(-.14,b+hm*.98,k*zm*.97),P(-.13,b+h1*.95,k*z1),P(-.17,b-.01,k*.04)];
   c.beginPath();c.moveTo(...v[0]);c.quadraticCurveTo(...P(.23,b+h1*.55,k*z1*.6),...v[1]);c.quadraticCurveTo(...v[2],...v[3]);c.quadraticCurveTo(...v[4],...v[5]);c.quadraticCurveTo(...P(-.15,b+h1*.5,k*z1*.5),...v[6]);c.closePath();c.fill()};
  c.globalAlpha=a*.72;vleugel(1);c.globalAlpha=a;
- c.beginPath();c.moveTo(.93,.035);c.lineTo(.5,-.012);c.bezierCurveTo(.47,-.065,.39,-.07,.35,-.035);c.bezierCurveTo(.24,-.05,.1,-.095,-.08,-.075);c.bezierCurveTo(-.24,-.055,-.33,-.03,-.45,-.03);c.lineTo(-.6,-.012);c.lineTo(-.6,.012);c.lineTo(-.44,.022);c.bezierCurveTo(-.25,.075,-.02,.11,.14,.085);c.bezierCurveTo(.28,.06,.36,.035,.42,.035);c.bezierCurveTo(.46,.035,.49,.025,.51,.012);c.closePath();c.fill();
+ if(soort==='flamingo'){c.beginPath();c.moveTo(.2,-.06);c.bezierCurveTo(.4,-.05,.55,.03,.8,.005);c.bezierCurveTo(.86,-.02,.93,-.01,.94,.03);c.lineTo(.955,.085);c.lineTo(.92,.09);c.lineTo(.89,.045);c.bezierCurveTo(.8,.05,.6,.075,.42,.025);c.bezierCurveTo(.3,.01,.25,.06,.12,.08);c.bezierCurveTo(-.05,.1,-.2,.06,-.3,.015);c.lineTo(-.92,.045);c.lineTo(-1,.075);c.lineTo(-1,.03);c.lineTo(-.92,.02);c.lineTo(-.3,-.02);c.bezierCurveTo(-.15,-.075,.05,-.09,.2,-.06);c.closePath();c.fill()}
+ else if(soort==='pelikaan'){c.beginPath();c.moveTo(.86,.05);c.lineTo(.46,-.02);c.bezierCurveTo(.44,-.1,.34,-.12,.28,-.06);c.bezierCurveTo(.18,-.1,.05,-.12,-.1,-.1);c.bezierCurveTo(-.25,-.075,-.35,-.04,-.5,-.025);c.lineTo(-.5,.025);c.bezierCurveTo(-.3,.09,-.05,.15,.15,.125);c.bezierCurveTo(.27,.11,.33,.1,.42,.075);c.bezierCurveTo(.56,.11,.7,.09,.86,.05);c.closePath();c.fill()}
+ else{c.beginPath();c.moveTo(.93,.035);c.lineTo(.5,-.012);c.bezierCurveTo(.47,-.065,.39,-.07,.35,-.035);c.bezierCurveTo(.24,-.05,.1,-.095,-.08,-.075);c.bezierCurveTo(-.24,-.055,-.33,-.03,-.45,-.03);c.lineTo(-.6,-.012);c.lineTo(-.6,.012);c.lineTo(-.44,.022);c.bezierCurveTo(-.25,.075,-.02,.11,.14,.085);c.bezierCurveTo(.28,.06,.36,.035,.42,.035);c.bezierCurveTo(.46,.035,.49,.025,.51,.012);c.closePath();c.fill();}
  vleugel(-1);c.restore()}
-// Een troep trekt over in linie, elke vogel met zijn eigen slag. Alles volgt de klok, dus hij vliegt door als het scherm wisselt.
-const zwerm=(kl='')=>`<canvas class="zwerm ${kl}" aria-hidden="true"></canvas>`,toeval=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
-function troep(c,w,h,t,g,n,zaad,alfa){const lang=n*g*.95,duur=(w+lang+g*2)/(g*1.150+10),k=Math.floor(t/(duur+5)),p=t-k*(duur+5);if(p>duur)return;
- const kop=-g+p*(g*1.150+10),y0=h*(.14+.6*toeval(k+zaad))-p/duur*h*.07;c.globalAlpha=alfa;
- for(let i=0;i<n;i++){const rang=Math.ceil(i/2),kant=i%2?1:-.72,x=kop-rang*g*1.62-toeval(i+zaad)*g*.4+Math.sin(t*.31+i*2.1)*g*.16,y=y0+kant*rang*g*.5+Math.sin(t*.43+i*1.3)*g*.12;if(x<-g||x>w+g)continue;
-  tekenVogel(c,x,y,g*(.93+toeval(i*3+zaad)*.14),t*13.5*(1+.05*Math.sin(i*5))+i*1.9,.78+.2*Math.sin(t*.37+i),-.05+.03*Math.sin(t*.5+i))}}
+// Het landschap onder de lucht: per stop twee lagen, heel vaag. 1600 breed, op een telefoon zie je het midden.
+const PANORAMA=(()=>{const W=1600,H=260,f=n=>Math.round(n*10)/10,golf=(y,d,s,n=16)=>{let p=`M0 ${H}V${y}`;for(let i=0;i<=n;i++){const x=i*W/n,yy=y+Math.sin(i*1.7+s)*d+Math.sin(i*.63+s*2)*d*.8;p+=i?`S${f(x-W/n/2)} ${f(yy)} ${f(x)} ${f(yy)}`:`L0 ${f(yy)}`}return p+`V${H}Z`};
+ const boom=(x,y,s)=>`M${x-s*.06} ${y}l${s*.02} ${-s*.5}h${s*.09}l${s*.03} ${s*.5}zM${x-s*.55} ${y-s*.42}c${-s*.12} ${-s*.22} ${s*.1} ${-s*.42} ${s*.3} ${-s*.38}c${s*.1} ${-s*.2} ${s*.5} ${-s*.18} ${s*.56} ${s*.02}c${s*.26} ${-s*.02} ${s*.36} ${s*.24} ${s*.22} ${s*.38}c${-s*.3} ${s*.1} ${-s*.8} ${s*.1} ${-s*1.08} ${-s*.02}z`;
+ const acacia=(x,y,s)=>`M${x-s*.04} ${y}l${s*.01} ${-s*.45}l${-s*.34} ${-s*.34}l${s*.05} ${-s*.02}l${s*.31} ${s*.26}l${s*.03} ${-s*.3}h${s*.04}l${s*.03} ${s*.28}l${s*.3} ${-s*.25}l${s*.05} ${s*.03}l${-s*.35} ${s*.36}l${s*.01} ${s*.43}zM${x-s*.8} ${y-s*.74}c${s*.1} ${-s*.18} ${s*.5} ${-s*.27} ${s*.82} ${-s*.25}c${s*.36} ${-s*.02} ${s*.7} ${s*.08} ${s*.8} ${s*.24}c${-s*.4} ${s*.08} ${-s*1.2} ${s*.09} ${-s*1.62} ${s*.01}z`;
+ const riet=(n,x0,x1,y,hoog,zaad)=>{let s='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*(i+toeval(i+zaad))/n,h=hoog*(.55+.45*toeval(i*3+zaad)),b=(toeval(i*7+zaad)-.35)*h*.22;s+=`<path style="--d:${f(-toeval(i+zaad*2)*5)}s;transform-origin:${f(x)}px ${y}px" d="M${f(x-1)} ${y}Q${f(x)} ${f(y-h*.6)} ${f(x+b)} ${f(y-h)}l${f(h*.07)} ${f(-h*.12)}q${f(h*.03)} ${f(h*.12)} ${f(-h*.03)} ${f(h*.27)}Q${f(x+1.200)} ${f(y-h*.45)} ${f(x+1.200)} ${y}z"/>`}return s};
+ const veel=(fn,l)=>l.map(a=>fn(...a)).join('');
+ // terp met kerkje en stelpboerderij; bergrand met steeneiken; kustduinen met arganbomen; lagune met acacia's
+ const kerk='M905 128v-40l11-13 11 13v13h34l6 9v18zM700 128l10-13h8l14-20h24l14 20h8l8 13z';
+ return {n:[`<path d="${golf(127,1.500,1)}${kerk}${veel((x,s)=>boom(x,128,s),[[640,20],[662,26],[684,19],[985,24],[1004,18],[330,24],[352,18],[1290,26],[1316,20]])}"/>`,`<path d="${golf(160,3,4)}"/>`+riet(26,560,760,170,74,3)+riet(20,900,1060,170,62,9)+riet(30,60,420,170,60,5)+riet(30,1180,1560,170,64,7)],
+ e:[`<path d="M0 ${H}V96L90 82 170 98 300 58 372 84 452 70 560 104 648 72 700 50 742 66 790 62 850 96 930 80 1010 102 1120 66 1190 88 1290 60 1400 92 1500 78 1600 98V${H}Z"/>`,`<path d="${golf(142,9,2)}${veel((x,y,s)=>boom(x,y,s),[[628,146,40],[700,150,27],[925,144,46],[985,150,30],[300,146,44],[430,150,30],[1220,146,42],[1360,150,34],[1480,146,46]])}"/>`],
+ m:[`<path d="M0 ${H}V112C120 96 210 100 330 78S520 104 640 92 800 62 900 84s210 20 320 0 260 0 380 18V${H}Z"/>`,`<path d="M0 ${H}V150C140 128 260 160 400 148S620 122 760 146s180 6 300-8 200 26 320 12 140-8 220-2V${H}Z${veel((x,y,s)=>boom(x,y,s),[[642,136,34],[948,146,40],[1015,142,26],[260,152,38],[1300,152,38]])}"/>`+riet(12,700,800,150,26,2)+riet(12,860,930,150,24,8)],
+ s:[`<path d="${golf(124,1.500,3)}${veel((x,s)=>acacia(x,126,s),[[655,40],[735,26],[940,48],[1010,28],[250,44],[420,30],[1230,46],[1420,34]])}"/>`,`<path d="${golf(162,2,5)}"/>`+riet(22,560,690,172,60,4)+riet(24,880,1060,172,70,6)+riet(30,60,420,172,60,2)+riet(30,1180,1560,172,62,8)]}})();
+const maanstand=(d=new Date())=>((d-Date.UTC(2000,0,6,18,14))/864e5/29.530588853%1+1)%1;
+function landschap(){const p=maanstand(),r=30,k=Math.cos(p*2*Math.PI)*r,was=p<.5,u=new Date(),uur=u.getHours()+u.getMinutes()/60,dag=Math.min(1,Math.max(0,(uur-7)/12));
+ // de maan staat zoals hij vandaag echt staat, de zon waar hij rond dit uur hoort
+ const maan=`M32 2A${r} ${r} 0 0 ${was?1:0} 32 62A${f1(Math.abs(k))} ${r} 0 0 ${was?(k>0?0:1):(k>0?1:0)} 32 2Z`;
+ $('#lucht').insertAdjacentHTML('beforeend',`<b class="zon" style="--x:${Math.round(12+dag*76)}%;--y:${Math.round(58-Math.sin(dag*Math.PI)*30)}%"></b><svg class="maan" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" opacity=".14"/><path d="${maan}"/><g fill="#5d5a44" opacity=".15"><circle cx="23" cy="22" r="8"/><circle cx="37" cy="19" r="6"/><circle cx="17" cy="35" r="7"/><circle cx="42" cy="28" r="4.500"/><circle cx="27" cy="33" r="4"/></g></svg>${Object.entries(PANORAMA).map(([s,l])=>`<div class="land land-${s}">${l.map((x,i)=>`<svg class="l${i}" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">${x}</svg>`).join('')}</div>`).join('')}${zwerm()}`)}
+const f1=n=>Math.round(n*10)/10;
+function toeval(n){const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)}
+// Elke stop heeft zijn eigen lucht. Alles volgt de klok en houdt geen stand bij, dus het vliegt door als het scherm wisselt.
+const zwerm=(kl='')=>`<canvas class="zwerm ${kl}" aria-hidden="true"></canvas>`,zacht=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+// Tik je op de lucht, dan wijken de vogels even uit.
+let TIK=null,OPVLUCHT=-9;addEventListener('pointerdown',e=>{TIK={x:e.clientX,y:e.clientY,t:performance.now()/1000}},{passive:true});
+function wijk(x,y,t,ver=130){if(!TIK)return [0,0,0];const d=t-TIK.t;if(d>5||d<0)return [0,0,0];const dx=x-TIK.x,dy=y-TIK.y,r=Math.hypot(dx,dy)||1,s=Math.exp(-((r/ver)**2))*(1-Math.exp(-d*7))*Math.exp(-d*1.15);return [dx/r*s*74,dy/r*s*62-s*16,s]}
+// Een troep in linie. grutto: V; flamingo: golvend lint; pelikaan: om de beurt een paar slagen, dan zweven.
+const AARD={grutto:{gang:1.15,slag:13.5,stap:1.62},flamingo:{gang:.95,slag:9.5,stap:1.75},pelikaan:{gang:.8,slag:6.2,stap:2.05}};
+function troep(c,w,h,t,g,n,zaad,alfa,soort='grutto',pauze=5){const A=AARD[soort],v=g*A.gang+10,lint=soort!=='grutto',lang=lint?n*g*A.stap:n*g*.95,duur=(w+lang+g*2)/v,k=Math.floor(t/(duur+pauze)),p=t-k*(duur+pauze);if(p>duur)return;
+ const kop=-g+p*v,y0=h*(.16+.5*toeval(k+zaad))-p/duur*h*.07;
+ for(let i=0;i<n;i++){const rang=lint?i:Math.ceil(i/2),kant=lint?.16:i%2?1:-.72,x=kop-rang*g*A.stap-toeval(i+zaad)*g*.4+Math.sin(t*.31+i*2.1)*g*.16;if(x<-g*1.4||x>w+g*1.4)continue;
+  const y=y0+kant*rang*g*.5+(lint?Math.sin(i*.55-t*.8)*g*.34:Math.sin(t*.43+i*1.3)*g*.12),[ux,uy,s]=wijk(x,y,t);let f=t*A.slag*(1+.05*Math.sin(i*5))+i*1.9,kr=.78+.2*Math.sin(t*.37+i);
+  if(soort==='pelikaan'){const b=((t-i*.42)%7.5+7.5)%7.5;kr=zacht(0,.5,b)*(1-zacht(2.6,3.4,b));f=b*A.slag;kr=Math.max(kr,s)}
+  c.globalAlpha=alfa;tekenVogel(c,x+ux,y+uy,g*(.93+toeval(i*3+zaad)*.14),f+s*3,Math.min(1,kr+s*.4),-.05+.03*Math.sin(t*.5+i)-s*.25,soort)}}
+// Bonte strandlopers boven het wad: een wolk die rekt, vouwt en oplicht als ze samen draaien.
+function strandlopers(c,w,h,t,alfa,n=190){const br=Math.min(w,720),mx=w*.5+Math.sin(t*.11)*w*.34+Math.sin(t*.27+1)*w*.08,my=h*.44+Math.sin(t*.17+2)*h*.17,rek=1+.55*Math.sin(t*.23),B=br*.185*rek,H=br*.1/Math.sqrt(rek),dr=.5*Math.sin(t*.19);
+ const plaats=(i,t)=>{const a=toeval(i)*6.283,r=Math.sqrt(toeval(i+.37)),z=toeval(i+.71)*2-1;let u=Math.cos(a+t*.35)*r,v=Math.sin(a+t*.35)*r;u+=.34*Math.sin(v*2.6+t*.9)+.12*Math.sin(z*5+t*1.7);v+=.46*Math.sin(u*2.1-t*.75)+.2*Math.cos(z*4+t*1.1);const x=u*B,y=v*H+z*H*.3;return [mx+x*Math.cos(dr)-y*Math.sin(dr),my+x*Math.sin(dr)+y*Math.cos(dr),z]};
+ for(let i=0;i<n;i++){const [x,y,z]=plaats(i,t),[x2,y2]=plaats(i,t+.06),[ux,uy]=wijk(x,y,t,120),licht=Math.sin((x-mx)/B*2.4+(y-my)/H*1.1-t*1.9),g=3.7+z,ri=Math.atan2(y2-y,x2-x+.35),sl=Math.sin(t*26+i*2.3)*g*.55;
+  c.globalAlpha=alfa*(.42+.58*zacht(-.5,.8,licht))*(.75+.25*z);c.save();c.translate(x+ux,y+uy);c.rotate(ri);c.beginPath();c.moveTo(g*.95,0);c.lineTo(0,-g*.18);c.lineTo(-g*.35,-g*.35-sl);c.lineTo(-g*.12,g*.06);c.lineTo(-g*.9,g*.05);c.closePath();c.fill();c.restore()}}
+// Een vale gier op een thermiekbel, schuin van onderen: brede vleugels in een vlakke V, gespreide vingers, korte staart.
+const GIER=[[.2,0],[.17,.07],[.23,.2],[.26,.42],[.2,.62],[.23,.8],[.17,.79],[.17,.93],[.1,.86],[.08,1],[.02,.88],[-.03,.98],[-.06,.84],[-.12,.89],[-.13,.72],[-.2,.5],[-.23,.28],[-.16,.1],[-.33,.09],[-.36,0]];
+function tekenGier(c,x,y,g,koers,hel){const K=Math.cos(koers),S=Math.sin(koers),P=(f,z)=>{const op=.24*Math.abs(z)**1.4+z*hel,q=f*.86;return [(q*K-z*S)*g,((q*S+z*K)*.5-op*.86)*g]};c.save();c.translate(x,y);c.beginPath();
+ GIER.forEach(([f,z],i)=>{const p=P(f,z);i?c.lineTo(...p):c.moveTo(...p)});for(let i=GIER.length-2;i>0;i--)c.lineTo(...P(GIER[i][0],-GIER[i][1]));c.closePath();c.fill();c.beginPath();c.ellipse(...P(.235,0),g*.065,g*.055,0,0,7);c.fill();c.restore()}
+function gieren(c,w,h,t,alfa,g=24,n=5){const T=52,O=33;
+ for(let i=0;i<n;i++){const tt=t+18-i*2.7,k=Math.floor(tt/T),p0=tt-k*T,ri=toeval(k)>.5?1:-1,R=(Math.min(w,620)*.13)*(1+.45*toeval(i+k*7)),cx=w*(.3+.4*toeval(k*3+1));
+  const pl=p=>{const q=p<O?p:O+(1-Math.exp(-(p-O)*.7))/.7,a=q*.46+i*1.35,weg=Math.max(0,p-O);return [cx-w*1.1*Math.exp(-p/2.6)*ri+Math.cos(a)*R*ri+ri*weg*weg*2.6+Math.sin(p*.1)*w*.05,Math.sin(a)*R,h*(.72-.36*zacht(0,O+4,p))+weg*weg*.28+i*5]};
+  const [X,Z,Y]=pl(p0),[X2,Z2]=pl(p0+.08),x=X,y=Y+Z*.46;if(x<-60||x>w+60)continue;const [ux,uy,s]=wijk(x,y,t);c.globalAlpha=alfa*zacht(0,2,p0);tekenGier(c,x+ux,y+uy,g*(.86+.24*toeval(i+3)),Math.atan2(Z2-Z,X2-X),(p0<O+2?.42:.42*Math.exp(-(p0-O-2)))*ri+s*.3)}}
+// wat er per streek vliegt; in een les kleiner en stiller
+const LUCHT={n(c,w,h,t,q){if(q)troep(c,w,h*.8,t+9,30,7,1,.12);else{strandlopers(c,w,h,t,.5,w>700?380:260);troep(c,w,h*.7,t+4,w>700?40:30,7,1,.13,'grutto',14)}},
+ e(c,w,h,t,q){gieren(c,w,h,t,q?.13:.2,w>700?34:q?20:25,q?3:5)},
+ m(c,w,h,t,q){troep(c,w,h,t+13,w>700?42:q?26:33,q?6:9,4,q?.13:.19,'flamingo',6);if(!q)troep(c,w,h*.7,t+40,15,8,8,.11,'flamingo',9)},
+ s(c,w,h,t,q){troep(c,w,h,t+13,w>700?46:q?28:37,q?4:6,6,q?.13:.19,'pelikaan',6);if(!q)troep(c,w,h*.7,t+50,17,7,3,.11,'pelikaan',9)}};
+// een goed antwoord: een groepje vliegt op uit het gras
+function opvlucht(c,w,h,d,soort){if(d<0||d>3.4)return;for(let i=0;i<6;i++){const p=d-i*.09;if(p<0)continue;const g=23+toeval(i+5)*9,x=w*(.02+.1*i)+p*(70+30*p)+Math.sin(i*4)*8,y=h*.8-p*(150+26*toeval(i))-14*i%31;c.globalAlpha=.24*zacht(0,.25,p)*(1-zacht(2.2,3.2,p));tekenVogel(c,x,y,g,p*19+i,1,-.5*Math.exp(-p*.7)-.08,soort)}}
 function maat(e){const w=e.clientWidth,h=e.clientHeight,d=Math.min(2,devicePixelRatio||1),c=e.getContext('2d');if(e.width!==Math.round(w*d)||e.height!==Math.round(h*d)){e.width=Math.round(w*d);e.height=Math.round(h*d)}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);if(!e.kl||performance.now()-e.kl[1]>900)e.kl=[getComputedStyle(e).color,performance.now()];c.fillStyle=e.kl[0];return [c,w,h]}
+let STREEK={nu:'',t:0},vorigY=0,waai=0;
 function vlieg(nu){const t=nu/1000,q=$('#laag .zwerm'),e=q||($('.vel.groots')?null:$('#lucht .zwerm'));
- if(e&&!rustig()){const [c,w,h]=maat(e);if(w){e.t0??=t;if(e.classList.contains('feest')){troep(c,w,h*.62,t-e.t0+(w<500?0:3),44,11,3,.34);troep(c,w,h,t-e.t0+4,20,9,8,.2)}else{troep(c,w,h,t+9,w>700?44:34,7,1,.13);troep(c,w,h*.8,t+31,17,9,5,.1)}}}
+ if(e&&!rustig()){const [c,w,h]=maat(e);if(w){e.t0??=t;if(e.classList.contains('feest')){troep(c,w,h*.62,t-e.t0+(w<500?0:3),44,11,3,.34);troep(c,w,h,t-e.t0+4,20,9,8,.2)}else{
+  const s=LUCHT[document.body.dataset.th]?document.body.dataset.th:'n';if(STREEK.nu!==s)STREEK={was:STREEK.nu,nu:s,t};const d=t-STREEK.t,wis=STREEK.was&&d<.6;
+  const y=scrollY;waai+=((y-vorigY)*.9-waai)*.12;vorigY=y;c.save();c.translate(0,-Math.max(-40,Math.min(40,waai)));e.style.opacity=wis?1-d/.6:Math.min(1,STREEK.was?(d-.6)/1.2:1);LUCHT[wis?STREEK.was:s](c,w,h,t,!!q);c.restore();
+  if(q)opvlucht(c,w,h,t-OPVLUCHT,{m:'flamingo',s:'pelikaan'}[s]||'grutto')}}}
  for(const v of $$('.vogeltje')){v.t0??=t;const [c,w,h]=maat(v),a=t-v.t0,stil=rustig(),rem=Math.min(1,Math.max(0,(a-1)/.7)),slag=1-rem*(1-Math.max(0,Math.sin(a*.8-2))**3*.7);tekenVogel(c,w*.46,h*.56,w*.72,stil?1.3:a*17-rem*a*4,stil?1:.2+.8*slag,-.06)}
  if(!document.hidden)requestAnimationFrame(vlieg);else document.addEventListener('visibilitychange',()=>requestAnimationFrame(vlieg),{once:true})}
 const rustig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -106,7 +158,7 @@ function telOp(){if(rustig())return;for(const e of $$('[data-tel]')){const n=+e.
 function kopbalk(){const k=$('#kopje'),t=$('.top:not(.veld) h1');k.classList.toggle('aan',!!t&&t.getBoundingClientRect().bottom<parseFloat(getComputedStyle(k).paddingTop)+16);if(t){const x=t.textContent.trim();if(k.textContent!==x)k.textContent=x}const st=$('.hier'),d=st?.closest('section,.route')?.querySelectorAll('.deel');if(st&&d){const y=st.getBoundingClientRect();st.classList.toggle('weg',[...d].some(e=>{const r=e.getBoundingClientRect();return r.top<y.bottom&&r.bottom>y.top-2}))}}
 const thema=t=>{if(document.body.dataset.th!==t)document.body.dataset.th=t};
 function luchtje(){if(Q)return thema(Q.th||'n');if(tab==='lijst')return thema('l');if(tab!=='leren')return thema(D.nu?.land||D.land);const m=innerHeight*.45,e=$$('.route').findLast(x=>x.getBoundingClientRect().top<m);thema(e?.dataset.r||'n')}
-let luchtW;addEventListener('scroll',()=>{luchtW||=requestAnimationFrame(()=>{luchtW=0;if(!Q)luchtje();kopbalk()})},{passive:true});
+let luchtW;addEventListener('scroll',()=>{luchtW||=requestAnimationFrame(()=>{luchtW=0;if(!Q)luchtje();kopbalk();$('#lucht').style.setProperty('--sy',Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight||1)).toFixed(3))})},{passive:true});
 // Het eerste beeld klopt op elk scherm: de foto geeft ruimte tot het belangrijkste er helemaal op staat.
 const plek=(e,w)=>{let y=0;for(;e&&e!==w;e=e.offsetParent)y+=e.offsetTop;return y},knel=(n,a,b)=>Math.round(Math.min(b,Math.max(a,n)));
 function pas(){const n=$('#nav'),grens=innerHeight-(n.offsetHeight+(parseFloat(getComputedStyle(n).bottom)||0))-14,q=$('.quiz:not(.einde)'),g=$('.vel.groots .galerij');
@@ -443,7 +495,7 @@ function quiz(){clearTimeout(flitsT);const st=Q.st[Q.i];document.body.classList.
 function controleer(){const st=Q.st[Q.i],r=st.rij;if(!klaarOm(st))return;stop();antwoord(st.t==='volgorde'?r.every((x,i)=>!i||BIJ[x].cm>BIJ[r[i-1]].cm):st.t==='drie'?Q.leg.every(i=>st.goed.includes(st.o[i])):st.t==='spel'?spelNaam().toLowerCase()===BIJ[st.sp].nl.toLowerCase():st.t==='klopt'?(Q.gek==='ja')===st.waar:Q.gek===st.sp)}
 function antwoord(goed){const st=Q.st[Q.i],bijz=BIJZ.includes(st.t);Q.fase='na';Q.ok=goed;
  if(!st.her){if(goed)Q.goed++;else if(!bijz)Q.fout.push(st.sp)}
- if(goed){Q.reeks++;Q.top=Math.max(Q.top,Q.reeks);PIEP.goed(Q.reeks)}else{Q.reeks=0;PIEP.mis()}
+ if(goed){Q.reeks++;Q.top=Math.max(Q.top,Q.reeks);PIEP.goed(Q.reeks);OPVLUCHT=performance.now()/1000}else{Q.reeks=0;PIEP.mis()}
  if(Q.soort!=='toets'){if(!bijz)leerpunt(st.sp,goed);
   if(!goed&&Q.soort!=='oefen'&&(st.her||0)<2){let t=Q.st.find(x=>x.t==='tussen');if(!t){t={t:'tussen',n:0};Q.st.push(t)}if(!st.her)t.n++;const v=BIJ[st.sp];Q.st.push({...(MACHTIG.includes(st.t)?EXTRA[st.t](v):bijz||st.t==='stel'?{...st,...(st.rij?{rij:[]}:{})}:maakVraag(v,st.t)),her:(st.her||0)+1})}}
  dagpunt();bewaar();quiz()}
@@ -515,7 +567,7 @@ if(!NU[D.land])D.land='n';
 const uitHash=()=>{let h=location.hash.slice(1);h={gids:'lijst',jij:'leren',spelen:'leren'}[h]||h;if((TABS[h]||h==='welke')&&h!==tab){tab=h;toon(true)}};
 addEventListener('hashchange',uitHash);
 if(D.z.length||Object.keys(D.l).length)D.ob=1;
-$('#lucht').insertAdjacentHTML('beforeend',zwerm());requestAnimationFrame(vlieg);
+landschap();requestAnimationFrame(vlieg);
 if(D.nu)tab='spotten';toon();verschijn($('#app'));uitHash();naarNu();if(!D.ob)welkom();
 setInterval(()=>{const e=$('#duur');if(e&&D.nu)e.textContent=duur(Date.now()-D.nu.t)+' onderweg'},3e4);
 // melding als er een nieuwe versie op de site staat, ook als de app open bleef
