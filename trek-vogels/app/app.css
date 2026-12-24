@@ -682,4 +682,5 @@ body{--hk:light-dark(color-mix(in srgb,var(--g1),var(--g2) 45%),color-mix(in srg
 .velbalk b{font-size:clamp(14px,4.6vw,18px);padding:0 66px}
 .feitrol{padding-bottom:30px;margin-bottom:-12px}
 .woorden button{min-width:46px}
-.quiz .blok.hoor,.vkaart{margin-bottom:0}
+.groothoor{gap:26px}.groothoor.speelt::before,.groothoor.speelt::after{top:calc(50% - 25px);animation-name:kring}@keyframes kring{from{transform:scale(1);opacity:.7}to{transform:scale(1.380);opacity:0}}
+.quiz>.zwerm{position:absolute}
