@@ -387,10 +387,8 @@ body::before{content:'';position:fixed;inset:0 0 auto;height:var(--boven);backgr
 #lucht>i:nth-child(2){right:-85vmax;top:-30vmax;background:radial-gradient(closest-side,var(--b),#0000);animation:drijf2 32s ease-in-out infinite alternate}
 #lucht>i:nth-child(3){left:-55vmax;bottom:-95vmax;background:radial-gradient(closest-side,var(--c),#0000);animation:drijf3 38s ease-in-out infinite alternate}
 @keyframes drijf1{to{transform:translate(18vmax,16vmax) scale(1.12)}}@keyframes drijf2{to{transform:translate(-16vmax,20vmax) scale(.9)}}@keyframes drijf3{to{transform:translate(30vmax,-14vmax) scale(1.1)}}
-#lucht svg{position:absolute;width:150px;top:17%;left:0;overflow:visible;fill:none;stroke:var(--ink);stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;opacity:.2;transform:translateX(-180px);animation:trek 34s linear infinite 3s}
-#lucht path{animation:slag .9s ease-in-out infinite alternate;transform-origin:13px 6px}#lucht g:nth-child(2n) path{animation-delay:-.4s}#lucht g:nth-child(3n) path{animation-delay:-.7s}
-@keyframes trek{0%{transform:translate(-180px,40px)}55%,to{transform:translate(calc(100vw + 60px),-70px)}}@keyframes slag{to{transform:scaleY(-.35)}}
-body:not([data-tab=leren]) #lucht svg{display:none}
+@keyframes slag{to{transform:scaleY(-.35)}}
+
 /* letters: rustige koppen, Bebas alleen voor de grote momenten */
 h2,h3,.kop,.v-kop h2,.qin>h2,.deel h3,.wolk b,.spiek b,.herken b,.qvoet b,.tussen h2{font-family:Manrope,system-ui,sans-serif;font-weight:800;text-transform:none;letter-spacing:-.028em;line-height:1.12}
 h2{font-size:28px}h3{font-size:21px}.kop{font-size:24px;margin:32px 0 6px}.v-kop h2{font-size:30px}.qin>h2,.qin>h2.lang{font-size:27px;margin:4px 0 16px}.top h1{font-size:58px}
@@ -474,7 +472,7 @@ h2{font-size:28px}h3{font-size:21px}.kop{font-size:24px;margin:32px 0 6px}.v-kop
 @media(max-width:350px){.stopkop img{width:96px;height:96px}.stopkop h2{font-size:36px}.boven>span{font-size:13px;padding:0 10px}.tegels{grid-template-columns:1fr 1fr}.spoor{left:calc(50% - 78px);width:156px}}
 @media(min-width:760px){.vel{border-radius:34px}.veld{max-width:1120px}.opstap{gap:14px}}
 @media(prefers-reduced-transparency:reduce){:root{--glas:var(--glas2);--vlak:var(--glas2)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#lucht svg{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .streakscherm{--glans:linear-gradient(160deg,#c65a1c,#7e2a1c)}.weekrij .aan i{background:#f2c566!important;color:#7a1f08!important}
 .spiek .kort li{border:0}
 .wolk::before{background:var(--g1);clip-path:polygon(0 0,100% 0,0 100%)}.wolk.slot::before{background:var(--glas2)}
@@ -637,3 +635,51 @@ html{scroll-padding:calc(90px + var(--boven,0px)) 0 calc(110px + env(safe-area-i
 .vlucht{margin-left:24px}
 .paren{align-items:start;grid-template-columns:auto 1fr!important}.paren>div{grid-auto-rows:auto!important;grid-template-rows:none!important;align-content:start}.paren>div:first-child button{width:clamp(70px,12.8svh,122px)}.paren>div:last-child button{width:100%}
 .boven .brandt b{line-height:1;translate:0 -1px}
+
+/* =====================================================================
+   Een kop voor alles: dicht, in de kleur van de streek, tot achter de klok.
+   ===================================================================== */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+body{--hk:color-mix(in srgb,var(--g1),var(--g2) 45%)}
+body::before{background:var(--hk)!important;transition:background-color .7s}
+.boven,.qkop,.top,.top.veld,.velbalk::before,#kopje{background:var(--hk)!important;color:var(--creme);-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;transition:background-color .7s}
+.boven,.qkop,.top{--ink:var(--creme);--stil:#eef0de}
+.boven::after,.qkop::after,.top.veld::after,.top:not(:has(.horizon))::after,.velbalk::after,#kopje::after{content:'';position:absolute;z-index:0;left:0;right:0;top:calc(100% - 1px);height:13px;background:var(--hk);pointer-events:none;transition:background-color .7s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V5C340 1 300 13 220 11S90 3 0 10z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V5C340 1 300 13 220 11S90 3 0 10z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.boven{z-index:6;padding-bottom:9px}.qkop{position:relative;padding-bottom:4px}.top.veld,.top:not(:has(.horizon)){border-radius:0;overflow:visible;padding-bottom:12px}.top:not(:has(.horizon))+.wrap{padding-top:26px}
+.boven button,.boven>span,.qkop .rond{background:#ffffff26!important;border:0;color:var(--creme)}.boven>span,.boven>span b,.boven .ic,.boven button:last-child .ic,.qrij>b{color:var(--creme)!important}
+.boven .brandt,.reeks{background:var(--creme)!important;color:#3a1c06!important}.boven .brandt b{color:#3a1c06}.boven .brandt .ic,.reeks .ic{color:#cf5d14!important}
+.horizon path{fill:color-mix(in srgb,var(--hk),#000 16%)}
+.vlucht i{background:#ffffff5c}.vlucht .aan{background:var(--creme)}.vlucht i:last-of-type{background:none;border-color:#ffffff80}.vlucht span{color:#fff}
+.vlucht .looping svg{animation:looping .8s .25s cubic-bezier(.4,0,.3,1)}@keyframes looping{50%{transform:translateY(-3px) rotate(-180deg) scale(1.150)}to{transform:rotate(-360deg)}}
+#kopje{position:fixed;z-index:5;inset:0 0 auto;padding:calc(13px + var(--boven)) 20px 9px;text-align:center;font-weight:800;font-size:17px;letter-spacing:-.02em;line-height:22px;transform:translateY(-130%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.9,.3,1),visibility .3s,background-color .7s}#kopje.aan{transform:none;visibility:visible}
+/* bladen: titel en kruis samen in een balk */
+.velbalk{position:sticky;top:0;height:0;z-index:3!important;margin:0 calc(var(--zij)*-1);pointer-events:none}.groots .velbalk{top:var(--boven);margin:0}.vel:not(.groots) .velbalk{margin-top:0}
+.velbalk::before,.velbalk b,.velbalk::after{position:absolute;left:0;right:0;opacity:0;transition:opacity .2s}.velbalk::before{content:'';top:-1px;height:64px}.velbalk::after{top:62px}.velbalk b{top:0;line-height:64px;padding:0 72px;text-align:center;color:var(--creme);font-size:18px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;translate:0 8px;transition:opacity .2s,translate .3s}.velbalk.aan::before,.velbalk.aan::after,.velbalk.aan b{opacity:1}.velbalk.aan b{translate:0 0}
+.dicht-k{z-index:4!important}.dicht-k:has(+.velbalk.aan){background:#ffffff2b!important;color:var(--creme)!important;border-color:#0000!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}.vel:not(.groots) .dicht-k{top:10px}
+/* hoofdstuk: lichte kaart die net onder de kop schuift */
+.deel{top:calc(64px + var(--boven));background:light-dark(#fffaf1,#273125);color:var(--ink);border:1px solid var(--rand);box-shadow:0 14px 26px -18px #12301f99;padding:17px 12px 13px 18px;z-index:4}.deel small{color:var(--licht);font-weight:700}.deel button{background:linear-gradient(170deg,var(--g1),var(--g2));color:#fff}
+/* trekvogels op de achtergrond */
+.zwerm{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0!important;color:light-dark(#2a4a34,#e9f0d3)}.zwerm i{position:absolute;left:0;animation:overvlieg linear infinite;will-change:transform}.zwerm b{display:block;animation:deining 5s ease-in-out infinite alternate}.zwerm svg{display:block;width:100%;fill:currentColor;overflow:visible}.zwerm path{animation-iteration-count:infinite;animation-direction:normal}
+.zwerm .vl1,.zwerm .vl2{animation:zweef 3.400s ease-in-out infinite}.zwerm i:nth-child(2n) path{animation-delay:-1.300s}.zwerm i:nth-child(3n) path{animation-delay:-2.200s}
+@keyframes overvlieg{from{transform:translateX(-14vw)}to{transform:translateX(114vw)}}@keyframes deining{from{transform:translateY(-9px) rotate(-2deg)}to{transform:translateY(11px) rotate(3deg)}}@keyframes zweef{0%,16%,32%,48%,100%{transform:none}8%,24%,40%{transform:scaleY(-.4)}}
+.einde .zwerm{color:#fff}.quiz>.qin{position:relative}
+/* opkomen, tellen, vliegen */
+.wacht{opacity:0;transform:translateY(28px) scale(.98)}.blok,.kern,.stopkop,.langs,.uitjes li,.rol,.spiek>li,.rijen>li{transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.25,1)}.tegels button{transition:opacity .5s,transform .5s cubic-bezier(.2,.9,.25,1)}.tegels button:nth-child(2n){transition-delay:.06s}
+.ringen span{animation:ring 1.100s .15s cubic-bezier(.2,.8,.2,1) backwards}@keyframes ring{from{--p:0}}.ringen li:nth-child(2) span{animation-delay:.25s}.ringen li:nth-child(3) span{animation-delay:.35s}.ringen li:nth-child(4) span{animation-delay:.45s}
+.vliegt{position:fixed;z-index:60;object-fit:cover;border-radius:26px;pointer-events:none;box-shadow:0 0 0 4px #fffaf1,0 18px 30px -10px #0007}
+#nav .plop .ic{animation:plop .55s cubic-bezier(.3,1.6,.5,1)}#nav [aria-current] .ic{animation:plop .45s cubic-bezier(.3,1.6,.5,1)}@keyframes plop{40%{transform:translateY(-4px) scale(1.280) rotate(-7deg)}}
+.slang button{transition:scale .2s cubic-bezier(.3,1.8,.5,1)}.slang button:active,.tegels button:active,.rol button:active,.hulp:active,.vink:active,.rond:active{scale:.94}.tegels button,.rol button,.hulp,.vink,.rond{transition-property:scale,opacity,transform,background;transition-duration:.22s,.5s,.5s,.2s}
+.jaar i{transform-origin:bottom;transition:transform .7s cubic-bezier(.2,1.1,.3,1)}.wacht .jaar i{transform:scaleY(0)}.jaar button:nth-child(3n+2) i{transition-delay:.06s}.jaar button:nth-child(3n) i{transition-delay:.12s}
+.nu .ic{animation:wieg 3.200s ease-in-out infinite}@keyframes wieg{0%,70%,100%{transform:none}78%{transform:rotate(-12deg) scale(1.100)}88%{transform:rotate(9deg) scale(1.100)}}
+.opties button,.woorden button{animation:rijs .38s cubic-bezier(.2,1.1,.4,1) backwards}.quiz:not(.in) .opties button,.quiz:not(.in) .woorden button{animation:none}.quiz.in .opties :nth-child(2),.quiz.in .woorden :nth-child(2){animation-delay:.05s}.quiz.in .opties :nth-child(3),.quiz.in .woorden :nth-child(3){animation-delay:.1s}.quiz.in .opties :nth-child(4),.quiz.in .woorden :nth-child(4){animation-delay:.15s}.quiz.in .woorden :nth-child(n+5){animation-delay:.2s}
+.quiz .opties .ok{animation:raak .5s cubic-bezier(.3,1.5,.5,1)!important}@keyframes raak{40%{transform:scale(1.045)}}.quiz .opties .mis{animation:schudden .4s!important}@keyframes schudden{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media(prefers-reduced-motion:reduce){.zwerm{display:none}.wacht{opacity:1;transform:none}}
+body{--hk:light-dark(color-mix(in srgb,var(--g1),var(--g2) 45%),color-mix(in srgb,color-mix(in srgb,var(--g1),var(--g2) 60%),#000 20%))}
+.vel>.velbalk{position:sticky}.velbalk{z-index:3}
+.boven button b,.boven .brandt b,.reeks b{padding:0;translate:none;line-height:1}
+.hier{transition:opacity .2s}.hier.weg{opacity:0}
+.groots .velbalk{top:0}
+.velbalk b{font-size:clamp(14px,4.6vw,18px);padding:0 66px}
+.feitrol{padding-bottom:30px;margin-bottom:-12px}
+.woorden button{min-width:46px}
+.quiz .blok.hoor,.vkaart{margin-bottom:0}
