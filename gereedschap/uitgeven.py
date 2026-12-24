@@ -17,7 +17,8 @@ for naam, regels in {
 def kern(s): return re.sub(r"(Version: |TREK_VERSIE = ')[\d.]+", r'\1x', s)
 for oud in R.glob('trek-vogels-*.zip'):
     with zipfile.ZipFile(oud) as z:
-        if kern(z.read('trek-vogels/trek-vogels.php').decode()) != kern((P / 'trek-vogels.php').read_text()):
+        vast = ['trek-vogels.php', 'app/sw.js', 'app/.htaccess']  # zelfde lijst als TREK_VAST in de plugin
+        if any('trek-vogels/' + x not in z.namelist() or kern(z.read('trek-vogels/' + x).decode()) != kern((P / x).read_text()) for x in vast):
             print('LET OP: de servercode is anders. Vanaf 5.4.0 weigert de site dat automatisch; dan moet de zip met de hand geüpload worden.')
 for oud in R.glob('trek-vogels-*.zip'):
     oud.unlink()

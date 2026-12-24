@@ -1,0 +1,9 @@
+{
+ "name":"Trek","short_name":"Trek","lang":"nl","description":"Leer vogels en houd bij wat je zelf hebt gezien.",
+ "id":"{{PAGINA}}","start_url":"{{PAGINA}}","scope":"{{PAGINA}}","display":"standalone",
+ "background_color":"#0d0907","theme_color":"#0d0907",
+ "icons":[
+  {"src":"{{APP}}trek-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"{{APP}}trek-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+ ]
+}

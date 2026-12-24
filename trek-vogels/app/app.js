@@ -1,5 +1,6 @@
 {
 'use strict';
+const TREK=(({app,pagina,v})=>({app,v,sw:pagina+'?trek=sw',scope:pagina}))(document.body.dataset);
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BIJ=Object.fromEntries(VOGELS.map(v=>[v.id,v]));

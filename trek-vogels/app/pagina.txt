@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#275f40">
 <link rel="manifest" href="{{PAGINA}}?trek=manifest"><link rel="apple-touch-icon" href="{{APP}}trek-180.png"><link rel="icon" href="{{APP}}trek-192.png">
 <link rel="stylesheet" href="{{APP}}app.css?v={{V}}">
-</head><body>
+</head><body data-app="{{APP}}" data-pagina="{{PAGINA}}" data-v="{{V}}">
 <div id="lucht" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="rand" aria-hidden="true"></div>
 <div id="kopje" aria-hidden="true"></div>
@@ -17,6 +17,5 @@
 <div id="voet" aria-hidden="true"></div>
 <nav id="nav" aria-label="Hoofdmenu"></nav>
 <div id="laag"></div><div id="toast" role="status" aria-live="polite"></div>
-<script nonce="{{NONCE}}">window.TREK={app:"{{APP}}",sw:"{{PAGINA}}?trek=sw",scope:"{{PAGINA}}",v:"{{V}}"}</script>
 <script src="{{APP}}vogels.js?v={{V}}"></script><script src="{{APP}}teken.js?v={{V}}"></script><script src="{{APP}}fotos.js?v={{V}}"></script><script src="{{APP}}uitleg.js?v={{V}}"></script><script src="{{APP}}app.js?v={{V}}"></script>
 </body></html>

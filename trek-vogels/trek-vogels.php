@@ -14,7 +14,10 @@ const TREK_VERSIE = '5.3.2';
 
 function trek_url() { return home_url('/trek/'); }
 
-function trek_bestand($naam) { return file_get_contents(__DIR__ . '/app/' . $naam); }
+/** Een bestand uit de app, met de adressen en het versienummer erin. */
+function trek_vul($naam, $map, $pagina) {
+    return strtr(file_get_contents(__DIR__ . '/app/' . $naam), ['{{APP}}' => esc_url($map), '{{PAGINA}}' => esc_attr($pagina), '{{V}}' => TREK_VERSIE]);
+}
 
 /** Beantwoord /trek/ zelf, zonder thema en zonder iets aan de rest van de site te veranderen. */
 add_action('init', function () {
@@ -33,7 +36,6 @@ add_action('init', function () {
     do_action('litespeed_control_set_nocache', 'Trek is een losse app');
     nocache_headers();
     header('X-LiteSpeed-Cache-Control: no-cache');
-    header('X-Content-Type-Options: nosniff');
     if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
         status_header(405);
         header('Allow: GET, HEAD');
@@ -45,32 +47,22 @@ add_action('init', function () {
     $map = plugins_url('app/', __FILE__);
     if (is_ssl()) $map = set_url_scheme($map, 'https');
 
-    $nonce = base64_encode(random_bytes(18));
-    trek_koppen($map, $nonce);
+    $koppen = trek_koppen($map);
+    foreach ($koppen as $naam => $waarde) header("$naam: $waarde");
 
     if ($soort === 'sw') {
         header('Content-Type: application/javascript; charset=utf-8');
-        $lijst = [$pagina];
-        foreach (['app.css', 'vogels.js', 'teken.js', 'fotos.js', 'uitleg.js', 'app.js'] as $b) $lijst[] = $map . $b . '?v=' . TREK_VERSIE;
-        foreach (['manrope.woff2', 'trek-180.png', 'trek-192.png'] as $b) $lijst[] = $map . $b;
-        echo 'const V=' . wp_json_encode(TREK_VERSIE) . ',APP=' . wp_json_encode($map) . ',PAGINA=' . wp_json_encode($pagina) . ',LIJST=' . wp_json_encode($lijst) . ";\n";
-        echo trek_bestand('sw.js');
+        foreach (['V' => TREK_VERSIE, 'APP' => $map, 'PAGINA' => $pagina, 'KOPPEN' => $koppen] as $naam => $waarde) echo "const $naam=" . wp_json_encode($waarde) . ";\n";
+        readfile(__DIR__ . '/app/sw.js');
         exit;
     }
     if ($soort === 'manifest') {
         header('Content-Type: application/manifest+json; charset=utf-8');
-        echo wp_json_encode([
-            'name' => 'Trek', 'short_name' => 'Trek', 'lang' => 'nl', 'id' => $pagina, 'start_url' => $pagina, 'scope' => $pagina,
-            'display' => 'standalone', 'background_color' => '#0d0907', 'theme_color' => '#0d0907',
-            'icons' => [
-                ['src' => $map . 'trek-192.png', 'sizes' => '192x192', 'type' => 'image/png'],
-                ['src' => $map . 'trek-512.png', 'sizes' => '512x512', 'type' => 'image/png', 'purpose' => 'any maskable'],
-            ],
-        ]);
+        echo trek_vul('manifest.txt', $map, $pagina);
         exit;
     }
     header('Content-Type: text/html; charset=utf-8');
-    echo strtr(trek_bestand('index.html'), ['{{APP}}' => esc_url($map), '{{PAGINA}}' => esc_attr($pagina), '{{V}}' => TREK_VERSIE, '{{NONCE}}' => $nonce]);
+    echo trek_vul('pagina.txt', $map, $pagina);
     exit;
 }, 0);
 
@@ -78,23 +70,30 @@ add_action('init', function () {
  * De app mag alleen zijn eigen bestanden laden en alleen met zijn eigen adressen praten.
  * Zo kan een fout in de app niet bij wp-admin, de REST API of een andere site.
  */
-function trek_koppen($map, $nonce) {
+function trek_koppen($map) {
     $app = trek_url();
     if (is_ssl()) $app = set_url_scheme($app, 'https');
-    header('Content-Security-Policy: ' . implode('; ', [
-        "default-src 'none'",
-        "script-src $map 'nonce-$nonce'",
-        "style-src $map 'unsafe-inline'",
-        "img-src $map data: blob:",
-        "font-src $map",
-        "connect-src $map $app data: blob:",
-        "manifest-src $app",
-        "worker-src $app",
-        "base-uri 'none'", "form-action 'none'", "object-src 'none'", "frame-src 'none'", "frame-ancestors 'self'",
-    ]));
-    header('X-Frame-Options: SAMEORIGIN');
-    header('Referrer-Policy: same-origin');
-    header('Permissions-Policy: geolocation=(self), camera=(), microphone=(), payment=(), usb=()');
+    return [
+        'Content-Security-Policy' => implode('; ', [
+            "default-src 'none'",
+            "script-src $map",
+            "style-src $map 'unsafe-inline'",
+            "img-src $map data: blob:",
+            "media-src $map blob:",
+            "font-src $map",
+            "connect-src $map $app data: blob:",
+            "manifest-src $app",
+            "worker-src $app",
+            "base-uri 'none'", "form-action 'none'", "object-src 'none'", "frame-src 'none'", "frame-ancestors 'self'",
+        ]),
+        // Een venster met wp-admin dat vanuit de app wordt geopend, is voor de app niet te lezen of te bedienen.
+        'Cross-Origin-Opener-Policy' => 'same-origin',
+        'Cross-Origin-Resource-Policy' => 'same-origin',
+        'X-Content-Type-Options' => 'nosniff',
+        'X-Frame-Options' => 'SAMEORIGIN',
+        'Referrer-Policy' => 'same-origin',
+        'Permissions-Policy' => 'geolocation=(self), camera=(), microphone=(), payment=(), usb=()',
+    ];
 }
 
 /** Link in het pluginoverzicht en een korte uitleg na activeren. */
@@ -123,9 +122,10 @@ add_action('admin_notices', function () {
 
 /**
  * Automatisch bijwerken. De nieuwe versie komt uit één vaste plek op GitHub en nergens anders vandaan.
- * Alleen de app zelf (beeld, geluid, opmaak en schermen) werkt automatisch bij. Deze servercode nooit:
+ * Alleen de app zelf (beeld, geluid, opmaak en schermen) werkt automatisch bij. De servercode nooit:
  * ook wie de GitHub-opslag in handen krijgt, kan zo geen PHP op de site zetten. Een versie met andere
- * servercode moet de beheerder zelf uploaden bij Plugins.
+ * servercode moet de beheerder zelf uploaden bij Plugins. Losse webpagina's (html, svg) mogen er ook
+ * niet in, want die zouden buiten de beveiliging van trek_koppen() om op het adres van de site draaien.
  * Je zet het uit bij Plugins, met "Auto-updates uitschakelen" achter Trek.
  */
 const TREK_BRON = 'https://raw.githubusercontent.com/vankleefsven/trek-vogels/main/';
@@ -148,42 +148,55 @@ add_filter('update_plugins_github.com', function ($update, $data, $bestand) {
     return ['slug' => 'trek-vogels', 'version' => $n['versie'], 'url' => 'https://github.com/vankleefsven/trek-vogels', 'package' => trek_bron() . 'trek-vogels-' . $n['versie'] . '.zip', 'requires_php' => '7.4'];
 }, 10, 3);
 
+/** Wat bij de servercode hoort en dus niet automatisch verandert. */
+const TREK_VAST = ['trek-vogels.php', 'app/sw.js', 'app/.htaccess'];
+const TREK_MAX_BESTANDEN = 12000;
+
 /** De servercode zonder versienummer, om twee versies te vergelijken. */
 function trek_kern($php) {
     return preg_replace(['/^( \* Version: )\d+\.\d+\.\d+$/m', "/^(const TREK_VERSIE = ')\d+\.\d+\.\d+(';)$/m"], ['${1}x', '${1}x${2}'], $php);
 }
 
-/** Kijkt in de zip. Geeft true, of een WP_Error met de reden waarom hij niet op de site mag. */
-function trek_keur_zip($f, $versie) {
-    $nee = function ($waarom) { return new WP_Error('trek_controle', $waarom . ' Er is niets veranderd.'); };
-    // Dezelfde lezer als WordPress straks bij het uitpakken gebruikt, zodat beide hetzelfde zien.
-    $lijst = [];
-    $kern = 'trek-vogels/trek-vogels.php';
+/** Leest de zip met dezelfde lezer als WordPress straks bij het uitpakken: [[naam, grootte], ...] en de vaste bestanden. */
+function trek_lees_zip($f) {
+    $lijst = $vast = [];
     if (class_exists('ZipArchive', false)) {
         $z = new ZipArchive();
-        if ($z->open($f, ZipArchive::CHECKCONS) !== true) return $nee('De download van Trek is geen geldige zip.');
-        for ($i = 0; $i < min($z->numFiles, 3001); $i++) {
+        if ($z->open($f, ZipArchive::CHECKCONS) !== true) return [[], []];
+        for ($i = 0; $i < min($z->numFiles, TREK_MAX_BESTANDEN + 1); $i++) {
             $x = $z->statIndex($i);
             $lijst[] = [$x['name'], $x['size']];
         }
-        $php = $z->getFromName($kern);
+        foreach (TREK_VAST as $v) $vast[$v] = $z->getFromName('trek-vogels/' . $v);
         $z->close();
     } else {
         require_once ABSPATH . 'wp-admin/includes/class-pclzip.php';
         $z = new PclZip($f);
         foreach ((array) $z->listContent() as $x) if (is_array($x)) $lijst[] = [$x['filename'], $x['size']];
-        $x = $z->extract(PCLZIP_OPT_BY_NAME, $kern, PCLZIP_OPT_EXTRACT_AS_STRING);
-        $php = $x[0]['content'] ?? null;
+        foreach (TREK_VAST as $v) {
+            $x = $z->extract(PCLZIP_OPT_BY_NAME, 'trek-vogels/' . $v, PCLZIP_OPT_EXTRACT_AS_STRING);
+            $vast[$v] = $x[0]['content'] ?? null;
+        }
     }
-    $fout = '';
-    if (!$lijst || count($lijst) > 3000 || array_sum(array_column($lijst, 1)) > 100 * MB_IN_BYTES) $fout = 'De download van Trek is leeg of te groot.';
-    if (count(array_keys(array_column($lijst, 0), $kern, true)) !== 1) $fout = 'De servercode in de download van Trek klopt niet.';
-    foreach ($lijst as [$naam]) {
-        if ($naam !== $kern && $naam !== 'trek-vogels/readme.txt' && !preg_match('~^trek-vogels/app/(?:[a-z0-9-]+/)?[a-z0-9-]+\.(?:css|js|html|webp|png|mp3|woff2)$~D', $naam)) $fout = 'In de download van Trek zit een bestand dat er niet hoort.';
+    return [$lijst, $vast];
+}
+
+/** Kijkt in de zip. Geeft true, of een WP_Error met de reden waarom hij niet op de site mag. */
+function trek_keur_zip($f, $versie) {
+    $nee = function ($waarom) { return new WP_Error('trek_controle', $waarom . ' Er is niets veranderd.'); };
+    [$lijst, $vast] = trek_lees_zip($f);
+    if (!$lijst) return $nee('De download van Trek is geen geldige zip.');
+    if (count($lijst) > TREK_MAX_BESTANDEN || array_sum(array_column($lijst, 1)) > 400 * MB_IN_BYTES) return $nee('De download van Trek is te groot.');
+    $namen = array_column($lijst, 0);
+    if (count(array_unique(array_map('strtolower', $namen))) !== count($namen)) return $nee('In de download van Trek staat een bestand dubbel.');
+    foreach (array_diff($namen, array_map(function ($v) { return 'trek-vogels/' . $v; }, TREK_VAST), ['trek-vogels/readme.txt']) as $naam) {
+        if (!preg_match('~^trek-vogels/app/(?:[a-z0-9-]+/){0,2}[a-z0-9-]+\.(?:css|js|txt|webp|png|mp3|woff2)$~D', $naam)) return $nee('In de download van Trek zit een bestand dat er niet hoort.');
     }
-    if ($fout) return $nee($fout);
-    if (!is_string($php) || !hash_equals(hash('sha256', trek_kern(file_get_contents(__FILE__))), hash('sha256', trek_kern($php)))) {
-        return $nee('Versie ' . $versie . ' van Trek past ook de servercode aan. Dat gaat nooit automatisch: upload de zip zelf bij Plugins, Nieuwe plugin.');
+    foreach (TREK_VAST as $v) {
+        $oud = (string) file_get_contents(__DIR__ . '/' . $v);
+        if ($oud === '' || !is_string($vast[$v] ?? null) || !hash_equals(hash('sha256', trek_kern($oud)), hash('sha256', trek_kern($vast[$v])))) {
+            return $nee('Versie ' . $versie . ' van Trek past ook de servercode aan. Dat gaat nooit automatisch: upload de zip zelf bij Plugins, Nieuwe plugin.');
+        }
     }
     return true;
 }
@@ -243,6 +256,7 @@ register_deactivation_hook(__FILE__, function () { wp_clear_scheduled_hook('trek
 /** Bij verwijderen blijft er niets achter. */
 function trek_opruimen() {
     delete_option('trek_auto');
+    update_site_option('auto_update_plugins', array_values(array_diff((array) get_site_option('auto_update_plugins', []), [plugin_basename(__FILE__)])));
     foreach (['trek_welkom', 'trek_gekeken', 'trek_geweigerd'] as $t) delete_transient($t);
 }
 register_uninstall_hook(__FILE__, 'trek_opruimen');

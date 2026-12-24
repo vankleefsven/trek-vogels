@@ -1,0 +1,5 @@
+# Wie een bestand uit deze map los opent, krijgt nooit een werkende pagina.
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Content-Security-Policy "default-src 'none'; sandbox"
+</IfModule>
