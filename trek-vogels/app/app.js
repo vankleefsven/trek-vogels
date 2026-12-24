@@ -68,9 +68,28 @@ const TABS={leren:['Leren',IC.reis],spotten:['Spotten',IC.spot],lijst:['Levensli
 function nav(){const n=$('#nav'),nu=tab==='welke'?'spotten':tab;if(!n.firstChild)n.innerHTML='<i class="glij"></i>'+Object.entries(TABS).map(([k,[t,i]])=>`<button data-a="tab" data-w="${k}">${i}<span>${t}</span></button>`).join('');
  n.style.setProperty('--n',Object.keys(TABS).indexOf(nu));$$('button',n).forEach(b=>{const k=b.dataset.w;k===nu?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('em',b)?.remove();if(k==='spotten'&&D.nu)b.insertAdjacentHTML('beforeend','<em aria-label="Je bent aan het spotten"></em>')})}
 // De lucht kleurt mee met de plek op de route: Friesland, Extremadura, Marokko, Senegal.
-const ZWERM=[[12,46,38,.1,3],[21,34,58,.085,19],[37,58,30,.12,41],[52,44,46,.075,8],[66,62,34,.09,33],[79,50,26,.12,24],[30,40,24,.12,14]];
-// elke vogel volgt de klok, zodat hij doorvliegt als het scherm opnieuw wordt getekend
-const zwerm=(n=7)=>`<div class="zwerm" aria-hidden="true">${ZWERM.slice(0,n).map(([y,d,b,o,v],i)=>`<i style="top:${y}%;width:${b}px;opacity:${o};animation-duration:${d}s;animation-delay:-${((performance.now()/1000+v)%d).toFixed(2)}s"><b style="animation-delay:-${i*.7}s">${VLIEGER}</b></i>`).join('')}</div>`;
+// Een vliegende grutto, elk beeld opnieuw getekend: arm en hand bewegen los van elkaar, de hand sleept na.
+function tekenVogel(c,x,y,g,fase,kracht,helling=0){const S=Math.sin,C=Math.cos,ph=fase+.35*S(fase),wip=-S(ph-.5)*.035*kracht;
+ const arm=.16+.5*(1-kracht)+.62*kracht*S(ph),hand=arm-.10+.62*kracht*S(ph-1.05),vouw=1-.34*kracht*Math.max(0,C(ph-.35)),yw=.5,pt=.42;
+ const P=(px,h,z)=>[px*C(yw)-z*S(yw)*.9,-(h*C(pt))+z*S(pt)*.55];
+ c.save();c.translate(x,y+wip*g);c.rotate(helling);c.scale(g,g);const a=c.globalAlpha;
+ const vleugel=k=>{const z1=.37*C(arm),h1=.37*S(arm),z2=z1+.62*vouw*C(hand),h2=h1+.62*vouw*S(hand),zm=z1+.34*vouw*C(hand),hm=h1+.34*vouw*S(hand),b=.03;
+  const v=[P(.17,b,k*.04),P(.21,b+h1,k*z1),P(.13-.05*vouw,b+hm,k*zm),P(-.16-.12*(1-vouw),b+h2,k*z2),P(-.14,b+hm*.98,k*zm*.97),P(-.13,b+h1*.95,k*z1),P(-.17,b-.01,k*.04)];
+  c.beginPath();c.moveTo(...v[0]);c.quadraticCurveTo(...P(.23,b+h1*.55,k*z1*.6),...v[1]);c.quadraticCurveTo(...v[2],...v[3]);c.quadraticCurveTo(...v[4],...v[5]);c.quadraticCurveTo(...P(-.15,b+h1*.5,k*z1*.5),...v[6]);c.closePath();c.fill()};
+ c.globalAlpha=a*.72;vleugel(1);c.globalAlpha=a;
+ c.beginPath();c.moveTo(.93,.035);c.lineTo(.5,-.012);c.bezierCurveTo(.47,-.065,.39,-.07,.35,-.035);c.bezierCurveTo(.24,-.05,.1,-.095,-.08,-.075);c.bezierCurveTo(-.24,-.055,-.33,-.03,-.45,-.03);c.lineTo(-.6,-.012);c.lineTo(-.6,.012);c.lineTo(-.44,.022);c.bezierCurveTo(-.25,.075,-.02,.11,.14,.085);c.bezierCurveTo(.28,.06,.36,.035,.42,.035);c.bezierCurveTo(.46,.035,.49,.025,.51,.012);c.closePath();c.fill();
+ vleugel(-1);c.restore()}
+// Een troep trekt over in linie, elke vogel met zijn eigen slag. Alles volgt de klok, dus hij vliegt door als het scherm wisselt.
+const zwerm=(kl='')=>`<canvas class="zwerm ${kl}" aria-hidden="true"></canvas>`,toeval=n=>{const x=Math.sin(n*127.1)*43758.5;return x-Math.floor(x)};
+function troep(c,w,h,t,g,n,zaad,alfa){const lang=n*g*.95,duur=(w+lang+g*2)/(g*1.150+10),k=Math.floor(t/(duur+5)),p=t-k*(duur+5);if(p>duur)return;
+ const kop=-g+p*(g*1.150+10),y0=h*(.14+.6*toeval(k+zaad))-p/duur*h*.07;c.globalAlpha=alfa;
+ for(let i=0;i<n;i++){const rang=Math.ceil(i/2),kant=i%2?1:-.72,x=kop-rang*g*1.62-toeval(i+zaad)*g*.4+Math.sin(t*.31+i*2.1)*g*.16,y=y0+kant*rang*g*.5+Math.sin(t*.43+i*1.3)*g*.12;if(x<-g||x>w+g)continue;
+  tekenVogel(c,x,y,g*(.93+toeval(i*3+zaad)*.14),t*13.5*(1+.05*Math.sin(i*5))+i*1.9,.78+.2*Math.sin(t*.37+i),-.05+.03*Math.sin(t*.5+i))}}
+function maat(e){const w=e.clientWidth,h=e.clientHeight,d=Math.min(2,devicePixelRatio||1),c=e.getContext('2d');if(e.width!==Math.round(w*d)||e.height!==Math.round(h*d)){e.width=Math.round(w*d);e.height=Math.round(h*d)}c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);if(!e.kl||performance.now()-e.kl[1]>900)e.kl=[getComputedStyle(e).color,performance.now()];c.fillStyle=e.kl[0];return [c,w,h]}
+function vlieg(nu){const t=nu/1000,q=$('#laag .zwerm'),e=q||($('.vel.groots')?null:$('#lucht .zwerm'));
+ if(e&&!rustig()){const [c,w,h]=maat(e);if(w){e.t0??=t;if(e.classList.contains('feest')){troep(c,w,h*.62,t-e.t0+(w<500?0:3),44,11,3,.34);troep(c,w,h,t-e.t0+4,20,9,8,.2)}else{troep(c,w,h,t+9,w>700?44:34,7,1,.13);troep(c,w,h*.8,t+31,17,9,5,.1)}}}
+ for(const v of $$('.vogeltje')){v.t0??=t;const [c,w,h]=maat(v),a=t-v.t0,stil=rustig(),rem=Math.min(1,Math.max(0,(a-1)/.7)),slag=1-rem*(1-Math.max(0,Math.sin(a*.8-2))**3*.7);tekenVogel(c,w*.46,h*.56,w*.72,stil?1.3:a*17-rem*a*4,stil?1:.2+.8*slag,-.06)}
+ if(!document.hidden)requestAnimationFrame(vlieg);else document.addEventListener('visibilitychange',()=>requestAnimationFrame(vlieg),{once:true})}
 const rustig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 // blokken onder de vouw komen op als je er bij bent
 let KIJK;function verschijn(doos,wortel=null){KIJK?.disconnect();if(rustig()||!self.IntersectionObserver)return;KIJK=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.remove('wacht');KIJK.unobserve(e.target)}},{root:wortel,rootMargin:'0px 0px -4% 0px'});
@@ -78,7 +97,7 @@ let KIJK;function verschijn(doos,wortel=null){KIJK?.disconnect();if(rustig()||!s
 // een nieuwe vogel vliegt naar je levenslijst
 function vliegNaar(w){const b=$(`[data-a=vink][data-w="${w}"]`),im=b?.closest('li')?.querySelector('img')||$('.galerij img'),doel=$('#nav [data-w=lijst]');if(!im||!doel||rustig()||!im.animate)return;const a=im.getBoundingClientRect(),z=doel.getBoundingClientRect(),k=im.cloneNode(),g=Math.min(a.width,130);
  k.className='vliegt';k.style.cssText=`left:${a.left+a.width/2-g/2}px;top:${Math.max(60,a.top+a.height/2-g/2)}px;width:${g}px;height:${g}px`;document.body.append(k);const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height/2-parseFloat(k.style.top)-g/2;
- k.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.35}px,${dy*.35-70}px) scale(.8) rotate(-8deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.14) rotate(10deg)`,opacity:.5}],{duration:720,easing:'cubic-bezier(.45,0,.4,1)'}).onfinish=()=>{k.remove();doel.classList.remove('plop');void doel.offsetWidth;doel.classList.add('plop')}}
+ k.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.12}px,${dy*.12-26}px) scale(.94)`,opacity:1,offset:.3},{transform:`translate(${dx}px,${dy}px) scale(.16)`,opacity:0}],{duration:620,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{k.remove();doel.classList.remove('plop');void doel.offsetWidth;doel.classList.add('plop')}}
 // getallen tellen op
 function telOp(){if(rustig())return;for(const e of $$('[data-tel]')){const n=+e.dataset.tel,na=e.dataset.na||'',t0=performance.now()+300;e.textContent='0'+na;const stap=t=>{if(!e.isConnected)return;const p=Math.min(1,Math.max(0,(t-t0)/800));e.textContent=Math.round(n*(1-(1-p)**3))+na;if(p<1)requestAnimationFrame(stap)};requestAnimationFrame(stap)}}
 // de titel blijft staan als de grote kop wegschuift
@@ -86,7 +105,15 @@ function kopbalk(){const k=$('#kopje'),t=$('.top:not(.veld) h1');k.classList.tog
 const thema=t=>{if(document.body.dataset.th!==t)document.body.dataset.th=t};
 function luchtje(){if(Q)return thema(Q.th||'n');if(tab==='lijst')return thema('l');if(tab!=='leren')return thema(D.nu?.land||D.land);const m=innerHeight*.45,e=$$('.route').findLast(x=>x.getBoundingClientRect().top<m);thema(e?.dataset.r||'n')}
 let luchtW;addEventListener('scroll',()=>{luchtW||=requestAnimationFrame(()=>{luchtW=0;if(!Q)luchtje();kopbalk()})},{passive:true});
-function toon(omhoog){document.body.dataset.tab=tab;nav();({leren,spotten,lijst:levenslijst,welke})[tab]();laadEigen();if(omhoog){const a=$('#app');a.classList.remove('nieuw');void a.offsetWidth;a.classList.add('nieuw')}else $('#app').classList.remove('nieuw');luchtje();if(omhoog){scrollTo(0,0);verschijn($('#app'))}kopbalk()}
+// Het eerste beeld klopt op elk scherm: de foto geeft ruimte tot het belangrijkste er helemaal op staat.
+const plek=(e,w)=>{let y=0;for(;e&&e!==w;e=e.offsetParent)y+=e.offsetTop;return y},knel=(n,a,b)=>Math.round(Math.min(b,Math.max(a,n)));
+function pas(){const n=$('#nav'),grens=innerHeight-(n.offsetHeight+(parseFloat(getComputedStyle(n).bottom)||0))-14,q=$('.quiz:not(.einde)'),g=$('.vel.groots .galerij');
+ if(q){const d=$('.qin',q),im=$('.toonstuk img',d);if(!im||q.dataset.na)return;im.style.height='';const over=d.scrollHeight-d.clientHeight;if(over>0)im.style.height=knel(im.offsetHeight-over-4,120,900)+'px';return}
+ if(g){const v=$('.vel.groots'),k=$('.kern',v);g.style.removeProperty('--foto');if(k){const b=$('button',g).offsetWidth,rest=v.clientHeight-plek(k,v)-k.offsetHeight;g.style.setProperty('--foto',knel(b+(rest<10?rest-10:rest>13&&rest<82?rest-82:0),200,Math.min(g.clientWidth,620))+'px')}return}
+ if(tab==='spotten'){const o=$('.opstap>img'),h=$('.opstap~.hulp');if(o&&h&&innerWidth<760){o.style.height=o.style.width='';const w=o.offsetWidth,y=knel(o.offsetHeight+grens-plek(h)-h.offsetHeight,150,w);o.style.height=y+'px';if(y<w/1.5)o.style.width=Math.round(y*1.5)+'px'}}
+ if(tab==='leren'){const r=document.documentElement;r.style.removeProperty('--gat');const l=$$('.slang')[0]?.children;if(!l)return;let k=0;const ond=e=>{const m=e.querySelector('small');return plek(m)+m.offsetHeight};while(l[k+1]&&ond(l[k+1])<grens)k++;r.style.setProperty('--gat',16+knel((grens-ond(l[k]))/Math.max(k,1),0,66)+'px')}}
+addEventListener('resize',()=>requestAnimationFrame(pas));
+function toon(omhoog){document.body.dataset.tab=tab;nav();({leren,spotten,lijst:levenslijst,welke})[tab]();pas();laadEigen();if(omhoog){const a=$('#app');a.classList.remove('nieuw');void a.offsetWidth;a.classList.add('nieuw')}else $('#app').classList.remove('nieuw');luchtje();if(omhoog){scrollTo(0,0);verschijn($('#app'))}kopbalk()}
 function toast(t,actie){clearTimeout(toastT);$('#toast').innerHTML=`<div><span>${t}</span>${actie?`<button data-a="${actie[1]}" data-w="${esc(actie[2])}">${actie[0]}</button>`:''}</div>`;toastT=setTimeout(()=>$('#toast').innerHTML='',actie?4500:3500)}
 
 /* ---------- vragen maken ---------- */
@@ -116,7 +143,7 @@ const duur=ms=>{const m=Math.max(0,Math.round(ms/6e4));return m<60?`${m} min`:`$
 const kansrijk=()=>NU[D.land][new Date().getMonth()].map(i=>BIJ[i]);
 const LAND_='<svg class="horizon" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C60 30 110 34 170 50S310 66 400 26V90H0z"/></svg>';
 function spotten(){if(D.nu&&Date.now()-D.nu.t>432e5){const l=inUitje(D.nu);klaarUit(l[0]?.t||D.nu.t)}
- if(!D.nu)return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap">${beeld(BIJ.steltkluut)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
+ if(!D.nu)return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap" style="--f:url(${src(BIJ.steltkluut,'m',1)})">${beeld(BIJ.steltkluut)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
  <button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Welke vogel is dit?</b><small>Een paar vragen, en je weet het</small></span>${IC.pijl}</button>
  <h2 class="kop">Nu te zien</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase()+MND[new Date().getMonth()].slice(1)}, ${WAAR[D.land]}</p><div class="rol">${kansrijk().slice(0,8).map(v=>`<button data-a="soort" data-w="${v.id}">${beeld(v,'m',1)}<b>${v.nl}</b><small>${gezien(v.id)?'Gezien':'Nog niet gezien'}</small></button>`).join('')}</div>
  ${D.uit.length?`<h2 class="kop">Eerder op pad</h2><ul class="uitjes">${[...D.uit].reverse().slice(0,30).map(u=>{const l=inUitje(u);return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0,3).map(plaatje).join('')||letter('–')}</span><span><b>${esc(u.pl||WAAR[u.land]||'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length,'soort','soorten')}</small></span>${IC.pijl}</button></li>`}).join('')}</ul>`:''}</div>`);
@@ -164,7 +191,7 @@ function erbijLijst(){const q=zoek.trim(),r=q?vind(q):{l:[...VOGELS.map(v=>[v,v.
 
 /* ---------- bladen ---------- */
 function vel(h,label,kl=''){document.body.classList.add('vast');const was=$('.vel');$('#laag').innerHTML=`<div class="achter" data-a="sluit"></div><div class="vel ${kl} ${was?'':'in'}" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1"><button class="rond dicht-k" data-a="sluit" aria-label="Sluiten">${IC.x}</button><div class="velbalk" aria-hidden="true"><b>${esc(label)}</b></div>${h}</div>`;const e=$('.vel');e.focus({preventScroll:true});
- const kop=$('.gal-k,.soortnaam,.v-kop+*',e),balk=$('.velbalk',e),kijk=()=>{const b=balk.getBoundingClientRect().top;balk.classList.toggle('aan',!!kop&&e.scrollTop>8&&kop.getBoundingClientRect().top<b+62)};e.addEventListener('scroll',kijk,{passive:true});if(!was)verschijn(e,e)}
+ pas();const kop=$('.gal-k,.soortnaam,.v-kop+*',e),balk=$('.velbalk',e),kijk=()=>{const b=balk.getBoundingClientRect().top;balk.classList.toggle('aan',!!kop&&e.scrollTop>8&&kop.getBoundingClientRect().top<b+62)};e.addEventListener('scroll',kijk,{passive:true});if(!was)verschijn(e,e)}
 const KL=[['m','Man'],['v','Vrouw'],['j','Juveniel'],['k','Kuiken']],KLN={m:'',v:'vrouw',j:'juveniel',k:'kuiken'};
 const HAB={weide:'Weiland',moeras:'Moeras en riet',kust:'Kust en wad',akker:'Akkers',heide:'Heide',stad:'Stad en dorp',water:'Open water',droog:'Droog, steppe of savanne',rivier:'Rivieroever',bos:'Bos en bomen',berg:'Berg en rots'};
 const kleedKeus=(v,k)=>`<div class="kleden" role="group" aria-label="Kleed">${KL.map(([c,n])=>`<button data-a="kleed" data-w="${c}" aria-pressed="${c===k}">${c==='m'&&!heeft(v,'v')&&!v.pf?'Volwassen':n}</button>`).join('')}</div>${tekstVan(v,k)?`<div class="kleedtip">${heeft(v,k)?beeld(v,k,1):''}<p>${tekstVan(v,k)}</p></div>`:''}`;
@@ -373,7 +400,7 @@ function instellingen(){blad={t:'inst'};vel(`<div class="v-kop"><h2>Instellingen
 
 /* ---------- vragen tonen ---------- */
 const TITEL={plaat:'Tik op de',naam:'Welke vogel is dit?',flits:'Kijk goed, hij vliegt zo weg',latijn:'Wie draagt deze naam?',geluid:'Wie hoor je?',feit:'Over wie gaat dit?',vrouw:'Een vrouwtje. Welke soort?',jong:'Een jonge vogel. Welke soort?',dichtbij:'Van wie is dit stukje?',duel:'Welke is de',paren:'Zoek de paren',volgorde:'Zet ze van klein naar groot',klopt:'Klopt dit?',drie:'Tik drie kenmerken aan',wie:'Wie is dit?',spel:'Hoe heet hij?'};
-const VLIEGER='<svg viewBox="0 0 64 44" aria-hidden="true"><path class="vl2" d="M31 24C34 15 40 7 50 3c-1 8-5 15-12 21z"/><path d="M3 29c8 1 13-1 18-4 8-4 18-4 25-1l3-1c3-1 5 0 6 2l8 3-9 0c-4 4-11 6-19 6-12 0-22-1-32-5z"/><path class="vl1" d="M20 26C15 17 15 9 21 1c4 9 12 16 18 23z"/></svg>';
+const VLIEGER='<canvas class="vogeltje" aria-hidden="true"></canvas>';
 const boog=p=>+(15+Math.sin(p/100*Math.PI*2.5)*7).toFixed(1);
 const GEENVRAAG=['kennis','wist','dia','verschil','tussen'],BIJZ=['paren','volgorde'],MACHTIG=['klopt','drie','wie','spel'];
 let flitsT;
@@ -382,7 +409,7 @@ const klaarOm=st=>st.t==='volgorde'?st.rij.length===st.o.length:st.t==='drie'?Q.
 function quiz(){clearTimeout(flitsT);const st=Q.st[Q.i];document.body.classList.add('vast');if(!st)return quizKlaar();Q.leg||=[];
  const v=BIJ[st.sp],na=Q.fase==='na',goed=Q.ok,T=st.t,les=GEENVRAAG.includes(T),kl={naam:'m',flits:'m',vrouw:'v',jong:'j',dichtbij:'m',spel:'m',klopt:'m',drie:'m'}[T],dis=na?'disabled':'';let m='';
  const foto=(k='m',x='')=>`<div class="toonstuk ${x}">${beeld(v,k)}</div>`,hoorK=v&&v.snd?`<button class="hoor" data-a="hoor" data-w="${v.id}">${IC.speel} Beluister</button>`:'';
- if(T==='kennis')m=`<p class="pil">Nieuwe vogel</p><div class="vkaart"><div class="draai"><div class="voor">${foto()}<div class="bord"><h2 class="naam">${v.nl}</h2><p class="lat">${v.sci}</p></div></div><div class="rug" aria-hidden="true">${VLIEGER}</div></div></div>${kenmerken(v)}${hoorK}`;
+ if(T==='kennis')m=`<p class="pil">Nieuwe vogel</p><div class="vkaart"><div class="draai"><div class="voor">${foto()}<div class="bord"><h2 class="naam">${v.nl}</h2><p class="lat">${v.sci}</p></div></div></div></div>${kenmerken(v)}${hoorK}`;
  else if(T==='wist')m=`<div class="feitkaart"><i class="waas" aria-hidden="true" style="background-image:url(${src(v,'m',1)})"></i>${foto()}<p class="pil">${IC.lamp} Wist je dat?</p><p class="feit">${v.ft[st.n].split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ')}</p></div>`;
  else if(T==='dia')m=`${foto(st.kl)}<h2 class="naam">${st.kop}</h2><p class="kltxt groter">${st.x}</p>`;
  else if(T==='verschil'){const w=BIJ[v.v];m=`<h2>Let op het verschil</h2><div class="samen">${[v,w].map(x=>`<figure>${beeld(x,'m',1)}<figcaption>${x.nl}</figcaption></figure>`).join('')}</div><p class="kltxt groter">${v.vt}</p>`}
@@ -401,10 +428,10 @@ function quiz(){clearTimeout(flitsT);const st=Q.st[Q.i];document.body.classList.
  const kop=!na?'':goed?(Q.reeks>=3&&!st.her?`${Q.reeks} op rij!`:['Goed!','Goed gezien!','Klopt!','Scherp!'][Q.i%4]):T==='klopt'?(st.waar?'Dit klopt wel':'Dit klopt niet'):T==='drie'?'Bijna. Groen hoort erbij':['volgorde','paren','spel'].includes(T)?'Net niet':`Het is de ${laag(v)}`;
  const zij=na&&!goed&&w&&w!==v&&T!=='stel'?`<div class="zij"><figure>${beeld(w,st.k||'m',1)}<figcaption>Jij koos: ${laag(w)}</figcaption></figure><figure>${beeld(v,st.k||kl||'m',1)}<figcaption>Goed: ${laag(v)}</figcaption></figure></div>`:'';
  const was=Q.vol||0,vol=Math.max(was,Math.round((Q.i+(na?1:0))/Q.st.length*100));Q.vol=vol;
- $('#laag').innerHTML=`<div class="quiz ${nieuw?'in':''}" role="dialog" aria-modal="true" aria-label="${esc(Q.titel)}"><header class="qkop"><div class="qrij"><button class="rond" data-a="stopquiz" aria-label="Stoppen">${IC.x}</button><b>${esc(Q.titel)}</b>${Q.reeks>1?`<span class="reeks" aria-label="${Q.reeks} op rij">${IC.vlam}${Q.reeks}</span>`:''}</div><div class="vlucht" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${Q.st.length}" aria-valuenow="${Q.i}" style="--van:${was}%;--naar:${vol}%;--y:${boog(vol)}px;--y0:${boog(was)}px">${Array.from({length:25},(_,j)=>`<i class="${j/24*100<=vol?'aan':''}" style="left:${j/24*100}%;top:${boog(j/24*100)}px"></i>`).join('')}<span class="${na&&goed&&Q.reeks>2?'looping':''}">${VLIEGER}</span></div></header>
- ${['kennis','wist','dia'].includes(T)?gloed(v):''}${zwerm(5)}<div class="qin t-${T}">${st.her&&!les?'<p class="pil">Nog een keer</p>':''}${m}</div>
- <div class="qvoet ${na?(goed?'ok':'mis'):''}">${les?`<button class="kn" data-a="verder">${T==='kennis'?'Onthouden':'Verder'}</button>`:na?`${goed?`<span class="vonk" aria-hidden="true">${'<i></i>'.repeat(9)}</span>`:''}<div role="status"><b>${goed?IC.v:IC.x}${kop}</b>${uitleg?`<p>${uitleg}</p>`:''}${zij}</div><span class="maatje" aria-hidden="true">${vogel(BIJ.grutto)}</span><button class="kn" data-a="verder">Verder</button>`:T==='paren'?'':`<button class="kn" data-a="controleer" ${klaarOm(st)?'':'disabled'}>Controleer</button>`}</div></div>`;
- $('.quiz .qin').scrollTop=oudS;if(na&&!les){const e=$('.qin .ok'),q=$('.quiz .qin');if(e){const a=e.getBoundingClientRect(),c=q.getBoundingClientRect(),y=a.bottom>c.bottom?a.bottom-c.bottom+14:a.top<c.top?a.top-c.top-14:0;if(y)q.scrollTo({top:q.scrollTop+y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
+ $('#laag').innerHTML=`<div class="quiz ${nieuw?'in':''}" ${na?'data-na="1"':''} role="dialog" aria-modal="true" aria-label="${esc(Q.titel)}"><header class="qkop"><div class="qrij"><button class="rond" data-a="stopquiz" aria-label="Stoppen">${IC.x}</button><b>${esc(Q.titel)}</b>${Q.reeks>1?`<span class="reeks" aria-label="${Q.reeks} op rij">${IC.vlam}${Q.reeks}</span>`:''}</div><div class="vlucht" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${Q.st.length}" aria-valuenow="${Q.i}" style="--van:${was}%;--naar:${vol}%;--y:${boog(vol)}px;--y0:${boog(was)}px">${Array.from({length:25},(_,j)=>`<i class="${j/24*100<=vol?'aan':''}" style="left:${j/24*100}%;top:${boog(j/24*100)}px"></i>`).join('')}<span>${VLIEGER}</span></div></header>
+ ${['kennis','wist','dia'].includes(T)?gloed(v):''}${zwerm()}<div class="qin t-${T}">${st.her&&!les?'<p class="pil">Nog een keer</p>':''}${m}</div>
+ <div class="qvoet ${na?(goed?'ok':'mis'):''}">${les?`<button class="kn" data-a="verder">${T==='kennis'?'Onthouden':'Verder'}</button>`:na?`<div role="status"><b>${goed?IC.v:IC.x}${kop}</b>${uitleg?`<p>${uitleg}</p>`:''}${zij}</div><span class="maatje" aria-hidden="true">${vogel(BIJ.grutto)}</span><button class="kn" data-a="verder">Verder</button>`:T==='paren'?'':`<button class="kn" data-a="controleer" ${klaarOm(st)?'':'disabled'}>Controleer</button>`}</div></div>`;
+ pas();{const q=$('.quiz .qin'),k=$('h2',q);if(k)q.onscroll=()=>k.classList.toggle('weg',q.scrollTop>0&&k.getBoundingClientRect().top<q.getBoundingClientRect().top+2)}$('.quiz .qin').scrollTop=oudS;if(na&&!les){const e=$('.qin .ok'),q=$('.quiz .qin');if(e){const a=e.getBoundingClientRect(),c=q.getBoundingClientRect(),y=a.bottom>c.bottom?a.bottom-c.bottom+14:a.top<c.top?a.top-c.top-14:0;if(y)q.scrollTo({top:q.scrollTop+y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
  if(T==='flits'&&!na){if(Q.gek||Q.geflitst===Q.i)$('.flits').classList.add('weg');else{const im=$('.flits img'),ga=()=>{flitsT=setTimeout(()=>{Q&&(Q.geflitst=Q.i);$('.flits')?.classList.add('weg')},1700)};im.complete?ga():im.onload=ga}}
  if(nieuw&&T==='kennis')PIEP.kaart();
  if(T==='geluid'&&nieuw&&v.snd&&!na)geluid(v.id,$('.groothoor'));
@@ -430,13 +457,13 @@ function quizKlaar(){stop();const pc=Q.n?Q.goed/Q.n:1,sterren=pc===1?3:pc>=.8?2:
  if(Q.knoop)volg=volgende()?.id||'';
  const id=kies1(Q.ids.length?Q.ids:[Q.st[0].sp]),v=BIJ[id];bewaar();
  const r=R={volg,knoop:!!Q.knoop},t=Math.round((Date.now()-Q.t0)/1000),st=Q.knoop&&gehaald?sterren:0,fout=[...new Set(Q.fout)];blad={t:'klaar'};
- $('#laag').innerHTML=`<div class="quiz einde" role="dialog" aria-modal="true" aria-label="${kop}">${st>1?`<div class="veren" aria-hidden="true">${'<i></i>'.repeat(14)}</div>`:''}${zwerm(7)}<div class="qin">${st?`<div class="sterren" aria-label="${st} van 3 sterren">${[1,2,3].map(i=>`<i class="${i<=st?'aan':''}">${IC.ster}</i>`).join('')}</div>`:''}<h2>${kop}</h2><p>${txt}</p>
+ $('#laag').innerHTML=`<div class="quiz einde" role="dialog" aria-modal="true" aria-label="${kop}">${zwerm(st>1?'feest':'')}<div class="qin">${st?`<div class="sterren" aria-label="${st} van 3 sterren">${[1,2,3].map(i=>`<i class="${i<=st?'aan':''}">${IC.ster}</i>`).join('')}</div>`:''}<h2>${kop}</h2><p>${txt}</p>
  <div class="cijfers"><div>${IC.v}<b data-tel="${Math.round(pc*100)}" data-na="%">${Math.round(pc*100)}%</b>goed</div><div>${IC.vlam}<b data-tel="${Q.top}">${Q.top}</b>op rij</div><div>${IC.klok}<b>${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</b>tijd</div></div>
  <section class="blok vertelblok">${beeld(v,'m',1)}<div><small>${IC.lamp} Leuk om te vertellen</small><p><b>${v.nl}.</b> ${kies1(v.ft)}</p></div></section>
  ${fout.length?`<section class="blok"><header><i class="bic">${IC.oog}</i><h3>Nog even op letten</h3></header><div class="oefen">${fout.slice(0,8).map(i=>`<button data-a="soort" data-w="${i}">${beeld(BIJ[i],'m',1)}<small>${BIJ[i].nl}</small></button>`).join('')}</div></section>`:''}
 </div><div class="qvoet"><button class="kn" data-a="klaarverder">Verder</button></div></div>`;telOp();if(st)for(let i=0;i<st;i++)PIEP.ster(i);if(gehaald)setTimeout(()=>PIEP.klaar(),st?350+st*220:0);$('.qvoet .kn').focus({preventScroll:true});Q=null}
 function klaarVerder(){const r=R;if(!r)return dicht();
- if(D.nieuweDag===dagStr()){delete D.nieuweDag;bewaar();const s=streak();$('#laag').innerHTML=`<div class="quiz einde streakscherm" role="dialog" aria-modal="true" aria-label="Streak">${zwerm(7)}<div class="qin"><div class="vuur">${IC.vlam}<b data-tel="${s.n}">${s.n}</b><p>${s.n===1?'dag. Je streak is begonnen.':'dagen op rij'}</p></div><ol class="weekrij">${week().map(x=>`<li class="${x.aan?'aan':''} ${x.nu?'nu':''}"><i>${x.aan?IC.v:''}</i>${x.l}</li>`).join('')}</ol><p>${s.n%7===0?'Een week vol. Je krijgt er een rustdag bij.':'Morgen weer een les of een vogel, en hij groeit verder.'}</p></div><div class="qvoet"><button class="kn" data-a="klaarverder">Verder</button></div></div>`;PIEP.streak();telOp();$('.qvoet .kn').focus({preventScroll:true});return}
+ if(D.nieuweDag===dagStr()){delete D.nieuweDag;bewaar();const s=streak();$('#laag').innerHTML=`<div class="quiz einde streakscherm" role="dialog" aria-modal="true" aria-label="Streak">${zwerm('feest')}<div class="qin"><div class="vuur">${IC.vlam}<b data-tel="${s.n}">${s.n}</b><p>${s.n===1?'dag. Je streak is begonnen.':'dagen op rij'}</p></div><ol class="weekrij">${week().map(x=>`<li class="${x.aan?'aan':''} ${x.nu?'nu':''}"><i>${x.aan?IC.v:''}</i>${x.l}</li>`).join('')}</ol><p>${s.n%7===0?'Een week vol. Je krijgt er een rustdag bij.':'Morgen weer een les of een vogel, en hij groeit verder.'}</p></div><div class="qvoet"><button class="kn" data-a="klaarverder">Verder</button></div></div>`;PIEP.streak();telOp();$('.qvoet .kn').focus({preventScroll:true});return}
  R=null;if(r.volg){padOpen=r.volg;tab='leren'}dicht();if(r.volg)naarNu(true)}
 
 /* ---------- bediening ---------- */
@@ -484,7 +511,7 @@ if(!NU[D.land])D.land='n';
 const uitHash=()=>{let h=location.hash.slice(1);h={gids:'lijst',jij:'leren',spelen:'leren'}[h]||h;if((TABS[h]||h==='welke')&&h!==tab){tab=h;toon(true)}};
 addEventListener('hashchange',uitHash);
 if(D.z.length||Object.keys(D.l).length)D.ob=1;
-$('#lucht').insertAdjacentHTML('beforeend',zwerm());
+$('#lucht').insertAdjacentHTML('beforeend',zwerm());requestAnimationFrame(vlieg);
 if(D.nu)tab='spotten';toon();verschijn($('#app'));uitHash();naarNu();if(!D.ob)welkom();
 setInterval(()=>{const e=$('#duur');if(e&&D.nu)e.textContent=duur(Date.now()-D.nu.t)+' onderweg'},3e4);
 // melding als er een nieuwe versie op de site staat, ook als de app open bleef
