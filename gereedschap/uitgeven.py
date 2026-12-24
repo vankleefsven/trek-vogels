@@ -14,6 +14,11 @@ for naam, regels in {
         s, n = re.subn(patroon, lambda m: m[1] + v, s, count=1)
         assert n == 1, patroon
     (P / naam).write_text(s)
+def kern(s): return re.sub(r"(Version: |TREK_VERSIE = ')[\d.]+", r'\1x', s)
+for oud in R.glob('trek-vogels-*.zip'):
+    with zipfile.ZipFile(oud) as z:
+        if kern(z.read('trek-vogels/trek-vogels.php').decode()) != kern((P / 'trek-vogels.php').read_text()):
+            print('LET OP: de servercode is anders. Vanaf 5.4.0 weigert de site dat automatisch; dan moet de zip met de hand geüpload worden.')
 for oud in R.glob('trek-vogels-*.zip'):
     oud.unlink()
 f = R / f'trek-vogels-{v}.zip'
