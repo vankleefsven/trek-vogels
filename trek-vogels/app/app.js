@@ -316,9 +316,13 @@ function welkom(st=0){const ios=/iPhone|iPad/.test(navigator.userAgent)&&!naviga
  $('#laag').innerHTML=`<div class="welkom" role="dialog" aria-modal="true" aria-label="${s[1]}">${beeld(BIJ[s[0]])}<div><h1>${s[1]}</h1><p>${s[2]}</p>${s[3]}</div></div>`}
 
 /* ---------- instellingen ---------- */
+const resetHtml=zeker=>zeker?`<p role="alert"><b>Weet je het zeker?</b> Je lessen, streak, levenslijst (${mv(soortenGezien(),'soort','soorten')}), uitstapjes en eigen foto's in Trek zijn dan weg. Dit kun je niet terugdraaien.</p><div class="acties"><button class="kn licht" data-a="resetvraag" data-w="">Nee, terug</button><button class="kn gevaar" data-a="reset">Ja, wis alles</button></div>`:`<p>Wis alles op dit toestel en start weer bij les 1. Wil je iets bewaren, maak dan eerst een back-up.</p><button class="wis" data-a="resetvraag" data-w="1">${IC.weg} Alles wissen</button>`;
+async function reset(){try{const db=await FOTO.open();await new Promise((ok,nee)=>{const t=db.transaction('f','readwrite');t.objectStore('f').clear();t.oncomplete=ok;t.onerror=t.onabort=()=>nee(t.error)})}catch(e){return toast('Wissen lukt nu niet. Er is niets veranderd.')}
+ localStorage.removeItem(SLEUTEL);history.replaceState(null,'',location.pathname);location.reload()}
 function instellingen(){blad={t:'inst'};vel(`<div class="v-kop"><h2>Instellingen</h2></div><button class="schakel" role="switch" aria-checked="${!!D.piep}" data-a="piep"><span>Geluidjes bij antwoorden</span><i></i></button>
  <h3>Back-up</h3><p>Alles staat alleen op dit toestel. Bewaar af en toe een kopie, bijvoorbeeld in Bestanden.</p><div class="acties"><button class="kn" data-a="export">Back-up maken</button><label class="kn licht" for="imp">Back-up terugzetten<input id="imp" type="file" accept=".json,application/json"></label></div>
  <h3>Offline</h3><p id="offl">${offTekst()}</p><h3>Versie</h3><p id="versie">Je hebt Trek ${esc(TREK.v)}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>
+ <h3>Opnieuw beginnen</h3><div id="reset">${resetHtml()}</div>
  <h3>Bronnen</h3><p class="tel">Foto's en opnames zijn van natuurfotografen op Wikimedia Commons en iNaturalist, met een vrije licentie. De maker staat bij elke foto. Foto's zijn bijgesneden, en soms is de achtergrond verlengd zodat de hele vogel in beeld past. App-icoon: ${esc(FOTOS.grutto.m.a)}, ${esc(FOTOS.grutto.m.l)}. Tekstbronnen staan onder elke soort. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertypen: Bebas Neue en Manrope (OFL).</p>`,'Instellingen')}
 
 /* ---------- vragen tonen ---------- */
@@ -393,6 +397,7 @@ const DOE={
  welkom(w){welkom(+w)},ob(w){D.ob=1;bewaar();speelKnoop(w)},obspot(){D.ob=1;bewaar();dicht();DOE.tab('spotten')},
  opstap:opstapBlad,opstapnu:opstap,land(w){D.land=w;bewaar();$$('.landen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w))},
  uitklaar(){const u=klaarUit();if(D.uit.some(x=>x.id===u.id)){PIEP.klaar();toon(true);uitje(u.id,1)}else{toon(true);toast('Niets genoteerd. Volgende keer beter.')}},
+ reset,resetvraag(w){$('#reset').innerHTML=resetHtml(w);$('#reset button').focus({preventScroll:true});if(w)$('#reset').scrollIntoView({block:'center'})},
  lijstf(w){lijstF=w;toon()},aantal(w){const z=D.z.find(x=>x.id===blad.id);z.n=Math.max(1,(z.n||1)+ +w);bewaar();$('#aantal').textContent=z.n},
  rij(w){const r=Q.st[Q.i].rij,i=r.indexOf(w);i<0?r.push(w):r.splice(i);quiz()},
  doorgaan(){quiz()},ververs(){location.reload()},kijk,kijkdicht:kijkDicht,zoom(){const r=$('.k-rol'),a=r.classList.toggle('in');if(a){r.scrollLeft=(r.scrollWidth-r.clientWidth)/2;r.scrollTop=(r.scrollHeight-r.clientHeight)/2}},

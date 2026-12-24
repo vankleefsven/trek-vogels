@@ -31,6 +31,14 @@ const uit=await Promise.allSettled([
 (async()=>{ // vergeten uitstapje sluit zichzelf
  const t=Date.now()-14*36e5;const [p]=await nieuw({ob:1,nu:{id:'uoud',t,land:'n',pl:''},z:[{id:'zq1',sp:'kievit',t:t+36e5,u:'uoud',n:1,pl:'',no:'',kl:''}]});await p.click('#nav [data-w=spotten]');const d=await D(p);T('uitstapje na 12 uur gesloten',!d.nu&&d.uit.length===1&&d.uit[0].e===t+36e5);
 })(),
+(async()=>{ // opnieuw beginnen
+ const [p,c]=await nieuw();await p.evaluate(()=>{localStorage['trek-v1']=JSON.stringify({ob:1,l:{grutto:{n:3,d:1}},pad:{n1l:3},z:[{id:'zr1',sp:'hop',t:1e12,ft:1,n:1,pl:'',no:'',kl:''}]});localStorage.ander='blijft'});await p.reload();
+ const n=()=>p.evaluate(()=>new Promise(ok=>{const q=indexedDB.open('trek-fotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{const db=q.result,r=db.transaction('f').objectStore('f').count();r.onsuccess=()=>{db.close();ok(r.result)}}}));
+ await p.evaluate(()=>new Promise(ok=>{const q=indexedDB.open('trek-fotos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{const db=q.result,t=db.transaction('f','readwrite');t.objectStore('f').put(new Blob(['x']),'zr1');t.oncomplete=()=>{db.close();ok()}}}));T('foto klaar',await n()===1);
+ await p.click('[data-a=instellingen]');await p.click('[data-a=resetvraag]');if(process.env.PLAAT)await p.screenshot({path:'reset.png'});await p.click('text=Nee, terug');T('nee wist niets',(await D(p)).z.length===1);
+ await p.click('[data-a=resetvraag]');await p.click('[data-a=reset]');await p.waitForSelector('.welkom');T('alles leeg',await p.evaluate(()=>!localStorage['trek-v1']||!JSON.parse(localStorage['trek-v1']).z.length)&&await n()===0);T('rest van de site blijft',await p.evaluate(()=>localStorage.ander)==='blijft');
+ await p.click('[data-a=welkom]');T('weer vanaf het begin',await p.locator('.welkom [data-w=n1l]').count()+await p.locator('.welkom [data-w="2"]').count()>0);
+})(),
 (async()=>{ // offline
  const [p,c]=await nieuw({ob:1,piep:false});for(let i=0;i<50&&!await p.evaluate(async()=>!!navigator.serviceWorker.controller&&(await (await caches.open('trekmedia-2')).keys()).length>=254);i++)await p.waitForTimeout(1000);T('media compleet',await p.evaluate(async()=>(await (await caches.open('trekmedia-2')).keys()).length)>=254);await c.setOffline(true);await p.reload();await p.waitForSelector('.route');await p.evaluate(()=>{const b=document.createElement('button');b.dataset.a='speelknoop';b.dataset.w='s1l';document.body.append(b);b.click();b.remove()});await p.waitForTimeout(500);T('foto offline',await p.evaluate(()=>[...document.querySelectorAll('.quiz img')].every(i=>i.naturalWidth>0)));T('drie tabbladen offline',await p.locator('#nav button').count()===3);
 })()]);

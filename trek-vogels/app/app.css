@@ -356,3 +356,4 @@ body:not(.kb) .qvoet .kn:focus{outline:0}
 @media(min-width:760px){.platen.twee{grid-template-columns:auto auto}}
 .slang,.route{overflow-x:clip}
 .slang li:has(.hier){margin-top:30px}.tegels{grid-template-columns:repeat(auto-fill,minmax(min(150px,40vw),1fr))}
+.kn.gevaar{background:#b5372a;color:#fff;box-shadow:none}
