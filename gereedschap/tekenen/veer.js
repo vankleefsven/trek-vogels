@@ -34,7 +34,7 @@ function pluk(c, x, y, hoek, lang, kl, a, breed = 0.55, n = 5, waaier = 0.32) {
 // vacht: plukjes van achter naar voren, zodat elke veer over de volgende valt
 function vacht(c, o) {
   const { m, kleur, richting, lang, aantal, vak: [x0, y0, x1, y1], a = 0.85, schaduw = 0.34, buiten = 0 } = o, P = [];
-  while (P.length < aantal) { const x = rr(x0, x1), y = rr(y0, y1); if (m.in(x, y) > 0.5 && (!o.waar || o.waar(x, y))) P.push([x, y]); }
+  for (let i = 0; P.length < aantal && i < aantal * 400; i++) { const x = rr(x0, x1), y = rr(y0, y1); if (m.in(x, y) > 0.5 && (!o.waar || o.waar(x, y))) P.push([x, y]); }
   const f = o.orde || ((x, y) => { const [ex, ey] = richting(x, y); return x * 0.6 + y * 0.8; }); P.sort((p, q) => f(...q) - f(...p));
   for (const [x, y] of P) {
     const [dx, dy] = richting(x, y), l = o.vlak ? -0.12 : m.licht(x, y), L = typeof lang === 'function' ? lang(x, y) : lang; let k = kleur(x, y);

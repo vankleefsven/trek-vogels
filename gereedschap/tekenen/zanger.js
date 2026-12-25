@@ -196,7 +196,7 @@ function vogel(c, V, S) {
   if (S.na) S.na(c, { M, richting, kleur, pluk, op });
   // broekveren en onderstaart
   const br = V.broek || [330, 505];
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 260 && V.broek !== 0; i++) {
     const x = br[0] - 8 + (R() + R() - 1) * 34,
       y = br[1] + rr(-10, 10);
     pluk(
@@ -213,7 +213,7 @@ function vogel(c, V, S) {
     );
   }
   const O = S.ondervorm || V.onder;
-  if (O)
+  if (O && S.onder)
     vacht(c, {
       m: masker(lijn(O, 1), W, H),
       kleur: () => q(S.onder),
@@ -227,10 +227,17 @@ function vogel(c, V, S) {
       haren: 5,
       waaier: 0.2
     });
-  // schaduw onder de vleugel
+  // schaduw onder de vleugel; een kuiken (geen S.w) heeft nog geen vleugelpennen
   const [s, t] = V.vleugel,
     dx = t[0] - s[0],
     dy = t[1] - s[1];
+  if (!S.w) {
+    if (S.over) S.over(c, { M, richting, kleur, buiten: () => true });
+    kraal(c, V.oog, S.oog || {}, q);
+    bek(c, V, S, q);
+    if (S.schild) S.schild(c);
+    return;
+  }
   c.save();
   pad(c, romp);
   c.clip();
@@ -347,6 +354,7 @@ function vogel(c, V, S) {
     });
   kraal(c, V.oog, S.oog || {}, q);
   bek(c, V, S, q);
+  if (S.schild) S.schild(c); // bles, kuif of iets anders dat over kop en snavel valt
 }
 /** Vleugel in de maten van de baardman; plaats() zet hem op zijn plek. Elke groep krijgt kleur via o = { l, r, rand, randr, kleurT, ... }. */
 function vleugel(c, V, w, q) {
@@ -830,7 +838,7 @@ function plaatVan(id, kleed) {
   if (V.schuif) c.translate(...V.schuif);
   zaad = 5;
   V.zit(c);
-  const kl = hex(S.poot || V.poot);
+  const kl = hex(S.poot || V.poot || '#555555');
   zaad = 9;
   if (V.voet) V.voet(c, kl, V);
   else {

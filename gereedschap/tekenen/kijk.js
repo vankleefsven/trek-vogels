@@ -12,7 +12,7 @@ const { chromium } = require('playwright'),
       const p = await b.newPage();
       p.on('pageerror', e => console.log(w, e.message));
       await p.setContent('<body></body>');
-      await p.addScriptTag({ content: ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'soorten4.js', 'decor.js'].map(lees).join('\n') });
+      await p.addScriptTag({ content: ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'soorten4.js', 'soorten5.js', 'soorten6.js', 'decor.js'].map(lees).join('\n') });
       const [id, k] = w.split(':'),
         u = await p.evaluate(
           ([id, k, n, vx, vy, vb]) => {
@@ -22,7 +22,7 @@ const { chromium } = require('playwright'),
             d.height = Math.round(n * 0.95);
             const c = d.getContext('2d');
             c.imageSmoothingQuality = 'high';
-            c.drawImage(tuin(1000, 950), 0, 0, d.width, d.height);
+            c.drawImage((SOORT[id]?.decor || tuin)(1000, 950), 0, 0, d.width, d.height);
             c.drawImage(id === 'baardman' ? plaat(k) : plaatVan(id, k), -vx * s, -vy * s, 800 * s, 760 * s);
             return d.toDataURL('image/png');
           },

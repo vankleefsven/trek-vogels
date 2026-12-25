@@ -5,7 +5,7 @@ const { chromium } = require('playwright'),
 (async () => {
   const [uit, ...wat] = process.argv.slice(2),
     b = await chromium.launch(),
-    code = ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'soorten4.js', 'decor.js'].map(lees).join('\n');
+    code = ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'soorten4.js', 'soorten5.js', 'soorten6.js', 'decor.js'].map(lees).join('\n');
   const nieuw = async () => {
     const p = await b.newPage();
     p.on('pageerror', e => {
@@ -23,8 +23,7 @@ const { chromium } = require('playwright'),
     fs.writeFileSync(`${uit}/${naam}.webp`, Buffer.from(u.split(',')[1], 'base64'));
     fs.chmodSync(`${uit}/${naam}.webp`, 0o644);
   };
-  const riet = await p0.evaluate(() => tuin(1000, 950).toDataURL('image/webp', 0.8));
-  for (const id of new Set(werk.map(w => w[0]))) schrijf(`${id}-riet`, riet);
+  for (const id of new Set(werk.map(w => w[0]))) schrijf(`${id}-riet`, await p0.evaluate(id => (SOORT[id].decor || tuin)(1000, 950).toDataURL('image/webp', 0.8), id));
   await Promise.all(
     [0, 1, 2].map(async () => {
       const p = await nieuw();
@@ -34,7 +33,7 @@ const { chromium } = require('playwright'),
           ([id, k]) => {
             const l = plaatVan(id, k),
               t = m => {
-                const d = tuin(m, m),
+                const d = (SOORT[id].decor || tuin)(m, m),
                   c = d.getContext('2d'),
                   f = m / 780;
                 c.imageSmoothingQuality = 'high';
