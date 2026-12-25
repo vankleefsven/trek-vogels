@@ -1039,7 +1039,7 @@ function klaarVerder() {
     bewaar();
     const s = streak();
     $('#laag').innerHTML =
-      `<div class="quiz einde streakscherm" role="dialog" aria-modal="true" aria-label="Streak">${zwerm('feest')}<div class="qin"><div class="vuur">${IC.vlam}<b data-tel="${s.n}">${s.n}</b><p>${s.n === 1 ? 'dag. Je streak is begonnen.' : 'dagen op rij'}</p></div><ol class="weekrij">${week()
+      `<div class="quiz einde streakscherm" role="dialog" aria-modal="true" aria-label="Streak">${zwerm('feest')}<div class="qin"><div class="vuur">${vlamgroot}<b data-tel="${s.n}">${s.n}</b><p>${s.n === 1 ? 'dag. Je streak is begonnen.' : 'dagen op rij'}</p></div><ol class="weekrij">${week()
         .map(x => `<li class="${x.aan ? 'aan' : ''} ${x.nu ? 'nu' : ''}"><i>${x.aan ? IC.v : ''}</i>${x.l}</li>`)
         .join(
           ''

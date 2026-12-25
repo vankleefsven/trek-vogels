@@ -262,7 +262,8 @@ const golfje =
 /* ---------- beeld en geluid ---------- */
 const RL = { LC: 'Niet bedreigd', NT: 'Bijna bedreigd', VU: 'Kwetsbaar', EN: 'Bedreigd', CR: 'Ernstig bedreigd', NE: 'Niet beoordeeld' };
 const heeft = (v, k) => !!FOTOS[v.id]?.[k];
-const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=2`;
+// f is het versienummer van een foto: alleen een vervangen foto wordt opnieuw opgehaald
+const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=${FOTOS[v.id]?.[k]?.f || 2}`;
 const beeld = (v, k = 'm', klein, alt = '') =>
   heeft(v, k)
     ? `<img src="${src(v, k, klein)}" alt="${esc(alt)}" ${klein ? 'loading="lazy"' : `style="object-position:${FOTOS[v.id][k].x}% ${FOTOS[v.id][k].y}%;--r:${(FOTOS[v.id][k].w / FOTOS[v.id][k].h).toFixed(3)}"`} decoding="async" draggable="false">`

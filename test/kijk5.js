@@ -1,6 +1,6 @@
-const {chromium,devices}=require('playwright');const U='http://localhost:8099/trek/';
-(async()=>{const b=await chromium.launch(),{defaultBrowserType,...ip}=devices['iPhone 13'];const c=await b.newContext({...ip,deviceScaleFactor:1}),p=await c.newPage();p.setDefaultTimeout(4000);const err=[];p.on('pageerror',e=>err.push(e.message+(e.stack||'').slice(0,200)));p.on('response',r=>r.status()>=400&&err.push(r.status()+r.url()));
-let n=0;const s=async x=>{await p.waitForTimeout(900);await p.screenshot({path:`${__dirname}/s-${x}.png`})};
+const {chromium,devices}=require('playwright');const U='http://localhost:8099/trek/',KL=process.env.KL||'light';
+(async()=>{const b=await chromium.launch(),{defaultBrowserType,...ip}=devices['iPhone 13'];const c=await b.newContext({...ip,viewport:{width:402,height:874},colorScheme:KL,deviceScaleFactor:1}),p=await c.newPage();p.setDefaultTimeout(4000);const err=[];p.on('pageerror',e=>err.push(e.message+(e.stack||'').slice(0,200)));p.on('response',r=>r.status()>=400&&err.push(r.status()+r.url()));
+let n=0;const s=async x=>{await p.waitForTimeout(900);await p.screenshot({path:`${__dirname}/s-${KL}-${x}.png`})};
 try{await p.goto(U);await s('01welkom');await p.click('[data-a=welkom]');await p.click('[data-a=welkom]');await s('02niveau');await p.click('.welkom [data-w=n1l]');
 const gez=new Set();for(let i=0;i<48&&await p.locator('.quiz:not(.einde)').count();i++){const t=(await p.locator('.qin').getAttribute('class')).split('t-')[1];if(!gez.has(t)){gez.add(t);await s('1'+String(gez.size).padStart(2,'0')+t)}
  if(await p.locator('[data-a=verder]').count()){await p.click('[data-a=verder]');continue}

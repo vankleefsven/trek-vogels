@@ -326,3 +326,5 @@ function kuiken(v, u, o) {
   return kader(56, 58, 142, 130, S, o);
 }
 if (typeof module !== 'undefined') module.exports = { vogel };
+// de vlam van je streak: drie lagen die elk op hun eigen tempo bewegen, met vonken
+const vlamgroot = `<span class="vlamgroot" aria-hidden="true"><svg viewBox="0 0 120 150"><defs><linearGradient id="vl1" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f7a94a"/><stop offset="1" stop-color="#e06f1c"/></linearGradient><linearGradient id="vl2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffcf7d"/><stop offset="1" stop-color="#f6a13c"/></linearGradient><linearGradient id="vl3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6dc"/><stop offset="1" stop-color="#ffdf9e"/></linearGradient></defs><path fill="url(#vl1)" d="M62 4C66 32 104 48 104 96a44 44 0 0 1-88 0C16 76 26 62 37 52c2 14 8 21 15 24C46 50 50 24 62 4z"/><path fill="url(#vl2)" d="M63 48c3 18 24 27 24 53a27 27 0 0 1-54 0c0-12 6-20 12-26 2 8 6 12 10 13-2-15 1-28 8-40z"/><path fill="url(#vl3)" d="M61 86c2 9 13 13 13 26a14 14 0 0 1-28 0c0-10 11-13 15-26z"/></svg>${'<i></i>'.repeat(6)}</span>`;
