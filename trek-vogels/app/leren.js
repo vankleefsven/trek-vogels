@@ -661,7 +661,7 @@ function instellingen() {
  ${blok('wolk', 'Offline', `<p id="offl">${offTekst()}</p>`)}
  ${blok('klok', 'Versie', `<p id="versie">Je hebt Trek ${esc(TREK.v)}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>`)}
  ${blok('weg', 'Opnieuw beginnen', `<div id="reset">${resetHtml()}</div>`)}
- <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Alle vogels zijn eigen tekeningen, gemaakt voor Trek. De opnames zijn van vogelaars op iNaturalist, met een vrije licentie. De maker staat bij elk geluid. Tekstbronnen staan onder elke soort. De lijst met alle vogels van Nederland: Wikipedia (CC BY-SA 4.0) en GBIF. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
+ <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Alle vogels zijn eigen tekeningen, gemaakt voor Trek. De opnames zijn van vogelaars op iNaturalist, met een vrije licentie. De maker staat bij elk geluid. Tekstbronnen staan onder elke soort. De lijst met alle vogels van Nederland: Wikipedia (CC BY-SA 4.0) en GBIF. Alle vogels van de wereld: IOC World Bird List (CC BY 4.0) en Wikipedia (CC BY-SA 4.0), met Engelse namen uit de eBird/Clements Checklist (CC BY 4.0). Waar ze zijn gezien: eBird en andere waarnemingen via GBIF. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
     'Instellingen'
   );
 }

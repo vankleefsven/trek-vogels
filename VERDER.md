@@ -2,6 +2,15 @@
 
 Live gezet op 25 december: 5.13.0 (alle 748 vogels van Nederland op de levenslijst). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Alle vogels van de wereld** (verzoek van de gebruiker): 11.001 levende soorten in 246 landen, `wereldlijst.js` (1,1 MB), gemaakt met `gereedschap/wereldlijst/maak.py` uit `bron.json`. Wordt pas geladen als de app draait (`laadWereld`), en staat wel in `bestanden.txt` zodat het zonder internet werkt. Niet in `pagina.txt`.
+- **Namen, niets zelf vertaald**: vogels van de Nederlandse lijst heten Nederlands met Engels eronder, alle andere Engels met de bestaande Nederlandse naam eronder. Zoeken kan op Nederlands, Engels, eBird-naam en wetenschappelijk.
+- **Per land**: eBird, vaakst gemeld eerst; daarna wat zelden is gemeld. eBird verbergt kwetsbare soorten (oehoe in Duitsland, laplanduil, giervalk); die komen uit de overige waarnemingen, met de hand nagekeken zodat gesplitste namen geen schijnsoorten geven. 65 zeer zeldzame soorten hebben geen land en staan alleen bij Hele wereld. Splitsingen die eBird al kent en de IOC-lijst nog niet, vallen onder de oude soort en zijn op beide namen te vinden.
+- **Filteren** (`filter.js`): twee knoppen, land en soort (38 groepen), bij Vogel toevoegen en op de levenslijst. Een land zoek je ook op eiland of andere naam (`LANDOOK`). Bij een uitstapje kies je het land met de vlag bovenin.
+- Een waarneming heeft een land (`lc`, ISO-code; leeg = onbekend). `landVan` leidt het bij oude waarnemingen af. Het land is aan te passen bij de waarneming.
+- Een per ongeluk gezet vinkje bij Vogel toevoegen tik je weer weg. Test: `test/wereld5.js`.
+
 ## Af in 5.13.0
 
 - **Alle vogels van Nederland op de levenslijst**: 748 namen in `soorten.js`, gemaakt met `gereedschap/soortenlijst/maak.py` uit twee lijsten en de meldingen bij GBIF. Soort 0 gewoon, 1 zeldzaam, 2 ontsnapt of verwilderd (vanaf tien meldingen), 3 ondersoort of vorm. Reuzenalk is weggelaten (uitgestorven). Nieuwe soort in Nederland: zet hem in `EXTRA`. Bestanden staan ook in `pagina.txt` en `bestanden.txt`.

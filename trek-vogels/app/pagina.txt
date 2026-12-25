@@ -29,6 +29,7 @@
 <script src="{{APP}}lucht.js?v={{V}}"></script>
 <script src="{{APP}}wandeling.js?v={{V}}"></script>
 <script src="{{APP}}spotten.js?v={{V}}"></script>
+<script src="{{APP}}filter.js?v={{V}}"></script>
 <script src="{{APP}}leren.js?v={{V}}"></script>
 <script src="{{APP}}platen.js?v={{V}}"></script>
 <script src="{{APP}}plaat.js?v={{V}}"></script>

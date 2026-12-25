@@ -34,6 +34,8 @@ const SLEUTEL = 'trek-v1',
     plek: '',
     gps: false,
     land: 'n',
+    wl: 'NL', // land waar je vogels voor toevoegt, leeg = hele wereld
+    tl: 'NL', // land van je laatste uitstapje
     route: 'grutto',
     routes: [],
     piep: true,
@@ -60,7 +62,8 @@ const zoekvorm = t =>
 const RANG = new Map(SOORTEN.map((s, i) => [s[0], i])),
   ECHT = new Map(SOORTEN.flatMap(s => [s[0], ...(s[3]?.split(',') || [])].map(n => [zoekvorm(n), s[0]])));
 // 'canadese gans' en 'grote canadese gans' zijn dezelfde vogel en tellen dus een keer
-const echteNaam = n => ECHT.get(zoekvorm(n)) || n.trim()[0].toUpperCase() + n.trim().slice(1);
+let WL = null; // de wereldlijst, zie filter.js
+const echteNaam = n => ECHT.get(zoekvorm(n)) || WL?.op.get(zoekvorm(n))?.n || n.trim()[0].toUpperCase() + n.trim().slice(1);
 // een eigen naam die later een soort in de app wordt, schuift mee
 function eigenWordtSoort() {
   for (const z of D.z || [])
@@ -242,6 +245,7 @@ const IC = {
   x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
   plus: I('<path d="M12 5v14M5 12h14"/>'),
   bol: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"/>'),
+  wereld: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/>'),
   neer: I('<path d="M7 10l5 5 5-5"/>'),
   pijl: I('<path d="M7 17L17 7M8.500 7H17v8.500"/>'),
   pin: I('<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.400"/>'),

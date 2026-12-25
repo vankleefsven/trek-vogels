@@ -14,6 +14,8 @@ const plaatje = z => {
     ? `<span class="pl" ${z.ft && eigenWaarn(z.sp) === z ? `data-eigen="${z.sp}"` : ''}>${beeld(v, heeft(v, kz(z)) ? kz(z) : 'm', 1)}</span>`
     : letter(z.eigen);
 };
+const uitVlag = u => (WL && landVanUit(u) ? vlagW(landVanUit(u)) : vlag(u.land)),
+  uitNaam = u => u.pl || (u.lc ? landNaam(u.lc) : WAAR[u.land] || OUDLAND[u.land]) || 'Onderweg';
 const inUitje = u => D.z.filter(z => z.u === u.id).sort((a, b) => b.t - a.t);
 const sleutel = z => z.sp || 'eigen:' + z.eigen.toLowerCase();
 const ooit = z => D.z.some(x => x !== z && sleutel(x) === sleutel(z) && x.t <= z.t);
@@ -46,15 +48,15 @@ function spotten() {
          .slice(0, 30)
          .map(u => {
            const l = inUitje(u);
-           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${vlag(u.land)}${esc(u.pl || WAAR[u.land] || OUDLAND[u.land] || 'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
+           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${uitVlag(u)}${esc(uitNaam(u))}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
          })
          .join('')}</ul>`
      : ''
  }</div>`);
   const l = inUitje(D.nu);
-  uit(`<header class="top veld"><div class="veldkop"><div><small id="duur">${duur(Date.now() - D.nu.t)} onderweg</small><h1>${mv(l.length, 'soort', 'soorten')}</h1></div><button class="kn" data-a="uitklaar">Klaar</button></div>
+  uit(`<header class="top veld"><div class="veldkop"><div><small id="duur">${duur(Date.now() - D.nu.t)} onderweg</small><h1>${mv(l.length, 'soort', 'soorten')}</h1></div><button class="landknop" data-a="kiesland" data-w="nu" aria-label="Je bent in ${esc(landNaam(landVanUit(D.nu)))}. Ander land kiezen">${WL ? vlagW(landVanUit(D.nu)) : vlag(D.nu.land)}${IC.neer}</button><button class="kn" data-a="uitklaar">Klaar</button></div>
  <label class="zoek">${IC.glas}<input id="zoek" type="search" placeholder="Wat zie je?" value="${esc(zoek)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Zoek een vogel"></label></header>
- <div class="wrap"><button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Geen idee wat het is?</b><small>Beantwoord een paar vragen</small></span>${IC.pijl}</button>
+ <div class="wrap">${landVanUit(D.nu) === 'NL' ? `<button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Geen idee wat het is?</b><small>Beantwoord een paar vragen</small></span>${IC.pijl}</button>` : ''}
  <div id="gezienu">${gezienuHtml(l)}</div><div id="treffers"></div></div>`);
   treffers();
 }
@@ -62,26 +64,73 @@ const gezienuHtml = l =>
   l.length
     ? `<div class="strook">${l.map(z => `<button data-a="waarn" data-w="${z.id}">${plaatje(z)}${z.n > 1 ? `<em>${z.n}×</em>` : ''}<b>${breek(esc(naamVan(z)))}</b></button>`).join('')}</div>`
     : '';
-/* zoeken in alle vogels van Nederland (soorten.js): wat zo begint eerst, en daarbinnen de vaakst geziene */
+/* zoeken in alle vogels: eerst die van het gekozen land, en daarbinnen wat zo begint en dan de vaakst geziene */
 const OPNAAM = new Map(VOGELS.map(v => [v.nl, v])),
   INFO = new Map(SOORTEN.map(s => [s[0], s])),
-  ZOEKT = new Map(SOORTEN.map(s => [s[0], [zoekvorm(s[0]), zoekvorm([s[1], s[3] || ''].join(' ').replaceAll(',', ' '))]]));
-function vind(q) {
+  // naam > [naam, andere naam, alles waar je op mag zoeken]; de wereldlijst vult dit aan
+  ZOEKT = new Map(SOORTEN.map(s => [s[0], [zoekvorm(s[0]), '', zoekvorm(s.join(' ').replaceAll(',', ' '))]]));
+// plek in de lijst van een land, vaakst gezien eerst; -1 = daar niet gemeld
+function plekIn(n, land) {
+  if (land === 'NL') return RANG.get(n) ?? -1;
+  const x = vanWereld(n);
+  if (!land) return x ? x.i : (RANG.get(n) ?? 2e4);
+  const z = x && WL.van(land)?.bij.get(x.i);
+  return z === undefined ? -1 : z * 2e4 + x.i;
+}
+// hoe goed past de naam: 0 precies, 1 begint zo, 2 een woord begint zo, 3 ergens in de naam, 4 alleen in een andere naam
+const raak = (t, q) => (t === q ? 0 : t.startsWith(q) ? 1 : t.includes(' ' + q) ? 2 : t.includes(q) ? 3 : 4);
+function vind(q, land = 'NL', groep = -1) {
   q = zoekvorm(q);
   const w = q.split(' '),
-    l = [];
+    l = [],
+    er = [];
   for (const n of new Set([...ZOEKT.keys(), ...D.z.filter(z => z.eigen).map(z => z.eigen)])) {
-    const [naam, ook] = ZOEKT.get(n) || [zoekvorm(n), ''],
-      alles = naam + ' ' + ook;
-    if (!w.every(x => alles.includes(x))) continue;
-    const g = naam === q ? 0 : naam.startsWith(q) ? 1 : (' ' + naam).includes(' ' + q) ? 2 : naam.includes(q) ? 3 : 4;
-    l.push([OPNAAM.get(n) || null, n, g, RANG.get(n) ?? 1e4]);
+    const [naam, ander, alles] = ZOEKT.get(n) || [zoekvorm(n), '', zoekvorm(n)];
+    if (!w.every(x => alles.includes(x)) || (groep >= 0 && groepVan(n) !== groep)) continue;
+    const g = Math.min(raak(naam, q), ander ? raak(ander, q) : 4),
+      p = plekIn(n, land);
+    (p < 0 ? er : l).push([OPNAAM.get(n) || null, n, g, p < 0 ? plekIn(n, '') : p]);
   }
-  return { l: l.sort((a, b) => a[2] - b[2] || a[3] - b[3]), precies: ECHT.has(q) || l.some(x => !x[2]) };
+  const op = (a, b) => a[2] - b[2] || a[3] - b[3];
+  return { l: l.sort(op), er: er.sort(op), precies: !!ECHT.has(q) || !!WL?.op.has(q) || [...l, ...er].some(x => !x[2]) };
 }
-const SOORTIG = ['Nieuw voor jou', 'Zeldzame gast', 'Ontsnapt of verwilderd', 'Ondersoort of vorm'];
-const rij = (v, n, knop) =>
-  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${gezien(v.id) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${D.z.some(z => z.eigen?.toLowerCase() === n.toLowerCase()) ? 'Staat op je levenslijst' : SOORTIG[INFO.get(n)?.[2] || 0]}</small></span></span>`}${knop}</li>`;
+const SOORTIG = ['', 'zeldzame gast', 'ontsnapt of verwilderd', 'ondersoort of vorm'];
+const opLijst = land => new Set((land ? D.z.filter(z => landVan(z) === land) : D.z).map(z => naamVan(z).toLowerCase()));
+// onder de naam: de naam in de andere taal, en wat je er verder over moet weten
+function weetje(n, land, hier, ooit, vink) {
+  const x = vanWereld(n),
+    k = n.toLowerCase(),
+    wat = hier.has(k)
+      ? vink
+        ? '' // het vinkje zegt het al
+        : 'staat op je levenslijst'
+      : ooit.has(k)
+        ? 'al op je levenslijst'
+        : land === 'NL'
+          ? SOORTIG[INFO.get(n)?.[2] || 0]
+          : land && x && WL.van(land)?.bij.get(x.i)
+            ? 'hier zeldzaam'
+            : '';
+  const s = [x && !x.los ? x.b : '', wat].filter(Boolean).join(', ');
+  return esc(s && s[0].toUpperCase() + s.slice(1));
+}
+const rij = (v, n, knop, klein) =>
+  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${klein}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${klein}</small></span></span>`}${knop}</li>`;
+// zoekresultaten: eerst wat in dit land is gemeld, dan de rest van de wereld
+const VEEL = 80;
+function gevonden(r, land, knop, vink) {
+  const hier = opLijst(land),
+    ooit = land ? opLijst('') : hier,
+    lijst = l =>
+      `<ul class="rijen lang">${l
+        .slice(0, VEEL)
+        .map(([v, n]) => rij(v, n, knop(v, n), weetje(n, land, hier, ooit, vink)))
+        .join('')}</ul>${l.length > VEEL ? `<p class="tel">Nog ${l.length - VEEL} andere. Typ iets meer van de naam.</p>` : ''}`;
+  return (
+    (r.l.length ? lijst(r.l) : '') +
+    (r.er.length ? `<h3 class="kop">${r.l.length ? 'Elders in de wereld' : `Niet gemeld in ${esc(landNaam(land))}`}</h3>${lijst(r.er)}` : '')
+  );
+}
 const plusKnop = (v, n) => {
   const z = D.nu && D.z.find(z => z.u === D.nu.id && (v ? z.sp === v.id : z.eigen?.toLowerCase() === n.toLowerCase())),
     nm = esc(v ? v.nl : n);
@@ -93,14 +142,24 @@ function treffers() {
   if (!el) return;
   const q = zoek.trim();
   $$('.veld~.wrap .hulp,#gezienu').forEach(e => (e.hidden = !!q));
+  const land = landVanUit(D.nu);
+  if (!q && land !== 'NL') {
+    const l = WL?.van(land)?.vaak.slice(0, 60);
+    if (!l) laadWereld().then(treffers, () => {});
+    el.innerHTML = l
+      ? `<h2 class="kop">Vaak gezien</h2><p class="tel">In ${esc(landNaam(land))}, de meest gemelde bovenaan. Zoeken kan in alle vogels van de wereld.</p>${gevonden({ l: l.map(x => [OPNAAM.get(x.n) || null, x.n]), er: [] }, land, plusKnop)}`
+      : '<p class="tel">Vogels ophalen.</p>';
+    return;
+  }
   if (!q) {
+    const op = opLijst('');
     el.innerHTML = `<h2 class="kop">Grote kans nu</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)} in ${WAAR[D.land]}, uit de getekende vogels.</p><ul class="rijen">${kansrijk()
-      .map(v => rij(v, '', plusKnop(v)))
+      .map(v => rij(v, '', plusKnop(v), weetje(v.nl, 'NL', op, op)))
       .join('')}</ul>`;
     return;
   }
-  const r = vind(q);
-  el.innerHTML = `<ul class="rijen">${r.l.map(([v, n]) => rij(v, n, plusKnop(v, n))).join('')}</ul>${r.precies ? '' : zelf(q, 'vinkeigen')}`;
+  const r = vind(q, land);
+  el.innerHTML = gevonden(r, land, plusKnop) + (r.precies ? '' : zelf(q, 'vinkeigen'));
 }
 function noteer(o) {
   if (o.t === 0) PIEP.goed(1);
@@ -111,6 +170,7 @@ function noteer(o) {
     pl: '',
     no: '',
     kl: '',
+    lc: blad?.t === 'erbij' ? D.wl : D.nu && o.t !== 0 ? landVanUit(D.nu) : 'NL',
     ...(D.nu ? { u: D.nu.id } : {}),
     ...(o.sp && BIJ[o.sp].rt !== ROUTES[0].id ? { nm: BIJ[o.sp].nl } : {}), // leesbaar als het pakket er even niet is
     ...o
@@ -151,7 +211,7 @@ function zet(o) {
   } else if (tab === 'lijst' && !blad) toon();
 }
 function opstap() {
-  D.nu = { id: 'u' + Date.now().toString(36), t: Date.now(), land: D.land, pl: '' };
+  D.nu = { id: 'u' + Date.now().toString(36), t: Date.now(), land: D.land, lc: D.tl || 'NL', pl: '' };
   bewaar();
   zoek = '';
   dicht();
@@ -189,7 +249,7 @@ function uitje(id, vers) {
     nw = l.filter(z => !ooit(z));
   blad = { t: 'uitje', id };
   vel(
-    `${vers ? `<div class="uitkop">${beeld(BIJ[(nw.find(z => z.sp) || l.find(z => z.sp) || { sp: 'roodborst' }).sp], 'm', 1)}<h2>Mooie dag</h2><p>${mv(l.length, 'soort', 'soorten')} in ${duur(u.e - u.t)}${nw.length ? `, waarvan <b>${nw.length} nieuw</b>` : ''}.</p></div>` : `<div class="v-kop"><h2>${esc(u.pl || WAAR[u.land])}</h2><p>${datum(u.t)}, ${duur(u.e - u.t)}</p></div>`}
+    `${vers ? `<div class="uitkop">${beeld(BIJ[(nw.find(z => z.sp) || l.find(z => z.sp) || { sp: 'roodborst' }).sp], 'm', 1)}<h2>Mooie dag</h2><p>${mv(l.length, 'soort', 'soorten')} in ${duur(u.e - u.t)}${nw.length ? `, waarvan <b>${nw.length} nieuw</b>` : ''}.</p></div>` : `<div class="v-kop"><h2>${esc(uitNaam(u))}</h2><p>${datum(u.t)}, ${duur(u.e - u.t)}</p></div>`}
  <div class="velden"><label for="u-pl">Waar was je?<input id="u-pl" data-uitpl="${u.id}" value="${esc(u.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label></div>
  <ul class="rijen">${l.map(z => `<li><button class="wie" data-a="waarn" data-w="${z.id}">${plaatje(z)}<span><b>${breek(esc(naamVan(z)))}</b><small>${tijd(z.t)}${z.n > 1 ? `, ${z.n} stuks` : ''}${nw.includes(z) ? ', nieuw' : ''}</small></span>${IC.pijl}</button></li>`).join('')}</ul><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
     'Uitstapje'
@@ -220,12 +280,13 @@ const gpsHtml = z =>
     : `<button data-a="gps" data-w="${z.id}">${IC.pin} Bewaar mijn locatie</button>`;
 
 /* ---------- levenslijst ---------- */
-function perSoort() {
+function perSoort(waar = D.z) {
   const m = new Map();
-  for (const z of D.z) {
+  for (const z of waar) {
     const k = sleutel(z),
-      e = m.get(k) || { z, eerst: 0, laatst: 0, n: 0 };
+      e = m.get(k) || { z, eerst: 0, laatst: 0, n: 0, in: new Set() };
     e.n++;
+    e.in.add(landVan(z));
     if (z.t) {
       e.eerst = e.eerst ? Math.min(e.eerst, z.t) : z.t;
       if (z.t > e.laatst) {
@@ -242,8 +303,22 @@ function gezienKaart() {
   const n = VOGELS.filter(v => gezien(v.id)).length;
   return `<div class="stopkop gezienkaart">${beeld(BIJ.ijsvogel, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>getekende vogels gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
 }
+// vlaggen op een tegel, alleen als je de vogel ook buiten Nederland zag
+const vlaggetjes = s => {
+  const l = [...s].filter(Boolean);
+  return WL && l.some(k => k !== 'NL')
+    ? `<span class="vlaggetjes">${l
+        .slice(0, 4)
+        .map(k => vlagW(k))
+        .join('')}</span>`
+    : '';
+};
+const lijstVan = land => perSoort(land ? D.z.filter(z => landVan(z) === land) : D.z);
 function levenslijst() {
+  if (lijstLand && !mijnLanden().some(([k]) => k === lijstLand)) lijstLand = '';
   const l = perSoort(),
+    zeef = lijstLand || lijstGroep >= 0,
+    toon = zeef ? lijstVan(lijstLand).filter(({ z }) => lijstGroep < 0 || groepVan(naamVan(z)) === lijstGroep) : l,
     voorop = x => +(x.rt !== ROUTE), // de route waar je mee bezig bent staat vooraan
     open = VOGELS.filter(v => !gezien(v.id)).sort((a, b) => voorop(a) - voorop(b));
   uit(`<header class="top lijstkop"><h1><em>${l.length}</em> ${l.length === 1 ? 'soort' : 'soorten'} gezien</h1><div class="tweeluik" role="group" aria-label="Toon">${[
@@ -254,11 +329,11 @@ function levenslijst() {
     .join('')}</div>${LAND_}</header><div class="wrap">
  ${
    lijstF === 'open'
-     ? `<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${geleerd(v.id) ? 'Geleerd' : reist() ? [...v.w].map(x => WAAR[x]).join(', ') : v.sci}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
+     ? `${reist() ? '' : gezienKaart()}<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${geleerd(v.id) ? 'Geleerd' : reist() ? [...v.w].map(x => WAAR[x]).join(', ') : v.sci}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
      : `${
          l.length
-           ? `${reist() ? '' : gezienKaart()}<ul class="ringen" aria-label="Gezien per stop"${reist() ? '' : ' hidden'}>${STOPS.filter(x =>
-               geladen(x.rt)
+           ? `${filterBalk('lijst', lijstLand, lijstGroep, 'Alle landen')}<ul class="ringen" aria-label="Gezien per stop"${reist() ? '' : ' hidden'}>${STOPS.filter(
+               x => geladen(x.rt)
              )
                .sort((a, b) => voorop(a) - voorop(b))
                .map(x => {
@@ -268,7 +343,7 @@ function levenslijst() {
                })
                .join(
                  ''
-               )}</ul><h2 class="kop">Jouw soorten</h2><div class="tegels">${l.map(({ z, eerst }, i) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${breek(esc(naamVan(z)))}</b><small>${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
+               )}</ul><h2 class="kop">${zeef ? mv(toon.length, 'soort', 'soorten') : 'Jouw soorten'}</h2>${zeef ? `<p class="tel">${lijstGroep >= 0 ? WL.g[lijstGroep] : 'Gezien'} ${lijstLand ? `in ${esc(landNaam(lijstLand))}` : 'in alle landen'}.</p>` : ''}<div class="tegels">${toon.map(({ z, eerst, in: waar }) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${breek(esc(naamVan(z)))}</b><small>${vlaggetjes(waar)}${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
            : `<div class="leeg">${beeld(BIJ.boerenzwaluw, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn licht" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
        }`
  }<div class="erbijknop"><button class="kn breed" data-a="erbij">${IC.plus} Vogel toevoegen</button></div></div>`);
@@ -277,30 +352,76 @@ function erbij() {
   blad = { t: 'erbij' };
   zoek = '';
   vel(
-    `<div class="v-kop"><h2>Eerder gezien</h2><p>Tik aan welke vogels je al kent uit het veld.</p></div><label class="zoek">${IC.glas}<input id="zoek" type="search" placeholder="Zoek een vogel" autocomplete="off" autocorrect="off" aria-label="Zoek een vogel"></label><div id="erbijl"></div><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
-    'Eerder gezien'
+    `<div class="v-kop"><h2>Vogel toevoegen</h2><p>Tik aan wat je al eens hebt gezien.</p></div><div class="zeef"><label class="zoek">${IC.glas}<input id="zoek" type="search" placeholder="Zoek op naam" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Zoek een vogel"></label>${filterBalk('erbij', D.wl, soortF)}</div><div id="erbijl"></div><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
+    'Vogel toevoegen'
   );
   erbijLijst();
 }
 function erbijLijst() {
+  const el = $('#erbijl');
+  if (!el) return;
   const q = zoek.trim(),
-    r = q && vind(q),
-    op = new Set(D.z.map(z => naamVan(z).toLowerCase())),
+    land = D.wl,
+    hier = opLijst(land),
+    ooit = land ? opLijst('') : hier,
     k = (v, n) => {
-      const nm = v ? v.nl : n,
-        al = op.has(nm.toLowerCase());
-      return `<button class="vink ${al ? 'al' : ''}" data-a="${v ? 'ooit' : 'ooiteigen'}" data-w="${v ? v.id : esc(n)}" ${al ? 'disabled' : ''} aria-label="${esc(nm)}${al ? ', staat op je lijst' : ' toevoegen'}">${al ? IC.v : IC.plus}</button>`;
+      const nm = esc(n),
+        al = hier.has(n.toLowerCase()),
+        // een vinkje dat je net per ongeluk hebt gezet, tik je zo weer weg; waarnemingen met een datum of foto niet
+        zs = al ? D.z.filter(z => naamVan(z) === n && (!land || landVan(z) === land)) : [],
+        weg = zs.length === 1 && !zs[0].t && !zs[0].ft && !zs[0].no && !zs[0].pl ? zs[0].id : '';
+      return `<button class="vink ${al ? 'al' : ''}" data-a="${weg ? 'ooitweg' : v ? 'ooit' : 'ooiteigen'}" data-w="${weg || (v ? v.id : nm)}" ${al && !weg ? 'disabled' : ''} aria-label="${nm}${weg ? ' weer van je lijst halen' : al ? ', staat op je lijst' : ' toevoegen'}">${al ? IC.v : IC.plus}</button>`;
     };
-  const lijst = l => `<ul class="rijen lang">${l.map(([v, n]) => rij(v, n, k(v, n))).join('')}</ul>`,
-    deel = (kop, ...m) =>
-      `<h3 class="kop">${kop}</h3>${lijst(
-        SOORTEN.filter(s => m.includes(s[2]))
-          .map(s => [OPNAAM.get(s[0]), s[0]])
-          .sort((a, b) => a[1].localeCompare(b[1], 'nl'))
-      )}`;
-  $('#erbijl').innerHTML = q
-    ? lijst(r.l) + (r.precies ? '' : zelf(q, 'ooiteigen'))
-    : deel('Vogels van Nederland', '0', '3') + deel('Zeldzame gasten', '1') + deel('Ontsnapt of verwilderd', '2');
+  if ((land !== 'NL' || soortF >= 0) && !WL) {
+    el.innerHTML = '<p class="tel">Vogels ophalen.</p>';
+    return laadWereld().then(
+      () => blad?.t === 'erbij' && erbij(),
+      () => (el.innerHTML = '<p class="tel">De wereldlijst kon niet worden geladen. Kies Nederland, of probeer het met internet nog eens.</p>')
+    );
+  }
+  if (q) {
+    const r = vind(q, land, soortF),
+      niets = !r.l.length && !r.er.length;
+    el.innerHTML =
+      (niets && soortF >= 0
+        ? `<p class="tel">Niets gevonden bij ${WL.g[soortF].toLowerCase()}. <button class="link" data-a="soortweg">Zoek in alle soorten</button></p>`
+        : gevonden(r, land, k, 1)) + (r.precies || (niets && soortF >= 0) ? '' : zelf(q, 'ooiteigen'));
+    return;
+  }
+  const goed = n => soortF < 0 || groepVan(n) === soortF;
+  let delen;
+  if (land === 'NL') {
+    const van = (...m) => SOORTEN.filter(s => m.includes(s[2]) && goed(s[0])).map(s => s[0]);
+    delen = [
+      ['Vogels van Nederland', van('0', '3')],
+      ['Zeldzame gasten', van('1')],
+      ['Ontsnapt of verwilderd', van('2')]
+    ];
+  } else if (land) {
+    const l = WL.van(land),
+      van = a => a.map(x => x.n).filter(goed);
+    delen = [
+      [`Vogels van ${esc(landNaam(land))}`, van(l.vaak)],
+      ['Zelden gemeld', van(l.zelden)]
+    ];
+  } else if (soortF >= 0) delen = [[WL.g[soortF], WL.s.map(x => x.n).filter(goed)]];
+  else {
+    kiesDoel = 'erbij';
+    const t = telGroepen('');
+    el.innerHTML = `<p class="tel">Zoek op naam, of begin met een soort.</p><div class="groepen">${t.map((n, i) => `<button data-a="soortkies" data-w="${i}"><b>${WL.g[i]}</b><small>${n}</small></button>`).join('')}</div>`;
+    return;
+  }
+  delen = delen.filter(d => d[1].length);
+  const alles = delen.flatMap(d => d[1]),
+    gehad = alles.filter(n => hier.has(n.toLowerCase())).length;
+  el.innerHTML = delen.length
+    ? `<p class="tel"><b>${gehad}</b> van ${alles.length.toLocaleString('nl-NL')} gezien. De meest gemelde staan bovenaan.</p>${delen
+        .map(
+          ([kop, l]) =>
+            `<h3 class="kop">${kop}</h3><ul class="rijen lang">${l.map(n => rij(OPNAAM.get(n), n, k(OPNAAM.get(n), n), weetje(n, land, hier, ooit, 1))).join('')}</ul>`
+        )
+        .join('')}`
+    : `<p class="tel">Deze soort is hier niet gemeld. <button class="link" data-a="soortweg">Toon alle soorten</button></p>`;
 }
 
 /* ---------- bladen ---------- */
@@ -315,8 +436,10 @@ function vel(h, label, kl = '') {
   const kop = $('.soortnaam,.v-kop+*', e),
     balk = $('.velbalk', e),
     kijk = () => {
-      const b = balk.getBoundingClientRect().top;
-      balk.classList.toggle('aan', !!kop && e.scrollTop > 8 && kop.getBoundingClientRect().top < b + 62);
+      const b = balk.getBoundingClientRect().top,
+        // een zoekbalk blijft zelf onder de titel staan; dan telt de titel erboven
+        weg = kop?.matches('.zeef') ? kop.previousElementSibling.getBoundingClientRect().bottom : kop?.getBoundingClientRect().top;
+      balk.classList.toggle('aan', !!kop && e.scrollTop > 8 && weg < b + 62);
     };
   e.addEventListener('scroll', kijk, { passive: true });
   if (!was) verschijn(e, e);
@@ -351,6 +474,7 @@ function waarn(id) {
   const z = D.z.find(x => x.id === id);
   if (!z) return dicht();
   const v = BIJ[z.sp],
+    wie = v ? null : vanWereld(naamVan(z)),
     k = kz(z),
     terug = blad?.t === 'uitje' ? blad.id : blad?.terug;
   blad = { t: 'waarn', id, k, sp: z.sp, terug };
@@ -359,11 +483,18 @@ function waarn(id) {
     return dagStr(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   };
   vel(
-    `<div class="v-kop"><h2>${esc(naamVan(z))}</h2>${v ? `<p class="lat">${v.sci}</p>` : ''}</div><div id="fotovak">${v ? `<div class="toonstuk">${beeld(v, heeft(v, k) ? k : 'm')}</div>` : ''}</div>
+    `<div class="v-kop"><h2>${esc(naamVan(z))}</h2>${v ? `<p class="lat">${v.sci}</p>` : wie ? `${wie.b ? `<p>${esc(wie.b)}</p>` : ''}<p class="lat">${esc(wie.sci)}</p>` : ''}</div><div id="fotovak">${v ? `<div class="toonstuk">${beeld(v, heeft(v, k) ? k : 'm')}</div>` : ''}</div>
  <label class="kn licht fotokn" for="w-foto">${IC.foto} <span>${z.ft ? 'Andere foto kiezen' : 'Eigen foto toevoegen'}</span><input id="w-foto" type="file" accept="image/*"></label>
  ${z.t ? `<div class="aantal"><b>Aantal</b><button class="rond" data-a="aantal" data-w="-1" aria-label="Een minder">${IC.min}</button><output id="aantal">${z.n || 1}</output><button class="rond" data-a="aantal" data-w="1" aria-label="Een meer">${IC.plus}</button></div>` : ''}
  ${v ? `<div id="kl">${kleedKeus(v, k)}</div>` : ''}
- <div class="velden"><label for="w-t">Wanneer<input id="w-t" data-veld="t" type="datetime-local" value="${z.t ? lt(z.t) : ''}"></label><label for="w-pl">Plek<input id="w-pl" data-veld="pl" value="${esc(z.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label><div class="gps" id="gpsvak">${gpsHtml(z)}</div>
+ <div class="velden"><label for="w-t">Wanneer<input id="w-t" data-veld="t" type="datetime-local" value="${z.t ? lt(z.t) : ''}"></label>${
+   WL
+     ? `<label for="w-lc">Land<select id="w-lc" data-veld="lc"><option value="">Onbekend</option>${Object.keys(WL.n)
+         .sort((a, b) => WL.n[a].localeCompare(WL.n[b], 'nl'))
+         .map(x => `<option value="${x}" ${x === landVan(z) ? 'selected' : ''}>${esc(WL.n[x])}</option>`)
+         .join('')}</select></label>`
+     : ''
+ }<label for="w-pl">Plek<input id="w-pl" data-veld="pl" value="${esc(z.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label><div class="gps" id="gpsvak">${gpsHtml(z)}</div>
  <label for="w-no">Notitie<textarea id="w-no" data-veld="no" rows="2" placeholder="Wat deed hij?">${esc(z.no)}</textarea></label></div><button class="wis" data-a="wisz" data-w="${id}">${IC.weg} Verwijderen</button>
  <div class="acties plak"><button class="kn" data-a="${terug ? 'uitje' : 'sluit'}" data-w="${terug || ''}">Klaar</button>${v ? `<button class="kn licht" data-a="soort" data-w="${v.id}">Over deze vogel</button>` : ''}</div>`,
     naamVan(z)
@@ -474,6 +605,7 @@ async function importeer(f) {
           n: Math.max(1, Math.min(9999, +z.n || 1)),
           ...(BIJ[z.sp] ? { sp: z.sp } : { eigen: echteNaam(String(z.eigen)) }),
           ...(/^u[a-z0-9]+$/.test(z.u) ? { u: z.u } : {}),
+          ...(z.lc === '' || ISO.test(z.lc) ? { lc: z.lc } : {}),
           pl: String(z.pl || ''),
           no: String(z.no || ''),
           kl: String(z.kl || ''),
@@ -483,7 +615,14 @@ async function importeer(f) {
     D.z.push(...ok);
     for (const u of d.uit || [])
       if (/^u[a-z0-9]+$/.test(u?.id) && !D.uit.some(x => x.id === u.id))
-        D.uit.push({ id: u.id, t: +u.t || 0, e: +u.e || +u.t || 0, land: WAAR[u.land] || OUDLAND[u.land] ? u.land : 'n', pl: String(u.pl || '') });
+        D.uit.push({
+          id: u.id,
+          t: +u.t || 0,
+          e: +u.e || +u.t || 0,
+          land: WAAR[u.land] || OUDLAND[u.land] ? u.land : 'n',
+          ...(ISO.test(u.lc) ? { lc: u.lc } : {}),
+          pl: String(u.pl || '')
+        });
     D.uit.sort((a, b) => a.t - b.t);
     for (const [id, l] of Object.entries(d.l)) if (BIJ[id] && (+l.n || 0) > niv(id)) D.l[id] = { n: Math.min(5, +l.n), d: +l.d || 0 };
     for (const [k, n] of Object.entries(d.dag || {})) if (DATUM.test(k)) D.dag[k] = Math.max(D.dag[k] || 0, +n || 0);

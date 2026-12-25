@@ -11,6 +11,8 @@ kern.js
 lucht.js
 wandeling.js
 spotten.js
+filter.js
+wereldlijst.js
 leren.js
 platen.js
 plaat.js

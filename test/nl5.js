@@ -16,7 +16,7 @@ const { chromium, devices } = require('playwright');
     T(naam + ' waarnemingen bewaard', d.z.join() === '/Bijeneter/boven de rivier,/Kea/,/Ooievaar/,/Grutto/', d.z.join());
     T(naam + ' oude route weg', d.land === 'n' && d.route === 'grutto' && !d.routes && d.hfd === 1 && !d.reis); T(naam + ' geleerd bewaard', d.leer === 3);
     await p.evaluate(() => document.querySelectorAll('.deel')[4].scrollIntoView({ block: 'start' })); await foto('hoofdstuk5');
-    await p.evaluate(() => DOE.tab('lijst')); await foto('lijst'); T(naam + ' vier soorten', /4/.test(await p.locator('.lijstkop h1 em').innerText())); T(naam + ' kaart', (await p.locator('.gezienkaart h2').innerText()) === '0 van 36');
+    await p.evaluate(() => DOE.tab('lijst')); await foto('lijst'); T(naam + ' vier soorten', /4/.test(await p.locator('.lijstkop h1 em').innerText())); await p.click('[data-w=open]'); await p.waitForTimeout(300); T(naam + ' kaart', (await p.locator('.gezienkaart h2').innerText()) === '0 van 36');
     await p.click('[data-a=lijstf][data-w=open]'); await foto('open');
     await p.evaluate(() => DOE.tab('spotten')); await foto('spotten'); T(naam + ' oud uitstapje', /Spanje/.test(await p.locator('.uitjes').innerText()));
     await p.click('[data-a=opstap]'); await p.waitForTimeout(500); T(naam + ' meteen op pad', await p.evaluate(() => !!D.nu && D.nu.land === 'n')); await foto('oppad');

@@ -183,13 +183,38 @@ const DOE = {
     DOE.naOoit(BIJ[w].nl);
     if (blad?.t === 'soort') soort(w, blad.k);
   },
+  // een vinkje bij 'Vogel toevoegen' weer weghalen
+  ooitweg(w) {
+    const z = D.z.find(x => x.id === w);
+    if (!z) return;
+    D.z.splice(D.z.indexOf(z), 1);
+    bewaar();
+    DOE.naOoit(naamVan(z), `${esc(naamVan(z))} is weer van je lijst.`);
+  },
+  kiesland: kiesLand,
+  landkies: landKies,
+  kiessoort: kiesSoort,
+  soortkies: soortKies,
+  soortweg() {
+    const q = zoek;
+    soortF = -1;
+    erbij();
+    $('#zoek').value = zoek = q;
+    erbijLijst();
+  },
+  nuland(w) {
+    for (const z of inUitje(D.nu)) z.lc = w;
+    bewaar();
+    $('#toast').innerHTML = '';
+    toast(`Je hele uitstapje staat nu op ${esc(landNaam(w))}.`);
+  },
   ooiteigen(w) {
     const n = echteNaam(w);
     noteer({ eigen: n, t: 0 });
     DOE.naOoit(n);
   },
-  naOoit(n) {
-    toast(`${esc(n)} staat op je levenslijst.`);
+  naOoit(n, tekst) {
+    toast(tekst || `${esc(n)} staat op je levenslijst.`);
     if (blad?.t === 'erbij') {
       const y = $('.vel').scrollTop;
       erbijLijst();
@@ -319,7 +344,10 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'zoek') {
     zoek = t.value;
-    blad?.t === 'erbij' ? erbijLijst() : treffers();
+    // de treffers beginnen weer bovenaan, vlak onder de zoekbalk
+    const kop = blad && $('.vel .v-kop');
+    if (kop) $('.vel').scrollTop = Math.min($('.vel').scrollTop, Math.max(0, kop.offsetHeight - 62));
+    blad?.t === 'erbij' ? erbijLijst() : blad?.t === 'kiesland' ? landLijst() : treffers();
   } else if (t.dataset.uitpl) {
     const u = D.uit.find(x => x.id === t.dataset.uitpl);
     if (u) {
@@ -383,6 +411,15 @@ function begin() {
   uitHash();
   naarNu();
   if (!D.ob) welkom();
+  // de wereldlijst is groot en mag het openen niet ophouden
+  setTimeout(
+    () =>
+      laadWereld().then(
+        () => !blad && !Q && !zoek && (tab === 'lijst' || D.nu) && toon(),
+        () => {}
+      ),
+    900
+  );
 }
 // gebieden die je eerder hebt gekozen komen er eerst bij; lukt dat niet, dan start de app gewoon zonder
 if (D.routes.length) Promise.allSettled(D.routes.map(laadRoute)).then(begin);
