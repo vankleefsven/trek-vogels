@@ -51,6 +51,11 @@ try {
 // een eigen naam die later een soort in de app wordt, schuift mee
 function eigenWordtSoort() {
   for (const z of D.z || [])
+    if (z.sp && !BIJ[z.sp] && Object.hasOwn(OUDSOORT, z.sp)) {
+      z.eigen = OUDSOORT[z.sp];
+      delete z.sp;
+    }
+  for (const z of D.z || [])
     if (z.eigen && !z.sp) {
       const v = VOGELS.find(v => v.nl.toLowerCase() === z.eigen.trim().toLowerCase());
       if (v) {
@@ -106,6 +111,7 @@ let LESSEN = [],
   PAD = [];
 const geladen = id => VOGELS.some(v => v.rt === id);
 const stopsVan = id => STOPS.filter(s => s.rt === id);
+const reist = () => ROUTES.length > 1; // zijn er landen om uit te kiezen?
 const landen = () => STOPS.filter(s => geladen(s.rt)).map(s => [s.r, WAAR[s.r]]);
 const hier = () => VOGELS.filter(v => v.rt === ROUTE && !v.extra);
 const rond = v => VOGELS.filter(x => x.rt === v.rt && (!x.extra || x === v)); // soorten uit dezelfde route, voor de foute antwoorden

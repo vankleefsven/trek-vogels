@@ -6,7 +6,17 @@ Live gezet op 25 december: 5.10.0 (batch 5, 6 en 7: vijftien getekende vogels en
 
 - **Tekeningen kleiner zonder zichtbaar verschil**: `python3 gereedschap/randen.py` vervangt alleen de doorzichtigheid, de kleuren blijven byte voor byte gelijk. Volgorde na het tekenen: `koppen.py`, `kleiner.py`, `randen.py`. Zip van 51,2 naar 49,4 MB.
 - De 19 ongebruikte `-riet`-bestanden zijn weg.
-- Gemeten: foto's kunnen niet kleiner zonder verlies, ook niet met AVIF. Buitenlandse vogels zijn samen 19,6 MB (100 soorten).
+- **Alleen nog Nederlandse vogels** (verzoek van de gebruiker): 61 soorten. 95 buitenlandse staan met foto's, geluid en teksten in `later/buitenland/`, als pakketten in de vorm van `TREKGEBIED`. Terugzetten: bestanden naar `app/`, route met `pakket: true` in `wereld.js`. Hun tests staan in `later/buitenland/test/`.
+- Ooievaar, kraanvogel, visarend, steltkluut en casarca zijn gebleven als hoofdstuk 5: die zie je ook in Nederland.
+- Waarnemingen van verdwenen soorten worden een eigen naam (`OUDSOORT` in `wereld.js`) en herkennen zichzelf weer als de soort terugkomt. `reist()` verbergt alles rond landen zolang er een route is.
+- De telefoon ruimt media op die de app niet meer gebruikt (`haalNu`). Test: `test/nl5.js`. Zip nu 31,2 MB.
+- Gemeten: foto's kunnen niet kleiner zonder zichtbaar verlies. **Tekeningen wel: AVIF kwaliteit 40 is de helft van WebP** en bij de sterkste zoom bijna niet te onderscheiden.
+
+## Voorstel voor heel veel vogels (nog niet gebouwd, wacht op akkoord)
+
+- Tekeningen naar AVIF. De bijwerker op de site laat alleen webp, png en mp3 toe, dus dit vraagt andere servercode en een handmatige upload.
+- De app zelf klein, met vogels in pakketten van ongeveer twintig, elk met een eigen controlecode in `versie.json`. De site haalt alleen gewijzigde pakketten op, de telefoon alleen de pakketten die je kiest.
+- Beide in dezelfde upload, dan hoeft de gebruiker het maar een keer te doen.
 
 ## Af in 5.10.0
 

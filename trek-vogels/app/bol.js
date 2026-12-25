@@ -41,7 +41,7 @@ const maakBol = (() => {
       const m = tussen(punt(l[0].op), punt(l.at(-1).op), 0.5);
       return [Math.atan2(m[0], m[2]), Math.asin(m[1] / Math.hypot(...m))];
     };
-    let route = ROUTES.find(r => r.id === o.route) || ROUTES[0];
+    let route = LIJNEN.find(r => r.id === o.route) || LIJNEN[0];
     let doel = midden(route);
     let [lon, lat] = [doel[0] - (o.deel ? 0.35 : 1.5), doel[1] * 0.5];
     const boog = o.deel ? hoek(...o.deel.map(i => punt(route.stops[i].op))) : 0;
@@ -184,7 +184,7 @@ const maakBol = (() => {
       c.stroke();
       // routes
       c.lineCap = 'round';
-      for (const r of ROUTES) {
+      for (const r of LIJNEN) {
         const is = r === route;
         if (o.deel && !is) continue;
         const s = r.stops.map(x => punt(x.op));
@@ -304,7 +304,7 @@ const maakBol = (() => {
     }
     return {
       kies(id) {
-        route = ROUTES.find(r => r.id === id) || route;
+        route = LIJNEN.find(r => r.id === id) || route;
         doel = midden(route);
         los = -9;
         vaart = 0;

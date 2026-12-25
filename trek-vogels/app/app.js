@@ -8,7 +8,7 @@ const DOE = {
       ant = {};
       vraagNu = null;
     }
-    if (w === 'welke' && D.nu && !('w' in ant)) ant.w = D.nu.land;
+    if (w === 'welke' && D.nu && reist() && !('w' in ant)) ant.w = D.nu.land;
     tab = w;
     blad = null;
     zoek = '';
@@ -384,6 +384,11 @@ if (D.z.length || Object.keys(D.l).length) D.ob = 1;
 function begin() {
   if (geladen(D.route)) ROUTE = D.route;
   if (!NU[D.land]) D.land = 'n';
+  if (D.routes.some(r => !geladen(r)) || !geladen(D.route)) {
+    D.routes = D.routes.filter(geladen);
+    D.route = ROUTE;
+    bewaar();
+  }
   landschap();
   requestAnimationFrame(vlieg);
   if (D.nu) tab = 'spotten';

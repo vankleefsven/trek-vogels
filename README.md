@@ -1,6 +1,6 @@
 # Trek
 
-Een app om vogels te leren en te spotten langs de trekroutes van de wereld, als WordPress-plugin. Vier routes, 120 vogels: de grutto (Friesland naar Senegal), de rosse grutto (Alaska naar Nieuw-Zeeland), de robijnkeelkolibrie (Ontario naar Costa Rica) en de amoerroodpootvalk (India naar Zuid-Afrika). De app staat na activeren op `/trek/` en werkt offline op een iPhone.
+Een app om Nederlandse vogels te leren en te spotten, als WordPress-plugin. 61 soorten, waarvan 36 getekend. Vogels uit andere landen liggen klaar in `later/buitenland/`. De app staat na activeren op `/trek/` en werkt offline op een iPhone.
 
 - `trek-vogels/`: de plugin met de app.
 - `trek-vogels-<versie>.zip`: het bestand om in WordPress te uploaden.

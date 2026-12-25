@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>Trek</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Leer vogels langs de trekroute van de grutto en houd bij wat je zelf hebt gezien.">
+<meta name="description" content="Leer de vogels van Nederland en houd bij wat je zelf hebt gezien.">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trek"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">

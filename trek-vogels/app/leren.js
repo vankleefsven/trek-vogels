@@ -411,14 +411,14 @@ function planProef(ids) {
 /* leren: het pad */
 const balkje = () => {
   const s = streak();
-  return `<header class="boven"><button data-a="streakblad" class="${s.nu ? 'brandt' : ''}" aria-label="Streak: ${mv(s.n, 'dag', 'dagen')}">${IC.vlam}<b>${s.n}</b></button><button data-a="reizen" class="routekn" aria-label="Kies een trekroute. Nu: ${ROUTES.find(r => r.id === ROUTE).naam}, ${hier().filter(v => geleerd(v.id)).length} van ${hier().length} vogels geleerd">${IC.bol}<span><b>${hier().filter(v => geleerd(v.id)).length}</b> van ${hier().length} geleerd</span>${IC.neer}</button><button data-a="instellingen" aria-label="Instellingen">${IC.tandwiel}</button></header>`;
+  return `<header class="boven"><button data-a="streakblad" class="${s.nu ? 'brandt' : ''}" aria-label="Streak: ${mv(s.n, 'dag', 'dagen')}">${IC.vlam}<b>${s.n}</b></button><${reist() ? 'button data-a="reizen"' : 'span'} class="routekn">${reist() ? IC.bol : IC.boek}<span><b>${hier().filter(v => geleerd(v.id)).length}</b> van ${hier().length} geleerd</span>${reist() ? IC.neer + '</button>' : '</span>'}<button data-a="instellingen" aria-label="Instellingen">${IC.tandwiel}</button></header>`;
 };
 let padOpen = null;
 const GOLF = [0, -1, -1.55, -1, 0, 1, 1.55, 1];
 function wolk(n, ok, nu) {
   const st = D.pad[n.id] || 0,
     open = ok || nu || n.s === 't';
-  return `<div class="wolk ${open ? '' : 'slot'}"><b>${knoopNaam(n)}</b><p>${n.s === 'u' ? UITLEG[uKey(n)].t : n.s === 't' && !ok ? 'Ken je deze stop al? Haal acht van de tien en sla de lessen over.' : open ? SRT[n.s][1] : 'Deze komt later. Eerst de lessen hiervoor.'}</p>${ok && st ? `<em aria-label="${st} van 3 sterren">${'★'.repeat(st)}<s>${'★'.repeat(3 - st)}</s></em>` : ''}<button class="kn" data-a="speelknoop" data-w="${n.id}">${ok ? 'Nog een keer' : open ? 'Start' : 'Toch alvast doen'}</button></div>`;
+  return `<div class="wolk ${open ? '' : 'slot'}"><b>${knoopNaam(n)}</b><p>${n.s === 'u' ? UITLEG[uKey(n)].t : n.s === 't' && !ok ? 'Ken je deze vogels al? Haal acht van de tien en sla de lessen over.' : open ? SRT[n.s][1] : 'Deze komt later. Eerst de lessen hiervoor.'}</p>${ok && st ? `<em aria-label="${st} van 3 sterren">${'★'.repeat(st)}<s>${'★'.repeat(3 - st)}</s></em>` : ''}<button class="kn" data-a="speelknoop" data-w="${n.id}">${ok ? 'Nog een keer' : open ? 'Start' : 'Toch alvast doen'}</button></div>`;
 }
 function leren() {
   const nu = volgende(),
@@ -431,11 +431,11 @@ function leren() {
         const alle = PAD.filter(n => n.r === s.r),
           kl = alle.filter(knoopKlaar).length;
         let j = 0;
-        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}Stop ${i + 1}, ${s.land}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
+        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}${reist() ? `Stop ${i + 1}, ${s.land}` : 'Van weide tot wad'}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
   ${LESSEN.filter(l => l.r === s.r)
     .map(
       (l, g) =>
-        `<div class="hoofdstuk"><header class="deel"><div><small>${s.naam}, hoofdstuk ${g + 1}</small><h3>${GROEP[l.r + l.n]}</h3></div><button data-a="gidsje" data-w="${l.r + l.n}" aria-label="Spiekbriefje: de vijf vogels van dit hoofdstuk">${IC.boek}</button></header><ol class="slang">${alle
+        `<div class="hoofdstuk"><header class="deel"><div><small>${reist() ? `${s.naam}, hoofdstuk` : 'Hoofdstuk'} ${g + 1}</small><h3>${GROEP[l.r + l.n]}</h3></div><button data-a="gidsje" data-w="${l.r + l.n}" aria-label="Spiekbriefje: de vijf vogels van dit hoofdstuk">${IC.boek}</button></header><ol class="slang">${alle
           .filter(n => n.g === g)
           .map((n, q) => {
             const x = GOLF[j++ % 8],
@@ -596,7 +596,7 @@ function welkom(st = 0) {
     [
       '',
       'Leer vogels kennen',
-      'Korte lessen, leuke feitjes en een levenslijst voor alles wat je buiten ziet. Reis mee met de grutto, van Friesland tot Senegal.',
+      'Korte lessen, leuke feitjes en een levenslijst voor alles wat je buiten ziet. Allemaal vogels die je in Nederland kunt zien.',
       `<button class="kn" data-a="welkom" data-w="1">Begin</button>`
     ],
     [
@@ -608,13 +608,13 @@ function welkom(st = 0) {
     [
       'kievit',
       'Hoeveel weet je al?',
-      'Ken je veel Nederlandse vogels? Maak dan de toets. Met acht van de tien goed begin je in Spanje.',
+      'Ken je veel Nederlandse vogels? Maak dan de toets. Met acht van de tien goed sla je de lessen over.',
       `<button class="kn" data-a="ob" data-w="n1l">Begin met les 1</button><button class="kn licht" data-a="ob" data-w="nt">Maak de toets</button><button class="kn kaal" data-a="obspot">Ik wil alleen spotten</button>`
     ]
   ][st];
   $('#laag').innerHTML =
     `<div class="welkom" role="dialog" aria-modal="true" aria-label="${s[1]}">${s[0] ? beeld(BIJ[s[0]]) : '<canvas id="bol" aria-hidden="true"></canvas>'}<div><h1>${s[1]}</h1><p>${s[2]}</p>${s[3]}</div></div>`;
-  if ($('#bol')) maakBol($('#bol'), { route: 'grutto', draai: true });
+  if ($('#bol')) maakBol($('#bol'), { route: 'trek', draai: true });
 }
 
 /* ---------- instellingen ---------- */
@@ -1016,15 +1016,15 @@ function quizKlaar() {
         }
       });
       const r = PAD.find(k => k.id === Q.knoop).r;
-      if (!D.pad[Q.knoop]) reis = r;
+      if (!D.pad[Q.knoop] && reist()) reis = r;
       PAD.filter(k => k.r === r).forEach(k => (D.pad[k.id] ||= 1));
     }
     Q.fout.forEach(id => {
       D.l[id] = { n: Math.max(gehaald ? 2 : 0, Math.min(niv(id), 2)), d: Date.now() };
     });
-    kop = gehaald ? 'Je reist door' : 'Nog even oefenen';
+    kop = gehaald ? (reist() ? 'Je reist door' : 'Toets gehaald') : 'Nog even oefenen';
     txt = gehaald
-      ? 'Je kent deze stop. De lessen kun je later altijd nog doen.'
+      ? 'Je kent deze vogels. De lessen kun je later altijd nog doen.'
       : `Je had er ${Q.goed} goed en ${nodig} nodig. De lessen helpen je op weg.`;
   } else {
     if (Q.soort === 'les')
@@ -1045,7 +1045,7 @@ function quizKlaar() {
           ? 'Nu herken je ook de vrouwtjes en jonge vogels.'
           : s === 'm'
             ? 'Dit hoofdstuk zit erin.'
-            : `Je kent nu ${n} van de ${hier().length} vogels op deze route.`;
+            : `Je kent nu ${n} van de ${hier().length} vogels uit de lessen.`;
   }
   if (Q.knoop && gehaald) D.pad[Q.knoop] = Math.max(D.pad[Q.knoop] || 0, sterren);
   if (Q.knoop) volg = volgende()?.id || '';

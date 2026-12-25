@@ -46,7 +46,7 @@ function spotten() {
          .slice(0, 30)
          .map(u => {
            const l = inUitje(u);
-           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${vlag(u.land)}${esc(u.pl || WAAR[u.land] || 'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
+           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${vlag(u.land)}${esc(u.pl || WAAR[u.land] || OUDLAND[u.land] || 'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
          })
          .join('')}</ul>`
      : ''
@@ -160,6 +160,7 @@ function opstap() {
   toon(true);
 }
 function opstapBlad() {
+  if (landen().length < 2) return opstap(); // niets te kiezen
   blad = { t: 'opstap' };
   vel(
     `<div class="v-kop"><h2>Waar ga je heen?</h2><p>We zetten kansrijke vogels klaar.</p></div><div class="keus ${landen().length > 4 ? 'k-w' : 'landen'}">${landen()
@@ -237,6 +238,11 @@ function perSoort() {
   }
   return [...m.values()].sort((a, b) => b.eerst - a.eerst || naamVan(a.z).localeCompare(naamVan(b.z), 'nl'));
 }
+// zonder landen om te vergelijken: een kaart met hoeveel vogels uit de app je al hebt gezien
+function gezienKaart() {
+  const n = VOGELS.filter(v => gezien(v.id)).length;
+  return `<div class="stopkop gezienkaart">${beeld(BIJ.grutto, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>vogels uit de app gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
+}
 function levenslijst() {
   const l = perSoort(),
     voorop = x => +(x.rt !== ROUTE), // de route waar je mee bezig bent staat vooraan
@@ -249,10 +255,12 @@ function levenslijst() {
     .join('')}</div>${LAND_}</header><div class="wrap">
  ${
    lijstF === 'open'
-     ? `<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${geleerd(v.id) ? 'Geleerd' : [...v.w].map(x => WAAR[x]).join(', ')}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
+     ? `<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${geleerd(v.id) ? 'Geleerd' : reist() ? [...v.w].map(x => WAAR[x]).join(', ') : v.sci}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
      : `${
          l.length
-           ? `<ul class="ringen" aria-label="Gezien per stop">${STOPS.filter(x => geladen(x.rt))
+           ? `${reist() ? '' : gezienKaart()}<ul class="ringen" aria-label="Gezien per stop"${reist() ? '' : ' hidden'}>${STOPS.filter(x =>
+               geladen(x.rt)
+             )
                .sort((a, b) => voorop(a) - voorop(b))
                .map(x => {
                  const a = VOGELS.filter(v => v.r === x.r),
@@ -451,6 +459,7 @@ async function importeer(f) {
         );
     const heb = new Set(D.z.map(z => z.id)),
       ok = d.z
+        .map(z => (z && !BIJ[z.sp] && Object.hasOwn(OUDSOORT, z.sp) ? { ...z, eigen: OUDSOORT[z.sp] } : z))
         .filter(z => z && /^z[a-z0-9]+$/.test(z.id) && (BIJ[z.sp] || z.eigen) && !heb.has(z.id))
         .map(z => ({
           id: z.id,
@@ -467,7 +476,7 @@ async function importeer(f) {
     D.z.push(...ok);
     for (const u of d.uit || [])
       if (/^u[a-z0-9]+$/.test(u?.id) && !D.uit.some(x => x.id === u.id))
-        D.uit.push({ id: u.id, t: +u.t || 0, e: +u.e || +u.t || 0, land: WAAR[u.land] ? u.land : 'n', pl: String(u.pl || '') });
+        D.uit.push({ id: u.id, t: +u.t || 0, e: +u.e || +u.t || 0, land: WAAR[u.land] || OUDLAND[u.land] ? u.land : 'n', pl: String(u.pl || '') });
     D.uit.sort((a, b) => a.t - b.t);
     for (const [id, l] of Object.entries(d.l)) if (BIJ[id] && (+l.n || 0) > niv(id)) D.l[id] = { n: Math.min(5, +l.n), d: +l.d || 0 };
     for (const [k, n] of Object.entries(d.dag || {})) if (DATUM.test(k)) D.dag[k] = Math.max(D.dag[k] || 0, +n || 0);
@@ -519,6 +528,9 @@ async function haalNu() {
       heb = new Set((await c.keys()).map(r => r.url)),
       rest = l.filter(u => !heb.has(new URL(u, location).href));
     off = { n: l.length - rest.length, t: l.length };
+    // wat de app niet meer gebruikt, hoeft ook geen ruimte op de telefoon te kosten
+    const nodig = new Set(l.map(u => new URL(u, location).href));
+    for (const u of heb) if (!nodig.has(u)) await c.delete(u);
     const haal = async () => {
       let u;
       while ((u = rest.shift())) {
@@ -550,7 +562,7 @@ const SN = {
   haak: ['haak'],
   dik: ['kegel', 'stevig']
 };
-const VR = [
+const VR_ = [
   {
     k: 'w',
     n: 'Plek',
@@ -568,7 +580,7 @@ const VR = [
     beeld: 1,
     o: [
       ['0', 'Kleiner dan een spreeuw', 'tapuit', 24],
-      ['1', 'Spreeuw tot merel', 'klauwier', 34],
+      ['1', 'Spreeuw tot merel', 'merel', 34],
       ['2', 'Duif of kievit', 'kievit', 50],
       ['3', 'Kraai of eend', 'scholekster', 66],
       ['4', 'Reiger of groter', 'kraanvogel', 92]
@@ -640,6 +652,7 @@ const VR = [
     o: ['weide', 'akker', 'moeras', 'water', 'rivier', 'kust', 'heide', 'droog', 'bos', 'berg', 'stad'].map(h => [h, HAB[h]])
   }
 ];
+const VR = VR_.filter(q => q.k !== 'w' || landen().length > 1); // de plek vragen heeft alleen zin als er meer landen zijn
 const maatVan = cm => (cm <= 19 ? 0 : cm <= 27 ? 1 : cm <= 37 ? 2 : cm <= 65 ? 3 : 4);
 function score(v) {
   let s = 1;
@@ -863,7 +876,7 @@ function soort(id, k = 'm') {
  ${blok(
    'pin',
    'Waar',
-   `${ROUTES.filter(rt => geladen(rt.id) && rt.stops.some(x => v.w.includes(x.r)))
+   `${ROUTES.filter(rt => reist() && geladen(rt.id) && rt.stops.some(x => v.w.includes(x.r)))
      .map(
        rt =>
          `<ol class="routelijn" aria-label="Te zien in">${rt.stops.map(x => `<li class="${v.w.includes(x.r) ? 'aan' : ''}"><i>${vlag(x.r)}</i>${WAAR[x.r]}${v.w.includes(x.r) ? '' : '<span class="lees"> niet</span>'}</li>`).join('')}</ol>`

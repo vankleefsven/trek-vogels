@@ -137,7 +137,7 @@ const [voor, na] = process.argv.slice(2, 4).map(f => fs.readFileSync(f, 'utf8'))
         await doe('veld', () => DOE.opstapnu());
         await doe('klaar', () => DOE.uitklaar());
         await doe('dicht2', () => dicht());
-        for (const T of ['n1l', 'n1m', 'n1d', 'nu1', 'e1l']) {
+        for (const T of ['n1l', 'n1m', 'n1d', 'nu1', 'n5l']) {
           await doe(T, k => speelKnoop(k), T);
           for (let i = 0; i < 9 && (await p.locator('.quiz:not(.einde)').count()); i++) {
             await meet(T + i);

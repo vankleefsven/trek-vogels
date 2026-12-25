@@ -1,64 +1,136 @@
-// De wereld, trekroute voor trekroute. Elke route heeft stops; r is de code van een stop en komt terug in alle gegevens.
-// De eerste route zit in de app zelf. De andere staan in een eigen pakket: gebied-<id>.js. Dat komt pas binnen als je de route kiest.
-// op = lengte- en breedtegraad.
+// Waar de vogels in de app vandaan komen. Elke route heeft stops; r is de code van een stop en komt terug in alle gegevens.
+// Nu alleen Nederland. Andere landen liggen klaar in later/buitenland en kunnen er als pakket (gebied-<id>.js) bij: pakket: true.
 'use strict';
 const ROUTES = [
   {
     id: 'grutto',
-    naam: 'De grutto',
-    van: 'Friesland naar Senegal',
+    naam: 'Nederland',
+    van: 'Van weide tot wad',
     gezicht: 'grutto',
-    uitleg: 'Elke zomer steekt de grutto Europa en de Sahara over, naar de rijstvelden en moerassen van West-Afrika.',
-    stops: [
-      { r: 'n', naam: 'Friesland', land: 'Nederland', gezicht: 'grutto', op: [5.6, 53] },
-      { r: 'e', naam: 'Extremadura', land: 'Spanje', gezicht: 'bijeneter', op: [-5.9, 39.1] },
-      { r: 'm', naam: 'Souss-Massa', land: 'Marokko', gezicht: 'flamingo', op: [-9.6, 30] },
-      { r: 's', naam: 'Djoudj', land: 'Senegal', gezicht: 'zeearend', op: [-16.2, 16.4] }
-    ]
-  },
-  {
-    id: 'rosse',
-    naam: 'De rosse grutto',
-    van: 'Alaska naar Nieuw-Zeeland',
-    gezicht: 'rosse',
-    pakket: true,
-    aantal: 20,
-    mb: 3,
-    uitleg: 'In één keer over de Stille Oceaan, dagen en nachten achter elkaar, zonder te landen.',
-    stops: [
-      { r: 'ak', naam: 'Alaska', land: 'Verenigde Staten', waar: 'Alaska', gezicht: 'zeearend-am', op: [-162, 60.5] },
-      { r: 'nz', naam: 'Nieuw-Zeeland', land: 'Oceanië', waar: 'Nieuw-Zeeland', gezicht: 'kea', op: [175, -38.5] }
-    ]
-  },
-  {
-    id: 'kolibrie',
-    naam: 'De robijnkeelkolibrie',
-    van: 'Ontario naar Costa Rica',
-    gezicht: 'robijnkeelkolibrie',
-    pakket: true,
-    aantal: 20,
-    mb: 5,
-    uitleg: 'Een vogel van drie gram, in één vlucht van twintig uur over de Golf van Mexico.',
-    stops: [
-      { r: 'on', naam: 'Ontario', land: 'Canada', waar: 'Ontario', gezicht: 'rode-kardinaal', op: [-79.5, 44.2] },
-      { r: 'cr', naam: 'Costa Rica', land: 'Midden-Amerika', waar: 'Costa Rica', gezicht: 'zwavelborsttoekan', op: [-84.1, 9.9] }
-    ]
-  },
-  {
-    id: 'amoervalk',
-    naam: 'De amoerroodpootvalk',
-    van: 'India naar Zuid-Afrika',
-    gezicht: 'amoervalk',
-    pakket: true,
-    aantal: 20,
-    mb: 5,
-    uitleg: 'Een kleine valk die elk najaar van Azië via India en de Arabische Zee naar Afrika vliegt.',
-    stops: [
-      { r: 'in', naam: 'India', land: 'Azië', waar: 'India', gezicht: 'neushoornvogel', op: [94, 26] },
-      { r: 'za', naam: 'Zuid-Afrika', land: 'Afrika', waar: 'Zuid-Afrika', gezicht: 'secretarisvogel', op: [27, -28] }
-    ]
+    stops: [{ r: 'n', naam: 'Nederland', land: 'Nederland', gezicht: 'grutto', op: [5.6, 53] }]
   }
 ];
+// De trek van de grutto op de wereldbol bij het welkom. op = lengte- en breedtegraad.
+const TREKLIJN = {
+  id: 'trek',
+  stops: [
+    { naam: 'Nederland', op: [5.6, 53] },
+    { naam: 'Spanje', op: [-5.9, 39.1] },
+    { naam: 'Marokko', op: [-9.6, 30] },
+    { naam: 'Senegal', op: [-16.2, 16.4] }
+  ]
+};
+const LIJNEN = [...ROUTES.filter(r => r.stops.length > 1), TREKLIJN];
+// Landen uit eerdere versies: hun naam staat nog bij oude uitstapjes.
+const OUDLAND = {
+  e: 'Spanje',
+  m: 'Marokko',
+  s: 'Senegal',
+  ak: 'Alaska',
+  nz: 'Nieuw-Zeeland',
+  on: 'Ontario',
+  cr: 'Costa Rica',
+  in: 'India',
+  za: 'Zuid-Afrika'
+};
+// Vogels uit eerdere versies. Heb je er een gezien, dan blijft hij met zijn naam op je lijst staan. Komt de soort terug, dan herkent de app hem weer.
+const OUDSOORT = {
+  bijeneter: 'Bijeneter',
+  hop: 'Hop',
+  scharrelaar: 'Scharrelaar',
+  grijzewouw: 'Grijze wouw',
+  valegier: 'Vale gier',
+  grotetrap: 'Grote trap',
+  blauweekster: 'Iberische blauwe ekster',
+  klauwier: 'Roodkopklauwier',
+  monniksgier: 'Monniksgier',
+  kuifkoekoek: 'Kuifkoekoek',
+  vorkstaart: 'Vorkstaartplevier',
+  rotslijster: 'Blauwe rotslijster',
+  heremiet: 'Heremietibis',
+  marmereend: 'Marmereend',
+  flamingo: 'Europese flamingo',
+  diadeem: 'Diadeemroodstaart',
+  tjagra: 'Zwartkruintjagra',
+  buulbuul: 'Grauwe buulbuul',
+  huisgors: 'Huisgors',
+  witkruin: 'Witkruintapuit',
+  renvogel: 'Renvogel',
+  jacana: 'Afrikaanse jacana',
+  pelikaan: 'Roze pelikaan',
+  bonteijs: 'Bonte ijsvogel',
+  sahel: 'Sahelscharrelaar',
+  sporenkievit: 'Sporenkievit',
+  hamerkop: 'Hamerkop',
+  malachiet: 'Malachietijsvogel',
+  zwartereiger: 'Zwarte reiger',
+  tok: 'Westelijke roodsnaveltok',
+  zeearend: 'Afrikaanse zeearend',
+  kroonkraan: 'Zwarte kroonkraan',
+  slangenhals: 'Afrikaanse slangenhalsvogel',
+  goliath: 'Reuzenreiger',
+  nimmerzat: 'Afrikaanse nimmerzat',
+  amoervalk: 'Amoerroodpootvalk',
+  neushoornvogel: 'Dubbelhoornige neushoornvogel',
+  vlaggendrongo: 'Vlaggendrongo',
+  paradijsmonarch: 'Indiase paradijsmonarch',
+  glansfazant: 'Himalayaglansfazant',
+  pauw: 'Blauwe pauw',
+  smyrna: 'Smyrna-ijsvogel',
+  saruskraan: 'Saruskraanvogel',
+  argala: 'Indische maraboe',
+  kopersmid: 'Kopersmid',
+  secretarisvogel: 'Secretarisvogel',
+  struisvogel: 'Struisvogel',
+  vorkstaartscharrelaar: 'Vorkstaartscharrelaar',
+  bateleur: 'Bateleur',
+  geelsnaveltok: 'Zuidelijke geelsnaveltok',
+  hoornraaf: 'Zuidelijke hoornraaf',
+  stanleykraan: 'Stanleys kraanvogel',
+  zwartvoetpinguin: 'Zwartvoetpinguïn',
+  suikervogel: 'Kaapse suikervogel',
+  malachiethoningzuiger: 'Emeraldhoningzuiger',
+  robijnkeelkolibrie: 'Robijnkeelkolibrie',
+  'rode-kardinaal': 'Rode kardinaal',
+  'blauwe-gaai': 'Blauwe gaai',
+  roodborstlijster: 'Roodborstlijster',
+  baltimoretroepiaal: 'Baltimoretroepiaal',
+  helmspecht: 'Noord-Amerikaanse helmspecht',
+  'amerikaanse-oehoe': 'Amerikaanse oehoe',
+  'carolina-eend': 'Carolina-eend',
+  epauletspreeuw: 'Epauletspreeuw',
+  sparrenzanger: 'Sparrenzanger',
+  quetzal: 'Quetzal',
+  zwavelborsttoekan: 'Zwavelborsttoekan',
+  klokvogel: 'Drielelklokvogel',
+  montezuma: 'Montezumaoropendola',
+  geelbroekmanakin: 'Geelbroekmanakin',
+  geelvleugelara: 'Geelvleugelara',
+  wenkbrauwmotmot: 'Wenkbrauwmotmot',
+  schuitbekreiger: 'Schuitbekreiger',
+  'rode-lepelaar': 'Rode lepelaar',
+  zonneral: 'Zonneral',
+  'zeearend-am': 'Amerikaanse zeearend',
+  kuifpapegaaiduiker: 'Kuifpapegaaiduiker',
+  harlekijneend: 'Harlekijneend',
+  ijsduiker: 'IJsduiker',
+  bandijsvogel: 'Bandijsvogel',
+  'canadese-kraan': 'Canadese kraanvogel',
+  sneeuwuil: 'Sneeuwuil',
+  moerassneeuwhoen: 'Moerassneeuwhoen',
+  'stellers-gaai': 'Stellers gaai',
+  'bonte-lijster': 'Bonte lijster',
+  kea: 'Kea',
+  tui: 'Toei',
+  kereru: 'Nieuw-Zeelandse vruchtenduif',
+  waaierstaart: 'Maoriwaaierstaart',
+  kiwi: 'Zuidelijke bruine kiwi',
+  takahe: 'Zuidereilandtakahe',
+  paradijscasarca: 'Paradijscasarca',
+  geeloogpinguin: 'Geeloogpinguïn',
+  scheefsnavel: 'Scheefsnavelplevier',
+  koningsalbatros: 'Noordelijke koningsalbatros'
+};
 // Vlag per stop. Tekeningen: circle-flags van HatScripts (MIT-licentie).
 const VLAGGEN = {
   n: '<path fill="#eee" d="m0 167 253.8-19.3L512 167v178l-254.9 32.3L0 345z"/><path fill="#a2001d" d="M0 0h512v167H0z"/><path fill="#0052b4" d="M0 345h512v167H0z"/>',

@@ -21,7 +21,7 @@ const [, , OUD, NIEUW, DOEL] = process.argv, zet = van => fs.cpSync(van, DOEL, {
   zet(NIEUW);
   await p.goto('http://localhost:8099/trek/'); await p.waitForTimeout(4000); await p.reload(); await p.waitForTimeout(2500);
   const d1 = await lees(); console.log('nieuw', await versie());
-  ok('nieuwe code draait', await p.evaluate(() => typeof ROUTES !== 'undefined' && ROUTES.length === 4));
+  ok('nieuwe code draait', await p.evaluate(() => typeof LIJNEN !== 'undefined' && VOGELS.length === 61));
   ok('lessen', JSON.stringify(d0.pad) === JSON.stringify(d1.pad)); ok('streak', d1.str.best === 9 && d1.str.n === 4); ok('geleerde vogels', JSON.stringify(d0.l) === JSON.stringify(d1.l)); ok('waarnemingen', JSON.stringify(d0.z) === JSON.stringify(d1.z));
   ok('op de gruttoroute', await p.evaluate(() => ROUTE === 'grutto'));
   await p.locator('#nav [data-w=lijst]').click(); await p.waitForTimeout(800); ok('lijst toont twee soorten', (await p.locator('.lijstkop em').textContent()) === '2');
