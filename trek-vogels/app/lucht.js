@@ -1156,14 +1156,13 @@ function pas() {
     return;
   }
   if (tab === 'spotten') {
-    const o = $('.opstap>img'),
+    const o = $('.opstap>.wandel'),
       h = $('.opstap~.hulp');
     if (o && h && innerWidth < 760) {
       o.style.height = o.style.width = '';
       const w = o.offsetWidth,
         y = knel(o.offsetHeight + grens - plek(h) - h.offsetHeight, 150, w);
       o.style.height = y + 'px';
-      if (y < w / 1.5) o.style.width = Math.round(y * 1.5) + 'px';
     }
   }
   if (tab === 'lijst') {
@@ -1203,6 +1202,7 @@ function toon(omhoog) {
   nav();
   ({ leren, spotten, lijst: levenslijst, welke })[tab]();
   pas();
+  WANDEL.start();
   laadEigen();
   if (omhoog) {
     const a = $('#app');

@@ -8,6 +8,7 @@ wereld.js
 bol.js
 kern.js
 lucht.js
+wandeling.js
 spotten.js
 leren.js
 platen.js

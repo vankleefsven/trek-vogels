@@ -29,9 +29,8 @@ function spotten() {
     const l = inUitje(D.nu);
     klaarUit(l[0]?.t || D.nu.t);
   }
-  const gast = 'nems'.includes(D.land) ? BIJ.steltkluut : BIJ[STOPS.find(s => s.r === D.land).gezicht];
   if (!D.nu)
-    return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap" style="--f:url(${src(gast, 'm', 1)})">${beeld(gast)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
+    return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap">${WANDEL.html}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
  <button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Welke vogel is dit?</b><small>Een paar vragen, en je weet het</small></span>${IC.pijl}</button>
  <h2 class="kop">Nu te zien</h2><p class="tel">${vlag(D.land)}${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)}, ${WAAR[D.land]}</p><div class="rol">${kansrijk()
    .slice(0, 8)

@@ -1,0 +1,21 @@
+// De wandeling op Spotten: past in beeld, elke vogel komt scherp in de kijker, tikken opent de vogel, pauze achter een blad, stil bij rustige weergave. Maakt test/wa-*.png.
+const { chromium, devices } = require('playwright');
+(async () => {
+  const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13']; let fout = 0; const mis = (...x) => (fout++, console.log('FOUT', ...x));
+  const doe = async ([w, h, bo, on, cs, stil]) => {
+    const c = await b.newContext({ ...ip, viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: cs, reducedMotion: stil ? 'reduce' : 'no-preference' }), p = await c.newPage(), n = `${w}-${cs}${stil ? '-stil' : ''}`; p.setDefaultTimeout(9000); p.on('pageerror', e => mis(n, e.stack.slice(0, 300))); p.on('response', r => r.status() >= 400 && mis(n, r.status(), r.url()));
+    await p.addInitScript(([bo, on]) => { localStorage['trek-v1'] ||= JSON.stringify({ ob: 1, piep: false }); document.addEventListener('DOMContentLoaded', () => { document.documentElement.classList.add('waas'); for (const e of [document.documentElement, document.body]) { e.style.setProperty('--boven', bo + 'px'); e.style.setProperty('--veilig', on + 'px'); } }); }, [bo, on]);
+    await p.goto('http://localhost:8099/trek/'); await p.waitForSelector('.route'); await p.click('#nav [data-w=spotten]'); await p.waitForTimeout(1300);
+    const beeld = () => p.evaluate(() => { const k = document.querySelector('.wandel'), d = k.getContext('2d').getImageData(0, 0, k.width, k.height).data; let s = 0; for (let i = 0; i < d.length; i += 404) s = (s * 31 + d[i]) | 0; return s; });
+    const m = await p.evaluate(() => { const k = document.querySelector('.wandel').getBoundingClientRect(), o = document.querySelector('.opstap').getBoundingClientRect(), h = document.querySelector('.hulp').getBoundingClientRect(), v = document.querySelector('#nav').getBoundingClientRect(); return { b: Math.round(k.width), h: Math.round(k.height), in: k.left >= o.left && k.right <= o.right, vrij: Math.round(v.top - h.bottom), knop: Math.round(v.top - document.querySelector('.opstap .kn').getBoundingClientRect().bottom) }; }); console.log(n, JSON.stringify(m)); if (!m.in || (h > 600 ? m.vrij : m.knop) < 0 || m.h < 140) mis(n, 'maat', JSON.stringify(m));
+    const a = await beeld(); await p.waitForTimeout(500); if ((await beeld()) === a !== !!stil) mis(n, stil ? 'beweegt bij rustige weergave' : 'staat stil'); await p.screenshot({ path: `${__dirname}/wa-${n}.png` });
+    if (stil) { if (!(await p.evaluate(() => document.querySelector('.wandel').dataset.vogel))) mis(n, 'geen vogel in het stilstaande beeld'); return c.close(); }
+    await p.evaluate(() => DOE.opstap()); await p.waitForTimeout(700); const q = await beeld(); await p.waitForTimeout(400); if ((await beeld()) !== q) mis(n, 'loopt door achter een blad'); await p.evaluate(() => DOE.sluit()); await p.waitForTimeout(600);
+    const ms = await p.evaluate(() => { const t = performance.now(); for (let i = 0; i < 60; i++) WANDEL.zet(3 + i / 7); return (performance.now() - t) / 60; }); console.log(n, 'ms per beeld', ms.toFixed(1)); if (ms > 14) mis(n, 'traag', ms);
+    const ids = []; for (let i = 0; i < 16; i++) { const t = 7.4 + i * (await p.evaluate(() => WANDEL.T.eind)); await p.evaluate(t => WANDEL.zet(t), t); await p.waitForTimeout(350); ids.push(await p.evaluate(t => (WANDEL.zet(t), document.querySelector('.wandel').dataset.vogel), t)); if (w > 400 && cs === 'light') await p.locator('.wandel').screenshot({ path: `${__dirname}/wa-v-${i}.png` }); }
+    const alle = await p.evaluate(() => Object.keys(PLATEN).length); if (ids.some(x => !x) || new Set(ids).size !== Math.min(alle, 16) || ids.some((x, i) => i && x === ids[i - 1])) mis(n, 'vogels', ids.join(' '), alle);
+    await p.locator('.wandel').click(); await p.waitForTimeout(900); if ((await p.evaluate(() => PL?.id)) !== ids[15]) mis(n, 'tik opent de vogel niet'); await c.close();
+  };
+  await Promise.all([[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark'], [402, 874, 96, 34, 'dark', 1], [390, 700, 47, 0, 'light', 1]].map(x => doe(x).catch(e => mis(x.join(), e.message.slice(0, 300)))));
+  console.log('fouten', fout); await b.close();
+})();
