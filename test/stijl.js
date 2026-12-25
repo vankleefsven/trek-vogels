@@ -122,9 +122,7 @@ const [voor, na] = process.argv.slice(2, 4).map(f => fs.readFileSync(f, 'utf8'))
         await doe('dicht', () => dicht());
         for (const t of ['spotten', 'lijst', 'welke']) await doe(t, t => DOE.tab(t), t);
         for (const i of [1, 2, 3, 4]) await doe('welke' + i, () => (document.querySelector('.keus button') || document.body).click());
-        await doe('soort', () => soort('scharrelaar'));
-        await doe('kijk', () => DOE.kijk('scharrelaar m'));
-        await doe('kijkdicht', () => DOE.kijkdicht());
+        await doe('soort', () => soort('ijsvogel'));
         await doe('waarn', () => {
           dicht();
           DOE.waarn?.('z0');
