@@ -2,3 +2,4 @@ test/*.png
 test/*.jpg
 test/backup.json
 *.wav
+__pycache__/

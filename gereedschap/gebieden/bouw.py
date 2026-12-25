@@ -11,6 +11,7 @@ T = json.loads(subprocess.run(['node', '-e', 'console.log(JSON.stringify(require
 G = json.load(open('gbif.json')); S = G['soorten']; ALLE = G['alle']; OOK = json.load(open('ook.json'))
 IDS = [v['id'] for v in T['vogels']]; LANDEN = list(dict.fromkeys(v['r'] for v in T['vogels']))
 snij.HAND.update({k: tuple(v) for k, v in T.get('hand', {}).items()})
+snij.KRAP.update(T.get('krap', []))
 lic = lambda l: 'CC0' if 'zero' in l else 'CC BY ' + re.search(r'/by/([\d.]+)/', l).group(1)   # alles behalve CC0 en CC BY geeft een fout
 maker = lambda x: dict(a=x['a'] or 'Onbekend', l=lic(x['l']), p=x['p'])
 

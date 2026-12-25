@@ -680,7 +680,7 @@ function quiz() {
   const foto = (k = 'm', x = '') => `<div class="toonstuk ${x}">${beeld(v, k)}</div>`,
     hoorK = v && v.snd ? `<button class="hoor" data-a="hoor" data-w="${v.id}">${IC.speel} Beluister</button>` : '';
   if (T === 'kennis')
-    m = `<p class="pil">Nieuwe vogel</p><div class="vkaart"><div class="draai"><div class="voor">${foto()}<div class="bord"><h2 class="naam">${v.nl}</h2><p class="lat">${v.sci}</p></div></div></div></div>${kenmerken(v)}${hoorK}`;
+    m = `<p class="pil">Nieuwe vogel</p><div class="vkaart"><div class="draai"><div class="voor">${foto()}<div class="bord"><h2 class="naam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p></div></div></div></div>${kenmerken(v)}${hoorK}`;
   else if (T === 'wist')
     m = `<div class="feitkaart"><i class="waas" aria-hidden="true" style="background-image:url(${src(v, 'm', 1)})"></i>${foto()}<p class="pil">${IC.lamp} Wist je dat?</p><p class="feit">${v.ft[
       st.n
@@ -715,7 +715,7 @@ function quiz() {
       )
       .join('')}</div>`;
   else if (T === 'drie')
-    m = `<h2>${TITEL.drie}</h2><div class="wieis">${beeld(v, 'm', 1)}<p>Welke horen bij de <b>${laag(v)}</b>?</p></div><div class="woorden">${st.o
+    m = `<h2>${TITEL.drie}</h2><div class="wieis">${beeld(v, 'm', 1)}<p>Welke horen bij de <b>${breek(laag(v))}</b>?</p></div><div class="woorden">${st.o
       .map((x, i) => {
         const k = Q.leg.includes(i),
           r = st.goed.includes(x);
@@ -788,7 +788,7 @@ function quiz() {
             : `Het is de ${laag(v)}`;
   const zij =
     na && !goed && w && w !== v && T !== 'stel'
-      ? `<div class="zij"><figure>${beeld(w, st.k || 'm', 1)}<figcaption>Jij koos: ${laag(w)}</figcaption></figure><figure>${beeld(v, st.k || kl || 'm', 1)}<figcaption>Goed: ${laag(v)}</figcaption></figure></div>`
+      ? `<div class="zij"><figure>${beeld(w, st.k || 'm', 1)}<figcaption>Jij koos: ${breek(laag(w))}</figcaption></figure><figure>${beeld(v, st.k || kl || 'm', 1)}<figcaption>Goed: ${breek(laag(v))}</figcaption></figure></div>`
       : '';
   const was = Q.vol || 0,
     vol = Math.max(was, Math.round(((Q.i + (na ? 1 : 0)) / Q.st.length) * 100));

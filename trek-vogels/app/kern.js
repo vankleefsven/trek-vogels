@@ -336,4 +336,6 @@ const stop = () => {
   }
   spelend = null;
 };
-const laag = v => v.nl.toLowerCase().replace(/^(afr|eur|iber|sen)/, x => x[0].toUpperCase() + x.slice(1));
+const laag = v => (/^(Afr|Eur|Iber|Sen|Amer|Can|Steller|Nieuw-Z)/.test(v.nl) ? v.nl : v.nl.toLowerCase());
+// zacht afbreekstreepje in lange samenstellingen, zodat ze op een klein scherm netjes breken
+const breek = t => t.replace(/(eiland|snavel|sneeuw|papegaai|waaier|paradijs|harlekijn|konings|vorkstaart|diadeem|malachiet|geeloog|sahel)(?=[a-zï]{4})/gi, '$1\u00ad');

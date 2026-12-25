@@ -10,6 +10,8 @@ SAMEN = {'kroonkraan-xm11', 'flamingo-g13', 'hop-j1', 'slobeend-j5', 'lepelaar-j
 HAND = {'visdief-j0': (.27, .27, .74, .68), 'bontbek-j11': (.02, .08, .98, .95)}
 RUIM = {'steltkluut-j4': (0, 0, 0, .3), 'flamingo-j0': (0, 0, 0, .22), 'sahel-g0': (.5, 0, 0, .3), 'kluut-j1': (0, 0, 0, .15)}  # poten of staart die buiten het kader vielen
 
+KRAP = set()   # foto's waarbij de vogel maar net past
+
 def kader(n, W, H):
     if n in HAND: a = HAND[n]; return a[0]*W, a[1]*H, a[2]*W, a[3]*H
     r = K[n + '.jpg']; b = r['b']; b = b if n in SAMEN else b[:1]
@@ -40,7 +42,7 @@ def maak(j):
     im = ImageOps.exif_transpose(Image.open(f'vol/{n}.jpg')).convert('RGB'); W, H = im.size
     x0, y0, x1, y1 = kader(n, W, H); m = max(x1-x0, y1-y0); kl = min(W, H)
     s = m*1.3
-    if s > kl: s = max(m*1.1, kl)           # weinig ruimte: liever krap dan de achtergrond verlengen
+    if s > kl: s = max(m*(1.01 if n in KRAP else 1.1), kl)           # weinig ruimte: liever krap dan de achtergrond verlengen
     s = max(s, min(kl, 420)); cx, cy = (x0+x1)/2, (y0+y1)/2
     def plek(c, s, L):                      # binnen de foto als het kan, anders eromheen
         return min(max(c-s/2, 0), L-s) if s <= L else (L-s)/2 if abs(c-L/2) < .02*L else min(max(c-s/2, L-s), 0)

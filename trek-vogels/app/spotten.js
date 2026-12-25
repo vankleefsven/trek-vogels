@@ -29,8 +29,9 @@ function spotten() {
     const l = inUitje(D.nu);
     klaarUit(l[0]?.t || D.nu.t);
   }
+  const gast = 'nems'.includes(D.land) ? BIJ.steltkluut : BIJ[STOPS.find(s => s.r === D.land).gezicht];
   if (!D.nu)
-    return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap" style="--f:url(${src(BIJ.steltkluut, 'm', 1)})">${beeld(BIJ.steltkluut)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
+    return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap" style="--f:url(${src(gast, 'm', 1)})">${beeld(gast)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
  <button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Welke vogel is dit?</b><small>Een paar vragen, en je weet het</small></span>${IC.pijl}</button>
  <h2 class="kop">Nu te zien</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)}, ${WAAR[D.land]}</p><div class="rol">${kansrijk()
    .slice(0, 8)
@@ -774,7 +775,7 @@ function soort(id, k = 'm') {
       })
       .join('')}</div>
  <div class="binnen">${fs.length > 1 ? `<div class="kleden gal-k" role="group" aria-label="Kleed">${fs.map(([c]) => `<button data-a="gal" data-w="${c}" aria-pressed="${c === k}">${naam(c)}</button>`).join('')}</div>` : ''}
- <h2 class="soortnaam">${v.nl}</h2><p class="lat">${v.sci}</p>
+ <h2 class="soortnaam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p>
  <div class="acties"><button class="kn" data-a="vink" data-w="${id}">${nu ? `Nog een gezien (${nu.n || 1})` : 'Nu gezien'}</button>${zs.length ? '' : `<button class="kn licht" data-a="ooit" data-w="${id}">Al eerder gezien</button>`}</div>
  <dl class="kern">${[['Lengte', `${v.cm} cm`], ...(mt[0] ? [['Spanwijdte', `${mt[0].replace('-', '–')} cm`]] : []), ...(mt[1] ? [['Gewicht', mt[1].replace('-', '–')]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${blok('oog', 'Hier herken je hem aan', `${kenmerken(v)}<p class="noot">${groot(v.cm)[0].toUpperCase() + groot(v.cm).slice(1)}.</p>`)}
@@ -790,7 +791,7 @@ function soort(id, k = 'm') {
      .join('')}</ul>`
  )}
  ${blok('speel', 'Geluid', `${hoorHtml(v)}<p>${v.s}</p>`)}
- ${blok('wissel', 'Lijkt op', `<button class="verwar" data-a="soort" data-w="${w.id}" aria-label="Bekijk de ${laag(w)}"><figure>${beeld(v, 'm', 1)}<figcaption>${v.nl}</figcaption></figure><i class="vs" aria-hidden="true">of</i><figure>${beeld(w, 'm', 1)}<figcaption>${w.nl}</figcaption></figure></button><p>${v.vt}</p><button class="kn licht breed" data-a="duelmet" data-w="${id}">Oefen het verschil</button>`)}
+ ${blok('wissel', 'Lijkt op', `<button class="verwar" data-a="soort" data-w="${w.id}" aria-label="Bekijk de ${laag(w)}"><figure>${beeld(v, 'm', 1)}<figcaption>${breek(v.nl)}</figcaption></figure><i class="vs" aria-hidden="true">of</i><figure>${beeld(w, 'm', 1)}<figcaption>${breek(w.nl)}</figcaption></figure></button><p>${v.vt}</p><button class="kn licht breed" data-a="duelmet" data-w="${id}">Oefen het verschil</button>`)}
  <div id="jaar">${jaarHtml(v, D.land)}</div>
  ${blok(
    'pin',

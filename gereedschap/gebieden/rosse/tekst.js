@@ -351,10 +351,10 @@ const maat = {
 };
 // foto's: kleed en nummer in gbif.json. Allemaal groot bekeken en vergeleken met de beschrijving.
 const foto = {
-  'zeearend-am': { m: 183, j: 209 }, 'kuifpapegaaiduiker': { m: 41 }, 'harlekijneend': { m: 127, v: 112 }, 'ijsduiker': { m: 31, j: 129 }, 'bandijsvogel': { m: 53, v: 99 },
+  'zeearend-am': { m: 163, j: 209 }, 'kuifpapegaaiduiker': { m: 41 }, 'harlekijneend': { m: 127, v: 112 }, 'ijsduiker': { m: 31, j: 129 }, 'bandijsvogel': { m: 53, v: 99 },
   'canadese-kraan': { m: 29, k: 101 }, 'sneeuwuil': { m: 13, v: 60 }, 'moerassneeuwhoen': { m: 27, v: 66 }, 'stellers-gaai': { m: 38 }, 'bonte-lijster': { m: 87, v: 77 },
   'kea': { m: 16, j: 101 }, 'tui': { m: 23, j: 113 }, 'kereru': { m: 101 }, 'waaierstaart': { m: 9, j: 106 }, 'kiwi': { m: 19 },
-  'takahe': { m: 70 }, 'paradijscasarca': { m: 22, v: 37, k: 169 }, 'geeloogpinguin': { m: 50 }, 'scheefsnavel': { m: 33 }, 'koningsalbatros': { m: 14, k: 53 }
+  'takahe': { m: 70 }, 'paradijscasarca': { m: 22, v: 37, k: 169 }, 'geeloogpinguin': { m: 50 }, 'scheefsnavel': { m: 33 }, 'koningsalbatros': { m: 42, k: 53 }
 };
 // geluid: [nummer in gbif.json, beginseconde, laagste toon in Hz]
 const geluid = {
@@ -364,5 +364,7 @@ const geluid = {
 // soorten uit andere pakketten die ook langs deze route te zien zijn
 const ook = { rosse: ['ak', 'nz'], visarend: ['ak'], tapuit: ['ak'], strandloper: ['ak'], slobeend: ['ak'] };
 // kader rond de vogel (links, boven, rechts, onder) waar de herkenning hem miste
+// foto's die precies passen: liever krap dan een rand verzinnen
+const krap = ['kea-16'];
 const hand = { 'kiwi-19': [0.17, 0.14, 0.55, 0.83] };
-module.exports = { route: 'rosse', vogels: V, kort, groep, uitleg, maat, foto, geluid, ook, hand };
+module.exports = { route: 'rosse', vogels: V, kort, groep, uitleg, maat, foto, geluid, ook, hand, krap };
