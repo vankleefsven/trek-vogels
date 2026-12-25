@@ -8,6 +8,8 @@ const { chromium, devices } = require('playwright');
     const foto = x => p.screenshot({ path: `${__dirname}/reis-${n}-${x}.png` }); await p.waitForTimeout(700); await foto(0);
     await p.click('.routekn'); await p.waitForTimeout(3200); await foto(1); await p.click('[data-a=reiskeus][data-w=rosse]'); await p.waitForTimeout(3500); await foto(2);
     await p.click('.dicht-k'); await p.evaluate(() => scrollTo(0, 1e6)); await p.waitForTimeout(1500); await foto(3);
+    await p.evaluate(() => { D.nieuweDag = ''; welkom(0) }); await p.waitForTimeout(1500); await foto(4);
+    await p.evaluate(() => { R = { reis: 'n', volg: 'e1l' }; klaarVerder() }); await p.waitForTimeout(3600); await foto(5); await p.evaluate(() => { R = { reis: 's', volg: '' }; klaarVerder() }); await p.waitForTimeout(2500); await foto(6);
   }));
   console.log('fouten', err); await b.close();
 })();

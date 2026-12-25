@@ -578,7 +578,7 @@ function welkom(st = 0) {
   blad = { t: 'welkom' };
   const s = [
     [
-      'grutto',
+      '',
       'Leer vogels kennen',
       'Korte lessen, leuke feitjes en een levenslijst voor alles wat je buiten ziet. Reis mee met de grutto, van Friesland tot Senegal.',
       `<button class="kn" data-a="welkom" data-w="1">Begin</button>`
@@ -597,7 +597,8 @@ function welkom(st = 0) {
     ]
   ][st];
   $('#laag').innerHTML =
-    `<div class="welkom" role="dialog" aria-modal="true" aria-label="${s[1]}">${beeld(BIJ[s[0]])}<div><h1>${s[1]}</h1><p>${s[2]}</p>${s[3]}</div></div>`;
+    `<div class="welkom" role="dialog" aria-modal="true" aria-label="${s[1]}">${s[0] ? beeld(BIJ[s[0]]) : '<canvas id="bol" aria-hidden="true"></canvas>'}<div><h1>${s[1]}</h1><p>${s[2]}</p>${s[3]}</div></div>`;
+  if ($('#bol')) maakBol($('#bol'), { route: 'grutto', draai: true });
 }
 
 /* ---------- instellingen ---------- */
@@ -929,6 +930,7 @@ function quizKlaar() {
   let kop,
     txt,
     volg = '',
+    reis = '',
     gehaald = true;
   if (Q.soort === 'oefen') {
     kop = pc === 1 ? 'Foutloos' : 'Goed geoefend';
@@ -948,6 +950,7 @@ function quizKlaar() {
         }
       });
       const r = PAD.find(k => k.id === Q.knoop).r;
+      if (!D.pad[Q.knoop]) reis = r;
       PAD.filter(k => k.r === r).forEach(k => (D.pad[k.id] ||= 1));
     }
     Q.fout.forEach(id => {
@@ -983,7 +986,7 @@ function quizKlaar() {
   const id = kies1(Q.ids.length ? Q.ids : [Q.st[0].sp]),
     v = BIJ[id];
   bewaar();
-  const r = (R = { volg, knoop: !!Q.knoop }),
+  const r = (R = { volg, reis, knoop: !!Q.knoop }),
     t = Math.round((Date.now() - Q.t0) / 1000),
     st = Q.knoop && gehaald ? sterren : 0,
     fout = [...new Set(Q.fout)];
@@ -1007,6 +1010,27 @@ function quizKlaar() {
   $('.qvoet .kn').focus({ preventScroll: true });
   Q = null;
 }
+// Een stop gehaald: op de wereldbol vlieg je echt naar de volgende. Na de laatste stop zie je de hele route.
+function reisScherm(r) {
+  const route = ROUTES.find(x => x.id === ROUTE),
+    i = route.stops.findIndex(x => x.r === r.reis),
+    van = route.stops[i],
+    naar = route.stops[i + 1],
+    km = (naar ? [[van, naar]] : route.stops.slice(1).map((x, k) => [route.stops[k], x])).reduce((a, [p, q]) => a + maakBol.km(p.op, q.op), 0),
+    l = naar ? VOGELS.filter(v => v.r === naar.r).slice(0, 5) : [];
+  r.reis = '';
+  blad = { t: 'reis' };
+  $('#laag').innerHTML =
+    `<div class="quiz einde reisscherm" data-th="${(naar || van).r}" role="dialog" aria-modal="true" aria-label="${naar ? `Op naar ${naar.naam}` : 'Route gevlogen'}"><div class="bolvak"><canvas id="bol" aria-hidden="true"></canvas></div><div class="qin"><small>${naar ? `Volgende stop, ${naar.land}` : route.naam}</small><h2>${naar ? naar.naam : 'Hele route gevlogen'}</h2><p>${
+      naar
+        ? `Zo'n ${duizend(km)} kilometer verder. Deze vogels wachten daar op je.`
+        : `Zo'n ${duizend(km)} kilometer, van ${route.stops[0].naam} tot ${van.naam}. Je kent nu alle stops van deze reis.`
+    }</p>${l.length ? `<ul class="wachters">${l.map(v => `<li>${beeld(v, 'm', 1)}</li>`).join('')}</ul>` : ''}</div><div class="qvoet"><button class="kn" data-a="klaarverder">${naar ? 'Land hier' : 'Verder'}</button></div></div>`;
+  maakBol($('#bol'), { route: ROUTE, draai: true, ...(naar ? { deel: [i, i + 1], klaar: () => PIEP.klaar() } : {}) });
+  PIEP.vlucht();
+  $('.qvoet .kn').focus({ preventScroll: true });
+}
+const duizend = n => (Math.round(n / 10) * 10).toLocaleString('nl-NL');
 function klaarVerder() {
   const r = R;
   if (!r) return dicht();
@@ -1025,6 +1049,7 @@ function klaarVerder() {
     $('.qvoet .kn').focus({ preventScroll: true });
     return;
   }
+  if (r.reis) return reisScherm(r);
   R = null;
   if (r.volg) {
     padOpen = r.volg;
