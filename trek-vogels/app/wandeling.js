@@ -101,7 +101,12 @@ const WANDEL = (() => {
       wildeeend: [0.42, 0.44],
       grutto: [0.5, 0.35],
       kievit: [0.52, 0.35],
-      wulp: [0.55, 0.35]
+      wulp: [0.55, 0.35],
+      blauwborst: [0.42, 0.36],
+      kiekendief: [0.45, 0.35],
+      lepelaar: [0.42, 0.35],
+      watersnip: [0.45, 0.44],
+      ooievaar: [0.42, 0.35]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */
@@ -952,7 +957,7 @@ const WANDEL = (() => {
   const zit = v =>
     ['duck', 'heron'].includes(v.p?.t)
       ? 'plas'
-      : ['wad', 'plov'].includes(v.p?.t)
+      : ['wad', 'plov', 'rap'].includes(v.p?.t)
         ? 'paal'
         : v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x))
           ? 'riet'

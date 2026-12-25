@@ -2,6 +2,16 @@
 
 Live gezet op 25 december: 5.17.1 (oude foto's weg bij de weidevogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Vijf rietvogels getekend** (verzoek van de gebruiker): blauwborst, bruine kiekendief en lepelaar in drie kleden, watersnip en ooievaar in twee. Vormen en kleden in `gereedschap/tekenen/soorten8.js`, met `moeras` als achtergrond. Die staat een keer in de app: `blauwborst-riet.webp` (`RIET` in `plaat.js`).
+- **Hoofdstuk 9, In het riet** (`riet` in `HOOFD`), met verhaal (`nriet`), kledenles en eindtoets. De baardman staat er nu als extra vogel onder en niet meer bij hoofdstuk 6. De app heeft 46 vogels, waarvan 45 in de lessen.
+- Feiten nagekeken bij de Nederlandse Wikipedia en de bronnen in `later/nederland/fotovogels.js`. Van blauwborst en lepelaar zijn gewicht en spanwijdte niet bevestigd; die staan er niet in.
+- De lepelaar heeft geen geluid. GBIF kent twee vrije opnames (iNaturalist 1949504 met jongen in een kolonie, 1397147), maar niet is vast te stellen of daar een volwassen lepelaar op te horen is.
+- "Nu te zien" per maand opnieuw geteld bij GBIF. De blauwborst komt daardoor in de winter niet voorbij in de verrekijker op Spotten.
+- `strepen` in `soorten7.js` heet nu `strepen7`: hij overschreef stil de `strepen` van `soorten.js`.
+- Elke plaat heeft precies zes details nodig (`tuin5.js` rekent daarop), met minstens 87 punten ertussen in het tekenvak van 800 breed.
+
 ## Af in 5.17.1
 
 - Telefoons die de app al voor 5.12.0 hadden, toonden bij de vijf weidevogels de oude foto's: de tekeningen hadden dezelfde naam en hetzelfde adres (`?f=2`) als de foto's van toen, en de server laat beelden een jaar bewaren. Elke vogel heeft nu een eigen beeldnummer (`BEELDV` en `GELUIDV` in `fotos.js`), dat vanzelf ophoogt als er een bestand van die vogel verandert. `gereedschap/beeldversie.py` doet dat, `uitgeven.py` roept het aan en `beeldversie.json` onthoudt ook de nummers van vogels die nu niet in de app zitten. Schrijf dus nooit zelf een nummer.
@@ -56,7 +66,7 @@ Live gezet op 25 december: 5.17.1 (oude foto's weg bij de weidevogels). Live zet
 - **Wandelaar**: zijn ellebogen bogen naar voren. Nu naar achteren, met een ruimere armzwaai.
 - "Nu te zien" per maand komt opnieuw uit GBIF (2015 tot en met 2025) voor de getekende vogels.
 
-**Volgorde om te tekenen**: per vijf, nog 20 vogels in `later/nederland/`. Zeven hebben nog geen geluid: kemphaan, bontbekplevier, bonte strandloper, slobeend, wintertaling, lepelaar, casarca.
+**Volgorde om te tekenen**: per vijf, nog 15 vogels in `later/nederland/`. Zes hebben nog geen geluid: kemphaan, bontbekplevier, bonte strandloper, slobeend, wintertaling, casarca.
 
 ## Af in 5.11.0
 

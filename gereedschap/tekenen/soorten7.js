@@ -427,7 +427,7 @@ function dekveren(c, { s, t }, o) {
   }
 }
 // lengtestreepjes: donkere schachtstrepen op kop, hals en borst
-function strepen(c, P, o) {
+function strepen7(c, P, o) {
   const inn = stuk(P),
     X = P.map(p => p[0]),
     Y = P.map(p => p[1]);
@@ -457,6 +457,29 @@ const LICHT = '#f6f2e8',
     mix(hex(a), hex(b), f)
       .map(v => Math.round(v).toString(16).padStart(2, '0'))
       .join('');
+// kleurankers van een staande steltloper: zelfde punten als steltricht
+const velden = (g, o) => {
+  const { h, n, s, t, b } = g,
+    tus = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+  return [
+    [h[0] + 4, h[1] - 30, o.kruin, 1.2],
+    [h[0] + 34, h[1] + 4, o.nek || o.hals, 1.1],
+    [h[0] - 14, h[1] + 26, o.wang, 1.1],
+    [h[0] + 14, h[1] + 24, o.wang, 1.1],
+    [...tus(h, n, 0.55), o.hals, 1.3],
+    [n[0] - 22, n[1], o.borst, 1.3],
+    [n[0] - 14, n[1] + 46, o.borst, 1.2],
+    [n[0] + 44, n[1] - 16, o.nek || o.rug, 1],
+    [s[0] + 20, s[1] - 10, o.rug, 1.4],
+    [...tus(s, t, 0.4), o.rug, 1.5],
+    [...tus(s, t, 0.75), o.rug, 1.4],
+    [n[0] + 34, n[1] + 108, o.flank || o.buik, 1.2],
+    [b[0] - 60, b[1] - 4, o.flank || o.buik, 1.2],
+    [b[0], b[1] + 10, o.buik, 1.4],
+    [b[0] + 100, b[1] + 4, o.buik, 1.3],
+    [...tus(b, t, 0.72), o.stuit || o.buik, 1.2]
+  ];
+};
 /* ---------- vormen ---------- */
 {
   const G = { s: [352, 206], t: [724, 350], b: [440, 372], h: [282, 92], n: [296, 214] },
@@ -989,28 +1012,6 @@ const LICHT = '#f6f2e8',
   Object.assign(SOORT.wulp, slank7(SOORT.wulp, 290, 0.68));
   /* ---------- kleden ---------- */
   // kleurankers op de vaste plekken van de vorm
-  const velden = (g, o) => {
-    const { h, n, s, t, b } = g,
-      tus = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
-    return [
-      [h[0] + 4, h[1] - 30, o.kruin, 1.2],
-      [h[0] + 34, h[1] + 4, o.nek || o.hals, 1.1],
-      [h[0] - 14, h[1] + 26, o.wang, 1.1],
-      [h[0] + 14, h[1] + 24, o.wang, 1.1],
-      [...tus(h, n, 0.55), o.hals, 1.3],
-      [n[0] - 22, n[1], o.borst, 1.3],
-      [n[0] - 14, n[1] + 46, o.borst, 1.2],
-      [n[0] + 44, n[1] - 16, o.nek || o.rug, 1],
-      [s[0] + 20, s[1] - 10, o.rug, 1.4],
-      [...tus(s, t, 0.4), o.rug, 1.5],
-      [...tus(s, t, 0.75), o.rug, 1.4],
-      [n[0] + 34, n[1] + 108, o.flank || o.buik, 1.2],
-      [b[0] - 60, b[1] - 4, o.flank || o.buik, 1.2],
-      [b[0], b[1] + 10, o.buik, 1.4],
-      [b[0] + 100, b[1] + 4, o.buik, 1.3],
-      [...tus(b, t, 0.72), o.stuit || o.buik, 1.2]
-    ];
-  };
   const KRUING = [
       [246, 80],
       [262, 60],
@@ -1049,7 +1050,7 @@ const LICHT = '#f6f2e8',
       staart: { kl: '#1f1b1a', rand: '#3a3330', buiten: '#26211f', kleurT: t => (t < 0.72 ? hex('#f3efe6') : null) },
       w: { ...gewoon(o.dek, o.slag, o.rand, { hand: { links: '#2a2422', rechts: '#1c1817', rand: '#57493e', randdik: 0.2 } }), flank: 0.7 },
       na: (c, e) => {
-        strepen(c, KRUING, { n: 260, richting: e.richting, lang: 9, kl: o.streep, a: 0.5, br: 0.7 });
+        strepen7(c, KRUING, { n: 260, richting: e.richting, lang: 9, kl: o.streep, a: 0.5, br: 0.7 });
         for (let i = 0; i < 90; i++) pluk(c, rr(240, 262), 101 + rr(-3, 3), 0.1, rr(5, 9), hex(o.streep), 0.45, 0.6, 3, 0.2);
         for (let i = 0; i < 90; i++) {
           const x = rr(248, 300);
@@ -1395,7 +1396,7 @@ const LICHT = '#f6f2e8',
         flank: 0.8
       },
       na: (c, e) => {
-        strepen(c, VOORT, { n: o.sn, richting: e.richting, lang: o.sl || 12, kl: o.streep, a: o.sa, br: 1.2 });
+        strepen7(c, VOORT, { n: o.sn, richting: e.richting, lang: o.sl || 12, kl: o.streep, a: o.sa, br: 1.2 });
         if (o.vlekjes)
           bandjes(c, BUIKT, {
             kl: o.streep,
@@ -1413,7 +1414,7 @@ const LICHT = '#f6f2e8',
         for (let i = 0; i < 80; i++) pluk(c, rr(218, 250), 136 + rr(-2, 2), -0.05, rr(5, 9), hex('#f3ebdb'), o.brauw || 0.55, 0.6, 3, 0.2);
       },
       over: (c, e) => {
-        strepen(
+        strepen7(
           c,
           [
             [300, 200],
@@ -1663,11 +1664,11 @@ const LICHT = '#f6f2e8',
         flank: 0.8
       },
       na: (c, e) => {
-        strepen(c, HALSW, { n: o.sn || 1040, richting: e.richting, lang: 13, kl: o.streep, a: 0.74, br: 1.2 });
+        strepen7(c, HALSW, { n: o.sn || 1040, richting: e.richting, lang: 13, kl: o.streep, a: 0.74, br: 1.2 });
         bandjes(c, FLANKW, { kl: o.streep, romp: SOORT.wulp.romp, n: 62, stap: 22, br: 15, dik: 11, bol: 2, pijl: 8, richting: e.richting, a: 0.78 });
       },
       over: (c, e) => {
-        strepen(
+        strepen7(
           c,
           [
             [350, 170],

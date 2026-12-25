@@ -12,7 +12,24 @@ const { chromium } = require('playwright'),
       const p = await b.newPage();
       p.on('pageerror', e => console.log(w, e.message));
       await p.setContent('<body></body>');
-      await p.addScriptTag({ content: ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'soorten4.js', 'soorten5.js', 'soorten6.js', 'soorten7.js', 'decor.js'].map(lees).join('\n') });
+      await p.addScriptTag({
+        content: [
+          'veer.js',
+          'baardman.js',
+          'zanger.js',
+          'soorten.js',
+          'soorten2.js',
+          'soorten3.js',
+          'soorten4.js',
+          'soorten5.js',
+          'soorten6.js',
+          'soorten7.js',
+          'soorten8.js',
+          'decor.js'
+        ]
+          .map(lees)
+          .join('\n')
+      });
       const [id, k] = w.split(':'),
         u = await p.evaluate(
           ([id, k, n, vx, vy, vb]) => {

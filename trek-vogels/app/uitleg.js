@@ -8,7 +8,8 @@ const HOOFD = {
     ['stad', 'Stad en tuin', ['houtduif', 'turksetortel', 'kauw', 'sijs', 'zwartekraai']],
     ['water', 'Op en langs het water', ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger']],
     ['zang', 'Zangers en zwaluwen', ['wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan']],
-    ['wei', 'In de wei', ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp']]
+    ['wei', 'In de wei', ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp']],
+    ['riet', 'In het riet', ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar']]
   ]
 };
 const GROEP = Object.fromEntries(Object.entries(HOOFD).flatMap(([r, l]) => l.map(([k, naam]) => [r + k, naam])));
@@ -63,6 +64,16 @@ const UITLEG = {
       ['wulp', 'v', 'snavel', 'Voelen in de diepte', 'De punt van zijn snavel kan bewegen. Daarmee voelt en grijpt hij prooien diep in de bodem.', 'Wie voelt met een kromme snavel diep in de bodem?', ['scholekster', 'kievit', 'fuut'], 'Bij de wulp heeft het vrouwtje de langste snavel.'],
       ['grutto', 'v', 'snavel', 'Haar snavel is langer', 'De snavel van het vrouwtje is 12 tot 15% langer dan die van het mannetje.', 'Welke vogel met een lange, rechte snavel is dit: het vrouwtje heeft de langste?', ['kievit', 'wulp', 'waterhoen'], 'Bij de grutto is het vrouwtje ook groter en fletser dan het mannetje.']
     ]
+  },
+  nriet: {
+    n: 'Geheimen van het riet',
+    t: 'Vier vogels met een gewoonte die je niet verwacht.',
+    d: [
+      ['watersnip', 'm', 'staart', 'Blaten met je staart', 'In de baltsvlucht laat hij zich vallen. Zijn staartveren trillen dan en dat klinkt als een geit.', 'Wie blaat als een geit met zijn staartveren?', ['blauwborst', 'wulp', 'lepelaar'], 'Zijn bijnaam is hemelgeit.'],
+      ['lepelaar', 'm', 'snavel', 'Maaien door het water', 'Hij zwaait zijn snavel heen en weer door ondiep water. Voelt hij iets, dan klapt de lepel dicht.', 'Wie maait met zijn snavel door het water?', ['ooievaar', 'blauwereiger', 'watersnip'], 'Zijn snavel is plat en aan het eind breed.'],
+      ['kiekendief', 'v', 'vleugel', 'Mannetjes in vermomming', "In West-Frankrijk draagt zo'n 40% van de mannetjes het bruine kleed van een vrouwtje. Andere mannetjes vallen hen dan minder aan.", 'Bij wie lijken sommige mannetjes op een vrouwtje?', ['blauwborst', 'wildeeend', 'fuut'], 'Een gewoon mannetje heeft grijs in de vleugels en een grijze staart.'],
+      ['ooievaar', 'm', 'snavel', 'Klepperen als begroeting', 'Een ooievaar zingt niet. Een paar begroet elkaar door hard met de snavel te klepperen.', 'Wie begroet zijn partner met luid geklepper?', ['blauwereiger', 'kiekendief', 'scholekster'], 'Een keelzak maakt het geklepper nog luider.']
+    ]
   }
 };
 // Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
@@ -107,4 +118,9 @@ grutto;Zwarte dwarsbandjes op de buik|~Oranjerode hals en borst|~Lange, rechte s
 kievit;~Lange, dunne kuif|Groene rug met een paarse glans|~Zwarte borst en een witte buik;kie-vit
 tureluur;Oranjerode poten en een rode snavelbasis|~Bruin gevlekt|~Witte achterrand aan de vleugel;tu-re-luur
 scholekster;Roept schel "te-piet, te-piet"|~Lange oranjerode snavel|~Roze poten;schol-ek-ster
-wulp;Lange snavel die omlaag buigt|~Groot en bruin gestreept|~Roept aanzwellend "kuur-lie";wulp`);
+wulp;Lange snavel die omlaag buigt|~Groot en bruin gestreept|~Roept aanzwellend "kuur-lie";wulp
+blauwborst;Blauwe keel met een witte ster|~Roestrode vlakken in de staart|~Lichte streep boven het oog;blauw-borst
+kiekendief;Zweeft laag, met de vleugels in een V|~Haaksnavel en een lichte kop|~Lange, gele poten;brui-ne kie-ken-dief
+lepelaar;Snavel als een platte lepel|~Helemaal wit|~Kuif in de broedtijd;le-pe-laar
+watersnip;Gele strepen over de rug|~Heel lange, rechte snavel|~Vliegt zigzaggend weg;wa-ter-snip
+ooievaar;Rode snavel én lange rode poten|~Wit met zwarte vleugelveren|~Klepert met zijn snavel;ooi-e-vaar`);

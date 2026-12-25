@@ -2,7 +2,7 @@
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13']; let fout = 0; const mis = (...x) => (fout++, console.log('FOUT', ...x));
-  const maten = [[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark']], alle = ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter', 'pimpelmees', 'merel', 'huismus', 'winterkoning', 'ijsvogel', 'boomklever', 'staartmees', 'grotebontespecht', 'spreeuw', 'gaai', 'boomkruiper', 'zanglijster', 'groenling', 'heggenmus', 'ekster', 'houtduif', 'turksetortel', 'kauw', 'sijs', 'zwartekraai', 'wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger', 'wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan', 'grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'], soorten = process.env.SOORT ? process.env.SOORT.split(',') : alle, werk = maten.flatMap(m => soorten.map(s => [m, s]));
+  const maten = [[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark']], alle = ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter', 'pimpelmees', 'merel', 'huismus', 'winterkoning', 'ijsvogel', 'boomklever', 'staartmees', 'grotebontespecht', 'spreeuw', 'gaai', 'boomkruiper', 'zanglijster', 'groenling', 'heggenmus', 'ekster', 'houtduif', 'turksetortel', 'kauw', 'sijs', 'zwartekraai', 'wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger', 'wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan', 'grutto', 'kievit', 'tureluur', 'scholekster', 'wulp', 'blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar'], soorten = process.env.SOORT ? process.env.SOORT.split(',') : alle, werk = maten.flatMap(m => soorten.map(s => [m, s]));
   const doe = async ([[w, h, bo, on, cs], id]) => {
     const c = await b.newContext({ ...ip, viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: cs }), p = await c.newPage(), n = `${id}-${w}`; p.setDefaultTimeout(9000); p.on('pageerror', e => mis(n, e.stack.slice(0, 300))); p.on('response', r => r.status() >= 400 && mis(n, r.status(), r.url()));
     await p.addInitScript(([bo, on]) => {
@@ -11,7 +11,7 @@ const { chromium, devices } = require('playwright');
     }, [bo, on]);
     const s = async (naam, t = 900) => { await p.waitForTimeout(t); if (process.env.FOTO) await p.screenshot({ path: `${__dirname}/tu-${n}-${naam}.png` }); };
     await p.goto('http://localhost:8099/trek/'); await p.waitForSelector('.route'); await p.waitForTimeout(700);
-    const d = await p.evaluate(id => ({ les: LESSEN.some(l => l.ids.includes(id)), hier: hier().length, afl: VOGELS.some(v => v.id !== id && rond(v).some(x => x.id === id)) }), id); if (!d.les || d.hier !== 40 || !d.afl) mis(n, 'gegevens', JSON.stringify(d));
+    const d = await p.evaluate(id => ({ les: LESSEN.some(l => l.ids.includes(id)), hier: hier().length, afl: VOGELS.some(v => v.id !== id && rond(v).some(x => x.id === id)) }), id); if (!d.les || d.hier !== 45 || !d.afl) mis(n, 'gegevens', JSON.stringify(d));
     await p.evaluate(id => DOE.soort(id), id); await s('1heel', 1500);
     const kl = await p.evaluate(() => Object.keys(PLATEN[PL.id].kl));
     if (await p.evaluate(() => document.querySelector('.noot').textContent.toLowerCase().includes(BIJ[PL.id].nl.toLowerCase()))) mis(n, 'vergelijkt met zichzelf');
