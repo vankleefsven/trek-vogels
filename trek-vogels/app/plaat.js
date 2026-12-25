@@ -1,8 +1,12 @@
 // Getekende vogels: een plaat waarop je inzoomt op details en per kleed vergelijkt, en een oefening op de tekening zelf.
 'use strict';
-const lagenVan = id => [`${TREK.app}fotos/${id}-riet.webp?f=2`, ...Object.keys(PLATEN[id].kl).map(k => `${TREK.app}fotos/${id}-${k}l.webp?f=2`)];
+// Er zijn drie achtergronden, die de vogels delen: riet, water en tuin.
+const rietSrc = id => `${TREK.app}fotos/${id === 'baardman' ? id : BIJ[id].extra === 'water' ? 'fuut' : 'roodborst'}-riet.webp?f=2`;
+const lagenVan = id => [rietSrc(id), ...Object.keys(PLATEN[id].kl).flatMap(k => [laagSrc(id, k), kopSrc(id, k)])];
+// een klein kopje, gemaakt met gereedschap/koppen.py
+const kopSrc = (id, k) => `${TREK.app}fotos/${id}-${k}k.webp?f=2`;
 const laagSrc = (id, k) => `${TREK.app}fotos/${id}-${k}l.webp?f=2`;
-const decor = id => `<img class="pl-riet" src="${TREK.app}fotos/${id}-riet.webp?f=2" alt="" draggable="false">`;
+const decor = id => `<img class="pl-riet" src="${rietSrc(id)}" alt="" draggable="false">`;
 // een rond of vierkant uitsnede van de tekening: m = midden, en hoeveel eenheden er in de breedte passen
 const uitsnede = (id, k, [x, y], breed) =>
   `<span class="pl-uit" style="--w:${(80000 / breed).toFixed(1)}%;--x:${(((breed / 2 - x) / 800) * 100).toFixed(2)}%;--y:${(((breed / 2 - y) / 760) * 100).toFixed(2)}%">${decor(id)}<img src="${laagSrc(id, k)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
@@ -13,7 +17,10 @@ const detail = (id, k, i) => {
   const d = PLATEN[id].d[i];
   return d?.bij?.[k] ? { ...d, r: 0, ...d.bij[k] } : d;
 };
-const vogelkop = (id, k, m = uitVan(id, k)) => uitsnede(id, k, m, m[2]);
+const vogelkop = (id, k, m) =>
+  m
+    ? uitsnede(id, k, m, m[2])
+    : `<span class="pl-uit klaar">${decor(id)}<img src="${kopSrc(id, k)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
 
 /* ---------- de plaat op de soortpagina ---------- */
 let PL = null; // { id, k: kleed, d: detail of -1 }

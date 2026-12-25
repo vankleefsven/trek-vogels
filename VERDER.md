@@ -4,12 +4,14 @@ Live gezet op 25 december: 5.9.0 (vierde batch getekende vogels en de wandeling 
 
 ## Klaar op main, nog niet live (wordt 5.10.0)
 
-- **Batch 5, 6 en 7 getekend** (vijftien vogels, samen 35 getekend):
+- **Batch 5, 6 en 7 getekend** (vijftien vogels, samen 36 getekend):
   - "Stad en tuin" (`extra:'stad'`): houtduif, Turkse tortel, kauw, sijs, zwarte kraai. Vorm in `soorten5.js`.
   - "Op en langs het water" (`extra:'water'`): wilde eend, meerkoet (ook jong en kuiken), waterhoen, fuut (zomer, winter, kuiken), blauwe reiger. Vorm in `soorten6.js`, decor `water` in `decor.js`.
   - "Zangers en zwaluwen" (`extra:'zang'`): witte kwikstaart (zomer, winter, jong), boerenzwaluw, tjiftjaf (met de fitis als dubbelganger, kleed `n`), zwartkop, goudhaan. Vorm in `soorten5.js`.
 - **Kuikens hebben eigen plekken**: in `platen.js` geeft `uitk` een eigen uitsnede van de kop en `bij` eigen stippen, zoom en tikvlakken per kleed. Vraag een detail altijd op met `detail(id, kleed, nummer)` uit `plaat.js`. `ruim: 1` geeft een grotere ring, voor om een oog.
 - **Wandeling**: eenden, futen en reigers staan of zwemmen nu in een plasje (`plas`, `kleinWater`), niet meer op een rietstengel. Dat hangt af van `p.t` (`duck` of `heron`).
+- **Sneller overzicht**: vakjes en koppen gebruiken nu een klein kopje (`{id}-{kleed}k.webp`, 420 pixels) in plaats van de volle tekening. Maak ze met `python3 gereedschap/koppen.py` na het tekenen, vóór `kleiner.py`. Zonder dit liep het overzicht met 36 vogels vast in een test.
+- **Drie achtergronden, gedeeld** (`rietSrc` in `plaat.js`): `baardman-riet`, `fuut-riet` (water) en `roodborst-riet` (tuin). Haal na `lagen-zanger.js` de andere nieuwe `-riet`-bestanden weg. Die van de eerste 21 vogels staan er nog voor telefoons met 5.9.0; ze mogen er een versie later uit.
 - Geluiden: iNaturalist, CC0, behalve de fuut en de goudhaan (CC BY 4.0). Gekozen op spectrogram, nog niet beluisterd. De opname van de fuut is een hoge, piepende roep en niet de bekende blaf; dat staat er ook bij.
 - De jonge tjiftjaf en zwartkop staan er niet als kleed in: ze lijken te veel op een volwassen vogel.
 - Niet bevestigd en daarom weggelaten: spanwijdte van kauw, witte kwikstaart, tjiftjaf en zwartkop, en het gewicht van de sijs.

@@ -507,11 +507,15 @@ async function haalNu() {
   try {
     caches.delete('trekmedia-1');
     const c = await caches.open('trekmedia-2'),
-      l = VOGELS.flatMap(v => [
-        ...Object.keys(FOTOS[v.id] || {}).flatMap(k => [src(v, k), src(v, k, 1)]),
-        ...(v.snd ? [`${TREK.app}geluid/${v.id}.mp3`] : []),
-        ...(PLATEN[v.id] ? lagenVan(v.id) : [])
-      ]),
+      l = [
+        ...new Set(
+          VOGELS.flatMap(v => [
+            ...Object.keys(FOTOS[v.id] || {}).flatMap(k => [src(v, k), src(v, k, 1)]),
+            ...(v.snd ? [`${TREK.app}geluid/${v.id}.mp3`] : []),
+            ...(PLATEN[v.id] ? lagenVan(v.id) : [])
+          ])
+        )
+      ],
       heb = new Set((await c.keys()).map(r => r.url)),
       rest = l.filter(u => !heb.has(new URL(u, location).href));
     off = { n: l.length - rest.length, t: l.length };
