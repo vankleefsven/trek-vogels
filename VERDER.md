@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.16.0 (molen op het beginscherm, vogels heel in beeld, toets per hoofdstuk). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.16.1 (molen blijft staan na een tik). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.16.1
 
 - **Molen verdween** na het openen of wegtikken van een les: `leren()` bouwde het pad opnieuw zonder `TAFEREEL.start()`. Ook de wandelaar op Spotten start nu weer na het toevoegen van een vogel. Test: `test/molen5.js`.
 
