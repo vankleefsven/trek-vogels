@@ -17,5 +17,13 @@
 <div id="voet" aria-hidden="true"></div>
 <nav id="nav" aria-label="Hoofdmenu"></nav>
 <div id="laag"></div><div id="toast" role="status" aria-live="polite"></div>
-<script src="{{APP}}vogels.js?v={{V}}"></script><script src="{{APP}}teken.js?v={{V}}"></script><script src="{{APP}}fotos.js?v={{V}}"></script><script src="{{APP}}uitleg.js?v={{V}}"></script><script src="{{APP}}app.js?v={{V}}"></script>
+<script src="{{APP}}vogels.js?v={{V}}"></script>
+<script src="{{APP}}teken.js?v={{V}}"></script>
+<script src="{{APP}}fotos.js?v={{V}}"></script>
+<script src="{{APP}}uitleg.js?v={{V}}"></script>
+<script src="{{APP}}kern.js?v={{V}}"></script>
+<script src="{{APP}}lucht.js?v={{V}}"></script>
+<script src="{{APP}}spotten.js?v={{V}}"></script>
+<script src="{{APP}}leren.js?v={{V}}"></script>
+<script src="{{APP}}app.js?v={{V}}"></script>
 </body></html>

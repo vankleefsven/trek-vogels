@@ -1,0 +1,835 @@
+// Spotten: uitstapjes, levenslijst, bladen, back-up, offline, herkennen en de soortpagina.
+'use strict';
+/* ---------- spotten ---------- */
+// Een uitstapje (D.nu) loopt tot je op Klaar tikt. Elke soort staat er een keer in, met een aantal.
+const GEB = Object.entries(WAAR);
+const chips = (l, nu, a) =>
+  `<div class="chips">${l.map(([k, n]) => `<button data-a="${a}" data-w="${k}" aria-pressed="${k === nu}">${n}</button>`).join('')}</div>`;
+const tijd = t => new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' }),
+  datum = t => new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+const kz = z => ({ vrouw: 'v', juveniel: 'j', kuiken: 'k' })[z.kl] || 'm';
+const letter = n => `<span class="letter" aria-hidden="true">${esc((n || '?')[0].toUpperCase())}</span>`;
+const plaatje = z => {
+  const v = BIJ[z.sp];
+  return v
+    ? `<span class="pl" ${z.ft && eigenWaarn(z.sp) === z ? `data-eigen="${z.sp}"` : ''}>${beeld(v, heeft(v, kz(z)) ? kz(z) : 'm', 1)}</span>`
+    : letter(z.eigen);
+};
+const inUitje = u => D.z.filter(z => z.u === u.id).sort((a, b) => b.t - a.t);
+const sleutel = z => z.sp || 'eigen:' + z.eigen.toLowerCase();
+const ooit = z => D.z.some(x => x !== z && sleutel(x) === sleutel(z) && x.t <= z.t);
+const duur = ms => {
+  const m = Math.max(0, Math.round(ms / 6e4));
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} uur${m % 60 ? ` ${m % 60} min` : ''}`;
+};
+const kansrijk = () => NU[D.land][new Date().getMonth()].map(i => BIJ[i]);
+const LAND_ =
+  '<svg class="horizon" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C60 30 110 34 170 50S310 66 400 26V90H0z"/></svg>';
+function spotten() {
+  if (D.nu && Date.now() - D.nu.t > 432e5) {
+    const l = inUitje(D.nu);
+    klaarUit(l[0]?.t || D.nu.t);
+  }
+  if (!D.nu)
+    return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap" style="--f:url(${src(BIJ.steltkluut, 'm', 1)})">${beeld(BIJ.steltkluut)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
+ <button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Welke vogel is dit?</b><small>Een paar vragen, en je weet het</small></span>${IC.pijl}</button>
+ <h2 class="kop">Nu te zien</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)}, ${WAAR[D.land]}</p><div class="rol">${kansrijk()
+   .slice(0, 8)
+   .map(
+     v =>
+       `<button data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<b>${v.nl}</b><small>${gezien(v.id) ? 'Gezien' : 'Nog niet gezien'}</small></button>`
+   )
+   .join('')}</div>
+ ${
+   D.uit.length
+     ? `<h2 class="kop">Eerder op pad</h2><ul class="uitjes">${[...D.uit]
+         .reverse()
+         .slice(0, 30)
+         .map(u => {
+           const l = inUitje(u);
+           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${esc(u.pl || WAAR[u.land] || 'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
+         })
+         .join('')}</ul>`
+     : ''
+ }</div>`);
+  const l = inUitje(D.nu);
+  uit(`<header class="top veld"><div class="veldkop"><div><small id="duur">${duur(Date.now() - D.nu.t)} onderweg</small><h1>${mv(l.length, 'soort', 'soorten')}</h1></div><button class="kn" data-a="uitklaar">Klaar</button></div>
+ <label class="zoek">${IC.glas}<input id="zoek" type="search" placeholder="Wat zie je?" value="${esc(zoek)}" autocomplete="off" autocorrect="off" enterkeyhint="done" aria-label="Zoek een vogel"></label></header>
+ <div class="wrap"><button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Geen idee wat het is?</b><small>Beantwoord een paar vragen</small></span>${IC.pijl}</button>
+ <div id="gezienu">${gezienuHtml(l)}</div><div id="treffers"></div></div>`);
+  treffers();
+}
+const gezienuHtml = l =>
+  l.length
+    ? `<div class="strook">${l.map(z => `<button data-a="waarn" data-w="${z.id}">${plaatje(z)}${z.n > 1 ? `<em>${z.n}×</em>` : ''}<b>${esc(naamVan(z))}</b></button>`).join('')}</div>`
+    : '';
+/* zoeken: eerst de vogels uit de app, dan andere Nederlandse namen, dan wat je zelf typt */
+function vind(q) {
+  q = q.trim().toLowerCase();
+  const rang = n => {
+      n = n.toLowerCase();
+      return n.startsWith(q) ? 0 : n.split(/[ -]/).some(w => w.startsWith(q)) ? 1 : 2;
+    },
+    op = (a, b) => rang(a) - rang(b) || a.localeCompare(b, 'nl');
+  const eigen = [...new Set(D.z.filter(z => z.eigen).map(z => z.eigen))],
+    a = VOGELS.filter(v => (v.nl + ' ' + v.sci).toLowerCase().includes(q)).sort((x, y) => op(x.nl, y.nl)),
+    b = [...new Set([...eigen, ...NAMEN])]
+      .filter(n => n.toLowerCase().includes(q))
+      .sort(op)
+      .slice(0, 12);
+  return {
+    l: [...a.map(v => [v, v.nl]), ...b.map(n => [null, n])].sort((x, y) => op(x[1], y[1])),
+    precies: [...a.map(v => v.nl), ...b].some(n => n.toLowerCase() === q)
+  };
+}
+const rij = (v, n, knop) =>
+  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${v.nl}</b><small>${gezien(v.id) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${D.z.some(z => z.eigen?.toLowerCase() === n.toLowerCase()) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></span>`}${knop}</li>`;
+const plusKnop = (v, n) => {
+  const z = D.nu && D.z.find(z => z.u === D.nu.id && (v ? z.sp === v.id : z.eigen?.toLowerCase() === n.toLowerCase())),
+    nm = esc(v ? v.nl : n);
+  return `<button class="vink ${z ? 'al' : ''}" data-a="${v ? 'vink' : 'vinkeigen'}" data-w="${v ? v.id : nm}" aria-label="${z ? `Nog een ${nm}, nu ${z.n || 1}` : `${nm} gezien`}">${z ? `<b>${z.n || 1}</b>` : IC.plus}</button>`;
+};
+const zelf = (q, a) => `<button class="kn licht breed" data-a="${a}" data-w="${esc(q.trim())}">"${esc(q.trim())}" toevoegen</button>`;
+function treffers() {
+  const el = $('#treffers');
+  if (!el) return;
+  const q = zoek.trim();
+  $$('.veld~.wrap .hulp,#gezienu').forEach(e => (e.hidden = !!q));
+  if (!q) {
+    el.innerHTML = `<h2 class="kop">Grote kans nu</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)} in ${WAAR[D.land]}, uit de vogels in deze app.</p><ul class="rijen">${kansrijk()
+      .map(v => rij(v, '', plusKnop(v)))
+      .join('')}</ul>`;
+    return;
+  }
+  const r = vind(q);
+  el.innerHTML = `<ul class="rijen">${r.l.map(([v, n]) => rij(v, n, plusKnop(v, n))).join('')}</ul>${r.precies ? '' : zelf(q, 'vinkeigen')}`;
+}
+function noteer(o) {
+  if (o.t === 0) PIEP.goed(1);
+  const z = {
+    id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    t: Date.now(),
+    n: 1,
+    pl: '',
+    no: '',
+    kl: '',
+    ...(D.nu ? { u: D.nu.id } : {}),
+    ...o
+  };
+  if (!z.t) delete z.u;
+  const nieuw = !D.z.some(x => sleutel(x) === sleutel(z));
+  D.z.push(z);
+  if (z.t) {
+    dagpunt();
+    if (D.gps) gps(z.id, true);
+  }
+  bewaar();
+  return [z, nieuw];
+}
+function zet(o) {
+  const k = sleutel(o),
+    al = D.nu && D.z.find(z => z.u === D.nu.id && sleutel(z) === k);
+  if (al) {
+    al.n = (al.n || 1) + 1;
+    bewaar();
+    toast(`${mv(al.n, '', '').trim()}× ${esc(naamVan(al))}`, ['Aanpassen', 'waarn', al.id]);
+  } else {
+    const [z, nieuw] = noteer(o);
+    PIEP[nieuw ? 'nieuw' : 'vlucht']();
+    toast(nieuw ? `<b>Nieuw!</b> ${esc(naamVan(z))}, nummer ${soortenGezien()} op je levenslijst.` : `${esc(naamVan(z))} staat erbij.`, [
+      'Aanpassen',
+      'waarn',
+      z.id
+    ]);
+  }
+  if (tab === 'spotten' && !blad) {
+    const y = scrollY,
+      had = !!zoek;
+    zoek = '';
+    spotten();
+    nav();
+    if (!had) scrollTo(0, y);
+  } else if (tab === 'lijst' && !blad) toon();
+}
+function opstap() {
+  D.nu = { id: 'u' + Date.now().toString(36), t: Date.now(), land: D.land, pl: '' };
+  bewaar();
+  zoek = '';
+  dicht();
+  tab = 'spotten';
+  toon(true);
+}
+function opstapBlad() {
+  blad = { t: 'opstap' };
+  vel(
+    `<div class="v-kop"><h2>Waar ga je heen?</h2><p>Dan zetten we de kansrijke vogels vast klaar.</p></div><div class="keus landen">${GEB.map(([k, n]) => `<button data-a="land" data-w="${k}" aria-pressed="${D.land === k}">${beeld(BIJ[GEZICHT[k]], 'm', 1)}<span>${n}</span></button>`).join('')}</div><button class="kn breed" data-a="opstapnu">Start</button>`,
+    'Waar ga je heen?',
+    'klein'
+  );
+}
+function klaarUit(e = Date.now()) {
+  const u = D.nu;
+  if (!u) return;
+  D.nu = null;
+  if (inUitje(u).length) D.uit.push({ ...u, e });
+  ant = {};
+  vraagNu = null;
+  zoek = '';
+  bewaar();
+  return u;
+}
+function uitje(id, vers) {
+  const u = D.uit.find(x => x.id === id);
+  if (!u) return dicht();
+  const l = inUitje(u),
+    nw = l.filter(z => !ooit(z));
+  blad = { t: 'uitje', id };
+  vel(
+    `${vers ? `<div class="uitkop">${beeld(BIJ[(nw.find(z => z.sp) || l.find(z => z.sp) || { sp: 'grutto' }).sp], 'm', 1)}<h2>Mooie dag</h2><p>${mv(l.length, 'soort', 'soorten')} in ${duur(u.e - u.t)}${nw.length ? `, waarvan <b>${nw.length} nieuw</b>` : ''}.</p></div>` : `<div class="v-kop"><h2>${esc(u.pl || WAAR[u.land])}</h2><p>${datum(u.t)}, ${duur(u.e - u.t)}</p></div>`}
+ <div class="velden"><label for="u-pl">Waar was je?<input id="u-pl" data-uitpl="${u.id}" value="${esc(u.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label></div>
+ <ul class="rijen">${l.map(z => `<li><button class="wie" data-a="waarn" data-w="${z.id}">${plaatje(z)}<span><b>${esc(naamVan(z))}</b><small>${tijd(z.t)}${z.n > 1 ? `, ${z.n} stuks` : ''}${nw.includes(z) ? ', nieuw' : ''}</small></span>${IC.pijl}</button></li>`).join('')}</ul><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
+    'Uitstapje'
+  );
+}
+function gps(id, stil) {
+  if (!navigator.geolocation) return stil || toast('Je telefoon geeft hier geen locatie door.');
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      const z = D.z.find(x => x.id === id);
+      if (!z) return;
+      z.lat = +p.coords.latitude.toFixed(5);
+      z.lon = +p.coords.longitude.toFixed(5);
+      D.gps = true;
+      bewaar();
+      const e = $('#gpsvak');
+      if (e && blad?.id === id) e.innerHTML = gpsHtml(z);
+    },
+    () => {
+      if (!stil) toast('Geen locatie. Geef toestemming in Instellingen of probeer het buiten opnieuw.');
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+  );
+}
+const gpsHtml = z =>
+  z.lat != null
+    ? `<a href="https://maps.apple.com/?q=${encodeURIComponent(naamVan(z))}&ll=${z.lat},${z.lon}" target="_blank" rel="noopener">${IC.pin} Bekijk op de kaart</a><button data-a="gpsweg" data-w="${z.id}">Wis plek</button>`
+    : `<button data-a="gps" data-w="${z.id}">${IC.pin} Bewaar mijn locatie</button>`;
+
+/* ---------- levenslijst ---------- */
+function perSoort() {
+  const m = new Map();
+  for (const z of D.z) {
+    const k = sleutel(z),
+      e = m.get(k) || { z, eerst: 0, laatst: 0, n: 0 };
+    e.n++;
+    if (z.t) {
+      e.eerst = e.eerst ? Math.min(e.eerst, z.t) : z.t;
+      if (z.t > e.laatst) {
+        e.laatst = z.t;
+        e.z = z;
+      }
+    }
+    m.set(k, e);
+  }
+  return [...m.values()].sort((a, b) => b.eerst - a.eerst || naamVan(a.z).localeCompare(naamVan(b.z), 'nl'));
+}
+function levenslijst() {
+  const l = perSoort(),
+    open = VOGELS.filter(v => !gezien(v.id));
+  uit(`<header class="top lijstkop"><h1><em>${l.length}</em> ${l.length === 1 ? 'soort' : 'soorten'} gezien</h1><div class="tweeluik" role="group" aria-label="Toon">${[
+    ['gezien', 'Gezien'],
+    ['open', `Nog te zien (${open.length})`]
+  ]
+    .map(([k, n]) => `<button data-a="lijstf" data-w="${k}" aria-pressed="${lijstF === k}">${n}</button>`)
+    .join('')}</div>${LAND_}</header><div class="wrap">
+ ${
+   lijstF === 'open'
+     ? `<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${v.nl}</b><small>${geleerd(v.id) ? 'Geleerd' : [...v.w].map(x => WAAR[x]).join(', ')}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
+     : `${
+         l.length
+           ? `<ul class="ringen" aria-label="Gezien per stop">${STOPS.map(x => {
+               const a = VOGELS.filter(v => v.r === x.r),
+                 n = a.filter(v => gezien(v.id)).length;
+               return `<li class="th-${x.r}"><span style="--p:${n / a.length}"><b>${n}</b></span>${x.naam}<small>van ${a.length}</small></li>`;
+             }).join(
+               ''
+             )}</ul><h2 class="kop">Jouw soorten</h2><div class="tegels">${l.map(({ z, eerst }, i) => `<button data-a="${z.sp ? 'soort' : 'waarn'}" data-w="${z.sp || z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${z.sp ? beeld(BIJ[z.sp], 'm', 1) : letter(z.eigen)}</span><b>${esc(naamVan(z))}</b><small>${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
+           : `<div class="leeg">${beeld(BIJ.kievit, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
+       }<button class="kn licht breed" data-a="erbij">${IC.plus} Eerder geziene vogel toevoegen</button>`
+ }</div>`);
+}
+function erbij() {
+  blad = { t: 'erbij' };
+  zoek = '';
+  vel(
+    `<div class="v-kop"><h2>Eerder gezien</h2><p>Tik aan welke vogels je al kent uit het veld.</p></div><label class="zoek">${IC.glas}<input id="zoek" type="search" placeholder="Zoek een vogel" autocomplete="off" autocorrect="off" aria-label="Zoek een vogel"></label><div id="erbijl"></div><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
+    'Eerder gezien'
+  );
+  erbijLijst();
+}
+function erbijLijst() {
+  const q = zoek.trim(),
+    r = q ? vind(q) : { l: [...VOGELS.map(v => [v, v.nl]), ...NAMEN.map(n => [null, n])].sort((a, b) => a[1].localeCompare(b[1], 'nl')), precies: 1 },
+    op = new Set(D.z.map(z => naamVan(z).toLowerCase())),
+    k = (v, n) => {
+      const nm = v ? v.nl : n,
+        al = op.has(nm.toLowerCase());
+      return `<button class="vink ${al ? 'al' : ''}" data-a="${v ? 'ooit' : 'ooiteigen'}" data-w="${v ? v.id : esc(n)}" ${al ? 'disabled' : ''} aria-label="${esc(nm)}${al ? ', staat op je lijst' : ' toevoegen'}">${al ? IC.v : IC.plus}</button>`;
+    };
+  $('#erbijl').innerHTML = `<ul class="rijen">${r.l.map(([v, n]) => rij(v, n, k(v, n))).join('')}</ul>${r.precies ? '' : zelf(q, 'ooiteigen')}`;
+}
+
+/* ---------- bladen ---------- */
+function vel(h, label, kl = '') {
+  document.body.classList.add('vast');
+  const was = $('.vel');
+  $('#laag').innerHTML =
+    `<div class="achter" data-a="sluit"></div><div class="vel ${kl} ${was ? '' : 'in'}" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1"><button class="rond dicht-k" data-a="sluit" aria-label="Sluiten">${IC.x}</button><div class="velbalk" aria-hidden="true"><b>${esc(label)}</b></div>${h}</div>`;
+  const e = $('.vel');
+  e.focus({ preventScroll: true });
+  pas();
+  const kop = $('.gal-k,.soortnaam,.v-kop+*', e),
+    balk = $('.velbalk', e),
+    kijk = () => {
+      const b = balk.getBoundingClientRect().top;
+      balk.classList.toggle('aan', !!kop && e.scrollTop > 8 && kop.getBoundingClientRect().top < b + 62);
+    };
+  e.addEventListener('scroll', kijk, { passive: true });
+  if (!was) verschijn(e, e);
+}
+const KL = [
+    ['m', 'Man'],
+    ['v', 'Vrouw'],
+    ['j', 'Juveniel'],
+    ['k', 'Kuiken']
+  ],
+  KLN = { m: '', v: 'vrouw', j: 'juveniel', k: 'kuiken' };
+const HAB = {
+  weide: 'Weiland',
+  moeras: 'Moeras en riet',
+  kust: 'Kust en wad',
+  akker: 'Akkers',
+  heide: 'Heide',
+  stad: 'Stad en dorp',
+  water: 'Open water',
+  droog: 'Droog, steppe of savanne',
+  rivier: 'Rivieroever',
+  bos: 'Bos en bomen',
+  berg: 'Berg en rots'
+};
+const kleedKeus = (v, k) =>
+  `<div class="kleden" role="group" aria-label="Kleed">${KL.map(([c, n]) => `<button data-a="kleed" data-w="${c}" aria-pressed="${c === k}">${c === 'm' && !heeft(v, 'v') && !v.pf ? 'Volwassen' : n}</button>`).join('')}</div>${tekstVan(v, k) ? `<div class="kleedtip">${heeft(v, k) ? beeld(v, k, 1) : ''}<p>${tekstVan(v, k)}</p></div>` : ''}`;
+const hoorHtml = v =>
+  v.snd
+    ? `<button class="hoor speler" data-a="hoor" data-w="${v.id}"><i>${IC.speel}</i><span>Beluister</span>${golfje}</button><a class="credit" href="${esc(v.snd.p)}" target="_blank" rel="noopener">Opname: ${esc(v.snd.a)}, ${esc(v.snd.l)}</a>`
+    : `<a href="https://xeno-canto.org/explore?query=${encodeURIComponent(v.sci)}" target="_blank" rel="noopener">Beluister op xeno-canto</a>`;
+function waarn(id) {
+  const z = D.z.find(x => x.id === id);
+  if (!z) return dicht();
+  const v = BIJ[z.sp],
+    k = kz(z),
+    terug = blad?.t === 'uitje' ? blad.id : blad?.terug;
+  blad = { t: 'waarn', id, k, sp: z.sp, terug };
+  const lt = t => {
+    const d = new Date(t);
+    return dagStr(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  };
+  vel(
+    `<div class="v-kop"><h2>${esc(naamVan(z))}</h2>${v ? `<p class="lat">${v.sci}</p>` : ''}</div><div id="fotovak">${v ? `<div class="toonstuk">${beeld(v, heeft(v, k) ? k : 'm')}</div>` : ''}</div>
+ <label class="kn licht fotokn" for="w-foto">${IC.foto} <span>${z.ft ? 'Andere foto kiezen' : 'Eigen foto toevoegen'}</span><input id="w-foto" type="file" accept="image/*"></label>
+ ${z.t ? `<div class="aantal"><b>Aantal</b><button class="rond" data-a="aantal" data-w="-1" aria-label="Een minder">${IC.min}</button><output id="aantal">${z.n || 1}</output><button class="rond" data-a="aantal" data-w="1" aria-label="Een meer">${IC.plus}</button></div>` : ''}
+ ${v ? `<div id="kl">${kleedKeus(v, k)}</div>` : ''}
+ <div class="velden"><label for="w-t">Wanneer<input id="w-t" data-veld="t" type="datetime-local" value="${z.t ? lt(z.t) : ''}"></label><label for="w-pl">Plek<input id="w-pl" data-veld="pl" value="${esc(z.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label><div class="gps" id="gpsvak">${gpsHtml(z)}</div>
+ <label for="w-no">Notitie<textarea id="w-no" data-veld="no" rows="2" placeholder="Wat deed hij?">${esc(z.no)}</textarea></label></div><button class="wis" data-a="wisz" data-w="${id}">${IC.weg} Verwijderen</button>
+ <div class="acties plak"><button class="kn" data-a="${terug ? 'uitje' : 'sluit'}" data-w="${terug || ''}">Klaar</button>${v ? `<button class="kn licht" data-a="soort" data-w="${v.id}">Alles over deze vogel</button>` : ''}</div>`,
+    naamVan(z)
+  );
+  if (z.ft)
+    FOTO.haal(id)
+      .then(b => {
+        const e = $('#fotovak');
+        if (b && e && blad?.id === id) {
+          const u = URL.createObjectURL(b),
+            i = new Image();
+          i.src = u;
+          i.alt = 'Jouw foto';
+          i.onload = () => URL.revokeObjectURL(u);
+          e.replaceChildren(i);
+        }
+      })
+      .catch(() => {});
+  laadEigen();
+}
+async function fotoErin(id, file) {
+  try {
+    const im = await createImageBitmap(file).catch(
+      () =>
+        new Promise((ok, nee) => {
+          const i = new Image();
+          i.onload = () => ok(i);
+          i.onerror = nee;
+          i.src = URL.createObjectURL(file);
+        })
+    );
+    const s = Math.min(1, 1400 / Math.max(im.width, im.height)),
+      c = document.createElement('canvas');
+    c.width = im.width * s;
+    c.height = im.height * s;
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    const b = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
+    await FOTO.zet(id, b);
+    const z = D.z.find(x => x.id === id);
+    if (z) {
+      z.ft = Date.now();
+      bewaar();
+      await laadEigen();
+      waarn(id);
+    }
+  } catch (e) {
+    toast('Deze foto kon niet worden bewaard.');
+  }
+}
+
+function dicht() {
+  if (kijkDicht()) return;
+  Q = null;
+  blad = null;
+  stop();
+  clearTimeout(flitsT);
+  $('#laag').innerHTML = '';
+  document.body.classList.remove('vast');
+  toon();
+}
+const b64 = b =>
+  new Promise(r => {
+    const f = new FileReader();
+    f.onload = () => r(f.result);
+    f.readAsDataURL(b);
+  });
+async function exporteer() {
+  const fotos = {};
+  for (const z of D.z.filter(z => z.ft)) {
+    try {
+      const b = await FOTO.haal(z.id);
+      if (b) fotos[z.id] = await b64(b);
+    } catch (e) {}
+  }
+  const f = new File([JSON.stringify({ app: 'trek', d: D, fotos })], `trek-${dagStr()}.json`, { type: 'application/json' });
+  if (navigator.canShare?.({ files: [f] })) {
+    try {
+      await navigator.share({ files: [f] });
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;
+    }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(f);
+  a.download = f.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 9e3);
+}
+const DATUM = /^\d{4}-\d\d-\d\d$/;
+async function importeer(f) {
+  try {
+    const j = JSON.parse(await f.text()),
+      d = j.d;
+    if (j.app !== 'trek' || !Array.isArray(d?.z) || typeof d.l !== 'object') throw 0;
+    const heb = new Set(D.z.map(z => z.id)),
+      ok = d.z
+        .filter(z => z && /^z[a-z0-9]+$/.test(z.id) && (BIJ[z.sp] || z.eigen) && !heb.has(z.id))
+        .map(z => ({
+          id: z.id,
+          t: +z.t || 0,
+          n: Math.max(1, Math.min(9999, +z.n || 1)),
+          ...(BIJ[z.sp] ? { sp: z.sp } : { eigen: String(z.eigen) }),
+          ...(/^u[a-z0-9]+$/.test(z.u) ? { u: z.u } : {}),
+          pl: String(z.pl || ''),
+          no: String(z.no || ''),
+          kl: String(z.kl || ''),
+          ft: z.ft ? +z.ft || 1 : 0,
+          ...(Number.isFinite(z.lat) && Number.isFinite(z.lon) ? { lat: z.lat, lon: z.lon } : {})
+        }));
+    D.z.push(...ok);
+    for (const u of d.uit || [])
+      if (/^u[a-z0-9]+$/.test(u?.id) && !D.uit.some(x => x.id === u.id))
+        D.uit.push({ id: u.id, t: +u.t || 0, e: +u.e || +u.t || 0, land: WAAR[u.land] ? u.land : 'n', pl: String(u.pl || '') });
+    D.uit.sort((a, b) => a.t - b.t);
+    for (const [id, l] of Object.entries(d.l)) if (BIJ[id] && (+l.n || 0) > niv(id)) D.l[id] = { n: Math.min(5, +l.n), d: +l.d || 0 };
+    for (const [k, n] of Object.entries(d.dag || {})) if (DATUM.test(k)) D.dag[k] = Math.max(D.dag[k] || 0, +n || 0);
+    for (const [k, n] of Object.entries(d.pad || {})) if (PAD.some(x => x.id === k)) D.pad[k] = Math.max(D.pad[k] || 0, Math.min(3, +n || 0));
+    for (const k in d.rust || {}) if (DATUM.test(k)) D.rust[k] = 1;
+    if (d.str && DATUM.test(d.str.last) && (!D.str.last || d.str.last > D.str.last || (d.str.last === D.str.last && +d.str.n > D.str.n)))
+      D.str = { n: +d.str.n || 0, last: d.str.last, best: Math.max(+d.str.best || 0, D.str.best), vrij: Math.min(2, +d.str.vrij || 0) };
+    else streakStart();
+    for (const z of ok)
+      if (z.ft && /^data:image\/jpeg;base64,/.test(j.fotos?.[z.id] || ''))
+        await FOTO.zet(z.id, await (await fetch(j.fotos[z.id])).blob()).catch(() => {});
+    bewaar();
+    dicht();
+    toast(`Teruggezet: ${mv(ok.length, 'nieuwe waarneming', 'nieuwe waarnemingen')}.`);
+  } catch (e) {
+    toast('Dit is geen geldige back-up van Trek.');
+  }
+}
+
+/* ---------- offline ---------- */
+let off = { n: 0, t: 0 };
+const offTekst = () =>
+  !('serviceWorker' in navigator) || !self.caches
+    ? 'Offline gebruik kan niet in deze browser.'
+    : off.t && off.n >= off.t
+      ? "Alle foto's en geluiden staan op je telefoon. Je kunt zonder bereik op pad."
+      : off.t
+        ? `Foto's en geluiden worden opgeslagen: ${off.n} van ${off.t}. Laat de app even open.`
+        : 'Wordt voorbereid.';
+async function haalAlles() {
+  if (!self.caches || !('serviceWorker' in navigator)) return;
+  try {
+    caches.delete('trekmedia-1');
+    const c = await caches.open('trekmedia-2'),
+      l = VOGELS.flatMap(v => [
+        ...Object.keys(FOTOS[v.id] || {}).flatMap(k => [src(v, k), src(v, k, 1)]),
+        ...(v.snd ? [`${TREK.app}geluid/${v.id}.mp3`] : [])
+      ]);
+    off.t = l.length;
+    const heb = new Set((await c.keys()).map(r => r.url));
+    const rest = l.filter(u => !heb.has(new URL(u, location).href));
+    off.n = l.length - rest.length;
+    await Promise.all(
+      [1, 2, 3].map(async () => {
+        let u;
+        while ((u = rest.shift())) {
+          try {
+            const r = await fetch(u);
+            if (r.ok) {
+              await c.put(u, r);
+              off.n++;
+              const e = $('#offl');
+              if (e) e.textContent = offTekst();
+            }
+          } catch (e) {
+            return;
+          }
+        }
+      })
+    );
+  } catch (e) {}
+}
+
+/* ---------- herkennen ---------- */
+const kopje = s =>
+  `<svg viewBox="0 0 96 56" aria-hidden="true"><path d="M30,10 Q48,12 46,29 Q43,40 36,56 H6 Q12,42 10,30 Q12,10 30,10Z" fill="currentColor" opacity=".85"/><path d="${s}" fill="#b5603a"/><circle cx="36" cy="22" r="2.600" fill="#fff"/></svg>`;
+const SN = {
+  dun: ['kort', 'dun', 'spits'],
+  recht: ['lang', 'middel', 'dolk', 'spits'],
+  neer: ['krom'],
+  op: ['opgewipt'],
+  breed: ['lepel', 'eend', 'zak', 'knik'],
+  haak: ['haak'],
+  dik: ['kegel', 'stevig']
+};
+const VR = [
+  {
+    k: 'w',
+    n: 'Plek',
+    v: 'Waar ben je?',
+    o: [
+      ['n', 'Nederland'],
+      ['e', 'Spanje'],
+      ['m', 'Marokko'],
+      ['s', 'Senegal']
+    ]
+  },
+  {
+    k: 'maat',
+    n: 'Formaat',
+    v: 'Hoe groot is hij?',
+    beeld: 1,
+    o: [
+      ['0', 'Kleiner dan een spreeuw', 'tapuit', 24],
+      ['1', 'Spreeuw tot merel', 'klauwier', 34],
+      ['2', 'Duif of kievit', 'kievit', 50],
+      ['3', 'Kraai of eend', 'scholekster', 66],
+      ['4', 'Reiger of groter', 'kraanvogel', 92]
+    ]
+  },
+  {
+    k: 'g',
+    n: 'Gedrag',
+    v: 'Wat doet hij?',
+    max: 2,
+    o: [
+      ['prikt', 'Prikt in de grond'],
+      ['zwemt', 'Zwemt'],
+      ['loopt', 'Loopt rustig rond'],
+      ['rent', 'Rent en stopt'],
+      ['uitkijk', 'Zit op een uitkijkpost'],
+      ['zweeft', 'Zweeft of cirkelt'],
+      ['bidt', 'Hangt stil in de lucht'],
+      ['duikt', 'Duikt in het water'],
+      ['maait', 'Maait met de snavel'],
+      ['zingt', 'Zingt'],
+      ['grondzoeker', 'Scharrelt op de grond'],
+      ['luchtjager', 'Jaagt vliegend op insecten'],
+      ['groep', 'Zit in een groep'],
+      ['paraplu', 'Maakt een paraplu van zijn vleugels']
+    ]
+  },
+  {
+    k: 'b',
+    n: 'Snavel',
+    v: 'Welke snavel lijkt het meest?',
+    beeld: 1,
+    o: [
+      ['dun', 'Kort en fijn', 'M43,25 L58,28 L43,31Z'],
+      ['recht', 'Lang en recht', 'M43,25 L88,29 L43,32Z'],
+      ['neer', 'Omlaag gebogen', 'M43,24 Q72,24 84,44 Q66,32 43,32Z'],
+      ['op', 'Omhoog gebogen', 'M43,27 Q70,30 88,14 Q72,35 43,31Z'],
+      ['breed', 'Breed, lepel of geknikt', 'M43,23 L70,26 Q86,22 86,30 Q84,38 68,33 L43,33Z'],
+      ['haak', 'Haak', 'M42,20 Q60,18 60,38 Q55,30 42,34Z'],
+      ['dik', 'Dik en stevig', 'M42,19 L62,30 L42,37Z']
+    ]
+  },
+  {
+    k: 'c',
+    n: 'Kleur',
+    v: 'Welke kleuren vallen op?',
+    max: 3,
+    o: [
+      ['bruin', 'Bruin', '#8a6444'],
+      ['zwart', 'Zwart', '#1d1d1f'],
+      ['wit', 'Wit', '#ffffff'],
+      ['grijs', 'Grijs', '#9aa3a8'],
+      ['oranje', 'Oranje of roest', '#d8662c'],
+      ['geel', 'Geel', '#f2c928'],
+      ['groen', 'Groen', '#2f7a57'],
+      ['blauw', 'Blauw', '#2f7fc4'],
+      ['roze', 'Roze', '#f0a4ac']
+    ]
+  },
+  {
+    k: 'h',
+    n: 'Leefgebied',
+    v: 'Waar zit hij?',
+    o: ['weide', 'akker', 'moeras', 'water', 'rivier', 'kust', 'heide', 'droog', 'bos', 'berg', 'stad'].map(h => [h, HAB[h]])
+  }
+];
+const maatVan = cm => (cm <= 19 ? 0 : cm <= 27 ? 1 : cm <= 37 ? 2 : cm <= 65 ? 3 : 4);
+function score(v) {
+  let s = 1;
+  const waarom = [],
+    a = ant;
+  if (a.w) {
+    if (v.w.includes(a.w)) waarom.push(WAAR[a.w]);
+    else s *= 0.12;
+  }
+  if (a.maat != null) {
+    const d = Math.abs(maatVan(v.cm) - a.maat);
+    s *= [1, 0.45, 0.05, 0.01, 0.01][d];
+    if (!d) waarom.push('formaat');
+  }
+  if (a.g)
+    for (const g of a.g) {
+      if (v.g.includes(g)) waarom.push('gedrag');
+      else s *= 0.35;
+    }
+  if (a.b) {
+    if (SN[a.b].includes(v.b)) waarom.push('snavel');
+    else s *= 0.14;
+  }
+  if (a.c) {
+    const br = v.pf && ['wit', 'bruin', 'grijs'];
+    const n = a.c.filter(c => v.c.includes(c)).length + a.c.filter(c => !v.c.includes(c) && c === 'bruin' && br).length * 0.7;
+    s *= 0.08 + 0.92 * Math.pow(n / a.c.length, 1.3);
+    if (n) waarom.push('kleur');
+  }
+  if (a.h) {
+    if (v.h.includes(a.h)) waarom.push('leefgebied');
+    else s *= 0.25;
+  }
+  return { v, s, waarom: [...new Set(waarom)] };
+}
+const uitslag = () => VOGELS.map(score).sort((a, b) => b.s - a.s || a.v.nl.localeCompare(b.v.nl));
+const klaarMet = k => k in ant;
+
+function welke() {
+  const open = VR.filter(q => !klaarMet(q.k)),
+    q = vraagNu ? VR.find(x => x.k === vraagNu) : open[0],
+    gegeven = VR.filter(x => klaarMet(x.k)),
+    r = uitslag(),
+    echt = gegeven.filter(x => ant[x.k] != null).length;
+  const top = r.filter(x => x.s >= r[0].s * 0.3 && x.s > 0.01).slice(0, q ? 6 : 8),
+    sel = q ? [].concat(ant[q.k] ?? []) : [];
+  const oms = x => {
+    const a = ant[x.k];
+    return a == null
+      ? x.n + ' onbekend'
+      : []
+          .concat(a)
+          .map(i => x.o.find(o => o[0] === String(i))[1])
+          .join(', ');
+  };
+  uit(`<header class="top"><button class="terugkn" data-a="tab" data-w="spotten">${IC.terug} Spotten</button><div><h1>Herkennen</h1><p>${q ? `Vraag ${VR.indexOf(q) + 1} van ${VR.length}. Sla over wat je niet zag.` : 'Vergelijk en bevestig.'}</p></div>${gegeven.length ? `<div class="chips gegeven">${gegeven.map(x => `<button data-a="herzie" data-w="${x.k}">${oms(x)}</button>`).join('')}<button class="op" data-a="opnieuw">Opnieuw</button></div>` : ''}</header><div class="wrap">
+ ${
+   q
+     ? `<section class="vraag"><h2>${q.v}</h2>${q.max ? `<p class="tel">Kies er maximaal ${q.max}.</p>` : ''}<div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : ''}<span>${o[1]}</span></button>`).join('')}</div>
+ <div class="acties">${q.max ? `<button class="kn" data-a="volgende" ${sel.length ? '' : 'disabled'}>Volgende</button>` : ''}<button class="kn licht" data-a="weetniet">Weet ik niet</button></div></section>`
+     : ''
+ }
+ ${echt ? `<section class="kans"><h2>${r[0].s < 0.02 ? 'Geen goede match' : q ? 'Voorlopig' : 'Waarschijnlijk deze'}</h2>${r[0].s < 0.02 ? `<p>Deze combinatie past bij geen van de ${VOGELS.length} soorten in de app. Pas een antwoord aan, of voeg de vogel zelf toe bij Spotten.</p>` : `<ul>${top.map(x => `<li><button class="wie" data-a="soort" data-w="${x.v.id}">${beeld(x.v, 'm', 1)}<span><b>${x.v.nl}</b><small>${x.waarom.length ? 'Klopt: ' + x.waarom.join(', ') : 'Past gedeeltelijk'}</small><em><i style="width:${Math.round((x.s / r[0].s) * 100)}%"></i></em></span></button><button class="vink" data-a="vink" data-w="${x.v.id}" aria-label="Dit is hem: ${x.v.nl}">${IC.v}</button></li>`).join('')}</ul><p class="tel">Tik op een vogel om alle kleden te bekijken, of op het vinkje als dit hem is. De app kent ${VOGELS.length} soorten, dus het kan ook een andere zijn.</p>`}</section>` : ''}</div>`);
+}
+const GEZICHT = { n: 'grutto', e: 'bijeneter', m: 'flamingo', s: 'zeearend' },
+  LAND = WAAR,
+  kies1 = a => a[(Math.random() * a.length) | 0];
+function week() {
+  const nu = new Date(),
+    ma = new Date(nu);
+  ma.setDate(nu.getDate() - ((nu.getDay() + 6) % 7));
+  return 'mdwdvzz'.split('').map((l, i) => {
+    const d = new Date(ma);
+    d.setDate(ma.getDate() + i);
+    return { l, aan: !!D.dag[dagStr(d)], nu: dagStr(d) === dagStr(nu) };
+  });
+}
+function start(q) {
+  Q = {
+    th: q.knoop?.[0] || D.nu?.land || D.land,
+    i: 0,
+    goed: 0,
+    fout: [],
+    gek: null,
+    fase: 'kies',
+    reeks: 0,
+    top: 0,
+    t0: Date.now(),
+    n: q.st.filter(s => !GEENVRAAG.includes(s.t)).length,
+    ...q
+  };
+  blad = null;
+  R = null;
+  luchtje();
+  quiz();
+}
+const vraagDuel = v => {
+  const w = BIJ[v.v],
+    j = Math.random() < 0.5,
+    s = j ? v : w,
+    ks = ['m', 'm', 'v', 'j'].filter(k => heeft(v, k) && heeft(w, k));
+  return { t: 'duel', sp: s.id, o: schud([v.id, w.id]), k: kies1(ks) || 'm', f: '' };
+};
+
+/* ---------- soortpagina ---------- */
+const MND = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const tekstVan = (v, k) => ({ m: v.m, v: v.f, j: v.j, k: heeft(v, 'k') ? v.kt : '' })[k];
+function jaarHtml(v, l) {
+  const J = JAAR[v.id];
+  if (!J) return '';
+  const ls = Object.keys(J).filter(x => v.w.includes(x));
+  if (!ls.length) return '';
+  l = ls.includes(l) ? l : ls.includes('n') ? 'n' : ls[0];
+  const a = J[l],
+    nu = new Date().getMonth(),
+    top = a.indexOf(100);
+  return `<section class="blok"><header><i class="bic">${IC.kal}</i><h3>Wanneer</h3></header>${
+    ls.length > 1
+      ? chips(
+          ls.map(x => [x, LAND[x]]),
+          l,
+          'jaarl'
+        )
+      : ''
+  }<p class="jtop" id="jtop">In ${LAND[l]} het vaakst gemeld in <b>${MND[top]}</b>${a[nu] >= 60 ? ', en nu is ook een goede tijd' : a[nu] <= 10 ? '. Nu is de kans klein' : ''}.</p>
+ <div class="jaar" role="group" aria-label="Meldingen per maand in ${LAND[l]}">${a.map((x, i) => `<button data-a="jaarm" data-w="${l}${i}" class="${i === nu ? 'nu' : ''}" aria-label="${MND[i]}: ${x} procent van de topmaand"><i style="height:${Math.max(2, x)}%"></i><span>${MND[i][0].toUpperCase()}</span></button>`).join('')}</div><p class="credit">Aandeel in alle vogelmeldingen per maand, topmaand is 100. GBIF, 2015 tot en met 2025.</p></section>`;
+}
+function soort(id, k = 'm') {
+  const v = BIJ[id],
+    w = BIJ[v.v],
+    zs = D.z.filter(z => z.sp === id).sort((a, b) => b.t - a.t),
+    nu = D.nu && zs.find(z => z.u === D.nu.id);
+  if (!heeft(v, k)) k = 'm';
+  blad = { t: 'soort', id, k };
+  stop();
+  const fs = KL.filter(([c]) => heeft(v, c)),
+    naam = c => (c === 'm' && !heeft(v, 'v') && !v.pf ? 'Volwassen' : KL.find(x => x[0] === c)[1]),
+    mt = MAAT[id] || ['', ''],
+    Wi = WIKI[id] || {},
+    br = BRON[id];
+  vel(
+    `${gloed(v)}<div class="galerij" id="gal">${fs
+      .map(([c]) => {
+        const f = FOTOS[id][c];
+        return `<figure data-k="${c}"><button data-a="kijk" data-w="${id} ${c}" aria-label="Bekijk de foto groot">${beeld(v, c, 0, `${v.nl}, ${naam(c).toLowerCase()}`)}</button><a href="${esc(f.p)}" target="_blank" rel="noopener">${esc(f.a)}, ${esc(f.l)}</a></figure>`;
+      })
+      .join('')}</div>
+ <div class="binnen">${fs.length > 1 ? `<div class="kleden gal-k" role="group" aria-label="Kleed">${fs.map(([c]) => `<button data-a="gal" data-w="${c}" aria-pressed="${c === k}">${naam(c)}</button>`).join('')}</div>` : ''}
+ <h2 class="soortnaam">${v.nl}</h2><p class="lat">${v.sci}</p>
+ <div class="acties"><button class="kn" data-a="vink" data-w="${id}">${nu ? `Nog een gezien (${nu.n || 1})` : 'Nu gezien'}</button>${zs.length ? '' : `<button class="kn licht" data-a="ooit" data-w="${id}">Al eerder gezien</button>`}</div>
+ <dl class="kern">${[['Lengte', `${v.cm} cm`], ...(mt[0] ? [['Spanwijdte', `${mt[0].replace('-', '–')} cm`]] : []), ...(mt[1] ? [['Gewicht', mt[1].replace('-', '–')]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ ${blok('oog', 'Hier herken je hem aan', `${kenmerken(v)}<p class="noot">${groot(v.cm)[0].toUpperCase() + groot(v.cm).slice(1)}.</p>`)}
+ <section class="blok los"><header><i class="bic">${IC.lamp}</i><h3>Wist je dat?</h3></header><ol class="feitrol" tabindex="0" aria-label="Weetjes, veeg opzij">${v.ft.map((f, i) => `<li><small>${i + 1} van ${v.ft.length}</small><p>${f}</p></li>`).join('')}</ol></section>
+ ${blok(
+   'veer',
+   'Kleden',
+   `<ul class="herken">${KL.filter(([c]) => tekstVan(v, c))
+     .map(
+       ([c]) =>
+         `<li>${heeft(v, c) ? `<button data-a="kijk" data-w="${id} ${c}" aria-label="Foto groot: ${naam(c)}">${beeld(v, c, 1)}</button>` : ''}<p><b>${naam(c)}</b>${tekstVan(v, c)}</p></li>`
+     )
+     .join('')}</ul>`
+ )}
+ ${blok('speel', 'Geluid', `${hoorHtml(v)}<p>${v.s}</p>`)}
+ ${blok('wissel', 'Lijkt op', `<button class="verwar" data-a="soort" data-w="${w.id}" aria-label="Bekijk de ${laag(w)}"><figure>${beeld(v, 'm', 1)}<figcaption>${v.nl}</figcaption></figure><i class="vs" aria-hidden="true">of</i><figure>${beeld(w, 'm', 1)}<figcaption>${w.nl}</figcaption></figure></button><p>${v.vt}</p><button class="kn licht breed" data-a="duelmet" data-w="${id}">Oefen het verschil</button>`)}
+ <div id="jaar">${jaarHtml(v, D.land)}</div>
+ ${blok('pin', 'Waar', `<ol class="routelijn" aria-label="Te zien in">${STOPS.map(x => `<li class="${v.w.includes(x.r) ? 'aan' : ''}"><i></i>${WAAR[x.r]}${v.w.includes(x.r) ? '' : '<span class="lees"> niet</span>'}</li>`).join('')}</ol><div class="labels">${v.h.map(h => `<span>${HAB[h]}</span>`).join('')}</div><p class="status s-${v.rl}">${IC.schild}<span>Wereldwijd</span><b>${RL[v.rl]}</b></p>`)}
+ ${zs.length ? blok('lijst', 'Jouw waarnemingen', `<ul class="eigenz">${zs.map(z => `<li><button data-a="waarn" data-w="${z.id}"><span>${z.t ? datum(z.t) : 'Al eerder gezien'}${z.pl ? ', ' + esc(z.pl) : ''}</span>${IC.pijl}</button></li>`).join('')}</ul>`) : ''}
+ <details class="blok bronblok"><summary>Bronnen${IC.plus}</summary><ul class="bronnen">${['en', 'nl']
+   .filter(l => Wi[l])
+   .map(
+     l =>
+       `<li><a href="https://${l}.wikipedia.org/wiki/${encodeURIComponent(Wi[l].replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia, ${l === 'en' ? 'Engels' : 'Nederlands'}: ${esc(Wi[l])}</a></li>`
+   )
+   .join('')}${br ? `<li><a href="${esc(br[1])}" target="_blank" rel="noopener">${esc(br[0])}</a></li>` : ''}</ul></details></div>`,
+    v.nl,
+    'groots'
+  );
+  const g = $('#gal'),
+    naar = (c, s) => {
+      const f = $(`[data-k=${c}]`, g);
+      if (f) g.scrollTo({ left: f.offsetLeft, behavior: s || 'auto' });
+    };
+  naar(k);
+  DOE.naar = naar;
+  g.addEventListener(
+    'scroll',
+    () => {
+      const i = Math.round(g.scrollLeft / g.clientWidth),
+        c = fs[i]?.[0];
+      if (c && blad?.t === 'soort' && blad.k !== c) {
+        blad.k = c;
+        $$('.gal-k button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === c));
+      }
+    },
+    { passive: true }
+  );
+}
+function kijk(w) {
+  const [id, k] = w.split(' '),
+    v = BIJ[id],
+    e = document.createElement('div');
+  e.className = 'kijk';
+  e.setAttribute('role', 'dialog');
+  e.setAttribute('aria-modal', 'true');
+  e.setAttribute('aria-label', v.nl);
+  e.innerHTML = `<div class="k-rol"><button data-a="zoom" aria-label="Inzoomen"><img src="${src(v, k)}" alt="${v.nl}"></button></div><button class="rond glas k-x" data-a="kijkdicht" aria-label="Foto sluiten">${IC.x}</button><p>Tik om in te zoomen</p>`;
+  DOE.terug = document.activeElement;
+  $('#laag').append(e);
+  $('.k-x', e).focus();
+}
+function kijkDicht() {
+  const e = $('.kijk');
+  if (!e) return false;
+  e.remove();
+  DOE.terug?.focus?.({ preventScroll: true });
+  return true;
+}

@@ -1,0 +1,269 @@
+// Kern: hulpjes, opslag op het toestel, afgeleide gegevens, iconen, beeld en geluid.
+'use strict';
+const TREK = (({ app, pagina, v }) => ({ app, v, sw: pagina + '?trek=sw', scope: pagina }))(document.body.dataset);
+const $ = (s, e = document) => e.querySelector(s),
+  $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const BIJ = Object.fromEntries(VOGELS.map(v => [v.id, v]));
+// iOS 26 legt in een app op het beginscherm zelf een waas over de bovenste strook. Dat is niet uit te zetten, dus daar begint alles net eronder.
+if (navigator.standalone && CSS.supports('anchor-name:--a')) document.documentElement.classList.add('waas');
+const dagStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const DAG = 864e5,
+  schud = a => {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+const mv = (n, e, m) => `${n} ${n === 1 ? e : m}`;
+
+/* ---------- opslag ---------- */
+const SLEUTEL = 'trek-v1',
+  LEEG = () => ({
+    v: 1,
+    z: [],
+    l: {},
+    dag: {},
+    pad: {},
+    rust: {},
+    str: { n: 0, last: '', best: 0, vrij: 1 },
+    uit: [],
+    nu: null,
+    plek: '',
+    gps: false,
+    land: 'n',
+    piep: true,
+    ob: 0
+  });
+let D = LEEG(),
+  opslagStuk = false;
+try {
+  const r = localStorage.getItem(SLEUTEL);
+  if (r) D = { ...D, ...JSON.parse(r) };
+} catch (e) {
+  opslagStuk = true;
+}
+// een eigen naam die later een soort in de app wordt, schuift mee
+for (const z of D.z || [])
+  if (z.eigen && !z.sp) {
+    const v = VOGELS.find(v => v.nl.toLowerCase() === z.eigen.trim().toLowerCase());
+    if (v) {
+      z.sp = v.id;
+      delete z.eigen;
+    }
+  }
+function bewaar() {
+  try {
+    localStorage.setItem(SLEUTEL, JSON.stringify(D));
+  } catch (e) {
+    opslagStuk = true;
+    toast('Bewaren lukt niet: de opslag van je telefoon is vol of staat uit.');
+  }
+}
+navigator.storage?.persist?.().catch(() => {});
+const FOTO = {
+  db: null,
+  open() {
+    return (this.db ||= new Promise((ok, nee) => {
+      const q = indexedDB.open('trek-fotos', 1);
+      q.onupgradeneeded = () => q.result.createObjectStore('f');
+      q.onsuccess = () => ok(q.result);
+      q.onerror = () => nee(q.error);
+    }));
+  },
+  async doe(m, f) {
+    const db = await this.open();
+    return new Promise((ok, nee) => {
+      const t = db.transaction('f', m),
+        q = f(t.objectStore('f'));
+      t.oncomplete = () => ok(q.result);
+      t.onerror = () => nee(t.error);
+    });
+  },
+  zet(k, b) {
+    return this.doe('readwrite', s => s.put(b, k));
+  },
+  haal(k) {
+    return this.doe('readonly', s => s.get(k));
+  },
+  weg(k) {
+    return this.doe('readwrite', s => s.delete(k));
+  }
+};
+
+/* ---------- gegevens afleiden ---------- */
+const STOPS = [
+  { r: 'n', naam: 'Friesland', land: 'Nederland' },
+  { r: 'e', naam: 'Extremadura', land: 'Spanje' },
+  { r: 'm', naam: 'Souss-Massa', land: 'Marokko' },
+  { r: 's', naam: 'Djoudj', land: 'Senegal' }
+];
+const WAAR = { n: 'Nederland', e: 'Spanje', m: 'Marokko', s: 'Senegal' };
+const LESSEN = STOPS.flatMap(s => {
+  const v = VOGELS.filter(x => x.r === s.r),
+    u = [];
+  for (let i = 0; i < v.length; i += 5) u.push({ r: s.r, n: i / 5 + 1, ids: v.slice(i, i + 5).map(x => x.id) });
+  return u;
+});
+const niv = id => D.l[id]?.n || 0,
+  geleerd = id => niv(id) >= 2,
+  gezien = id => D.z.some(z => z.sp === id),
+  keer = id => D.z.filter(z => z.sp === id).length;
+const naamVan = z => BIJ[z.sp]?.nl || z.eigen || 'Onbekend';
+const teHerhalen = () => VOGELS.filter(v => geleerd(v.id) && (D.l[v.id].d || 0) <= Date.now());
+const soortenGezien = () => new Set(D.z.map(z => z.sp || 'eigen:' + z.eigen.toLowerCase())).size;
+const WACHT = [0, 1, 1, 3, 8, 21];
+function leerpunt(id, goed) {
+  const l = (D.l[id] ||= { n: 0, d: 0 });
+  l.n = goed ? Math.min(5, l.n + 1) : Math.max(0, l.n - 1);
+  l.d = Date.now() + WACHT[l.n] * DAG;
+}
+function dagpunt(n = 1) {
+  const k = dagStr();
+  D.dag[k] = (D.dag[k] || 0) + n;
+  streakBij();
+}
+const GROOT = [
+  [14, 'een roodborst'],
+  [22, 'een spreeuw'],
+  [30, 'een merel of iets groter'],
+  [37, 'een stadsduif'],
+  [50, 'een kraai'],
+  [66, 'een wilde eend of kleine gans'],
+  [105, 'een blauwe reiger of ooievaar'],
+  [999, 'groter dan een blauwe reiger']
+];
+const groot = cm => {
+  const g = GROOT.find(g => cm <= g[0]);
+  return g[0] === 999 ? g[1] : 'ongeveer als ' + g[1];
+};
+
+/* ---------- iconen ---------- */
+const I = (d, x = '') =>
+  `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${x}>${d}</svg>`;
+const IC = {
+  lijst: I('<path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.800-2M4 12l1 1 1.800-2M4 18l1 1 1.800-2"/>'),
+  min: I('<path d="M5 12h14"/>'),
+  tandwiel: I('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>'),
+  vlag: I('<path d="M6 21V4M6 5c4-2.500 7 2 12 0v8.500c-5 2-8-2.500-12 0"/>'),
+  reis: I('<path d="M6 19c0-5 12-4 12-9 0-3-3-4-6-4"/><circle cx="6" cy="19" r="1.8"/><path d="M14.500 3L11.500 6l3 3"/>'),
+  spot: I(
+    '<circle cx="7" cy="16" r="4"/><circle cx="17" cy="16" r="4"/><path d="M11 15.500q1-.8 2 0M3.500 14L6 6h3l1.500 8M20.500 14L18 6h-3l-1.500 8"/>'
+  ),
+  zoek: I('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21M9.200 9.300a1.900 1.900 0 1 1 2.500 2c-.5.2-.7.5-.7 1.100M11 14.600v.05"/>'),
+  v: I('<path d="M5 12.500l4.500 4.500L19 7"/>'),
+  x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
+  plus: I('<path d="M12 5v14M5 12h14"/>'),
+  pijl: I('<path d="M7 17L17 7M8.500 7H17v8.500"/>'),
+  pin: I('<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.400"/>'),
+  foto: I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.400"/>'),
+  weg: I('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>'),
+  glas: I('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>'),
+  speel: I('<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),
+  vlam: I(
+    '<path d="M12 2.500c.8 4 5.500 6 5.500 11.500a5.500 5.500 0 0 1-11 0c0-2.200 1-3.700 2.200-4.800.3 1.600 1 2.300 1.800 2.600C10 8 10.500 5 12 2.500z" fill="currentColor"/>'
+  ),
+  ster: I('<path d="M12 3l2.700 5.700 6.200.8-4.600 4.300 1.200 6.200L12 17l-5.500 3 1.200-6.200L3.100 9.500l6.200-.8z" fill="currentColor"/>'),
+  boek: I('<path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500c-3-.5-6 0-8 1.500zM12 6v13.500"/>'),
+  loep: I('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>'),
+  beker: I('<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.500 4.500 3.700 4.500M16 6h3.500c0 3-1.500 4.500-3.700 4.500M12 14v4M8.500 20h7"/>'),
+  terug: I('<path d="M15 5l-7 7 7 7"/>'),
+  maat: I('<path d="M3 8h18v8H3zM7 8v3M11 8v4M15 8v3M19 8v4"/>'),
+  lamp: I('<path d="M9 17.500h6M10 20.500h4M8.500 14.500a6 6 0 1 1 7 0c-.6.500-.8 1.200-.8 3h-5.400c0-1.800-.2-2.500-.8-3z"/>'),
+  kal: I('<path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8"/>'),
+  oog: I('<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/>'),
+  wissel: I('<path d="M4 8.500h15l-3.500-3.500M20 15.500H5L8.500 19"/>'),
+  klok: I('<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.300l3.300 2"/>'),
+  wolk: I('<path d="M7 18.500a4.500 4.500 0 0 1-.4-9 6 6 0 0 1 11.500 1.700 3.700 3.700 0 0 1-.6 7.300z"/>'),
+  schild: I('<path d="M12 3l7.500 2.800v5.700c0 4.700-3.200 7.700-7.500 9.500-4.300-1.800-7.500-4.800-7.500-9.500V5.800z"/>'),
+  veer: I('<path d="M5 19L15 9M7 17c7 1 13-3 13-13C10 4 6 10 7 17z"/>')
+};
+/* een contentblok: icoon, titel en inhoud. Overal hetzelfde. */
+const blok = (ic, titel, html, kl = '', extra = '') =>
+  `<section class="blok ${kl}"><header><i class="bic">${IC[ic]}</i><h3>${titel}</h3>${extra}</header>${html}</section>`;
+const kenmerken = v => `<ol class="kenm">${KORT[v.id].k.map(x => `<li>${x}</li>`).join('')}</ol>`;
+const golfje =
+  '<span class="golf" aria-hidden="true">' +
+  [5, 9, 14, 8, 17, 22, 12, 19, 26, 15, 9, 20, 13, 24, 16, 8, 18, 11, 6, 13, 9, 5].map((h, i) => `<i style="--h:${h}px;--i:${i}"></i>`).join('') +
+  '</span>';
+
+/* ---------- beeld en geluid ---------- */
+const RL = { LC: 'Niet bedreigd', NT: 'Bijna bedreigd', VU: 'Kwetsbaar', EN: 'Bedreigd', CR: 'Ernstig bedreigd', NE: 'Niet beoordeeld' };
+const heeft = (v, k) => !!FOTOS[v.id]?.[k];
+const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=2`;
+const beeld = (v, k = 'm', klein, alt = '') =>
+  heeft(v, k)
+    ? `<img src="${src(v, k, klein)}" alt="${esc(alt)}" ${klein ? 'loading="lazy"' : `style="object-position:${FOTOS[v.id][k].x}% ${FOTOS[v.id][k].y}%;--r:${(FOTOS[v.id][k].w / FOTOS[v.id][k].h).toFixed(3)}"`} decoding="async" draggable="false">`
+    : '<span class="geen">Geen foto</span>';
+const EIGEN = {}; // id van de soort -> blob-url van je eigen foto
+const eigenWaarn = id => D.z.filter(z => z.sp === id && z.ft).sort((a, b) => b.t - a.t)[0];
+async function laadEigen() {
+  for (const v of VOGELS) {
+    const z = eigenWaarn(v.id);
+    if (!z) {
+      if (EIGEN[v.id]) {
+        URL.revokeObjectURL(EIGEN[v.id].u);
+        delete EIGEN[v.id];
+      }
+      continue;
+    }
+    if (EIGEN[v.id]?.z === z.id && EIGEN[v.id].n === z.ft) continue;
+    try {
+      const b = await FOTO.haal(z.id);
+      if (b) EIGEN[v.id] = { u: URL.createObjectURL(b), z: z.id, n: z.ft };
+    } catch (e) {}
+  }
+  for (const [id, g] of Object.entries(EIGEN)) for (const i of $$(`[data-eigen="${id}"] img`)) i.src = g.u;
+}
+let AC,
+  speler,
+  spelend = null;
+async function geluid(id, knop) {
+  const v = BIJ[id];
+  if (speler) {
+    const zelfde = spelend === id;
+    try {
+      speler.stop();
+    } catch (e) {}
+    speler = null;
+    spelend = null;
+    $$('.speelt').forEach(b => b.classList.remove('speelt'));
+    if (zelfde) return;
+  }
+  try {
+    AC ||= new (window.AudioContext || window.webkitAudioContext)();
+    AC.resume();
+    spelend = id;
+    knop?.classList.add('speelt');
+    const b = await (await fetch(`${TREK.app}geluid/${id}.mp3`)).arrayBuffer(),
+      d = await AC.decodeAudioData(b);
+    if (spelend !== id) return;
+    speler = AC.createBufferSource();
+    speler.buffer = d;
+    speler.connect(AC.destination);
+    speler.onended = () => {
+      if (spelend === id) {
+        spelend = null;
+        speler = null;
+        $$('.speelt').forEach(b => b.classList.remove('speelt'));
+      }
+    };
+    speler.start();
+  } catch (e) {
+    spelend = null;
+    knop?.classList.remove('speelt');
+    toast(`Het geluid van de ${laag(v)} kon niet worden geladen.`);
+  }
+}
+const stop = () => {
+  if (speler) {
+    try {
+      speler.stop();
+    } catch (e) {}
+    speler = null;
+  }
+  spelend = null;
+};
+const laag = v => v.nl.toLowerCase().replace(/^(afr|eur|iber|sen)/, x => x[0].toUpperCase() + x.slice(1));

@@ -3,6 +3,10 @@ vogels.js
 teken.js
 fotos.js
 uitleg.js
+kern.js
+lucht.js
+spotten.js
+leren.js
 app.js
 manrope.woff2
 trek-180.png

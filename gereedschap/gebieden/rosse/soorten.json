@@ -1,0 +1,92 @@
+{
+ "streken": {
+  "ak": "country=US&stateProvince=Alaska",
+  "nz": "country=NZ"
+ },
+ "soorten": {
+  "zeearend-am": [
+   "Haliaeetus leucocephalus",
+   "ak"
+  ],
+  "kuifpapegaaiduiker": [
+   "Fratercula cirrhata",
+   "ak"
+  ],
+  "canadese-kraan": [
+   "Antigone canadensis",
+   "ak"
+  ],
+  "moerassneeuwhoen": [
+   "Lagopus lagopus",
+   "ak"
+  ],
+  "ijsduiker": [
+   "Gavia immer",
+   "ak"
+  ],
+  "sneeuwuil": [
+   "Bubo scandiacus",
+   "ak"
+  ],
+  "bandijsvogel": [
+   "Megaceryle alcyon",
+   "ak"
+  ],
+  "stellers-gaai": [
+   "Cyanocitta stelleri",
+   "ak"
+  ],
+  "harlekijneend": [
+   "Histrionicus histrionicus",
+   "ak"
+  ],
+  "kea": [
+   "Nestor notabilis",
+   "nz"
+  ],
+  "tui": [
+   "Prosthemadera novaeseelandiae",
+   "nz"
+  ],
+  "takahe": [
+   "Porphyrio hochstetteri",
+   "nz"
+  ],
+  "weka": [
+   "Gallirallus australis",
+   "nz"
+  ],
+  "kereru": [
+   "Hemiphaga novaeseelandiae",
+   "nz"
+  ],
+  "geeloogpinguin": [
+   "Megadyptes antipodes",
+   "nz"
+  ],
+  "scheefsnavel": [
+   "Anarhynchus frontalis",
+   "nz"
+  ],
+  "paradijscasarca": [
+   "Tadorna variegata",
+   "nz"
+  ],
+  "waaierstaart": [
+   "Rhipidura fuliginosa",
+   "nz"
+  ],
+  "koningsalbatros": [
+   "Diomedea sanfordi",
+   "nz"
+  ],
+  "kiwi": [
+   "Apteryx australis",
+   "nz"
+  ],
+  "bonte-lijster": [
+   "Ixoreus naevius",
+   "ak"
+  ]
+ }
+}
