@@ -745,7 +745,7 @@ function quiz() {
       h = T === 'geluid' && v.snd,
       naamBij = na || T === 'stel';
     m = `<h2 class="${T === 'stel' ? 'lang' : ''}">${T === 'stel' ? st.q : TITEL[T]}${['plaat', 'duel'].includes(T) ? ` <mark>${laag(v)}</mark>` : ''}${T === 'duel' ? '?' : ''}</h2>${T === 'wie' ? `<ul class="kort">${st.l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${kl ? foto(kl, `${T === 'flits' && !na ? 'flits' : ''} ${T === 'dichtbij' ? (na ? 'uitgezoomd' : 'dichtbij') : ''}`) : pl ? '' : h ? `<button class="groothoor" data-a="hoor" data-w="${v.id}" aria-label="Speel het geluid af">${IC.speel}<span>Tik om te luisteren</span></button>` : `<blockquote class="${T}">${T === 'latijn' ? v.sci : T === 'geluid' ? v.s : st.f}</blockquote>`}
-  <div class="opties ${pl ? 'platen' : ''} ${pl && st.o.length === 2 ? 'twee' : ''}">${st.o.map((id, i) => `<button data-a="kies" data-w="${id}" ${dis} class="${Q.gek === id ? 'gek' : ''} ${na && id === st.sp ? 'ok' : na && Q.gek === id ? 'mis' : ''}" ${pl && !naamBij ? `aria-label="Foto ${i + 1}"` : ''}>${pl ? beeld(BIJ[id], st.k || 'm', 1) + (naamBij ? `<span>${BIJ[id].nl}</span>` : '') : BIJ[id].nl}</button>`).join('')}</div>`;
+  <div class="opties ${pl ? 'platen' : ''} ${pl && st.o.length === 2 ? 'twee' : ''}">${st.o.map((id, i) => `<button data-a="kies" data-w="${id}" ${dis} class="${Q.gek === id ? 'gek' : ''} ${na && id === st.sp ? 'ok' : na && Q.gek === id ? 'mis' : ''}" ${pl && !naamBij ? `aria-label="Foto ${i + 1}"` : ''}>${pl ? beeld(BIJ[id], st.k || 'm', 1) + (naamBij ? `<span>${breek(BIJ[id].nl)}</span>` : '') : breek(BIJ[id].nl)}</button>`).join('')}</div>`;
   }
   const w = BIJ[Q.gek],
     k3 = v && KORT[v.id].k,
@@ -804,7 +804,7 @@ function quiz() {
             : `Het is de ${laag(v)}`;
   const zij =
     na && !goed && w && w !== v && !['stel', 'plaat', 'duel', 'wie'].includes(T)
-      ? `<div class="zij"><figure>${beeld(w, st.k || 'm', 1)}<figcaption>Jij koos: ${breek(laag(w))}</figcaption></figure><figure>${beeld(v, st.k || kl || 'm', 1)}<figcaption>Goed: ${breek(laag(v))}</figcaption></figure></div>`
+      ? `<div class="zij"><figure>${beeld(w, st.k || 'm', 1)}<figcaption>Jij koos:<br>${breek(laag(w))}</figcaption></figure><figure>${beeld(v, st.k || kl || 'm', 1)}<figcaption>Goed:<br>${breek(laag(v))}</figcaption></figure></div>`
       : '';
   const was = Q.vol || 0,
     vol = Math.max(was, Math.round(((Q.i + (na ? 1 : 0)) / Q.st.length) * 100));
@@ -856,12 +856,20 @@ function pasIn(q, zacht) {
     zet = f => q.style.setProperty('--sh', sh * f + 'px');
   if (!sh || !$('img', q)) return;
   let f = 1;
-  for (let n = 0; n < 12 && f > 0.46; n++) {
-    const over = q.scrollHeight - q.clientHeight;
-    if (over < 3) break;
-    f = Math.max(0.46, f - Math.max(0.03, (over / q.scrollHeight) * 0.9));
-    zet(f);
+  const over = () => q.scrollHeight - q.clientHeight,
+    krimp = min => {
+      for (let n = 0; n < 12 && f > min && over() > 2; n++) {
+        f = Math.max(min, f - Math.max(0.03, (over() / q.scrollHeight) * 0.9));
+        zet(f);
+      }
+    };
+  krimp(0.7);
+  // na het nakijken nog te vol: dan vallen de antwoorden weg die er niet meer toe doen
+  if (over() > 2 && $('.opties:not(.platen) .ok,.woorden .ok', q)) {
+    q.classList.add('vol');
+    zet((f = 1));
   }
+  krimp(0.46);
   Q.maat = { i: Q.i, f };
   if (!zacht || f === oud) return;
   zet(oud);

@@ -337,10 +337,10 @@ const stop = () => {
   }
   spelend = null;
 };
-const laag = v => (/^(Afr|Eur|Iber|Sen|Amer|Can|Steller|Nieuw-Z|Noord-A)/.test(v.nl) ? v.nl : v.nl.toLowerCase());
+const laag = v => (/^(Afr|Eur|Iber|Sen|Amer|Can|Steller|Stanley|Indi|Kaapse|Nieuw-Z|Noord-A)/.test(v.nl) ? v.nl : v.nl.toLowerCase());
 // zacht afbreekstreepje in lange samenstellingen, zodat ze op een klein scherm netjes breken
 const breek = t =>
   t.replace(
-    /(eiland|snavel|sneeuw|papegaai|waaier|paradijs|harlekijn|konings|vorkstaart|diadeem|malachiet|geeloog|sahel|robijnkeel|montezuma|geelvleugel|geelbroek|wenkbrauw|schuitbek|zwavelborst|roodborst|baltimore|epaulet|drielel|amoerrood|emerald|secretaris|himalaya|neushoorn|zwartvoet|vlaggen|honing(?=zuiger))(?=[a-zï]{4})/gi,
+    /(eiland|snavel|sneeuw|papegaai|waaier|paradijs|harlekijn|konings|vorkstaart|diadeem|malachiet|geeloog|sahel|robijnkeel|montezuma|geelvleugel|geelbroek|wenkbrauw|schuitbek|zwavelborst|roodborst|baltimore|epaulet|drielel|amoerrood|emerald|secretaris|himalaya|neushoorn|zwartvoet|vlaggen|sarus|roodkop|zwartkruin|slangenhals|dubbel|sparren|kraan(?=vogel)|honing(?=zuiger))(?=[a-zï]{4})/gi,
     '$1\u00ad'
   );
