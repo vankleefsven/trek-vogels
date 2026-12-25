@@ -111,7 +111,9 @@ const WANDEL = (() => {
       rosse: [0.42, 0.36],
       bontbek: [0.44, 0.44],
       strandloper: [0.44, 0.44],
-      visdief: [0.46, 0.48]
+      visdief: [0.46, 0.48],
+      leeuwerik: [0.375, 0.4],
+      kraanvogel: [0.42, 0.34]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

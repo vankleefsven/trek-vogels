@@ -1,4 +1,5 @@
 // Zesde groep, op en langs het water: wilde eend, meerkoet, waterhoen, fuut en blauwe reiger. Zelfde opzet als de andere soorten; het water komt er als laatste overheen.
+const HULP6 = {};
 const lens = (c, x, y, l, d, k, a) => {
   c.fillStyle = css(k, a);
   c.beginPath();
@@ -2222,4 +2223,6 @@ Object.assign(SOORT, {
       ]
     })
   });
+  // ook voor de andere eenden
+  Object.assign(HULP6, { lijf, golfjes, spiegelw, FLANK });
 }

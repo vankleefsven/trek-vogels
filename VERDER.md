@@ -1,6 +1,15 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.19.0 (vijf wadvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.20.0 (vijf heidevogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.20.0
+
+- **Vijf heidevogels getekend**: paapje, roodborsttapuit en geelgors (man, vrouw, jong), veldleeuwerik (volwassen, jong) en kraanvogel (volwassen, jong, kuiken). Vormen en kleden in `gereedschap/tekenen/soorten10.js`, met `hei` als achtergrond (`paapje-riet.webp`) en `struikhei`, `veenpluis` en `zandbult` als aankleding.
+- **Hoofdstuk 11, Op de heide** (`hei`), met verhaal (`nhei`). De app heeft 56 vogels, waarvan 55 in de lessen.
+- De geelgors stond nog niet in `later/nederland/`; feiten van Wikipedia (Nederlands en Engels), maanden van GBIF, geluid van Ron de Goede (iNaturalist 361149758, CC BY 4.0). Geluiden gekozen op spectrogram en nog niet beluisterd.
+- **Een groep toevoegen kan nu met een opdracht**: `node gereedschap/groep.js <gegevens.js>` zet vogels, geluid, lessen, verhaal, platen en kaders erin en controleert zes details per kleed met genoeg afstand. De achtergronden staan in `DECOR` in `plaat.js`.
+- **Alle tekeningen kleiner**: `kleiner.py` doet nu ook de doorzichtigheid (8 stappen op scherpe veerranden, 39 in zachte overgangen) en kleurkwaliteit 58. Ongeveer een kwart kleiner, PSNR 43 tot 45 en naast elkaar geen verschil te zien. `randen.py` is weg. Nog een keer draaien verandert niets, dus oude plaatjes terugzetten hoeft niet meer. `kleiner.py kluut visdief` doet alleen die vogels.
+- De tests tellen het aantal vogels nu zelf (`AANTAL`).
 
 ## Af in 5.19.0
 
@@ -75,7 +84,7 @@ Live gezet op 25 december: 5.19.0 (vijf wadvogels). Live zetten gebeurt alleen n
 - **Wandelaar**: zijn ellebogen bogen naar voren. Nu naar achteren, met een ruimere armzwaai.
 - "Nu te zien" per maand komt opnieuw uit GBIF (2015 tot en met 2025) voor de getekende vogels.
 
-**Volgorde om te tekenen**: per vijf, nog 10 vogels in `later/nederland/`. Vier hebben nog geen geluid: kemphaan, slobeend, wintertaling, casarca.
+**Volgorde om te tekenen**: per vijf, nog 6 vogels in `later/nederland/` (kemphaan, slobeend, wintertaling, steltkluut, casarca, visarend), daarna algemene Nederlandse soorten die nog ontbreken. Vier hebben nog geen geluid: kemphaan, slobeend, wintertaling, casarca.
 
 ## Af in 5.11.0
 

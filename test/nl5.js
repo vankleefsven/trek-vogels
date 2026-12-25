@@ -1,4 +1,5 @@
 // Alleen Nederland in de app: verdwijnen er geen waarnemingen, en kloppen alle schermen zonder landkeuze? Maakt test/nl-*.png.
+const AANTAL = require('../trek-vogels/app/vogels.js').length;
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13']; let fout = 0;
@@ -12,11 +13,11 @@ const { chromium, devices } = require('playwright');
     const foto = async n => { await p.waitForTimeout(700); await p.screenshot({ path: `${__dirname}/nl-${n}-${naam}.png` }); const br = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); T(`${naam} ${n} past`, br <= 0, br); };
     await p.goto('http://localhost:8099/trek/'); await p.waitForSelector('.route'); await foto('leren');
     const d = await p.evaluate(() => ({ n: VOGELS.length, les: hier().length, z: D.z.map(z => [z.sp || '', z.eigen || '', z.no].join('/')), land: D.land, route: D.route, routes: D.routes.length, leer: D.l.bijeneter?.n, hfd: document.querySelectorAll('.route').length, reis: !!document.querySelector('[data-a=reizen]') }));
-    T(naam + ' 51 vogels, 50 in de lessen', d.n === 51 && d.les === 50, d.n + ' ' + d.les);
+    T(naam + ' alle vogels, de baardman niet in de lessen', d.n === AANTAL && d.les === AANTAL - 1, d.n + ' ' + d.les);
     T(naam + ' waarnemingen bewaard', d.z.join() === '/Bijeneter/boven de rivier,/Kea/,ooievaar//,grutto//', d.z.join());
     T(naam + ' oude route weg', d.land === 'n' && d.route === 'grutto' && !d.routes && d.hfd === 1 && !d.reis); T(naam + ' geleerd bewaard', d.leer === 3);
     await p.evaluate(() => document.querySelectorAll('.deel')[4].scrollIntoView({ block: 'start' })); await foto('hoofdstuk5');
-    await p.evaluate(() => DOE.tab('lijst')); await foto('lijst'); T(naam + ' vier soorten', /4/.test(await p.locator('.lijstkop h1 em').innerText())); await p.click('[data-w=open]'); await p.waitForTimeout(300); T(naam + ' kaart', (await p.locator('.gezienkaart h2').innerText()) === '2 van 51');
+    await p.evaluate(() => DOE.tab('lijst')); await foto('lijst'); T(naam + ' vier soorten', /4/.test(await p.locator('.lijstkop h1 em').innerText())); await p.click('[data-w=open]'); await p.waitForTimeout(300); T(naam + ' kaart', (await p.locator('.gezienkaart h2').innerText()) === '2 van ' + AANTAL);
     await p.click('[data-a=lijstf][data-w=open]'); await foto('open');
     await p.evaluate(() => DOE.tab('spotten')); await foto('spotten'); T(naam + ' oud uitstapje', /Spanje/.test(await p.locator('.uitjes').innerText()));
     await p.click('[data-a=opstap]'); await p.waitForTimeout(500); T(naam + ' meteen op pad', await p.evaluate(() => !!D.nu && D.nu.land === 'n')); await foto('oppad');

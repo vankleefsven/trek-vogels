@@ -10,7 +10,8 @@ const HOOFD = {
     ['zang', 'Zangers en zwaluwen', ['wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan']],
     ['wei', 'In de wei', ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp']],
     ['riet', 'In het riet', ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar']],
-    ['wad', 'Op het wad', ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief']]
+    ['wad', 'Op het wad', ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief']],
+    ['hei', 'Op de heide', ['paapje', 'tapuit', 'leeuwerik', 'geelgors', 'kraanvogel']]
   ]
 };
 const GROEP = Object.fromEntries(Object.entries(HOOFD).flatMap(([r, l]) => l.map(([k, naam]) => [r + k, naam])));
@@ -85,7 +86,8 @@ const UITLEG = {
       ['strandloper', 'w', 'snavel', 'Een levende naaimachine', 'Zijn snavel gaat razendsnel op en neer in de modder. De punt zit vol zenuwuiteinden, dus hij voelt zijn prooi.', 'Wie prikt als het naaldje van een naaimachine?', ['visdief', 'bontbek', 'ooievaar'], 'Zoeken op de tast werkt ook in het donker.'],
       ['visdief', 'm', 'snavel', 'Een vis als cadeau', 'In de balts brengt het mannetje vis. Hoe meer hij aanvoert, hoe zwaarder het legsel van zijn vrouwtje.', 'Wie geeft zijn vrouwtje vis in de balts?', ['kluut', 'scholekster', 'bontbek'], 'Zo laat de visdief zien dat hij goed kan vissen.']
     ]
-  }
+  },
+  nhei: {"n":"Het orkest van de heide","t":"Vier vogels die je hoort voordat je ze ziet.","d":[["leeuwerik","m",-1,"Zingen zonder pauze","Hij stijgt op en blijft hoog in de lucht zingen. Meestal twee tot drie minuten, soms wel twintig.","Wie zingt soms twintig minuten achter elkaar, hoog in de lucht?",["kraanvogel","paapje","ooievaar"],"Zo laat een veldleeuwerik zien hoe fit hij is."],["kraanvogel","m",-1,"Een trompet in zijn borst","Zijn luchtpijp is zo lang dat hij opgerold in het borstbeen ligt. Daarom hoor je hem kilometers ver.","Bij wie ligt de luchtpijp opgerold in het borstbeen?",["blauwereiger","ooievaar","geelgors"],"Een ooievaar heeft bijna geen stem. Die klepert met zijn snavel."],["tapuit","m",-1,"Twee steentjes","Zijn roep klinkt alsof je twee steentjes tegen elkaar tikt. Zijn Engelse naam komt daarvandaan: stonechat.","Wie klinkt als twee tikkende steentjes?",["geelgors","leeuwerik","kraanvogel"],"Hij roept vaak vanaf de top van een struik."],["geelgors","m",-1,"Net Beethoven","Een rijtje korte tonen en dan een lange. Sommige mensen horen er het begin van de vijfde symfonie in.","In wiens lied horen mensen de vijfde van Beethoven?",["tjiftjaf","paapje","leeuwerik"],"Engelsen horen er iets heel anders in: een klein stukje brood en geen kaas."]]}
 };
 // Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
 function leesKort(tekst){return Object.fromEntries(tekst.trim().split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}))}
@@ -139,4 +141,9 @@ kluut;Dunne snavel die omhoog krult|~Wit met zwarte banden op de vleugels|~Lange
 rosse;In de zomer steenrood tot onder de staart|~Snavel wipt iets omhoog|~Gestreepte rug;ros-se grut-to
 bontbek;Zwarte band over een witte borst|~Oranje snavel met een zwarte punt|~Rent, stopt en pikt;bont-bek-ple-vier
 strandloper;In de zomer een zwarte vlek op de buik|~Snavel buigt iets omlaag|~Prikt aan één stuk door;bon-te strand-lo-per
-visdief;Zwarte kap en een rode snavel met een zwarte punt|~Diep gevorkte staart|~Duikt naar vis;vis-dief`);
+visdief;Zwarte kap en een rode snavel met een zwarte punt|~Diep gevorkte staart|~Duikt naar vis;vis-dief
+paapje;Brede, lichte wenkbrauw|~Abrikooskleurige borst|~Witte vlekken aan de staartbasis;paap-je
+tapuit;Zwarte kop met een witte halsvlek|~Oranjerode borst|~Roept als twee tikkende steentjes;rood-borst-ta-puit
+leeuwerik;Klein kuifje|~Gestreepte borst|~Zingt hoog in de lucht;veld-leeu-we-rik
+geelgors;Felgele kop|~Roestrode stuit|~Witte randen aan de staart;geel-gors
+kraanvogel;Grijs met een zwart-witte hals|~Hangende sierveren over de staart|~Schetterend trompetgeluid;kraan-vo-gel`);
