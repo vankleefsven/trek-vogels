@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.17.0 (vijf weidevogels en hoofdstuk 8). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.17.1 (oude foto's weg bij de weidevogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.17.1
 
 - Telefoons die de app al voor 5.12.0 hadden, toonden bij de vijf weidevogels de oude foto's: de tekeningen hadden dezelfde naam en hetzelfde adres (`?f=2`) als de foto's van toen, en de server laat beelden een jaar bewaren. Elke vogel heeft nu een eigen beeldnummer (`BEELDV` en `GELUIDV` in `fotos.js`), dat vanzelf ophoogt als er een bestand van die vogel verandert. `gereedschap/beeldversie.py` doet dat, `uitgeven.py` roept het aan en `beeldversie.json` onthoudt ook de nummers van vogels die nu niet in de app zitten. Schrijf dus nooit zelf een nummer.
 - `test/bewaard5.js` speelt dit na met een server die alles een jaar laat bewaren. Draai hem bij nieuwe of veranderde tekeningen, met 5.11.0 als oude versie.
