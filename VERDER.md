@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.16.1 (molen blijft staan na een tik). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.17.0 (vijf weidevogels en hoofdstuk 8). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.17.0
 
 - **Vijf weidevogels getekend** (verzoek van de gebruiker): grutto, kievit, tureluur, scholekster en wulp, elk in drie kleden. Vormen en kleden in `gereedschap/tekenen/soorten7.js`: `stelt` (lange poot), `dekveren` (rugveren), `bandjes`, `strepen`, `kuifveren`, `slank7` en `snavelmaat` (snavel dunner, langer of korter), `wei` (achtergrond). De achtergrond staat een keer in de app: `grutto-riet.webp` (`WEI` in `plaat.js`).
 - **Hoofdstuk 8, In de wei** (`wei` in `HOOFD`), met een verhaal (`nwei`), een les met kleden en een eigen toets. De app heeft nu 41 vogels, waarvan 40 in de lessen. Oude waarnemingen en oude voortgang van deze vijf herkent de app vanzelf weer.
