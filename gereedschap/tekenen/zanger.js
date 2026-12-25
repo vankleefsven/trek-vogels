@@ -345,6 +345,7 @@ function vogel(c, V, S) {
     S.over(c, {
       M,
       richting,
+      kleur,
       langs,
       schaal,
       buiten: (x, y) => {

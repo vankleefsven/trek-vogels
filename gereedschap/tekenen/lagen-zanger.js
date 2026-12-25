@@ -20,6 +20,8 @@ const { chromium } = require('playwright'),
       'soorten9.js',
       'soorten10.js',
       'soorten11.js',
+      'soorten12.js',
+      'soorten13.js',
       'decor.js'
     ]
       .map(lees)

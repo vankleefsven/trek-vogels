@@ -23,7 +23,7 @@ const { chromium, devices } = require('playwright');
     await p.evaluate(() => plaatZet({ k: 'm', d: 4 })); await s('4onder', 1500); await p.click('.vooruit'); await s('5staart', 1500); await p.click('.vooruit'); if (await p.evaluate(() => PL.d) !== -1) mis(n, 'rond');
     await p.locator('.pl-stip').nth(3).click(); await p.waitForTimeout(900); await p.locator('.pl-vlak').click(); if (await p.evaluate(() => PL.d) !== -1) mis(n, 'uitzoomen');
     await p.evaluate(() => document.querySelector('.pl-koppen').closest('.blok').scrollIntoView()); await p.evaluate(() => document.querySelector('.vel').scrollBy(0, -170)); await s('6koppen');
-    await p.locator('.pl-koppen button').nth(3).click(); await p.waitForTimeout(1300); if (await p.evaluate(() => PL.k + PL.d + (document.querySelector('.vel').scrollTop < 5)) !== 'w0true') mis(n, 'kop');
+    await p.locator('.pl-koppen button').nth(3).click(); await p.waitForFunction(() => PL.k + PL.d + (document.querySelector('.vel').scrollTop < 5) === 'w0true', null, { timeout: 6000 }).catch(() => mis(n, 'kop')); await p.waitForTimeout(1300);
     await p.evaluate(() => document.querySelector('[data-a=oefenplaat]').click()); await p.waitForTimeout(500);
     for (let i = 0; i < 8; i++) {
       const st = await p.evaluate(() => ({ t: Q.st[Q.i].t, j: Q.st[Q.i].juist, v: Q.st[Q.i].t === 'tik' && detail(Q.st[Q.i].sp, Q.st[Q.i].kl, Q.st[Q.i].d).vak[0] })), goed = i !== 5 && i !== 2;

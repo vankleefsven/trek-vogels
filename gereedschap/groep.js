@@ -109,15 +109,23 @@ const kort = U.indexOf('`)', U.indexOf('visdief;Zwarte kap'));
 if (kort < 0) stop('kort');
 U = U.slice(0, kort) + '\n' + I.map(i => `${i};${G.kort[i] || stop(i + ': kort')}`).join('\n') + U.slice(kort);
 const w = U.indexOf('  nwad: {'),
-  eind = U.indexOf('\n  }\n', w);
+  eind = U.indexOf('\n};', w);
 if (w < 0 || eind < 0) stop('verhaal');
-U = U.slice(0, eind) + `\n  },\n  n${sl}: ${q(G.verhaal)}` + U.slice(eind + 4);
+U = U.slice(0, eind) + `,\n  n${sl}: ${q(G.verhaal)}` + U.slice(eind);
 schrijf('uitleg.js', U);
 // nog niet getekend -> weg; achtergrond, schetsblad en verrekijker
 let W = lees('wereld.js');
 for (const id of I) W = W.replace(new RegExp(`\\n  ${id}: '[^\\n]*`), '');
 schrijf('wereld.js', W);
-zet('plaat.js', [['\n};\nconst rietVan', `,\n  ${G.decor || I[0]}: [${I.map(i => `'${i}'`).join(', ')}]\n};\nconst rietVan`]]);
+// decor: { achtergrond: [vogels] }, een bestaande achtergrond of de eerste vogel van de groep
+let D = lees('plaat.js');
+for (const [k, l] of Object.entries(G.decor)) {
+  const s = l.map(i => `'${i}'`).join(', '),
+    oud = D.match(new RegExp(`\\n  ${k}: \\[[^\\]]*`));
+  D = oud ? D.replace(oud[0], () => oud[0].trimEnd() + ', ' + s) : D.replace('\n};\nconst rietVan', () => `,\n  ${k}: [${s}]\n};\nconst rietVan`);
+  if (!D.includes(s)) stop('decor ' + k);
+}
+schrijf('plaat.js', D);
 if (G.schets) zet('tafereel.js', [["'.split(", ` ${G.schets.join(' ')}'.split(`]]);
 let R = lees('wandeling.js');
 const r0 = R.indexOf('\n    };', R.indexOf('RICHT = {'));

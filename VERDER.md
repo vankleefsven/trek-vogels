@@ -1,6 +1,14 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.20.0 (vijf heidevogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.21.0 (vijf vogels van plas en dras). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.21.0
+
+- **Vijf vogels van plas en dras getekend**: kemphaan (man met kraag, vrouw, jong), slobeend, wintertaling en casarca (man, vrouw, kuiken) en steltkluut (man, vrouw, jong). Vormen in `gereedschap/tekenen/soorten11.js`. Geen nieuwe achtergrond: ze gebruiken die van `fuut` en `blauwborst`.
+- **Hoofdstuk 12, Plas-dras** (`plas`), met verhaal (`nplas`, Vreemde snuiters). De app heeft 61 vogels, waarvan 60 in de lessen.
+- Geluid: wintertaling (Mathew Robinson, CC0) en casarca (Jeremy Barker, CC0) nieuw van iNaturalist, op spectrogram gekozen en nog niet beluisterd. Kemphaan is bijna altijd stil; van de slobeend is geen bruikbare vrije opname gevonden.
+- `groep.js` kan vogels nu ook aan een bestaande achtergrond toevoegen.
+- **Alle tekeningen opnieuw verkleind**: `kleiner.py` meet nu op de plekken waar je verschil ziet (drukke veren tellen minder mee dan vlakke delen) en kiest daarna kwaliteit 58 of 68. Hij onthoudt in `gereedschap/kleiner.json` welke bestanden klaar zijn, dus nog een keer draaien verandert niets. Nodig: `scipy`.
 
 ## Af in 5.20.0
 
@@ -84,7 +92,7 @@ Live gezet op 26 december: 5.20.0 (vijf heidevogels). Live zetten gebeurt alleen
 - **Wandelaar**: zijn ellebogen bogen naar voren. Nu naar achteren, met een ruimere armzwaai.
 - "Nu te zien" per maand komt opnieuw uit GBIF (2015 tot en met 2025) voor de getekende vogels.
 
-**Volgorde om te tekenen**: per vijf, nog 6 vogels in `later/nederland/` (kemphaan, slobeend, wintertaling, steltkluut, casarca, visarend), daarna algemene Nederlandse soorten die nog ontbreken. Vier hebben nog geen geluid: kemphaan, slobeend, wintertaling, casarca.
+**Volgorde om te tekenen**: per vijf, nog 1 vogel in `later/nederland/` (visarend), daarna algemene Nederlandse soorten die nog ontbreken. Vier hebben nog geen geluid: kemphaan, slobeend, wintertaling, casarca.
 
 ## Af in 5.11.0
 

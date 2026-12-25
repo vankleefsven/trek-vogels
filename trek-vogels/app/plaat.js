@@ -2,9 +2,9 @@
 'use strict';
 // Vogels uit hetzelfde landschap delen hun achtergrond.
 const DECOR = {
-  fuut: ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger'],
+  fuut: ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger', 'slobeend', 'wintertaling', 'casarca'],
   grutto: ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'],
-  blauwborst: ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar'],
+  blauwborst: ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar', 'kemphaan', 'steltkluut'],
   kluut: ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief'],
   paapje: ['paapje', 'tapuit', 'leeuwerik', 'geelgors', 'kraanvogel']
 };
