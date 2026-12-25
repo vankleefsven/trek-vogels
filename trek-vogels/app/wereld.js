@@ -23,7 +23,7 @@ const ROUTES = [
     gezicht: 'rosse',
     pakket: true,
     aantal: 20,
-    mb: 5,
+    mb: 3,
     uitleg: 'In één keer over de Stille Oceaan, dagen en nachten achter elkaar, zonder te landen.',
     stops: [
       { r: 'ak', naam: 'Alaska', land: 'Verenigde Staten', waar: 'Alaska', gezicht: 'zeearend-am', op: [-162, 60.5] },
