@@ -681,7 +681,7 @@ async function haalNu() {
         ...new Set(
           VOGELS.flatMap(v => [
             ...Object.keys(FOTOS[v.id] || {}).flatMap(k => [src(v, k), src(v, k, 1)]),
-            ...(v.snd ? [`${TREK.app}geluid/${v.id}.mp3`] : []),
+            ...(v.snd ? [geluidSrc(v.id)] : []),
             ...(PLATEN[v.id] ? lagenVan(v.id) : [])
           ])
         )

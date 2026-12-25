@@ -2,6 +2,11 @@
 
 Live gezet op 25 december: 5.17.0 (vijf weidevogels en hoofdstuk 8). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- Telefoons die de app al voor 5.12.0 hadden, toonden bij de vijf weidevogels de oude foto's: de tekeningen hadden dezelfde naam en hetzelfde adres (`?f=2`) als de foto's van toen, en de server laat beelden een jaar bewaren. Elke vogel heeft nu een eigen beeldnummer (`BEELDV` en `GELUIDV` in `fotos.js`), dat vanzelf ophoogt als er een bestand van die vogel verandert. `gereedschap/beeldversie.py` doet dat, `uitgeven.py` roept het aan en `beeldversie.json` onthoudt ook de nummers van vogels die nu niet in de app zitten. Schrijf dus nooit zelf een nummer.
+- `test/bewaard5.js` speelt dit na met een server die alles een jaar laat bewaren. Draai hem bij nieuwe of veranderde tekeningen, met 5.11.0 als oude versie.
+
 ## Af in 5.17.0
 
 - **Vijf weidevogels getekend** (verzoek van de gebruiker): grutto, kievit, tureluur, scholekster en wulp, elk in drie kleden. Vormen en kleden in `gereedschap/tekenen/soorten7.js`: `stelt` (lange poot), `dekveren` (rugveren), `bandjes`, `strepen`, `kuifveren`, `slank7` en `snavelmaat` (snavel dunner, langer of korter), `wei` (achtergrond). De achtergrond staat een keer in de app: `grutto-riet.webp` (`WEI` in `plaat.js`).

@@ -495,7 +495,7 @@ function reisHtml(gekozen) {
     const l = VOGELS.filter(v => v.rt === r.id && !v.extra),
       n = l.filter(v => geleerd(v.id)).length,
       op = r.id === gekozen;
-    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-pressed="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${breek(r.naam)}</b><small>${r.van}</small><span class="vlagrij">${r.stops.map(s => vlag(s.r)).join('')}</span></span>${n ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button></li>`;
+    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-pressed="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=${beeldNr(r.gezicht)}" alt=""><span><b>${breek(r.naam)}</b><small>${r.van}</small><span class="vlagrij">${r.stops.map(s => vlag(s.r)).join('')}</span></span>${n ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button></li>`;
   }).join('');
 }
 // uitleg en knop horen bij de gekozen route en staan vast onderin, hoeveel routes er ook bij komen

@@ -3,12 +3,12 @@
 // Er zijn drie achtergronden, die de vogels delen: riet, water en tuin.
 const NAT = ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger'],
   WEI = ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'];
-const rietSrc = id =>
-  `${TREK.app}fotos/${id === 'baardman' ? id : NAT.includes(id) ? 'fuut' : WEI.includes(id) ? 'grutto' : 'roodborst'}-riet.webp?f=2`;
+const rietVan = id => (id === 'baardman' ? id : NAT.includes(id) ? 'fuut' : WEI.includes(id) ? 'grutto' : 'roodborst');
+const rietSrc = id => `${TREK.app}fotos/${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`;
 const lagenVan = id => [rietSrc(id), ...Object.keys(PLATEN[id].kl).flatMap(k => [laagSrc(id, k), kopSrc(id, k)])];
 // een klein kopje, gemaakt met gereedschap/koppen.py
-const kopSrc = (id, k) => `${TREK.app}fotos/${id}-${k}k.webp?f=2`;
-const laagSrc = (id, k) => `${TREK.app}fotos/${id}-${k}l.webp?f=2`;
+const kopSrc = (id, k) => `${TREK.app}fotos/${id}-${k}k.webp?f=${beeldNr(id)}`;
+const laagSrc = (id, k) => `${TREK.app}fotos/${id}-${k}l.webp?f=${beeldNr(id)}`;
 const decor = id => `<img class="pl-riet" src="${rietSrc(id)}" alt="" draggable="false">`;
 // een rond of vierkant uitsnede van de tekening: m = midden, en hoeveel eenheden er in de breedte passen
 const uitsnede = (id, k, [x, y], breed) =>

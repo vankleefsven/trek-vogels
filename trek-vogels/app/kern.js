@@ -285,7 +285,9 @@ const golfje =
 const RL = { LC: 'Niet bedreigd', NT: 'Bijna bedreigd', VU: 'Kwetsbaar', EN: 'Bedreigd', CR: 'Ernstig bedreigd', NE: 'Niet beoordeeld' };
 const heeft = (v, k) => !!FOTOS[v.id]?.[k];
 // f is het versienummer van een tekening: alleen een vernieuwde wordt opnieuw opgehaald
-const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=${FOTOS[v.id]?.[k]?.f || 2}`;
+const beeldNr = id => BEELDV[id] || 2;
+const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=${beeldNr(v.id)}`;
+const geluidSrc = id => `${TREK.app}geluid/${id}.mp3${GELUIDV[id] ? `?f=${GELUIDV[id]}` : ''}`;
 const beeld = (v, k = 'm', klein, alt = '') =>
   heeft(v, k)
     ? `<img src="${src(v, k, klein)}" alt="${esc(alt)}" ${klein ? 'loading="lazy"' : `style="object-position:${FOTOS[v.id][k].x}% ${FOTOS[v.id][k].y}%;--r:${(FOTOS[v.id][k].w / FOTOS[v.id][k].h).toFixed(3)}"`} decoding="async" draggable="false">`
@@ -330,7 +332,7 @@ async function geluid(id, knop) {
     AC.resume();
     spelend = id;
     knop?.classList.add('speelt');
-    const b = await (await fetch(`${TREK.app}geluid/${id}.mp3`)).arrayBuffer(),
+    const b = await (await fetch(geluidSrc(id))).arrayBuffer(),
       d = await AC.decodeAudioData(b);
     if (spelend !== id) return;
     speler = AC.createBufferSource();
