@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.13.0 (alle 748 vogels van Nederland op de levenslijst). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.14.0 (alle 11.001 vogels van de wereld, filter op land en soort). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.14.0
 
 - **Alle vogels van de wereld** (verzoek van de gebruiker): 11.001 levende soorten in 246 landen, `wereldlijst.js` (1,1 MB), gemaakt met `gereedschap/wereldlijst/maak.py` uit `bron.json`. Wordt pas geladen als de app draait (`laadWereld`), en staat wel in `bestanden.txt` zodat het zonder internet werkt. Niet in `pagina.txt`.
 - **Namen, niets zelf vertaald**: vogels van de Nederlandse lijst heten Nederlands met Engels eronder, alle andere Engels met de bestaande Nederlandse naam eronder. Zoeken kan op Nederlands, Engels, eBird-naam en wetenschappelijk.
