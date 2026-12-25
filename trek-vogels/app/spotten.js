@@ -33,7 +33,7 @@ function spotten() {
   if (!D.nu)
     return uit(`<header class="top"><h1>Spotten</h1>${LAND_}</header><div class="wrap"><section class="opstap" style="--f:url(${src(gast, 'm', 1)})">${beeld(gast)}<div><p>Zet onderweg vogels op je levenslijst, zoek ze op of laat je helpen.</p><button class="kn" data-a="opstap">Ik ga vogelspotten</button></div></section>
  <button class="hulp" data-a="tab" data-w="welke">${IC.zoek}<span><b>Welke vogel is dit?</b><small>Een paar vragen, en je weet het</small></span>${IC.pijl}</button>
- <h2 class="kop">Nu te zien</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)}, ${WAAR[D.land]}</p><div class="rol">${kansrijk()
+ <h2 class="kop">Nu te zien</h2><p class="tel">${vlag(D.land)}${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)}, ${WAAR[D.land]}</p><div class="rol">${kansrijk()
    .slice(0, 8)
    .map(
      v =>
@@ -47,7 +47,7 @@ function spotten() {
          .slice(0, 30)
          .map(u => {
            const l = inUitje(u);
-           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${esc(u.pl || WAAR[u.land] || 'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
+           return `<li><button data-a="uitje" data-w="${u.id}"><span class="stapel">${l.slice(0, 3).map(plaatje).join('') || letter('–')}</span><span><b>${vlag(u.land)}${esc(u.pl || WAAR[u.land] || 'Onderweg')}</b><small>${datum(u.t)}, ${mv(l.length, 'soort', 'soorten')}</small></span>${IC.pijl}</button></li>`;
          })
          .join('')}</ul>`
      : ''
@@ -166,7 +166,7 @@ function opstapBlad() {
     `<div class="v-kop"><h2>Waar ga je heen?</h2><p>We zetten kansrijke vogels klaar.</p></div><div class="keus ${landen().length > 4 ? 'k-w' : 'landen'}">${landen()
       .map(
         ([k, n]) =>
-          `<button data-a="land" data-w="${k}" aria-pressed="${D.land === k}">${beeld(BIJ[STOPS.find(s => s.r === k).gezicht], 'm', 1)}<span>${n}</span></button>`
+          `<button data-a="land" data-w="${k}" aria-pressed="${D.land === k}">${beeld(BIJ[STOPS.find(s => s.r === k).gezicht], 'm', 1)}${landen().length > 4 ? vlag(k, 'speld') : ''}<span>${landen().length > 4 ? '' : vlag(k)}${n}</span></button>`
       )
       .join('')}</div><div class="acties plak"><button class="kn" data-a="opstapnu">Start</button></div>`,
     'Waar ga je heen?',
@@ -259,7 +259,7 @@ function levenslijst() {
                .map(x => {
                  const a = VOGELS.filter(v => v.r === x.r),
                    n = a.filter(v => gezien(v.id)).length;
-                 return `<li class="th-${x.r}"><span style="--p:${n / a.length}"><b>${n}</b></span>${x.naam}<small>van ${a.length}</small></li>`;
+                 return `<li class="th-${x.r}"><span style="--p:${n / a.length}"><b>${n}</b>${vlag(x.r, 'speld')}</span>${x.naam}<small>van ${a.length}</small></li>`;
                })
                .join(
                  ''
@@ -712,7 +712,7 @@ function welke() {
   uit(`${kop}<div class="wrap">
  ${
    q
-     ? `<section class="vraag"><div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : q.k === 'w' ? beeld(BIJ[STOPS.find(x => x.r === o[0]).gezicht], 'm', 1) : ''}<span>${o[1]}</span></button>`).join('')}${q.max ? '' : `<button class="geenidee" data-a="weetniet"><i aria-hidden="true">?</i><span>Weet ik niet</span></button>`}</div>
+     ? `<section class="vraag"><div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : q.k === 'w' ? beeld(BIJ[STOPS.find(x => x.r === o[0]).gezicht], 'm', 1) + vlag(o[0], 'speld') : ''}<span>${o[1]}</span></button>`).join('')}${q.max ? '' : `<button class="geenidee" data-a="weetniet"><i aria-hidden="true">?</i><span>Weet ik niet</span></button>`}</div>
  ${q.max ? `<div class="acties"><button class="kn" data-a="volgende" ${sel.length ? '' : 'disabled'}>Volgende</button><button class="kn licht" data-a="weetniet">Weet ik niet</button></div>` : ''}</section>`
      : ''
  }
@@ -780,7 +780,7 @@ function jaarHtml(v, l) {
   return `<section class="blok"><header><i class="bic">${IC.kal}</i><h3>Wanneer</h3></header>${
     ls.length > 1
       ? chips(
-          ls.map(x => [x, LAND[x]]),
+          ls.map(x => [x, vlag(x) + LAND[x]]),
           l,
           'jaarl'
         )
@@ -833,7 +833,7 @@ function soort(id, k = 'm') {
    `${ROUTES.filter(rt => geladen(rt.id) && rt.stops.some(x => v.w.includes(x.r)))
      .map(
        rt =>
-         `<ol class="routelijn" aria-label="Te zien in">${rt.stops.map(x => `<li class="${v.w.includes(x.r) ? 'aan' : ''}"><i></i>${WAAR[x.r]}${v.w.includes(x.r) ? '' : '<span class="lees"> niet</span>'}</li>`).join('')}</ol>`
+         `<ol class="routelijn" aria-label="Te zien in">${rt.stops.map(x => `<li class="${v.w.includes(x.r) ? 'aan' : ''}"><i>${vlag(x.r)}</i>${WAAR[x.r]}${v.w.includes(x.r) ? '' : '<span class="lees"> niet</span>'}</li>`).join('')}</ol>`
      )
      .join(
        ''

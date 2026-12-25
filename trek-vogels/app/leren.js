@@ -431,7 +431,7 @@ function leren() {
         const alle = PAD.filter(n => n.r === s.r),
           kl = alle.filter(knoopKlaar).length;
         let j = 0;
-        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>Stop ${i + 1}, ${s.land}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
+        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}Stop ${i + 1}, ${s.land}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
   ${LESSEN.filter(l => l.r === s.r)
     .map(
       (l, g) =>
@@ -470,7 +470,7 @@ function reisHtml(gekozen) {
     const l = VOGELS.filter(v => v.rt === r.id),
       n = l.filter(v => geleerd(v.id)).length,
       op = r.id === gekozen;
-    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-pressed="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${breek(r.naam)}</b><small>${r.van}</small></span>${n ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button></li>`;
+    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-pressed="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${breek(r.naam)}</b><small>${r.van}</small><span class="vlagrij">${r.stops.map(s => vlag(s.r)).join('')}</span></span>${n ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button></li>`;
   }).join('');
 }
 // uitleg en knop horen bij de gekozen route en staan vast onderin, hoeveel routes er ook bij komen
@@ -644,7 +644,7 @@ function instellingen() {
  ${blok('wolk', 'Offline', `<p id="offl">${offTekst()}</p>`)}
  ${blok('klok', 'Versie', `<p id="versie">Je hebt Trek ${esc(TREK.v)}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>`)}
  ${blok('weg', 'Opnieuw beginnen', `<div id="reset">${resetHtml()}</div>`)}
- <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Foto's en opnames zijn van natuurfotografen op Wikimedia Commons en iNaturalist, met een vrije licentie. De maker staat bij elke foto. Foto's zijn bijgesneden, en soms is de achtergrond verlengd zodat de hele vogel in beeld past. Tekstbronnen staan onder elke soort. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL).</p></details>`,
+ <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Foto's en opnames zijn van natuurfotografen op Wikimedia Commons en iNaturalist, met een vrije licentie. De maker staat bij elke foto. Foto's zijn bijgesneden, en soms is de achtergrond verlengd zodat de hele vogel in beeld past. Tekstbronnen staan onder elke soort. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
     'Instellingen'
   );
 }
@@ -1071,7 +1071,7 @@ function reisScherm(r) {
   r.reis = '';
   blad = { t: 'reis' };
   $('#laag').innerHTML =
-    `<div class="quiz einde reisscherm" data-th="${(naar || van).r}" role="dialog" aria-modal="true" aria-label="${naar ? `Op naar ${naar.naam}` : 'Route gevlogen'}"><div class="bolvak"><canvas id="bol" aria-hidden="true"></canvas></div><div class="qin"><small>${naar ? `Volgende stop, ${naar.land}` : route.naam}</small><h2>${naar ? naar.naam : 'Hele route gevlogen'}</h2><p>${
+    `<div class="quiz einde reisscherm" data-th="${(naar || van).r}" role="dialog" aria-modal="true" aria-label="${naar ? `Op naar ${naar.naam}` : 'Route gevlogen'}"><div class="bolvak"><canvas id="bol" aria-hidden="true"></canvas></div><div class="qin"><small>${naar ? `${vlag(naar.r)}Volgende stop, ${naar.land}` : route.naam}</small><h2>${naar ? naar.naam : 'Hele route gevlogen'}</h2><p>${
       naar
         ? `Zo'n ${duizend(km)} kilometer verder. Deze vogels wachten daar op je.`
         : `Zo'n ${duizend(km)} kilometer, van ${route.stops[0].naam} tot ${van.naam}. Je kent nu alle stops van deze reis.`
