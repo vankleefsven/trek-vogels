@@ -741,17 +741,22 @@ const WANDEL = (() => {
         p.arc(x + d, y, r, 0, 7);
         return p;
       };
-    c.save();
-    c.shadowColor = 'rgba(10,25,15,.45)';
-    c.shadowBlur = 16 * s;
-    c.shadowOffsetY = 6 * s;
-    c.fillStyle = K.kijk;
-    const rand = new Path2D();
-    rand.arc(x - d, y, r + 4.6, 0, 7);
-    rand.moveTo(x + d + r, y);
-    rand.arc(x + d, y, r + 4.6, 0, 7);
-    c.fill(rand);
-    c.restore();
+    // de rand met schaduw is één plaatje: een schaduw elk beeld opnieuw vervagen kost te veel
+    const rb = (R0 + dx + 24) * 2,
+      rh = (R0 + 24) * 2,
+      rand = plaat('kijker', rb, rh, k => {
+        k.shadowColor = 'rgba(10,25,15,.5)';
+        k.shadowBlur = 15 * s;
+        k.shadowOffsetY = 6 * s;
+        k.fillStyle = K.kijk;
+        const q = new Path2D();
+        q.arc(rb / 2 - dx, rh / 2, R0 + 4.6, 0, 7);
+        q.moveTo(rb / 2 + dx + R0, rh / 2);
+        q.arc(rb / 2 + dx, rh / 2, R0 + 4.6, 0, 7);
+        k.fill(q);
+      }),
+      ru = Math.max(0.02, u);
+    c.drawImage(rand.k, x - (rb / 2) * ru, y - (rh / 2) * ru, rb * ru, rh * ru);
     c.save();
     c.clip(oog());
     const m = r * 3.35,
@@ -822,14 +827,20 @@ const WANDEL = (() => {
         pw = tw + ph + 15 * px1;
       c.translate(knel(x, pw / 2 + 6, W - pw / 2 - 6), y + r + 3);
       c.scale(n, n);
-      c.shadowColor = 'rgba(10,25,15,.4)';
-      c.shadowBlur = 9 * s;
-      c.shadowOffsetY = 3 * s;
+      for (const [m, a] of [
+        [2.4, 0.1],
+        [1.4, 0.13],
+        [0.4, 0.16]
+      ]) {
+        c.fillStyle = `rgba(10,25,15,${a})`;
+        c.beginPath();
+        c.roundRect(-pw / 2 - m, -ph / 2 + 3 - m, pw + m * 2, ph + m * 2, ph / 2 + m);
+        c.fill();
+      }
       c.fillStyle = '#fdf8ea';
       c.beginPath();
       c.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2);
       c.fill();
-      c.shadowColor = 'transparent';
       const cx = -pw / 2 + ph / 2;
       c.fillStyle = '#2c6a47';
       c.beginPath();
@@ -876,6 +887,7 @@ const WANDEL = (() => {
   const zit = v =>
     v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x)) ? 'riet' : v.h.includes('stad') && v.id.length % 2 ? 'paal' : 'tak';
   function beeld() {
+    if (!doek?.isConnected) return;
     const n = Math.floor(tijd / T.eind),
       t = tijd - n * T.eind,
       v = vogelBij(n),
@@ -941,11 +953,11 @@ const WANDEL = (() => {
   return {
     html: '<canvas class="wandel" role="img" aria-label="Een wandelaar loopt door de polder en kijkt met een verrekijker naar vogels"></canvas>',
     start() {
+      kijker?.disconnect();
       doek = $('.wandel');
       if (!doek) return;
       c = doek.getContext('2d');
       dagdeel = new Date().getDate();
-      kijker?.disconnect();
       kijker = new ResizeObserver(() => (maat(), beeld()));
       kijker.observe(doek);
       doek.onclick = () => doek.dataset.vogel && DOE.soort(doek.dataset.vogel);
