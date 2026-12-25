@@ -10,6 +10,6 @@ Elk gebied is een eigen pakket: `trek-vogels/app/gebied-<route>.js` met foto's e
 6. **Schrijf `<route>/tekst.js`:** kenmerken, feitjes, dubbelgangers, uitleg, en per vogel de nummers van de gekozen foto's en het geluid.
 7. **Leg alles klaar voor het bouwen:** haal de gekozen foto's groot op als `<werkmap>/vol/<soort>-<nummer>.jpg` en draai `../vogel-vinden.py <werkmap>/vol <werkmap>/vogelkaders.json`. Tel met `5-ook.py` de meldingen van vogels die al in de app zitten en ook in dit gebied voorkomen.
 8. **Bouw:** `python3 bouw.py <route> <werkmap>`. Zet de route in `trek-vogels/app/wereld.js`. Zet het bestand níét in `bestanden.txt` of `pagina.txt`.
-9. **Test:** `node rosse5.js` aanpassen op de nieuwe route, en `ROUTE=<route>` meegeven aan `beeld5.js` en `kritisch5.js`.
+9. **Test:** zet een regel voor de route in `test/route5.js` en draai `ROUTE=<route> node route5.js`. Draai ook `beeld5.js` en `kritisch5.js` met `ROUTE=<route>`.
 
 Een foto later vervangen: `python3 ../vervang-foto.py <kaders.json> <regels.json>`. Die hoogt het fotonummer op, zodat telefoons alleen die ene foto opnieuw ophalen.

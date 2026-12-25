@@ -29,5 +29,19 @@ const ROUTES = [
       { r: 'ak', naam: 'Alaska', land: 'Verenigde Staten', waar: 'Alaska', gezicht: 'zeearend-am', op: [-162, 60.5] },
       { r: 'nz', naam: 'Nieuw-Zeeland', land: 'Oceanië', waar: 'Nieuw-Zeeland', gezicht: 'kea', op: [175, -38.5] }
     ]
+  },
+  {
+    id: 'kolibrie',
+    naam: 'De robijnkeelkolibrie',
+    van: 'Ontario naar Costa Rica',
+    gezicht: 'robijnkeelkolibrie',
+    pakket: true,
+    aantal: 20,
+    mb: 5,
+    uitleg: 'Een vogel van drie gram, in één vlucht van twintig uur over de Golf van Mexico.',
+    stops: [
+      { r: 'on', naam: 'Ontario', land: 'Canada', waar: 'Ontario', gezicht: 'rode-kardinaal', op: [-79.5, 44.2] },
+      { r: 'cr', naam: 'Costa Rica', land: 'Midden-Amerika', waar: 'Costa Rica', gezicht: 'zwavelborsttoekan', op: [-84.1, 9.9] }
+    ]
   }
 ];

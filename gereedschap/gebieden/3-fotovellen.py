@@ -3,7 +3,7 @@ Eerst vogel-vinden.py over <werkmap>/k laten gaan, uitvoer naar <werkmap>/kad0.j
 import json,glob,os,sys
 from PIL import Image,ImageDraw
 os.chdir(sys.argv[1]);K={}
-for f in glob.glob('kad[0-3].json'):K.update(json.load(open(f)))
+for f in glob.glob('kad[0-3].json')+glob.glob('kade[0-3].json'):K.update(json.load(open(f)))
 json.dump(K,open('kad.json','w'));G=json.load(open('gbif.json'))['soorten'];W=140;R={}
 for i,g in G.items():
     for x,f in enumerate(g['foto']):
@@ -12,7 +12,7 @@ for i,g in G.items():
         b=r['b'][0];w,h=b[2]-b[0],b[3]-b[1];a=max(w/r['w'],h/r['h']);rand=(b[0]<2)+(b[1]<2)+(b[2]>r['w']-2)+(b[3]>r['h']-2)
         a=min(a,.8);R.setdefault(i,{}).setdefault(f['k'],[]).append((a*b[4]*(1 if len(r['b'])==1 else .7)*(.5**rand),x))
 print({i:{k:len(v) for k,v in r.items()} for i,r in R.items()})
-L=list(G)
+L=[i for i in G if i in R]
 for d in range(0,len(L),4):
     im=Image.new('RGB',(14*W,4*4*W),'white');t=ImageDraw.Draw(im)
     for y,i in enumerate(L[d:d+4]):

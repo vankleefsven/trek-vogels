@@ -34,7 +34,15 @@ function nav() {
 // Een vliegende grutto, elk beeld opnieuw getekend: arm en hand bewegen los van elkaar, de hand sleept na.
 function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
   const [L, K, rust] =
-    soort === 'pelikaan' ? [1.22, 1.5, 0.02] : soort === 'flamingo' ? [0.98, 1.02, 0.16] : soort === 'kraan' ? [1.16, 1.16, 0.2] : [1, 1, 0.66];
+    soort === 'pelikaan'
+      ? [1.22, 1.5, 0.02]
+      : soort === 'flamingo'
+        ? [0.98, 1.02, 0.16]
+        : soort === 'kraan'
+          ? [1.16, 1.16, 0.2]
+          : soort === 'ara'
+            ? [0.92, 1.1, 0.3]
+            : [1, 1, 0.66];
   const S = Math.sin,
     C = Math.cos,
     ph = fase + 0.35 * S(fase),
@@ -96,6 +104,19 @@ function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
     c.lineTo(-0.92, 0.02);
     c.lineTo(-0.3, -0.02);
     c.bezierCurveTo(-0.15, -0.075, 0.05, -0.09, 0.2, -0.06);
+    c.closePath();
+    c.fill();
+  } else if (soort === 'ara') {
+    c.beginPath();
+    c.moveTo(0.5, 0.075);
+    c.bezierCurveTo(0.56, 0.02, 0.54, -0.07, 0.44, -0.085);
+    c.bezierCurveTo(0.34, -0.1, 0.26, -0.075, 0.14, -0.085);
+    c.bezierCurveTo(0, -0.095, -0.15, -0.075, -0.3, -0.035);
+    c.quadraticCurveTo(-0.8, -0.03, -1.35, 0.035);
+    c.quadraticCurveTo(-0.85, 0.035, -0.32, 0.045);
+    c.bezierCurveTo(-0.15, 0.09, 0.05, 0.12, 0.2, 0.095);
+    c.bezierCurveTo(0.32, 0.075, 0.38, 0.055, 0.44, 0.04);
+    c.quadraticCurveTo(0.49, 0.04, 0.5, 0.075);
     c.closePath();
     c.fill();
   } else if (soort === 'pelikaan') {
@@ -185,6 +206,23 @@ const PANORAMA = (() => {
     return s;
   };
   const veel = (fn, l) => l.map(a => fn(...a)).join('');
+  // een palm: gebogen stam (b is hoe scheef hij staat) en zeven bladeren
+  const palm = (x, y, s, b) => {
+    const tx = x + b,
+      ty = y - s * 0.78;
+    let p = `M${f(x - s * 0.035)} ${y}Q${f(x + b * 0.2)} ${f(y - s * 0.45)} ${f(tx - s * 0.015)} ${f(ty)}h${f(s * 0.03)}Q${f(x + b * 0.2 + s * 0.05)} ${f(y - s * 0.45)} ${f(x + s * 0.045)} ${y}z`;
+    for (const [dx, dy, k] of [
+      [-0.46, 0.16, -0.16],
+      [-0.4, -0.06, -0.2],
+      [-0.2, -0.24, -0.16],
+      [0.06, -0.28, -0.12],
+      [0.28, -0.2, -0.17],
+      [0.43, -0.02, -0.2],
+      [0.42, 0.2, -0.15]
+    ])
+      p += `M${f(tx)} ${f(ty)}Q${f(tx + dx * s * 0.45)} ${f(ty + dy * s * 0.5 + k * s)} ${f(tx + dx * s)} ${f(ty + dy * s)}Q${f(tx + dx * s * 0.5)} ${f(ty + dy * s * 0.5 + k * s * 0.35)} ${f(tx)} ${f(ty + s * 0.035)}z`;
+    return p;
+  };
   // terp met kerkje en stelpboerderij; bergrand met steeneiken; kustduinen met arganbomen; lagune met acacia's
   const kerk = 'M905 128v-40l11-13 11 13v13h34l6 9v18zM700 128l10-13h8l14-20h24l14 20h8l8 13z';
   return {
@@ -225,6 +263,61 @@ const PANORAMA = (() => {
         riet(22, 700, 900, 166, 34, 3) +
         riet(18, 380, 560, 166, 34, 6) +
         riet(18, 1040, 1200, 166, 34, 9)
+    ],
+    on: [
+      `<path d="${golf(96, 9, 3)}${veel(
+        (x, s) => boom(x, 104, s),
+        [
+          [610, 34],
+          [652, 44],
+          [700, 36],
+          [742, 26],
+          [905, 30],
+          [944, 46],
+          [992, 38],
+          [250, 40],
+          [300, 30],
+          [410, 44],
+          [1190, 42],
+          [1250, 32],
+          [1330, 46],
+          [1450, 36]
+        ]
+      )}"/>`,
+      `<path d="${golf(154, 3, 2)}${veel(spar, [
+        [628, 158, 74],
+        [652, 160, 50],
+        [676, 158, 88],
+        [702, 160, 44],
+        [930, 158, 66],
+        [956, 158, 92],
+        [984, 160, 56],
+        [240, 158, 80],
+        [275, 160, 54],
+        [1230, 158, 84],
+        [1262, 160, 58],
+        [1420, 158, 72]
+      ])}"/>` +
+        riet(20, 720, 900, 168, 40, 4) +
+        riet(20, 330, 560, 168, 44, 8) +
+        riet(20, 1040, 1200, 168, 42, 2)
+    ],
+    cr: [
+      `<path d="M0 ${H}V112C120 96 220 108 330 98 430 90 500 96 590 84L706 34q10-9 20-6 8-5 16-1 10 0 17 7L880 86c90 10 160 0 250 10s180-6 270 6 140-4 200 6V${H}Z"/>`,
+      `<path d="${golf(150, 6, 7)}${veel(palm, [
+        [628, 158, 96, 12],
+        [672, 160, 62, -8],
+        [940, 158, 110, -14],
+        [990, 160, 70, 10],
+        [260, 158, 100, 14],
+        [330, 160, 66, -8],
+        [1230, 158, 104, 12],
+        [1290, 160, 70, -10],
+        [1460, 158, 92, 10]
+      ])}"/>` +
+        riet(18, 700, 900, 168, 30, 6) +
+        riet(18, 380, 580, 168, 32, 3) +
+        riet(18, 1050, 1200, 168, 30, 9)
     ],
     n: [
       `<path d="${golf(127, 1.5, 1)}${kerk}${veel(
@@ -564,7 +657,116 @@ function albatrossen(c, w, h, t, alfa, g = 44, n = 3) {
     c.restore();
   }
 }
+// Kolibries: hangen stil bij een onzichtbare bloem, deinen wat, en schieten dan ineens weg.
+function tekenKolibrie(c, x, y, g, t, vaart, ri) {
+  const a = c.globalAlpha;
+  c.save();
+  c.translate(x, y);
+  c.scale(ri * g, g);
+  c.rotate(-0.62 + vaart * 0.5);
+  // de vleugels gaan te snel voor het oog: je ziet een waas in de vorm van een waaier, met daarin de slag zelf
+  for (const [r, z] of [
+    [-2.0, 1],
+    [-2.6, 0.6]
+  ]) {
+    const slag = Math.sin(t * 41 + r);
+    c.save();
+    c.translate(0.08, -0.05);
+    c.rotate(r + 0.45);
+    c.globalAlpha = a * z * 0.32;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.bezierCurveTo(0.35, -0.42, 0.72, -0.56, 0.84, -0.4);
+    c.quadraticCurveTo(0.98, 0, 0.84, 0.4);
+    c.bezierCurveTo(0.72, 0.56, 0.35, 0.42, 0, 0);
+    c.fill();
+    c.rotate(slag * 0.42);
+    c.globalAlpha = a * z * 0.6;
+    c.beginPath();
+    c.moveTo(0, -0.05);
+    c.bezierCurveTo(0.3, -0.17, 0.62, -0.13, 0.9, 0.02);
+    c.bezierCurveTo(0.55, 0.1, 0.25, 0.1, 0, 0.05);
+    c.fill();
+    c.restore();
+  }
+  c.globalAlpha = a;
+  c.beginPath();
+  c.moveTo(1.02, -0.03);
+  c.lineTo(0.5, -0.1);
+  c.bezierCurveTo(0.47, -0.21, 0.3, -0.24, 0.22, -0.13);
+  c.bezierCurveTo(0.08, -0.13, -0.12, -0.12, -0.3, -0.03);
+  c.lineTo(-0.78, 0.01);
+  c.lineTo(-0.7, 0.07);
+  c.lineTo(-0.8, 0.13);
+  c.lineTo(-0.3, 0.08);
+  c.bezierCurveTo(-0.1, 0.17, 0.12, 0.15, 0.24, 0.05);
+  c.bezierCurveTo(0.36, 0.05, 0.46, 0.0, 0.5, -0.055);
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+function kolibries(c, w, h, t, alfa, g = 24, n = 2) {
+  for (let i = 0; i < n; i++) {
+    const D = 3.1 + i * 0.7,
+      tt = t + i * 9.3,
+      k = Math.floor(tt / D),
+      p = tt - k * D,
+      // elke vijfde plek ligt buiten beeld, dan is het even stil
+      plek = j => {
+        const r = toeval(j * 3 + i * 17);
+        return j % 5 === 4 ? [r > 0.5 ? w + g * 3 : -g * 3, h * 0.3] : [w * (0.08 + 0.84 * r), h * (0.2 + 0.52 * toeval(j * 7 + i * 5 + 2))];
+      },
+      [x1, y1] = plek(k),
+      [x2, y2] = plek(k + 1),
+      reis = 0.5,
+      q = Math.max(0, (p - D + reis) / reis),
+      e = q * q * (3 - 2 * q),
+      stil = 1 - q,
+      x = x1 + (x2 - x1) * e + Math.sin(tt * 1.7 + i) * 5 * stil,
+      y = y1 + (y2 - y1) * e - Math.sin(Math.PI * e) * 16 + Math.sin(tt * 2.9 + i * 2) * 4 * stil,
+      [ux, uy] = wijk(x, y, t),
+      [x0] = plek(k - 1),
+      // na aankomst kijkt hij eerst nog even dezelfde kant op en draait dan om
+      draai = Math.min(1, Math.max(0, (p - 1.1) / 0.25)),
+      ri = (x1 >= x0 ? 1 : -1) * (1 - draai) + (x2 >= x1 ? 1 : -1) * draai;
+    c.globalAlpha = alfa * (i ? 0.75 : 1);
+    tekenKolibrie(c, x + ux, y + uy, g * (i ? 0.72 : 1), tt, Math.sin(Math.PI * q), Math.abs(ri) < 0.12 ? 0.12 : ri);
+  }
+}
+// Ara's vliegen per paar, vlak naast elkaar, met vlugge ondiepe slagen
+function aras(c, w, h, t, alfa, g = 34) {
+  for (let i = 0; i < 2; i++) {
+    const T = 17 + i * 6,
+      tt = t + i * 8.4 + 3,
+      k = Math.floor(tt / T),
+      p = ((tt - k * T) / T) * 1.5,
+      ri = toeval(k * 3 + i) > 0.5 ? 1 : -1,
+      gr = g * (i ? 0.55 : 1),
+      y0 = h * (0.24 + 0.36 * toeval(k * 5 + i));
+    if (p > 1) continue;
+    for (let j = 0; j < 2; j++) {
+      const x = -gr * 3 + p * (w + gr * 7) - j * gr * 1.35,
+        y = y0 - p * h * 0.09 + Math.sin(tt * 0.9 + j) * 5 + j * gr * 0.5,
+        X = ri > 0 ? x : w - x,
+        [ux, uy, s] = wijk(X, y, t);
+      c.save();
+      c.globalAlpha = alfa * (i ? 0.65 : 1);
+      c.translate(X + ux, y + uy);
+      c.scale(ri, 1);
+      tekenVogel(c, 0, 0, gr, tt * 13 + j * 1.9, 0.72, -0.07 + s * 0.3, 'ara');
+      c.restore();
+    }
+  }
+}
 const LUCHT = {
+  on(c, w, h, t, q) {
+    kolibries(c, w, h, t, q ? 0.15 : 0.24, w > 700 ? 36 : q ? 21 : 28, q ? 1 : 2);
+    if (!q) troep(c, w, h * 0.6, t + 21, 16, 9, 9, 0.1, 'kraan', 12);
+  },
+  cr(c, w, h, t, q) {
+    aras(c, w, h, t, q ? 0.14 : 0.22, w > 700 ? 46 : q ? 27 : 36);
+    if (!q) kolibries(c, w, h, t + 5, 0.16, w > 700 ? 24 : 18, 1);
+  },
   ak(c, w, h, t, q) {
     troep(c, w, h, t + 13, w > 700 ? 44 : q ? 27 : 34, q ? 5 : 8, 5, q ? 0.13 : 0.19, 'kraan', 6);
     if (!q) troep(c, w, h * 0.7, t + 47, 17, 9, 12, 0.11, 'kraan', 9);
@@ -647,7 +849,7 @@ function vlieg(nu) {
         e.style.opacity = wis ? 1 - d / 0.6 : Math.min(1, STREEK.was ? (d - 0.6) / 1.2 : 1);
         LUCHT[wis ? STREEK.was : s](c, w, h, t, !!q);
         c.restore();
-        if (q) opvlucht(c, w, h, t - OPVLUCHT, { m: 'flamingo', s: 'pelikaan', ak: 'kraan' }[s] || 'grutto');
+        if (q) opvlucht(c, w, h, t - OPVLUCHT, { m: 'flamingo', s: 'pelikaan', ak: 'kraan', cr: 'ara' }[s] || 'grutto');
       }
     }
   }

@@ -4,7 +4,7 @@
   "cr": "country=CR"
  },
  "soorten": {
-  "roodkeelkolibrie": [
+  "robijnkeelkolibrie": [
    "Archilochus colubris",
    "on"
   ],
@@ -42,10 +42,6 @@
   ],
   "sparrenzanger": [
    "Setophaga fusca",
-   "on"
-  ],
-  "wilde-kalkoen": [
-   "Meleagris gallopavo",
    "on"
   ],
   "zwavelborsttoekan": [
@@ -86,14 +82,6 @@
   ],
   "zonneral": [
    "Eurypyga helias",
-   "cr"
-  ],
-  "vuurkeelkolibrie": [
-   "Panterpe insignis",
-   "cr"
-  ],
-  "bruine-pelikaan": [
-   "Pelecanus occidentalis",
    "cr"
   ]
  }

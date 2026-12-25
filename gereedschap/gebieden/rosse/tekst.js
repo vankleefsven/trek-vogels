@@ -109,7 +109,7 @@ const V = [
   },
   {
     id: 'moerassneeuwhoen', nl: 'Moerassneeuwhoen', sci: 'Lagopus lagopus', r: 'ak', w: ['ak'], cm: 40, b: 'kort',
-    h: ['heide', 'moeras', 'bos'], c: ['bruin', 'wit', 'oranje'], g: ['loopt', 'grondzoeker', 'groep', 'balts'],
+    h: ['heide', 'moeras', 'bos'], c: ['bruin', 'wit', 'oranje', 'rood'], g: ['loopt', 'grondzoeker', 'groep', 'balts'],
     m: 'Zomer: roodbruine kop en hals, witte vleugels en rode wenkbrauwen. Winter: wit met een zwarte staart.',
     f: 'Zomer: bruiner, met veel kleinere rode wenkbrauwen. Winter: wit, net als het mannetje.', j: 'Lijkt op de ouders.', kt: 'Verlaat al snel het nest en eet eerst vooral insecten.',
     s: 'Ratelen en blaffen, vooral als het mannetje indruk wil maken.',
@@ -184,7 +184,7 @@ const V = [
   },
   {
     id: 'kereru', nl: 'Nieuw-Zeelandse vruchtenduif', sci: 'Hemiphaga novaeseelandiae', r: 'nz', w: ['nz'], cm: 48, b: 'kort',
-    h: ['bos', 'stad'], c: ['groen', 'wit'], g: ['uitkijk'],
+    h: ['bos', 'stad'], c: ['groen', 'wit', 'rood'], g: ['uitkijk'],
     m: 'Groene kop en bovenborst met een gouden glans, een helderwitte buik en een rode snavel.',
     f: 'Gelijk aan het mannetje.', j: 'Fletser, met een doffe snavel en een kortere staart.', kt: 'Geelgrijs dons. Er ligt maar één ei in het nest.',
     s: 'Zacht gekoer. In de vlucht hoor je zijn vleugels suizen.',
@@ -228,7 +228,7 @@ const V = [
   // ---------- Nieuw-Zeeland, hoofdstuk 2 ----------
   {
     id: 'takahe', nl: 'Zuidereilandtakahe', sci: 'Porphyrio hochstetteri', r: 'nz', w: ['nz'], cm: 63, b: 'kegel',
-    h: ['weide', 'berg'], c: ['blauw', 'groen'], g: ['loopt', 'grondzoeker'],
+    h: ['weide', 'berg'], c: ['blauw', 'groen', 'rood'], g: ['loopt', 'grondzoeker'],
     m: 'Zwaargebouwd en paarsblauw, met een groenige rug, een enorme rode snavel en rode poten.',
     f: 'Gelijk, iets lichter van gewicht.', j: 'Doffer, met een donkere snavel die langzaam rood wordt.', kt: 'Gitzwart dons en een donkere snavel met een witte punt.',
     s: 'Een luide roep. Zijn contactroep klinkt vol en laag.',

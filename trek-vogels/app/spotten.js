@@ -615,6 +615,7 @@ const VR = [
       ['wit', 'Wit', '#ffffff'],
       ['grijs', 'Grijs', '#9aa3a8'],
       ['oranje', 'Oranje of roest', '#d8662c'],
+      ['rood', 'Rood', '#c02a2a'],
       ['geel', 'Geel', '#f2c928'],
       ['groen', 'Groen', '#2f7a57'],
       ['blauw', 'Blauw', '#2f7fc4'],
@@ -653,7 +654,9 @@ function score(v) {
   }
   if (a.c) {
     const br = v.pf && ['wit', 'bruin', 'grijs'];
-    const n = a.c.filter(c => v.c.includes(c)).length + a.c.filter(c => !v.c.includes(c) && c === 'bruin' && br).length * 0.7;
+    // half goed: bruin bij een soort met een bruin vrouwtje, en rood en oranje door elkaar
+    const bijna = c => (c === 'bruin' && br) || (c === 'rood' && v.c.includes('oranje')) || (c === 'oranje' && v.c.includes('rood'));
+    const n = a.c.reduce((t, c) => t + (v.c.includes(c) ? 1 : bijna(c) ? 0.7 : 0), 0);
     s *= 0.08 + 0.92 * Math.pow(n / a.c.length, 1.3);
     if (n) waarom.push('kleur');
   }

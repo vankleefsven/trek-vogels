@@ -293,6 +293,8 @@ body,.th-n{--g1:#2f6e49;--g2:#1d4a32;--licht:light-dark(#2c5f3e,#a9d8a4)}
 [data-th=m],.th-m{--g1:#8e6012;--g2:#704a06;--licht:light-dark(#75500a,#f1c86f)}
 [data-th=s],.th-s{--g1:#286b60;--g2:#184a43;--licht:light-dark(#1c5a50,#95d8c6)}
 [data-th=ak],.th-ak{--g1:#7a3f3c;--g2:#5b2927;--licht:light-dark(#7c3330,#eeb3a8)}
+[data-th=on],.th-on{--g1:#3c5c76;--g2:#274157;--licht:light-dark(#2c4d68,#aecbe0)}
+[data-th=cr],.th-cr{--g1:#7a4650;--g2:#572e38;--licht:light-dark(#6d3641,#ecb7bf)}
 [data-th=nz],.th-nz{--g1:#5f6a22;--g2:#434c12;--licht:light-dark(#4c5614,#d3da8c)}
 [data-th=l],.th-l{--g1:#2f6e49;--g2:#1d4a32;--licht:light-dark(#2c5f3e,#a9d8a4)}
 body{--a:light-dark(#d3e0ae,#1f4a31);--b:light-dark(#e5e8c8,#20402b);--c:light-dark(#f5e8cf,#2b3a1d)}
@@ -301,6 +303,8 @@ body{--a:light-dark(#d3e0ae,#1f4a31);--b:light-dark(#e5e8c8,#20402b);--c:light-d
 [data-th=m]{--a:light-dark(#f3d898,#59400b);--b:light-dark(#f5e2b8,#4d380e);--c:light-dark(#f7ecd2,#413010)}
 [data-th=s]{--a:light-dark(#c5dfcf,#15473f);--b:light-dark(#d9e6cf,#1b3f35);--c:light-dark(#f2ebd2,#2a3820)}
 [data-th=ak]{--a:light-dark(#ecc9bd,#4d2624);--b:light-dark(#efdccb,#45302a);--c:light-dark(#f4e8d2,#33271f)}
+[data-th=on]{--a:light-dark(#c6d6de,#22394b);--b:light-dark(#dbe0d8,#273742);--c:light-dark(#f2ead4,#2b302e)}
+[data-th=cr]{--a:light-dark(#e6cdb9,#452530);--b:light-dark(#e6dfc4,#38302a);--c:light-dark(#f4ead2,#2b2f20)}
 [data-th=nz]{--a:light-dark(#dbe0a0,#3b4413);--b:light-dark(#e8e8bf,#383f18);--c:light-dark(#f5ead0,#2d3116)}
 [data-th=l]{--a:light-dark(#f6dfbd,#33401f);--b:light-dark(#e6e8c8,#20402b);--c:light-dark(#f6ead2,#3a3217)}
 :root{--bg:light-dark(#fbf4e6,#11160f);--ink:light-dark(#1f2a1c,#f7f1e3);--stil:light-dark(#4c5140,#d7d8c4);--lijn:light-dark(#2b1d131c,#ffffff1f);--rand2:light-dark(#2b1d131f,#ffffff26);
