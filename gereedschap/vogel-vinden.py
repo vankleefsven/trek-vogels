@@ -1,3 +1,5 @@
+"""Zoekt de vogel in elke foto. Gebruik: python3 vogel-vinden.py <map met fotos> <uit.json>.
+Het model (YOLOX-L, Apache-2.0, bestand yolox_l.onnx uit de release 0.1.1rc0 van Megvii-BaseDetection op GitHub) hoort in model/ naast dit script en staat niet in git."""
 import sys,json,glob,os,numpy as np,onnxruntime as ort
 from PIL import Image,ImageOps
 from concurrent.futures import ThreadPoolExecutor

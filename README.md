@@ -1,6 +1,6 @@
 # Trek
 
-Een app om vogels te leren en te spotten langs de trekroute van de grutto, als WordPress-plugin. De app staat na activeren op `/trek/` en werkt offline op een iPhone.
+Een app om vogels te leren en te spotten langs de trekroutes van de wereld, als WordPress-plugin. De eerste twee routes: de grutto en de rosse grutto. De app staat na activeren op `/trek/` en werkt offline op een iPhone.
 
 - `trek-vogels/`: de plugin met de app.
 - `trek-vogels-<versie>.zip`: het bestand om in WordPress te uploaden.
@@ -8,7 +8,10 @@ Een app om vogels te leren en te spotten langs de trekroute van de grutto, als W
 - `gereedschap/uitgeven.py`: maakt een nieuwe versie klaar.
 - `gereedschap/fotos-maken.py`: het script waarmee de foto's en gegevens zijn gemaakt. De bronbestanden daarvoor zitten hier niet bij.
 - `gereedschap/vogel-vinden.py` en `uitsnijden.py`: zoeken de vogel in elke bronfoto en snijden er ruim omheen. `vogelvak.json` is het vak van de vogel per foto.
-- `test/`: tests met Playwright tegen een lokale WordPress op poort 8099. `functies5.js` test voortgang, uitstapje, levenslijst, back-up en offline. `beeld5.js` meet of op elk scherm de hele vogel in beeld is. `kijk5.js` en `breed5.js` maken schermafbeeldingen.
+- `gereedschap/gebieden/`: alles om een nieuw stuk wereld toe te voegen, met een stappenplan in `README.md`.
+- `gereedschap/vervang-foto.py`: vervangt één foto door een betere.
+- `gereedschap/css-opruimen.js`: haalt regels weg die later toch overschreven worden. `test/stijl.js` bewijst dat er niets verandert.
+- `test/`: tests met Playwright tegen een lokale WordPress op poort 8099. `functies5.js` test voortgang, uitstapje, levenslijst, back-up en offline. `beeld5.js` meet of op elk scherm de hele vogel in beeld is. `stijl.js` controleert na opruimen van de CSS of elk element er precies hetzelfde uitziet. `kijk5.js` en `breed5.js` maken schermafbeeldingen.
 
 ## Concept
 

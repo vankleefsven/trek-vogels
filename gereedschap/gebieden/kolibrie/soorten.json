@@ -1,0 +1,100 @@
+{
+ "streken": {
+  "on": "country=CA&stateProvince=Ontario",
+  "cr": "country=CR"
+ },
+ "soorten": {
+  "roodkeelkolibrie": [
+   "Archilochus colubris",
+   "on"
+  ],
+  "rode-kardinaal": [
+   "Cardinalis cardinalis",
+   "on"
+  ],
+  "blauwe-gaai": [
+   "Cyanocitta cristata",
+   "on"
+  ],
+  "baltimoretroepiaal": [
+   "Icterus galbula",
+   "on"
+  ],
+  "epauletspreeuw": [
+   "Agelaius phoeniceus",
+   "on"
+  ],
+  "carolina-eend": [
+   "Aix sponsa",
+   "on"
+  ],
+  "helmspecht": [
+   "Dryocopus pileatus",
+   "on"
+  ],
+  "roodborstlijster": [
+   "Turdus migratorius",
+   "on"
+  ],
+  "amerikaanse-oehoe": [
+   "Bubo virginianus",
+   "on"
+  ],
+  "sparrenzanger": [
+   "Setophaga fusca",
+   "on"
+  ],
+  "wilde-kalkoen": [
+   "Meleagris gallopavo",
+   "on"
+  ],
+  "zwavelborsttoekan": [
+   "Ramphastos sulfuratus",
+   "cr"
+  ],
+  "quetzal": [
+   "Pharomachrus mocinno",
+   "cr"
+  ],
+  "geelvleugelara": [
+   "Ara macao",
+   "cr"
+  ],
+  "wenkbrauwmotmot": [
+   "Eumomota superciliosa",
+   "cr"
+  ],
+  "schuitbekreiger": [
+   "Cochlearius cochlearius",
+   "cr"
+  ],
+  "rode-lepelaar": [
+   "Platalea ajaja",
+   "cr"
+  ],
+  "klokvogel": [
+   "Procnias tricarunculatus",
+   "cr"
+  ],
+  "montezuma": [
+   "Psarocolius montezuma",
+   "cr"
+  ],
+  "geelbroekmanakin": [
+   "Ceratopipra mentalis",
+   "cr"
+  ],
+  "zonneral": [
+   "Eurypyga helias",
+   "cr"
+  ],
+  "vuurkeelkolibrie": [
+   "Panterpe insignis",
+   "cr"
+  ],
+  "bruine-pelikaan": [
+   "Pelecanus occidentalis",
+   "cr"
+  ]
+ }
+}

@@ -3,3 +3,4 @@ test/*.jpg
 test/backup.json
 *.wav
 __pycache__/
+gereedschap/model/
