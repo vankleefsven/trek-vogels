@@ -1971,7 +1971,7 @@ Object.assign(SOORT, {
       borst: '#222b47',
       glans: '#5470b0',
       g: 0.3,
-      staart: { punt: [764, 736], r: 0.85, vlek: [0.42, 0.52] }
+      staart: { punt: [752, 708], r: 0.85, vlek: [0.42, 0.52] }
     }),
     v: zwal('#2a324b', '#a0502f', '#f5ecdd', {
       borst: '#2a324a',
