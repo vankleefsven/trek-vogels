@@ -263,9 +263,9 @@ function levenslijst() {
                .join(
                  ''
                )}</ul><h2 class="kop">Jouw soorten</h2><div class="tegels">${l.map(({ z, eerst }, i) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${breek(esc(naamVan(z)))}</b><small>${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
-           : `<div class="leeg">${beeld(BIJ.kievit, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
-       }<button class="kn licht breed" data-a="erbij">${IC.plus} Eerder geziene vogel toevoegen</button>`
- }</div>`);
+           : `<div class="leeg">${beeld(BIJ.kievit, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn licht" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
+       }`
+ }<div class="erbijknop"><button class="kn breed" data-a="erbij">${IC.plus} Vogel toevoegen</button></div></div>`);
 }
 function erbij() {
   blad = { t: 'erbij' };
@@ -799,7 +799,7 @@ function soort(id, k = 'm') {
   const fs = KL.filter(([c]) => heeft(v, c)),
     naam = c => (c === 'm' && !heeft(v, 'v') && !v.pf ? 'Volwassen' : KL.find(x => x[0] === c)[1]),
     mt = MAAT[id] || ['', ''],
-    maat = groot(v.cm).replace(id === 'roodborst' ? 'roodborst' : /^$/, 'koolmees'), // niet met zichzelf vergelijken
+    maat = { roodborst: 'ongeveer als een koolmees', merel: 'iets groter dan een spreeuw' }[id] || groot(v.cm), // niet met zichzelf vergelijken
     Wi = WIKI[id] || {},
     br = BRON[id];
   vel(

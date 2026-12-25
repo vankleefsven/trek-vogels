@@ -2,6 +2,15 @@
 
 Live gezet op 25 december: 5.6.0 (tuinvogels en licht of donker). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar op main, nog niet live (wordt 5.7.0)
+- **Vanaf nu alleen Nederlandse vogels** tekenen en toevoegen. Buitenland pas weer als daar in de chat om gevraagd wordt.
+- **Landkeuze met grote vlaggen** in plaats van vogelfoto's ("Waar ga je heen?" en "Waar ben je?"). Test: `test/land5.js`.
+- **"Vogel toevoegen" blijft staan** boven het menu op de levenslijst (`.erbijknop`). De vervaging `#voet` ligt daar hoger en onder de knop. Test: `test/erbij5.js`.
+- **Tweede batch getekend**: pimpelmees, merel, huismus, winterkoning, ijsvogel. Vorm in `gereedschap/tekenen/soorten2.js`, blok "Tuin en waterkant" (`extra:'sloot'`, zie `GROEPEN` in `plaat.js`). Een volgende groep: nieuwe sleutel in `GROEPEN`.
+- **Maandgrafiek van roodborst, koolmees, vink, goudvink en putter verbeterd**: die telde meldingen, nu is het net als bij de rest het aandeel in alle vogelmeldingen per maand (GBIF, 2015 tot en met 2025).
+- Geluiden van de tweede batch: iNaturalist, CC0, gekozen op spectrogram en nog niet beluisterd.
+- `test/tuin5.js` duurt met tien soorten te lang in een keer: verdeel met `SOORT=vink,merel`.
+
 ## Af in 5.6.0
 - **Licht of donker** zelf kiezen: `app/thema.js`, blok "Licht of donker" in Instellingen (Telefoon, Licht, Donker). Test: `test/thema5.js`.
 - **Eerste batch getekende tuinvogels**: roodborst, koolmees, vink, goudvink, putter. In Leren staan ze na hoofdstuk 4 van Friesland in het blok "In de tuin", met een oefening "Door elkaar". Ze tellen niet mee in de lessen (`extra:'tuin'` in `vogels.js`).

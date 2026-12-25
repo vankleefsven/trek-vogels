@@ -1,8 +1,8 @@
-// De getekende tuinvogels: blok in Leren, plaat, elk detail in elk kleed, koppen en de oefening. SOORT=vink voor een soort. Maakt test/tu-*.png.
+// De getekende tuinvogels: blok in Leren, plaat, elk detail in elk kleed, koppen en de oefening. SOORT=vink,merel voor een deel. Maakt test/tu-*.png.
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13']; let fout = 0; const mis = (...x) => (fout++, console.log('FOUT', ...x));
-  const maten = [[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark']], alle = ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter'], soorten = process.env.SOORT ? [process.env.SOORT] : alle, werk = maten.flatMap(m => soorten.map(s => [m, s]));
+  const maten = [[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark']], alle = ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter', 'pimpelmees', 'merel', 'huismus', 'winterkoning', 'ijsvogel'], soorten = process.env.SOORT ? process.env.SOORT.split(',') : alle, werk = maten.flatMap(m => soorten.map(s => [m, s]));
   const doe = async ([[w, h, bo, on, cs], id]) => {
     const c = await b.newContext({ ...ip, viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: cs }), p = await c.newPage(), n = `${id}-${w}`; p.setDefaultTimeout(9000); p.on('pageerror', e => mis(n, e.stack.slice(0, 300))); p.on('response', r => r.status() >= 400 && mis(n, r.status(), r.url()));
     await p.addInitScript(([bo, on]) => {
@@ -12,7 +12,7 @@ const { chromium, devices } = require('playwright');
     const s = async (naam, t = 900) => { await p.waitForTimeout(t); await p.screenshot({ path: `${__dirname}/tu-${n}-${naam}.png` }); };
     await p.goto('http://localhost:8099/trek/'); await p.waitForSelector('.route'); await p.waitForTimeout(700);
     const d = await p.evaluate(id => ({ les: LESSEN.some(l => l.ids.includes(id)), hier: hier().length, afl: VOGELS.some(v => v.id !== id && rond(v).some(x => x.id === id)) }), id); if (d.les || d.hier !== 60 || d.afl) mis(n, 'gegevens', JSON.stringify(d));
-    await p.evaluate(() => document.querySelector('.tuin').scrollIntoView({ block: 'center' })); if (id === soorten[0]) await s('0blok'); await p.click(`.tuinen [data-w=${id}]`); await s('1heel', 1500);
+    await p.evaluate(id => document.querySelector(`.tuinen [data-w=${id}]`).closest('.tuin').scrollIntoView({ block: 'center' }), id); if (id === soorten[0] || id === 'pimpelmees') await s('0blok'); await p.click(`.tuinen [data-w=${id}]`); await s('1heel', 1500);
     const kl = await p.evaluate(() => Object.keys(PLATEN[PL.id].kl));
     if (await p.evaluate(() => document.querySelector('.noot').textContent.toLowerCase().includes(BIJ[PL.id].nl.toLowerCase()))) mis(n, 'vergelijkt met zichzelf');
     const m = await p.evaluate(() => { const r = e => document.querySelector(e).getBoundingClientRect(), q = [...document.querySelectorAll('.pl-stip')].map(e => e.getBoundingClientRect()); let kort = 999; q.forEach((a, i) => q.forEach((c, j) => { if (j > i) kort = Math.min(kort, Math.hypot(a.x - c.x, a.y - c.y)); })); return { tekst: Math.round(innerHeight - r('.pl-tekst').bottom), stippen: Math.round(kort), breed: [...document.querySelectorAll('.plaat>*,.pl-koppen *')].filter(e => !e.closest('.pl-uit') && e.getBoundingClientRect().right > innerWidth).length, knop: [...document.querySelectorAll('.pl-kl button')].filter(e => e.scrollWidth > e.clientWidth).length }; }); console.log(n, JSON.stringify(m)); if (m.tekst < 0 || m.stippen < 32 || m.breed || m.knop) mis(n, 'maat', JSON.stringify(m));
@@ -29,7 +29,7 @@ const { chromium, devices } = require('playwright');
       await p.click('.qvoet [data-a=verder]');
     }
     await p.waitForTimeout(900); if (!(await p.evaluate(id => geleerd(id), id))) mis(n, 'niet geleerd'); while (await p.locator('[data-a=klaarverder]').count()) { await p.click('[data-a=klaarverder]'); await p.waitForTimeout(400); } if (!(await p.locator('#plaat').count())) mis(n, 'niet terug op de plaat');
-    if (id === soorten[0]) { await p.evaluate(() => DOE.sluit?.()); await p.evaluate(r => DOE.oefentuin(r), 'n'); await p.waitForTimeout(500); const q = await p.evaluate(() => [Q.st.length, new Set(Q.st.map(x => x.sp)).size]); if (q[0] !== 10 || q[1] !== 5) mis(n, 'mix', q); }
+    for (const g of id === soorten[0] ? ['tuin', 'sloot'] : []) { await p.evaluate(() => DOE.sluit?.()); await p.evaluate(g => DOE.oefentuin('n ' + g), g); await p.waitForTimeout(500); const q = await p.evaluate(() => [Q.st.length, new Set(Q.st.map(x => x.sp)).size]); if (q[0] !== 10 || q[1] !== 5) mis(n, 'mix', q); }
     await c.close();
   };
   await Promise.all([0, 1, 2, 3].map(async () => { for (let x; (x = werk.shift()); ) await doe(x).catch(e => mis(x[1], x[0][0], e.message.slice(0, 300))); }));

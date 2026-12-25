@@ -1,11 +1,55 @@
 // Maakt de bestanden voor de app: node lagen-zanger.js <map> [soort ...]. Per kleed een doorzichtige laag en vierkante beelden, en per soort het tuindecor.
-const { chromium } = require('playwright'), fs = require('fs'), lees = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8');
+const { chromium } = require('playwright'),
+  fs = require('fs'),
+  lees = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8');
 (async () => {
-  const [uit, ...wat] = process.argv.slice(2), b = await chromium.launch(), code = ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'decor.js'].map(lees).join('\n');
-  const nieuw = async () => { const p = await b.newPage(); p.on('pageerror', e => { throw e; }); await p.setContent('<body></body>'); await p.addScriptTag({ content: code }); return p; };
-  const p0 = await nieuw(), werk = (await p0.evaluate(() => Object.entries(SOORT).flatMap(([id, s]) => Object.keys(s.kleed).map(k => [id, k])))).filter(([id]) => !wat.length || wat.includes(id));
-  const schrijf = (naam, u) => { fs.writeFileSync(`${uit}/${naam}.webp`, Buffer.from(u.split(',')[1], 'base64')); fs.chmodSync(`${uit}/${naam}.webp`, 0o644); };
-  const riet = await p0.evaluate(() => tuin(1000, 950).toDataURL('image/webp', 0.8)); for (const id of new Set(werk.map(w => w[0]))) schrijf(`${id}-riet`, riet);
-  await Promise.all([0, 1, 2].map(async () => { const p = await nieuw(); for (let w; (w = werk.shift()); ) { const [id, k] = w; const r = await p.evaluate(([id, k]) => { const l = plaatVan(id, k), t = m => { const d = tuin(m, m), c = d.getContext('2d'), f = m / 780; c.imageSmoothingQuality = 'high'; c.drawImage(l, 0, 20 * f, 800 * f, 760 * f); return d.toDataURL('image/webp', 0.86); }; return [l.toDataURL('image/webp', 0.84), t(1200), t(480)]; }, [id, k]); schrijf(`${id}-${k}l`, r[0]); schrijf(`${id}-${k}`, r[1]); schrijf(`${id}-${k}-s`, r[2]); } }));
+  const [uit, ...wat] = process.argv.slice(2),
+    b = await chromium.launch(),
+    code = ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'decor.js'].map(lees).join('\n');
+  const nieuw = async () => {
+    const p = await b.newPage();
+    p.on('pageerror', e => {
+      throw e;
+    });
+    await p.setContent('<body></body>');
+    await p.addScriptTag({ content: code });
+    return p;
+  };
+  const p0 = await nieuw(),
+    werk = (await p0.evaluate(() => Object.entries(SOORT).flatMap(([id, s]) => Object.keys(s.kleed).map(k => [id, k])))).filter(
+      ([id]) => !wat.length || wat.includes(id)
+    );
+  const schrijf = (naam, u) => {
+    fs.writeFileSync(`${uit}/${naam}.webp`, Buffer.from(u.split(',')[1], 'base64'));
+    fs.chmodSync(`${uit}/${naam}.webp`, 0o644);
+  };
+  const riet = await p0.evaluate(() => tuin(1000, 950).toDataURL('image/webp', 0.8));
+  for (const id of new Set(werk.map(w => w[0]))) schrijf(`${id}-riet`, riet);
+  await Promise.all(
+    [0, 1, 2].map(async () => {
+      const p = await nieuw();
+      for (let w; (w = werk.shift());) {
+        const [id, k] = w;
+        const r = await p.evaluate(
+          ([id, k]) => {
+            const l = plaatVan(id, k),
+              t = m => {
+                const d = tuin(m, m),
+                  c = d.getContext('2d'),
+                  f = m / 780;
+                c.imageSmoothingQuality = 'high';
+                c.drawImage(l, 0, 20 * f, 800 * f, 760 * f);
+                return d.toDataURL('image/webp', 0.86);
+              };
+            return [l.toDataURL('image/webp', 0.84), t(1200), t(480)];
+          },
+          [id, k]
+        );
+        schrijf(`${id}-${k}l`, r[0]);
+        schrijf(`${id}-${k}`, r[1]);
+        schrijf(`${id}-${k}-s`, r[2]);
+      }
+    })
+  );
   await b.close();
 })();

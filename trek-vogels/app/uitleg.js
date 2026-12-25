@@ -66,6 +66,11 @@ koolmees;~Witte wang op een zwarte kop|~Zwarte streep over een gele buik|~Zingt 
 vink;Twee witte strepen op de vleugel|~Blauwgrijze kruin bij de man|~Witte randen aan de staart;vink
 goudvink;Zwarte kap en een korte, dikke snavel|~Witte stuit|~Fluit zacht en wat droevig;goud-vink
 putter;Rood gezicht met een witte wang|~Brede gele vleugelstreep|~Spitse, lichte snavel;put-ter
+pimpelmees;Blauwe kruin|~Donkere streep door het oog|~Gele buik;pim-pel-mees
+merel;Zwart met een oranjegele snavel|~Gele ring om het oog|~Vrouw en jong zijn bruin;me-rel
+huismus;~Grijze kruin en zwarte bef bij de man|~Gestreepte rug|~Tjilpt, vaak in een groep;huis-mus
+winterkoning;Klein en rond met een opgewipte staart|~Lichte wenkbrauw|~Zingt heel hard;win-ter-ko-ning
+ijsvogel;Felblauwe rug en oranje borst|~Lange, spitse snavel|~Duikt naar vis;ijs-vo-gel
 paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
 tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
 leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik

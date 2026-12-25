@@ -94,18 +94,25 @@ const koppenHtml = id =>
 const plaatKaart = v =>
   `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<span><small>Extra, helemaal getekend</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
 
-// Tuinvogels staan samen in een eigen blok onder de hoofdstukken van hun land.
-const tuinHtml = r => {
-  const l = VOGELS.filter(v => v.r === r && v.extra === 'tuin');
-  return l.length
-    ? `<div class="tuin"><header class="deel"><div><small>Extra, helemaal getekend</small><h3>In de tuin</h3></div></header><div class="tuinen">${l
-        .map(
-          v =>
-            `<button data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<b>${v.nl}</b>${geleerd(v.id) ? `<i aria-label="geoefend">${IC.v}</i>` : ''}</button>`
+// Getekende vogels staan per groep in een eigen blok onder de hoofdstukken van hun land.
+const GROEPEN = { tuin: 'In de tuin', sloot: 'Tuin en waterkant' };
+const groep = (r, g) => VOGELS.filter(v => v.r === r && v.extra === g);
+const tuinHtml = r =>
+  Object.keys(GROEPEN)
+    .filter(g => groep(r, g).length)
+    .map(
+      g =>
+        `<div class="tuin"><header class="deel"><div><small>Extra, helemaal getekend</small><h3>${GROEPEN[g]}</h3></div></header><div class="tuinen">${groep(
+          r,
+          g
         )
-        .join('')}<button class="mix" data-a="oefentuin" data-w="${r}"><i>${IC.wissel}</i><b>Door elkaar</b></button></div></div>`
-    : '';
-};
+          .map(
+            v =>
+              `<button data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<b>${v.nl}</b>${geleerd(v.id) ? `<i aria-label="geoefend">${IC.v}</i>` : ''}</button>`
+          )
+          .join('')}<button class="mix" data-a="oefentuin" data-w="${r} ${g}"><i>${IC.wissel}</i><b>Door elkaar</b></button></div></div>`
+    )
+    .join('');
 
 /* ---------- oefenen op de tekening ---------- */
 // tik: wijs een detail aan. kleed: man, vrouw of jong? kop: zoek de juiste kop uit vier.
@@ -169,10 +176,11 @@ const PLAATDOEN = {
   },
   oefenplaat: w => start({ soort: 'oefen', titel: `De ${laag(BIJ[w])}`, ids: [w], terug: w, st: plaatLes(w) }),
   // twee vragen per vogel, door elkaar
-  oefentuin(r) {
-    const l = VOGELS.filter(v => v.r === r && v.extra === 'tuin'),
+  oefentuin(w) {
+    const [r, g] = w.split(' '),
+      l = groep(r, g),
       st = l.map(v => schud(plaatLes(v.id)).slice(0, 2));
-    start({ soort: 'oefen', titel: 'In de tuin', ids: l.map(v => v.id), st: [...schud(st.map(x => x[0])), ...schud(st.map(x => x[1]))] });
+    start({ soort: 'oefen', titel: GROEPEN[g], ids: l.map(v => v.id), st: [...schud(st.map(x => x[0])), ...schud(st.map(x => x[1]))] });
   },
   plaattik(w, b, e) {
     if (Q.fase !== 'kies') return;
