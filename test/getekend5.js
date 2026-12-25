@@ -99,7 +99,7 @@ const { chromium, devices } = require('playwright');
               [...document.querySelectorAll('.pl-stip')].every(e => +getComputedStyle(e).opacity === 0) &&
               document.querySelector('.pl-stippen').getAttribute('aria-pressed') === 'false'
           );
-        T('stippen uit', await uit());
+        for (let i = 0; i < 20 && !(await uit()); i++) await p.waitForTimeout(200); T('stippen uit', await uit());
         await p.screenshot({ path: __dirname + '/ge-kaal.png' });
         await p.reload();
         await p.waitForSelector('.route');

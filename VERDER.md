@@ -2,6 +2,11 @@
 
 Live gezet op 25 december: 5.12.0 (alleen getekende vogels, nieuwe lessen, zip van 31 naar 23 MB). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar op main, nog niet live (wacht op "updaten")
+
+- **Alle vogels van Nederland op de levenslijst**: 748 namen in `soorten.js`, gemaakt met `gereedschap/soortenlijst/maak.py` uit twee lijsten en de meldingen bij GBIF. Soort 0 gewoon, 1 zeldzaam, 2 ontsnapt of verwilderd (vanaf tien meldingen), 3 ondersoort of vorm. Reuzenalk is weggelaten (uitgestorven). Nieuwe soort in Nederland: zet hem in `EXTRA`. Bestanden staan ook in `pagina.txt` en `bestanden.txt`.
+- **Zoeken** let niet op accenten, streepjes of de krul van een apostrof, kent ook wetenschappelijke en andere namen, en toont alles in plaats van twaalf (`vind`, `zoekvorm`, `echteNaam`). Eigen namen worden de officiele naam, zodat een vogel niet dubbel telt. Test: `test/soortenlijst5.js`.
+
 ## Af in 5.12.0
 
 - **Alleen nog getekende vogels** (verzoek van de gebruiker): 36 soorten, geen enkele foto meer. De eigen foto bij een waarneming blijft wel bestaan. De 25 fotovogels staan in `later/nederland/` (`fotovogels.js` met alle gegevens, `fotos/`, `geluid/`). Is er een getekend, zet dan zijn gegevens terug, haal hem uit `OUDSOORT` en voeg hem toe aan `HOOFD` in `uitleg.js`. Waarnemingen herkennen hem dan vanzelf weer.

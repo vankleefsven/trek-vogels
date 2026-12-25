@@ -62,27 +62,26 @@ const gezienuHtml = l =>
   l.length
     ? `<div class="strook">${l.map(z => `<button data-a="waarn" data-w="${z.id}">${plaatje(z)}${z.n > 1 ? `<em>${z.n}×</em>` : ''}<b>${breek(esc(naamVan(z)))}</b></button>`).join('')}</div>`
     : '';
-/* zoeken: eerst de vogels uit de app, dan andere Nederlandse namen, dan wat je zelf typt */
+/* zoeken in alle vogels van Nederland (soorten.js): wat zo begint eerst, en daarbinnen de vaakst geziene */
+const OPNAAM = new Map(VOGELS.map(v => [v.nl, v])),
+  INFO = new Map(SOORTEN.map(s => [s[0], s])),
+  ZOEKT = new Map(SOORTEN.map(s => [s[0], [zoekvorm(s[0]), zoekvorm([s[1], s[3] || ''].join(' ').replaceAll(',', ' '))]]));
 function vind(q) {
-  q = q.trim().toLowerCase();
-  const rang = n => {
-      n = n.toLowerCase();
-      return n.startsWith(q) ? 0 : n.split(/[ -]/).some(w => w.startsWith(q)) ? 1 : 2;
-    },
-    op = (a, b) => rang(a) - rang(b) || a.localeCompare(b, 'nl');
-  const eigen = [...new Set(D.z.filter(z => z.eigen).map(z => z.eigen))],
-    a = VOGELS.filter(v => (v.nl + ' ' + v.sci).toLowerCase().includes(q)).sort((x, y) => op(x.nl, y.nl)),
-    b = [...new Set([...eigen, ...NAMEN])]
-      .filter(n => n.toLowerCase().includes(q))
-      .sort(op)
-      .slice(0, 12);
-  return {
-    l: [...a.map(v => [v, v.nl]), ...b.map(n => [null, n])].sort((x, y) => op(x[1], y[1])),
-    precies: [...a.map(v => v.nl), ...b].some(n => n.toLowerCase() === q)
-  };
+  q = zoekvorm(q);
+  const w = q.split(' '),
+    l = [];
+  for (const n of new Set([...ZOEKT.keys(), ...D.z.filter(z => z.eigen).map(z => z.eigen)])) {
+    const [naam, ook] = ZOEKT.get(n) || [zoekvorm(n), ''],
+      alles = naam + ' ' + ook;
+    if (!w.every(x => alles.includes(x))) continue;
+    const g = naam === q ? 0 : naam.startsWith(q) ? 1 : (' ' + naam).includes(' ' + q) ? 2 : naam.includes(q) ? 3 : 4;
+    l.push([OPNAAM.get(n) || null, n, g, RANG.get(n) ?? 1e4]);
+  }
+  return { l: l.sort((a, b) => a[2] - b[2] || a[3] - b[3]), precies: ECHT.has(q) || l.some(x => !x[2]) };
 }
+const SOORTIG = ['Nieuw voor jou', 'Zeldzame gast', 'Ontsnapt of verwilderd', 'Ondersoort of vorm'];
 const rij = (v, n, knop) =>
-  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${gezien(v.id) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${D.z.some(z => z.eigen?.toLowerCase() === n.toLowerCase()) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></span>`}${knop}</li>`;
+  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${gezien(v.id) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${D.z.some(z => z.eigen?.toLowerCase() === n.toLowerCase()) ? 'Staat op je levenslijst' : SOORTIG[INFO.get(n)?.[2] || 0]}</small></span></span>`}${knop}</li>`;
 const plusKnop = (v, n) => {
   const z = D.nu && D.z.find(z => z.u === D.nu.id && (v ? z.sp === v.id : z.eigen?.toLowerCase() === n.toLowerCase())),
     nm = esc(v ? v.nl : n);
@@ -95,7 +94,7 @@ function treffers() {
   const q = zoek.trim();
   $$('.veld~.wrap .hulp,#gezienu').forEach(e => (e.hidden = !!q));
   if (!q) {
-    el.innerHTML = `<h2 class="kop">Grote kans nu</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)} in ${WAAR[D.land]}, uit de vogels in deze app.</p><ul class="rijen">${kansrijk()
+    el.innerHTML = `<h2 class="kop">Grote kans nu</h2><p class="tel">${MND[new Date().getMonth()][0].toUpperCase() + MND[new Date().getMonth()].slice(1)} in ${WAAR[D.land]}, uit de getekende vogels.</p><ul class="rijen">${kansrijk()
       .map(v => rij(v, '', plusKnop(v)))
       .join('')}</ul>`;
     return;
@@ -241,7 +240,7 @@ function perSoort() {
 // zonder landen om te vergelijken: een kaart met hoeveel vogels uit de app je al hebt gezien
 function gezienKaart() {
   const n = VOGELS.filter(v => gezien(v.id)).length;
-  return `<div class="stopkop gezienkaart">${beeld(BIJ.ijsvogel, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>vogels uit de app gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
+  return `<div class="stopkop gezienkaart">${beeld(BIJ.ijsvogel, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>getekende vogels gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
 }
 function levenslijst() {
   const l = perSoort(),
@@ -285,14 +284,23 @@ function erbij() {
 }
 function erbijLijst() {
   const q = zoek.trim(),
-    r = q ? vind(q) : { l: [...VOGELS.map(v => [v, v.nl]), ...NAMEN.map(n => [null, n])].sort((a, b) => a[1].localeCompare(b[1], 'nl')), precies: 1 },
+    r = q && vind(q),
     op = new Set(D.z.map(z => naamVan(z).toLowerCase())),
     k = (v, n) => {
       const nm = v ? v.nl : n,
         al = op.has(nm.toLowerCase());
       return `<button class="vink ${al ? 'al' : ''}" data-a="${v ? 'ooit' : 'ooiteigen'}" data-w="${v ? v.id : esc(n)}" ${al ? 'disabled' : ''} aria-label="${esc(nm)}${al ? ', staat op je lijst' : ' toevoegen'}">${al ? IC.v : IC.plus}</button>`;
     };
-  $('#erbijl').innerHTML = `<ul class="rijen">${r.l.map(([v, n]) => rij(v, n, k(v, n))).join('')}</ul>${r.precies ? '' : zelf(q, 'ooiteigen')}`;
+  const lijst = l => `<ul class="rijen lang">${l.map(([v, n]) => rij(v, n, k(v, n))).join('')}</ul>`,
+    deel = (kop, ...m) =>
+      `<h3 class="kop">${kop}</h3>${lijst(
+        SOORTEN.filter(s => m.includes(s[2]))
+          .map(s => [OPNAAM.get(s[0]), s[0]])
+          .sort((a, b) => a[1].localeCompare(b[1], 'nl'))
+      )}`;
+  $('#erbijl').innerHTML = q
+    ? lijst(r.l) + (r.precies ? '' : zelf(q, 'ooiteigen'))
+    : deel('Vogels van Nederland', '0', '3') + deel('Zeldzame gasten', '1') + deel('Ontsnapt of verwilderd', '2');
 }
 
 /* ---------- bladen ---------- */
@@ -459,12 +467,12 @@ async function importeer(f) {
     const heb = new Set(D.z.map(z => z.id)),
       ok = d.z
         .map(z => (z && !BIJ[z.sp] && Object.hasOwn(OUDSOORT, z.sp) ? { ...z, eigen: OUDSOORT[z.sp] } : z))
-        .filter(z => z && /^z[a-z0-9]+$/.test(z.id) && (BIJ[z.sp] || z.eigen) && !heb.has(z.id))
+        .filter(z => z && /^z[a-z0-9]+$/.test(z.id) && (BIJ[z.sp] || String(z.eigen || '').trim()) && !heb.has(z.id))
         .map(z => ({
           id: z.id,
           t: +z.t || 0,
           n: Math.max(1, Math.min(9999, +z.n || 1)),
-          ...(BIJ[z.sp] ? { sp: z.sp } : { eigen: String(z.eigen) }),
+          ...(BIJ[z.sp] ? { sp: z.sp } : { eigen: echteNaam(String(z.eigen)) }),
           ...(/^u[a-z0-9]+$/.test(z.u) ? { u: z.u } : {}),
           pl: String(z.pl || ''),
           no: String(z.no || ''),

@@ -176,8 +176,7 @@ const DOE = {
     } else if (blad?.t === 'soort') soort(w, blad.k);
   },
   vinkeigen(w) {
-    const b = D.z.find(z => z.eigen?.toLowerCase() === w.toLowerCase());
-    zet({ eigen: b ? b.eigen : w[0].toUpperCase() + w.slice(1) });
+    zet({ eigen: echteNaam(w) });
   },
   ooit(w) {
     noteer({ sp: w, t: 0 });
@@ -185,7 +184,7 @@ const DOE = {
     if (blad?.t === 'soort') soort(w, blad.k);
   },
   ooiteigen(w) {
-    const n = w[0].toUpperCase() + w.slice(1);
+    const n = echteNaam(w);
     noteer({ eigen: n, t: 0 });
     DOE.naOoit(n);
   },

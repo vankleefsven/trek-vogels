@@ -49,6 +49,18 @@ try {
 } catch (e) {
   opslagStuk = true;
 }
+// zoeken let niet op hoofdletters, accenten, streepjes of de krul van een apostrof
+const zoekvorm = t =>
+  t
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'\u2018\u2019\u02bc`\u00b4]/g, '')
+    .replace(/[-\s]+/g, ' ')
+    .trim();
+const RANG = new Map(SOORTEN.map((s, i) => [s[0], i])),
+  ECHT = new Map(SOORTEN.flatMap(s => [s[0], ...(s[3]?.split(',') || [])].map(n => [zoekvorm(n), s[0]])));
+// 'canadese gans' en 'grote canadese gans' zijn dezelfde vogel en tellen dus een keer
+const echteNaam = n => ECHT.get(zoekvorm(n)) || n.trim()[0].toUpperCase() + n.trim().slice(1);
 // een eigen naam die later een soort in de app wordt, schuift mee
 function eigenWordtSoort() {
   for (const z of D.z || [])
@@ -57,7 +69,8 @@ function eigenWordtSoort() {
       delete z.sp;
     }
   for (const z of D.z || [])
-    if (z.eigen && !z.sp) {
+    if (z.eigen?.trim() && !z.sp) {
+      z.eigen = echteNaam(z.eigen);
       const v = VOGELS.find(v => v.nl.toLowerCase() === z.eigen.trim().toLowerCase());
       if (v) {
         z.sp = v.id;

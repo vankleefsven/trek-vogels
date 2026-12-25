@@ -999,7 +999,7 @@ function verschijn(doos, wortel = null) {
     { root: wortel, rootMargin: '0px 0px -4% 0px' }
   );
   const h = innerHeight;
-  for (const e of $$('.blok,.kern,.tegels button,.stopkop,.langs,.uitjes li,.rol,.feitrol li,.spiek>li,.rijen>li', doos)) {
+  for (const e of $$('.blok,.kern,.tegels button,.stopkop,.langs,.uitjes li,.rol,.feitrol li,.spiek>li,.rijen:not(.lang)>li', doos)) {
     if (e.getBoundingClientRect().top > h) {
       e.classList.add('wacht');
       KIJK.observe(e);

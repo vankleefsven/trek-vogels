@@ -1,6 +1,7 @@
 app.css
 thema.js
 vogels.js
+soorten.js
 teken.js
 fotos.js
 uitleg.js

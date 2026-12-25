@@ -6,7 +6,7 @@ const D=p=>p.evaluate(()=>JSON.parse(localStorage['trek-v1']));
 const uit=await Promise.allSettled([
 (async()=>{ // een zelf ingetypte naam die later een soort werd, schuift mee
  const [p]=await nieuw({z:['Boomkruiper','Ekster','Heggenmus'].map((e,i)=>({id:'zs'+i,eigen:e,t:Date.now()-8e8-i,pl:'Tuin',no:'',kl:''})),ob:1});await p.waitForSelector('.route');
- const d=await p.evaluate(()=>({z:D.z}));T('eigen naam wordt soort',d.z.map(x=>x.sp).join()==='boomkruiper,ekster,heggenmus'&&d.z.every(x=>x.pl==='Tuin'));T('naam niet dubbel',await p.evaluate(()=>!NAMEN.some(n=>VOGELS.some(v=>v.nl===n))));
+ const d=await p.evaluate(()=>({z:D.z}));T('eigen naam wordt soort',d.z.map(x=>x.sp).join()==='boomkruiper,ekster,heggenmus'&&d.z.every(x=>x.pl==='Tuin'));T('naam niet dubbel',await p.evaluate(()=>new Set(SOORTEN.map(s=>s[0])).size===SOORTEN.length));
  await p.click('#nav [data-w=lijst]');T('levenslijst 3',(await p.locator('.lijstkop em').innerText())==='3');
 })(),
 (async()=>{ // voortgang uit versie 4 blijft
