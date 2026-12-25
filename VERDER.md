@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.9.0 (vierde batch getekende vogels en de wandeling hersteld). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.10.0 (batch 5, 6 en 7: vijftien getekende vogels en een sneller overzicht). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live (wordt 5.10.0)
+## Af in 5.10.0
 
 - **Batch 5, 6 en 7 getekend** (vijftien vogels, samen 36 getekend):
   - "Stad en tuin" (`extra:'stad'`): houtduif, Turkse tortel, kauw, sijs, zwarte kraai. Vorm in `soorten5.js`.
