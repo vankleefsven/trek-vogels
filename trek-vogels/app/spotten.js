@@ -804,7 +804,10 @@ function soort(id, k = 'm') {
         merel: 'iets groter dan een spreeuw',
         spreeuw: 'iets kleiner dan een merel',
         staartmees: 'een klein bolletje met een lange staart',
-        grotebontespecht: 'ongeveer als een merel'
+        grotebontespecht: 'ongeveer als een merel',
+        zanglijster: 'iets kleiner dan een merel',
+        boomkruiper: 'iets kleiner dan een koolmees',
+        ekster: 'groter dan een gaai, vooral door de staart'
       }[id] || groot(v.cm), // niet met zichzelf vergelijken
     Wi = WIKI[id] || {},
     br = BRON[id];

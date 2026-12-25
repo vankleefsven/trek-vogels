@@ -76,6 +76,11 @@ staartmees;Klein bolletje met een heel lange staart|~Roze schouders|~Trekt rond 
 grotebontespecht;Zwart-wit met een rode onderbuik|~Grote, witte schoudervlek|~Roffelt op hout;gro-te -bon-te -specht
 spreeuw;Donker met een paarse en groene glans|~Korte staart|~Doet andere geluiden na;spreeuw
 gaai;Felblauwe vlek in de vleugel|~Zwarte snorstreep|~Witte stuit als hij wegvliegt;gaai
+boomkruiper;~Bruin als schors|~Lange, kromme snavel|Klimt in een spiraal om de stam;boom-krui-per
+zanglijster;~Donkere vlekjes op de borst|~Effen bruine rug|Slaat slakken kapot op een steen;zang-lijs-ter
+groenling;~Dikke, bleke snavel|~Geel in de vleugel en de staart|Olijfgroen, ook van onderen;groen-ling
+heggenmus;~Grijze kop en borst|~Zwarte strepen op de rug|~Dunne snavel;heg-gen-mus
+ekster;Zwart-wit met een heel lange staart|~Blauwe en groene glans|~Droog, ratelend geluid;ek-ster
 paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
 tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
 leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik
