@@ -789,7 +789,7 @@ function quiz() {
             ? 'Net niet'
             : `Het is de ${laag(v)}`;
   const zij =
-    na && !goed && w && w !== v && T !== 'stel'
+    na && !goed && w && w !== v && !['stel', 'plaat', 'duel', 'wie'].includes(T)
       ? `<div class="zij"><figure>${beeld(w, st.k || 'm', 1)}<figcaption>Jij koos: ${breek(laag(w))}</figcaption></figure><figure>${beeld(v, st.k || kl || 'm', 1)}<figcaption>Goed: ${breek(laag(v))}</figcaption></figure></div>`
       : '';
   const was = Q.vol || 0,
@@ -805,6 +805,7 @@ function quiz() {
       k = $('h2', q);
     if (k) q.onscroll = () => k.classList.toggle('weg', q.scrollTop > 0 && k.getBoundingClientRect().top < q.getBoundingClientRect().top + 2);
   }
+  pasIn($('.quiz .qin'), na && !les);
   $('.quiz .qin').scrollTop = oudS;
   if (na && !les) {
     const e = $('.qin .ok'),
@@ -832,6 +833,27 @@ function quiz() {
   if (nieuw && T === 'kennis') PIEP.kaart();
   if (T === 'geluid' && nieuw && v.snd && !na) geluid(v.id, $('.groothoor'));
   if (na || les) $('.quiz .qvoet .kn')?.focus({ preventScroll: true });
+}
+// Past een vraag niet in beeld, dan worden de foto's kleiner in plaats van dat er iets onder de knop verdwijnt.
+// Alle foto's rekenen met --sh (een honderdste van de vrije hoogte). Na het nakijken krimpen ze zacht mee met de uitslagbalk.
+function pasIn(q, zacht) {
+  const sh = parseFloat(getComputedStyle(q).getPropertyValue('--sh')),
+    oud = Q.maat?.i === Q.i ? Q.maat.f : 1,
+    zet = f => q.style.setProperty('--sh', sh * f + 'px');
+  if (!sh || !$('img', q)) return;
+  let f = 1;
+  for (let n = 0; n < 12 && f > 0.46; n++) {
+    const over = q.scrollHeight - q.clientHeight;
+    if (over < 3) break;
+    f = Math.max(0.46, f - Math.max(0.03, (over / q.scrollHeight) * 0.9));
+    zet(f);
+  }
+  Q.maat = { i: Q.i, f };
+  if (!zacht || f === oud) return;
+  zet(oud);
+  q.offsetHeight;
+  q.style.transition = '--sh .45s cubic-bezier(.2,.8,.2,1)';
+  zet(f);
 }
 function controleer() {
   const st = Q.st[Q.i],
