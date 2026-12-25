@@ -24,9 +24,9 @@ const [voor, na] = process.argv.slice(2, 4).map(f => fs.readFileSync(f, 'utf8'))
           localStorage['trek-v1'] = JSON.stringify({
             ob: 1,
             piep: false,
-            pad: { n1l: 3, n1k: 2 },
-            l: { grutto: { n: 3, d: 9e15 } },
-            z: ['grutto', 'kluut', 'hop'].map((sp, i) => ({ id: 'z' + i, sp, t: Date.now() - i * 9e7, pl: 'Texel', no: '', kl: 'm' }))
+            pad: { ntuinl: 3, ntuink: 2 },
+            l: { roodborst: { n: 3, d: 9e15 } },
+            z: ['merel', 'fuut', 'gaai'].map((sp, i) => ({ id: 'z' + i, sp, t: Date.now() - i * 9e7, pl: 'Texel', no: '', kl: 'm' }))
           });
         });
         await p.goto('http://localhost:8099/trek/');
@@ -137,7 +137,7 @@ const [voor, na] = process.argv.slice(2, 4).map(f => fs.readFileSync(f, 'utf8'))
         await doe('veld', () => DOE.opstapnu());
         await doe('klaar', () => DOE.uitklaar());
         await doe('dicht2', () => dicht());
-        for (const T of ['n1l', 'n1m', 'n1d', 'nu1', 'n5l']) {
+        for (const T of ['ntuinl', 'ntuinm', 'ntuind', 'ntuinu', 'nstadl']) {
           await doe(T, k => speelKnoop(k), T);
           for (let i = 0; i < 9 && (await p.locator('.quiz:not(.einde)').count()); i++) {
             await meet(T + i);
@@ -146,7 +146,7 @@ const [voor, na] = process.argv.slice(2, 4).map(f => fs.readFileSync(f, 'utf8'))
               if ($('[data-a=verder]')) return;
               const st = Q.st[Q.i],
                 kl = s => $(s)?.click();
-              if (st.t === 'paren')
+              if(PLV.includes(st.t)){if(st.t==='tik'){const v=detail(st.sp,st.kl,st.d).vak[0];Q.gek=Math.round(v[0])+' '+Math.round(v[1]);quiz()}else document.querySelector('.opties [data-w="'+st.juist+'"]').click()}else if (st.t === 'paren')
                 for (const x of st.l) {
                   kl(`[data-w="l${x}"]`);
                   kl(`[data-w="r${x}"]`);

@@ -1,7 +1,8 @@
 // Getekende vogels: een plaat waarop je inzoomt op details en per kleed vergelijkt, en een oefening op de tekening zelf.
 'use strict';
 // Er zijn drie achtergronden, die de vogels delen: riet, water en tuin.
-const rietSrc = id => `${TREK.app}fotos/${id === 'baardman' ? id : BIJ[id].extra === 'water' ? 'fuut' : 'roodborst'}-riet.webp?f=2`;
+const NAT = ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger'];
+const rietSrc = id => `${TREK.app}fotos/${id === 'baardman' ? id : NAT.includes(id) ? 'fuut' : 'roodborst'}-riet.webp?f=2`;
 const lagenVan = id => [rietSrc(id), ...Object.keys(PLATEN[id].kl).flatMap(k => [laagSrc(id, k), kopSrc(id, k)])];
 // een klein kopje, gemaakt met gereedschap/koppen.py
 const kopSrc = (id, k) => `${TREK.app}fotos/${id}-${k}k.webp?f=2`;
@@ -22,12 +23,13 @@ const vogelkop = (id, k, m) =>
     ? uitsnede(id, k, m, m[2])
     : `<span class="pl-uit klaar">${decor(id)}<img src="${kopSrc(id, k)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
 
-/* ---------- de plaat op de soortpagina ---------- */
+/* ---------- de plaat, op de soortpagina en bij een nieuwe vogel in een les ---------- */
 let PL = null; // { id, k: kleed, d: detail of -1 }
-const plaatHtml = (id, k) => {
+// les: in een les staat dit op de tekening, en is er geen keuze tussen man, vrouw en jong
+const plaatHtml = (id, k, les) => {
   const P = PLATEN[id];
   PL = { id, k, d: -1 };
-  return `<div class="plaat" id="plaat"><div class="pl-doek">${decor(id)}<div class="pl-cam">${Object.keys(P.kl)
+  return `<div class="plaat ${D.stip ? '' : 'kaal'}" id="plaat"><div class="pl-doek">${decor(id)}<div class="pl-cam">${Object.keys(P.kl)
     .map(
       c =>
         `<img class="pl-laag ${c === k ? 'aan' : ''}" data-k="${c}" src="${laagSrc(id, c)}" alt="${c === k ? `Tekening van een ${laag(BIJ[id])}, ${P.heel[c][0].toLowerCase()}` : ''}" decoding="async" draggable="false">`
@@ -38,16 +40,22 @@ const plaatHtml = (id, k) => {
       (d, i) =>
         `<button class="pl-stip" data-a="plaatd" data-w="${i}" style="left:${d.p[0] / 8}%;top:${d.p[1] / 7.6}%;--i:${i}" aria-label="Zoom in op de ${d.n}"><i>${i + 1}</i></button>`
     )
-    .join('')}<i class="pl-ring" aria-hidden="true"></i></div>
- <div class="kleden pl-kl n${Object.keys(P.kl).length}" role="group" aria-label="Kleed">${Object.entries(P.kl)
-   .map(([c, n]) => `<button data-a="plaatk" data-w="${c}" aria-pressed="${c === k}">${n}</button>`)
-   .join('')}</div>
+    .join(
+      ''
+    )}<i class="pl-ring" aria-hidden="true"></i><button class="pl-stippen" data-a="plaatstip" aria-pressed="${!!D.stip}" aria-label="Stippen op de tekening">${IC.stippen}</button>${les || ''}</div>
+ ${
+   les
+     ? ''
+     : `<div class="kleden pl-kl n${Object.keys(P.kl).length}" role="group" aria-label="Kleed">${Object.entries(P.kl)
+         .map(([c, n]) => `<button data-a="plaatk" data-w="${c}" aria-pressed="${c === k}">${n}</button>`)
+         .join('')}</div>`
+ }
  <div class="pl-tekst"><button data-a="plaats" data-w="-1" aria-label="Vorige detail">${IC.terug}</button><div id="pltekst" aria-live="polite">${plaatTekst()}</div><button class="vooruit" data-a="plaats" data-w="1" aria-label="Volgende detail">${IC.terug}</button></div></div>`;
 };
 const plaatTekst = () => {
   const P = PLATEN[PL.id],
     [a, b] = PL.d < 0 ? P.heel[PL.k] : P.d[PL.d].t[PL.k];
-  return `<small>${PL.d < 0 ? 'Tik op een stip' : `${PL.d + 1} van ${P.d.length}`}</small><b>${a}</b><p>${b}</p>`;
+  return `<small>${PL.d < 0 ? (D.stip ? 'Tik op een stip' : 'Blader met de pijlen') : `${PL.d + 1} van ${P.d.length}`}</small><b>${a}</b><p>${b}</p>`;
 };
 function plaatZet(o) {
   const el = $('#plaat');
@@ -112,35 +120,7 @@ const koppenHtml = id =>
   );
 
 const plaatKaart = v =>
-  `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<span><small>Extra, helemaal getekend</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
-
-// Getekende vogels staan per groep in een eigen blok onder de hoofdstukken van hun land.
-const GROEPEN = {
-  tuin: 'In de tuin',
-  sloot: 'Tuin en waterkant',
-  bos: 'Tuin en bos',
-  park: 'Park en heg',
-  stad: 'Stad en tuin',
-  water: 'Op en langs het water',
-  zang: 'Zangers en zwaluwen'
-};
-const groep = (r, g) => VOGELS.filter(v => v.r === r && v.extra === g);
-const tuinHtml = r =>
-  Object.keys(GROEPEN)
-    .filter(g => groep(r, g).length)
-    .map(
-      g =>
-        `<div class="tuin"><header class="deel"><div><small>Extra, helemaal getekend</small><h3>${GROEPEN[g]}</h3></div></header><div class="tuinen">${groep(
-          r,
-          g
-        )
-          .map(
-            v =>
-              `<button data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<b>${v.nl}</b>${geleerd(v.id) ? `<i aria-label="geoefend">${IC.v}</i>` : ''}</button>`
-          )
-          .join('')}<button class="mix" data-a="oefentuin" data-w="${r} ${g}"><i>${IC.wissel}</i><b>Door elkaar</b></button></div></div>`
-    )
-    .join('');
+  `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<span><small>Extra vogel</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
 
 /* ---------- oefenen op de tekening ---------- */
 // tik: wijs een detail aan. kleed: man, vrouw of jong? kop: zoek de juiste kop uit vier.
@@ -167,6 +147,18 @@ const plaatRij = (id, r) =>
     return t === 'tik' ? vraagTik(id, k, +i) : t === 'kop' ? vraagKop(id, k) : vraagKleed(id, k);
   });
 const plaatLes = id => PLATEN[id].les();
+// een vraag van één soort uit de oefening van deze vogel, liefst over een ander detail dan de vorige keer
+const uitPlaat = (id, t, kl) => {
+  const l = plaatLes(id).filter(x => x.t === t),
+    m = l.filter(x => x.kl === kl);
+  return kies1(m.length ? m : l.length ? l : plaatLes(id));
+};
+// een stukje van de vogel van dichtbij; niet het blad of de tak ernaast
+const NIETVOGEL = ['slak', 'schoorsteen', 'bramen', 'elzentak', 'sparrentak', 'poten', 'tenen'];
+const stukje = (id, k, i) => {
+  const [x, y, s] = detail(id, k, i).z;
+  return `<div class="pl-toon">${uitsnede(id, k, [x, y], 800 / s)}</div>`;
+};
 function plaatVraag(st, na) {
   const P = PLATEN[st.sp],
     naam = k => P.heel[k][0].toLowerCase(),
@@ -179,12 +171,12 @@ function plaatVraag(st, na) {
   }
   const kl = c => `${Q.gek === c ? 'gek' : ''} ${na && c === st.juist ? 'ok' : na && Q.gek === c ? 'mis' : ''}`;
   if (st.t === 'kleed')
-    return `<h2>Wie zie je hier?</h2><div class="pl-toon">${st.dicht ? vogelkop(st.sp, st.kl, [...uitVan(st.sp, st.kl).slice(0, 2), 300]) : `<span class="pl-heel">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false"></span>`}</div><div class="opties ${Object.keys(P.kl).length === 3 ? 'drie' : ''}">${Object.entries(
+    return `<h2>Wie zie je hier?</h2><p class="pl-wie">${BIJ[st.sp].nl}</p><div class="pl-toon">${st.dicht ? vogelkop(st.sp, st.kl, [...uitVan(st.sp, st.kl).slice(0, 2), 300]) : `<span class="pl-heel">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false"></span>`}</div><div class="opties ${Object.keys(P.kl).length === 3 ? 'drie' : ''}">${Object.entries(
       P.kl
     )
       .map(([c, n]) => `<button data-a="kies" data-w="${c}" ${dis} class="mid ${kl(c)}">${n}</button>`)
       .join('')}</div>`;
-  return `<h2>Welke is de <mark>${naam(st.juist)}</mark>?</h2><div class="opties platen pl-vier n${st.o.length}">${st.o
+  return `<h2>Welke is de <mark>${naam(st.juist)}</mark>?</h2><p class="pl-wie">${BIJ[st.sp].nl}</p><div class="opties platen pl-vier n${st.o.length}">${st.o
     .map(
       (c, i) =>
         `<button data-a="kies" data-w="${c}" ${dis} class="${kl(c)}" ${na ? '' : `aria-label="Tekening ${i + 1}"`}>${vogelkop(st.sp, c, P.toets)}${na ? `<span>${P.kl[c]}</span>` : ''}</button>`
@@ -203,12 +195,18 @@ const PLAATDOEN = {
     plaatZet({ k: w, d: 0 });
   },
   oefenplaat: w => start({ soort: 'oefen', titel: `De ${laag(BIJ[w])}`, ids: [w], terug: w, st: plaatLes(w) }),
-  // twee vragen per vogel, door elkaar
-  oefentuin(w) {
-    const [r, g] = w.split(' '),
-      l = groep(r, g),
-      st = l.map(v => schud(plaatLes(v.id)).slice(0, 2));
-    start({ soort: 'oefen', titel: GROEPEN[g], ids: l.map(v => v.id), st: [...schud(st.map(x => x[0])), ...schud(st.map(x => x[1]))] });
+  // twee vragen per vogel uit een hoofdstuk, door elkaar
+  oefengroep(w) {
+    const { ids } = LESSEN.find(l => l.r + l.n === w),
+      st = ids.map(i => schud(plaatLes(i)).slice(0, 2));
+    start({ soort: 'oefen', titel: GROEP[w], ids, st: [...schud(st.map(x => x[0])), ...schud(st.map(x => x[1]))] });
+  },
+  plaatstip() {
+    D.stip = !D.stip;
+    bewaar();
+    $('#plaat').classList.toggle('kaal', !D.stip);
+    $('.pl-stippen').setAttribute('aria-pressed', D.stip);
+    if (PL.d < 0) plaatZet({});
   },
   plaattik(w, b, e) {
     if (Q.fase !== 'kies') return;

@@ -115,19 +115,6 @@ const DOE = {
   ververs() {
     location.reload();
   },
-  kijk,
-  kijkdicht: kijkDicht,
-  zoom() {
-    const r = $('.k-rol'),
-      a = r.classList.toggle('in');
-    if (a) {
-      r.scrollLeft = (r.scrollWidth - r.clientWidth) / 2;
-      r.scrollTop = (r.scrollHeight - r.clientHeight) / 2;
-    }
-  },
-  gal(w) {
-    DOE.naar(w, 'smooth');
-  },
   jaarl(w) {
     $('#jaar').innerHTML = jaarHtml(BIJ[blad.id], w);
     $(`[data-a=jaarl][data-w=${w}]`)?.focus({ preventScroll: true });

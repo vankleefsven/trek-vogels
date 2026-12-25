@@ -37,6 +37,7 @@ const SLEUTEL = 'trek-v1',
     route: 'grutto',
     routes: [],
     piep: true,
+    stip: true, // de genummerde stippen op een tekening
     thema: 'auto',
     ob: 0
   });
@@ -115,33 +116,27 @@ const reist = () => ROUTES.length > 1; // zijn er landen om uit te kiezen?
 const landen = () => STOPS.filter(s => geladen(s.rt)).map(s => [s.r, WAAR[s.r]]);
 const hier = () => VOGELS.filter(v => v.rt === ROUTE && !v.extra);
 const rond = v => VOGELS.filter(x => x.rt === v.rt && (!x.extra || x === v)); // soorten uit dezelfde route, voor de foute antwoorden
-// Een soort met extra (het hoofdstuk waar hij onder staat) telt niet mee in de lessen, wel op de levenslijst. Zo'n vogel heeft een eigen plaat in plaat.js.
-// Per hoofdstuk van vijf vogels: twee lessen, soms een verhaal, dan kleden en een proef. Elke stop eindigt met een toets.
+// Een soort met extra (het hoofdstuk waar hij onder staat) telt niet mee in de lessen, wel op de levenslijst.
+// Per hoofdstuk van vijf vogels (HOOFD in uitleg.js): twee lessen, soms een verhaal, dan kleden en een proef. Elke stop eindigt met een toets.
 function indelen() {
   for (const v of VOGELS) {
     v.w = [...v.w];
     v.rt ||= STOPS.find(s => s.r === v.r).rt;
     BIJ[v.id] = v;
   }
-  LESSEN = STOPS.flatMap(s => {
-    const v = VOGELS.filter(x => x.r === s.r && !x.extra),
-      u = [];
-    for (let i = 0; i < v.length; i += 5) u.push({ r: s.r, n: i / 5 + 1, ids: v.slice(i, i + 5).map(x => x.id) });
-    return u;
-  });
+  LESSEN = STOPS.flatMap(s => (HOOFD[s.r] || []).map(([n, , ids]) => ({ r: s.r, n, ids })));
   PAD = STOPS.flatMap(s => {
     const g = LESSEN.filter(l => l.r === s.r),
-      half = Math.ceil(g.length / 2),
       u = [];
     if (!g.length) return u;
     const N = x => ({ r: s.r, rt: s.rt, ...x });
     g.forEach((l, i) => {
       const les = (t, ids) => N({ id: s.r + l.n + t, g: i, s: t, ids, n: l.n });
       u.push(les('l', l.ids.slice(0, 3)), les('k', l.ids));
-      if (i === 0 || i === half) u.push(N({ id: s.r + (i ? 'u2' : 'u1'), g: i, s: 'u' }));
+      if (UITLEG[s.r + l.n]) u.push(les('u', []));
       u.push(les('d', l.ids), les('m', l.ids));
     });
-    u.push(N({ id: s.r + 't', g: g.length - 1, s: 't' }));
+    u.push(N({ id: s.r + 'toets', g: g.length - 1, s: 't' }));
     return u;
   });
   eigenWordtSoort();
@@ -155,6 +150,7 @@ function TREKGEBIED(p) {
   Object.assign(WIKI, p.wiki);
   Object.assign(BRON, p.bron);
   Object.assign(NU, p.nu);
+  Object.assign(HOOFD, p.hoofd);
   Object.assign(GROEP, p.groep);
   Object.assign(UITLEG, p.uitleg);
   Object.assign(KORT, leesKort(p.kort));
@@ -245,6 +241,7 @@ const IC = {
   ),
   ster: I('<path d="M12 3l2.700 5.700 6.200.8-4.600 4.300 1.200 6.200L12 17l-5.500 3 1.200-6.200L3.100 9.500l6.200-.8z" fill="currentColor"/>'),
   boek: I('<path d="M12 6c-2-1.500-5-2-8-1.500V18c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500c-3-.5-6 0-8 1.500zM12 6v13.500"/>'),
+  stippen: I('<circle cx="12" cy="12" r="9" stroke-dasharray="2.800 2.860"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/>'),
   loep: I('<circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/>'),
   beker: I('<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.500 4.500 3.700 4.500M16 6h3.500c0 3-1.500 4.500-3.700 4.500M12 14v4M8.500 20h7"/>'),
   terug: I('<path d="M15 5l-7 7 7 7"/>'),
@@ -270,12 +267,12 @@ const golfje =
 /* ---------- beeld en geluid ---------- */
 const RL = { LC: 'Niet bedreigd', NT: 'Bijna bedreigd', VU: 'Kwetsbaar', EN: 'Bedreigd', CR: 'Ernstig bedreigd', NE: 'Niet beoordeeld' };
 const heeft = (v, k) => !!FOTOS[v.id]?.[k];
-// f is het versienummer van een foto: alleen een vervangen foto wordt opnieuw opgehaald
+// f is het versienummer van een tekening: alleen een vernieuwde wordt opnieuw opgehaald
 const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=${FOTOS[v.id]?.[k]?.f || 2}`;
 const beeld = (v, k = 'm', klein, alt = '') =>
   heeft(v, k)
     ? `<img src="${src(v, k, klein)}" alt="${esc(alt)}" ${klein ? 'loading="lazy"' : `style="object-position:${FOTOS[v.id][k].x}% ${FOTOS[v.id][k].y}%;--r:${(FOTOS[v.id][k].w / FOTOS[v.id][k].h).toFixed(3)}"`} decoding="async" draggable="false">`
-    : '<span class="geen">Geen foto</span>';
+    : '<span class="geen">Geen tekening</span>';
 const EIGEN = {}; // id van de soort -> blob-url van je eigen foto
 const eigenWaarn = id => D.z.filter(z => z.sp === id && z.ft).sort((a, b) => b.t - a.t)[0];
 async function laadEigen() {

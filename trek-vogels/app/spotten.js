@@ -113,7 +113,7 @@ function noteer(o) {
     no: '',
     kl: '',
     ...(D.nu ? { u: D.nu.id } : {}),
-    ...(o.sp && BIJ[o.sp].rt !== 'grutto' ? { nm: BIJ[o.sp].nl } : {}), // leesbaar als het pakket er even niet is
+    ...(o.sp && BIJ[o.sp].rt !== ROUTES[0].id ? { nm: BIJ[o.sp].nl } : {}), // leesbaar als het pakket er even niet is
     ...o
   };
   if (!z.t) delete z.u;
@@ -190,7 +190,7 @@ function uitje(id, vers) {
     nw = l.filter(z => !ooit(z));
   blad = { t: 'uitje', id };
   vel(
-    `${vers ? `<div class="uitkop">${beeld(BIJ[(nw.find(z => z.sp) || l.find(z => z.sp) || { sp: 'grutto' }).sp], 'm', 1)}<h2>Mooie dag</h2><p>${mv(l.length, 'soort', 'soorten')} in ${duur(u.e - u.t)}${nw.length ? `, waarvan <b>${nw.length} nieuw</b>` : ''}.</p></div>` : `<div class="v-kop"><h2>${esc(u.pl || WAAR[u.land])}</h2><p>${datum(u.t)}, ${duur(u.e - u.t)}</p></div>`}
+    `${vers ? `<div class="uitkop">${beeld(BIJ[(nw.find(z => z.sp) || l.find(z => z.sp) || { sp: 'roodborst' }).sp], 'm', 1)}<h2>Mooie dag</h2><p>${mv(l.length, 'soort', 'soorten')} in ${duur(u.e - u.t)}${nw.length ? `, waarvan <b>${nw.length} nieuw</b>` : ''}.</p></div>` : `<div class="v-kop"><h2>${esc(u.pl || WAAR[u.land])}</h2><p>${datum(u.t)}, ${duur(u.e - u.t)}</p></div>`}
  <div class="velden"><label for="u-pl">Waar was je?<input id="u-pl" data-uitpl="${u.id}" value="${esc(u.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label></div>
  <ul class="rijen">${l.map(z => `<li><button class="wie" data-a="waarn" data-w="${z.id}">${plaatje(z)}<span><b>${breek(esc(naamVan(z)))}</b><small>${tijd(z.t)}${z.n > 1 ? `, ${z.n} stuks` : ''}${nw.includes(z) ? ', nieuw' : ''}</small></span>${IC.pijl}</button></li>`).join('')}</ul><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
     'Uitstapje'
@@ -241,7 +241,7 @@ function perSoort() {
 // zonder landen om te vergelijken: een kaart met hoeveel vogels uit de app je al hebt gezien
 function gezienKaart() {
   const n = VOGELS.filter(v => gezien(v.id)).length;
-  return `<div class="stopkop gezienkaart">${beeld(BIJ.grutto, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>vogels uit de app gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
+  return `<div class="stopkop gezienkaart">${beeld(BIJ.ijsvogel, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>vogels uit de app gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
 }
 function levenslijst() {
   const l = perSoort(),
@@ -270,7 +270,7 @@ function levenslijst() {
                .join(
                  ''
                )}</ul><h2 class="kop">Jouw soorten</h2><div class="tegels">${l.map(({ z, eerst }, i) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${breek(esc(naamVan(z)))}</b><small>${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
-           : `<div class="leeg">${beeld(BIJ.kievit, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn licht" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
+           : `<div class="leeg">${beeld(BIJ.boerenzwaluw, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn licht" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
        }`
  }<div class="erbijknop"><button class="kn breed" data-a="erbij">${IC.plus} Vogel toevoegen</button></div></div>`);
 }
@@ -304,7 +304,7 @@ function vel(h, label, kl = '') {
   const e = $('.vel');
   e.focus({ preventScroll: true });
   pas();
-  const kop = $('.gal-k,.soortnaam,.v-kop+*', e),
+  const kop = $('.soortnaam,.v-kop+*', e),
     balk = $('.velbalk', e),
     kijk = () => {
       const b = balk.getBoundingClientRect().top;
@@ -407,7 +407,6 @@ async function fotoErin(id, file) {
 }
 
 function dicht() {
-  if (kijkDicht()) return;
   Q = null;
   blad = null;
   stop();
@@ -502,9 +501,9 @@ const offTekst = () =>
   !('serviceWorker' in navigator) || !self.caches
     ? 'Offline gebruik kan niet in deze browser.'
     : off.t && off.n >= off.t
-      ? "Alle foto's en geluiden staan op je telefoon. Je kunt zonder bereik op pad."
+      ? 'Alle tekeningen en geluiden staan op je telefoon. Je kunt zonder bereik op pad.'
       : off.t
-        ? `Foto's en geluiden worden opgeslagen: ${off.n} van ${off.t}. Laat de app even open.`
+        ? `Tekeningen en geluiden worden opgeslagen: ${off.n} van ${off.t}. Laat de app even open.`
         : 'Wordt voorbereid.';
 let haalt = null;
 async function haalAlles() {
@@ -579,11 +578,11 @@ const VR_ = [
     u: 'Vergelijk met een vogel die je kent.',
     beeld: 1,
     o: [
-      ['0', 'Kleiner dan een spreeuw', 'tapuit', 24],
+      ['0', 'Kleiner dan een spreeuw', 'koolmees', 26],
       ['1', 'Spreeuw tot merel', 'merel', 34],
-      ['2', 'Duif of kievit', 'kievit', 50],
-      ['3', 'Kraai of eend', 'scholekster', 66],
-      ['4', 'Reiger of groter', 'kraanvogel', 92]
+      ['2', 'Kauw of gaai', 'kauw', 50],
+      ['3', 'Kraai of eend', 'zwartekraai', 66],
+      ['4', 'Reiger of groter', 'blauwereiger', 92]
     ]
   },
   {
@@ -724,7 +723,7 @@ function welke() {
     chipjes = gegeven.map(x => `<button data-a="herzie" data-w="${x.k}">${oms(x)}</button>`).join('');
   const kop = q
     ? `<header class="top vraagkop"><div class="stapbalk"><button class="terugkn" data-a="${vorige ? 'herzie' : 'tab'}" data-w="${vorige || 'spotten'}">${IC.terug} ${vorige ? 'Vorige' : 'Spotten'}</button><ol aria-label="Vraag ${nr + 1} van ${VR.length}">${VR.map((x, i) => `<li class="${i < nr ? 'af' : i === nr ? 'nu' : ''}"></li>`).join('')}</ol></div><h1>${q.v}</h1><p>${q.u}</p></header>`
-    : `<header class="top"><button class="terugkn" data-a="tab" data-w="spotten">${IC.terug} Spotten</button><div><h1>${!raak ? 'Geen goede match' : zeker ? 'Dit lijkt hem' : 'Waarschijnlijk deze'}</h1><p>${raak ? 'Vergelijk de foto met wat jij zag.' : 'Tik op een antwoord om het aan te passen.'}</p></div><div class="chips gegeven">${chipjes}<button class="op" data-a="opnieuw">Opnieuw</button></div></header>`;
+    : `<header class="top"><button class="terugkn" data-a="tab" data-w="spotten">${IC.terug} Spotten</button><div><h1>${!raak ? 'Geen goede match' : zeker ? 'Dit lijkt hem' : 'Waarschijnlijk deze'}</h1><p>${raak ? 'Vergelijk de tekening met wat jij zag.' : 'Tik op een antwoord om het aan te passen.'}</p></div><div class="chips gegeven">${chipjes}<button class="op" data-a="opnieuw">Opnieuw</button></div></header>`;
   uit(`${kop}<div class="wrap">
  ${
    q
@@ -812,9 +811,7 @@ function soort(id, k = 'm') {
   if (!heeft(v, k)) k = 'm';
   blad = { t: 'soort', id, k };
   stop();
-  const fs = KL.filter(([c]) => heeft(v, c)),
-    naam = c => (c === 'm' && !heeft(v, 'v') && !v.pf ? 'Volwassen' : KL.find(x => x[0] === c)[1]),
-    mt = MAAT[id] || ['', ''],
+  const mt = MAAT[id] || ['', ''],
     maat =
       {
         roodborst: 'ongeveer als een koolmees',
@@ -840,36 +837,14 @@ function soort(id, k = 'm') {
     Wi = WIKI[id] || {},
     br = BRON[id];
   vel(
-    `${gloed(v)}${
-      PLATEN[id]
-        ? plaatHtml(id, k)
-        : `<div class="galerij" id="gal">${fs
-            .map(([c]) => {
-              const f = FOTOS[id][c];
-              return `<figure data-k="${c}"><button data-a="kijk" data-w="${id} ${c}" aria-label="Bekijk de foto groot">${beeld(v, c, 0, `${v.nl}, ${naam(c).toLowerCase()}`)}</button><a href="${esc(f.p)}" target="_blank" rel="noopener">${esc(f.a)}, ${esc(f.l)}</a></figure>`;
-            })
-            .join('')}</div>`
-    }
- <div class="binnen">${fs.length > 1 && !PLATEN[id] ? `<div class="kleden gal-k" role="group" aria-label="Kleed">${fs.map(([c]) => `<button data-a="gal" data-w="${c}" aria-pressed="${c === k}">${naam(c)}</button>`).join('')}</div>` : ''}
+    `${gloed(v)}${plaatHtml(id, k)}
+ <div class="binnen">
  <h2 class="soortnaam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p>
  <div class="acties"><button class="kn" data-a="vink" data-w="${id}">${nu ? `Nog een gezien (${nu.n || 1})` : 'Nu gezien'}</button>${zs.length ? '' : `<button class="kn licht" data-a="ooit" data-w="${id}">Al eerder gezien</button>`}</div>
  <dl class="kern">${[['Lengte', `${v.cm} cm`], ...(mt[0] ? [['Spanwijdte', `${mt[0].replace('-', '–')} cm`]] : []), ...(mt[1] ? [['Gewicht', mt[1].replace('-', '–')]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${blok('oog', 'Hier herken je hem aan', `${kenmerken(v)}<p class="noot">${maat[0].toUpperCase() + maat.slice(1)}.</p>`)}
  <section class="blok los"><header><i class="bic">${IC.lamp}</i><h3>Wist je dat?</h3></header><ol class="feitrol" tabindex="0" aria-label="Weetjes, veeg opzij">${v.ft.map((f, i) => `<li><small>${i + 1} van ${v.ft.length}</small><p>${f}</p></li>`).join('')}</ol></section>
- ${
-   PLATEN[id]
-     ? koppenHtml(id)
-     : blok(
-         'veer',
-         'Kleden',
-         `<ul class="herken">${KL.filter(([c]) => tekstVan(v, c))
-           .map(
-             ([c]) =>
-               `<li>${heeft(v, c) ? `<button data-a="kijk" data-w="${id} ${c}" aria-label="Foto groot: ${naam(c)}">${beeld(v, c, 1)}</button>` : ''}<p><b>${naam(c)}</b>${tekstVan(v, c)}</p></li>`
-           )
-           .join('')}</ul>`
-       )
- }
+ ${koppenHtml(id)}
  ${blok('speel', 'Geluid', `${hoorHtml(v)}<p>${v.s}</p>`)}
  ${blok('wissel', 'Lijkt op', `<button class="verwar" data-a="soort" data-w="${w.id}" aria-label="Bekijk de ${laag(w)}"><figure>${beeld(v, 'm', 1)}<figcaption>${breek(v.nl)}</figcaption></figure><i class="vs" aria-hidden="true">of</i><figure>${beeld(w, 'm', 1)}<figcaption>${breek(w.nl)}</figcaption></figure></button><p>${v.vt}</p><button class="kn licht breed" data-a="duelmet" data-w="${id}">Oefen het verschil</button>`)}
  <div id="jaar">${jaarHtml(v, D.land)}</div>
@@ -894,48 +869,9 @@ function soort(id, k = 'm') {
    )
    .join(
      ''
-   )}${PLATEN[id] ? "<li>Tekening: eigen werk voor Trek, gemaakt naar foto's en beschrijvingen</li>" : ''}${br ? `<li><a href="${esc(br[1])}" target="_blank" rel="noopener">${esc(br[0])}</a></li>` : ''}</ul></details></div>`,
+   )}<li>Tekening: eigen werk voor Trek</li>${br ? `<li><a href="${esc(br[1])}" target="_blank" rel="noopener">${esc(br[0])}</a></li>` : ''}</ul></details></div>`,
     v.nl,
     'groots'
   );
-  if (PLATEN[id]) return plaatVeeg();
-  const g = $('#gal'),
-    naar = (c, s) => {
-      const f = $(`[data-k=${c}]`, g);
-      if (f) g.scrollTo({ left: f.offsetLeft, behavior: s || 'auto' });
-    };
-  naar(k);
-  DOE.naar = naar;
-  g.addEventListener(
-    'scroll',
-    () => {
-      const i = Math.round(g.scrollLeft / g.clientWidth),
-        c = fs[i]?.[0];
-      if (c && blad?.t === 'soort' && blad.k !== c) {
-        blad.k = c;
-        $$('.gal-k button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === c));
-      }
-    },
-    { passive: true }
-  );
-}
-function kijk(w) {
-  const [id, k] = w.split(' '),
-    v = BIJ[id],
-    e = document.createElement('div');
-  e.className = 'kijk';
-  e.setAttribute('role', 'dialog');
-  e.setAttribute('aria-modal', 'true');
-  e.setAttribute('aria-label', v.nl);
-  e.innerHTML = `<div class="k-rol"><button data-a="zoom" aria-label="Inzoomen"><img src="${src(v, k)}" alt="${v.nl}"></button></div><button class="rond glas k-x" data-a="kijkdicht" aria-label="Foto sluiten">${IC.x}</button><p>Tik om in te zoomen</p>`;
-  DOE.terug = document.activeElement;
-  $('#laag').append(e);
-  $('.k-x', e).focus();
-}
-function kijkDicht() {
-  const e = $('.kijk');
-  if (!e) return false;
-  e.remove();
-  DOE.terug?.focus?.({ preventScroll: true });
-  return true;
+  plaatVeeg();
 }

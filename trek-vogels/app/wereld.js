@@ -5,9 +5,9 @@ const ROUTES = [
   {
     id: 'grutto',
     naam: 'Nederland',
-    van: 'Van weide tot wad',
-    gezicht: 'grutto',
-    stops: [{ r: 'n', naam: 'Nederland', land: 'Nederland', gezicht: 'grutto', op: [5.6, 53] }]
+    van: 'Van tuin tot waterkant',
+    gezicht: 'ijsvogel',
+    stops: [{ r: 'n', naam: 'Nederland', land: 'Nederland', gezicht: 'ijsvogel', op: [5.6, 53] }]
   }
 ];
 // De trek van de grutto op de wereldbol bij het welkom. op = lengte- en breedtegraad.
@@ -35,6 +35,33 @@ const OUDLAND = {
 };
 // Vogels uit eerdere versies. Heb je er een gezien, dan blijft hij met zijn naam op je lijst staan. Komt de soort terug, dan herkent de app hem weer.
 const OUDSOORT = {
+  // Nederlandse vogels die nog getekend moeten worden
+  grutto: 'Grutto',
+  rosse: 'Rosse grutto',
+  tureluur: 'Tureluur',
+  kemphaan: 'Kemphaan',
+  kievit: 'Kievit',
+  wulp: 'Wulp',
+  scholekster: 'Scholekster',
+  watersnip: 'Watersnip',
+  kluut: 'Kluut',
+  bontbek: 'Bontbekplevier',
+  strandloper: 'Bonte strandloper',
+  slobeend: 'Slobeend',
+  wintertaling: 'Wintertaling',
+  lepelaar: 'Lepelaar',
+  kiekendief: 'Bruine kiekendief',
+  blauwborst: 'Blauwborst',
+  paapje: 'Paapje',
+  tapuit: 'Roodborsttapuit',
+  leeuwerik: 'Veldleeuwerik',
+  visdief: 'Visdief',
+  ooievaar: 'Ooievaar',
+  kraanvogel: 'Kraanvogel',
+  visarend: 'Visarend',
+  steltkluut: 'Steltkluut',
+  casarca: 'Casarca',
+  // vogels uit andere landen
   bijeneter: 'Bijeneter',
   hop: 'Hop',
   scharrelaar: 'Scharrelaar',

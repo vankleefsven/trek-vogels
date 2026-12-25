@@ -1,36 +1,62 @@
-// Uitleglessen: per dia een vogel, een kop, een tekst en een vraag met uitleg. d: [soort, kleed, kop, tekst, vraag, foute antwoorden, uitleg]
-const GROEP={n1:'Weide en wad',n2:'Steltlopers',n3:'Water en riet',n4:'Zangers en een stern',n5:'Grote vliegers en gasten'};
-const UITLEG={
-nu1:{n:'De snavel verklapt het menu',t:'Kijk eerst naar de snavel, dan weet je hoe hij eet.',d:[
- ['slobeend','m','Een zeef','Langs de brede snavel zitten fijne lamellen. Daarmee zeeft hij plankton en zaadjes uit het water.','Wie zeeft zijn eten uit het water?',['kievit','visdief','wulp'],'De slobeend heeft fijne lamellen langs zijn snavel.'],
- ['kluut','m','Een zeis','De kluut maait met zijn snavel zijwaarts door het water. Zijn prooi vindt hij op de tast.','Wie maait met zijn snavel zijwaarts door het water?',['bontbek','scholekster','watersnip'],'De omhoog gebogen snavel van de kluut werkt als een zeis.'],
- ['strandloper','m','Een naaimachine','In de snavelpunt zitten veel zenuwuiteinden. Zo voelt hij prooien in de modder, terwijl hij in hoog tempo prikt.','Wie prikt als een naaimachine langs de vloedlijn?',['kievit','visdief','lepelaar'],'De bonte strandloper voelt zijn prooi met de snavelpunt.'],
- ['scholekster','m','Gereedschap dat slijt','Schelpenhakkers krijgen een stompe punt, wormeneters een spitse. Dat komt vooral door slijtage.','Bij wie past de snavelpunt zich aan het menu aan?',['kievit','bontbek','slobeend'],'Aan de snavelpunt van een scholekster kun je zien wat hij vooral eet.']]},
-nu2:{n:'Man, vrouw of jong?',t:'Het mannetje ken je. Nu de rest van de familie.',d:[
- ['grutto','v','Groter en fletser','Het vrouwtje van de grutto is iets groter en minder rood. Haar snavel is 12 tot 15% langer dan die van het mannetje.','Bij wie heeft het vrouwtje een duidelijk langere snavel dan het mannetje?',['kievit','slobeend','blauwborst'],'Bij de grutto scheelt het 12 tot 15%.'],
- ['slobeend','v','Een woerd in vermomming','Na de broedtijd lijkt de woerd op een vrouwtje. Dat heet eclipskleed. Zijn lichtblauwe voorvleugel houdt hij.','Wiens woerd lijkt in eclips op het vrouwtje, maar houdt een lichtblauwe voorvleugel?',['wintertaling','kemphaan','scholekster'],'Die lichtblauwe voorvleugel verraadt de slobeend.'],
- ['kemphaan','m','Drie soorten mannen','Er zijn territoriale mannen, satellieten met een lichte kraag en mannen die eruitzien als een vrouwtje. Dat ligt erfelijk vast.','Welke soort heeft drie erfelijke typen mannen?',['watersnip','paapje','wulp'],'De kemphaan heeft territoriale mannen, satellieten en faren.'],
- ['kiekendief','v','Schijn bedriegt','In West-Frankrijk draagt zo\'n 40% van de mannen een vrouwtjeskleed. Andere mannen vallen hen veel minder aan.','Welke vogel heeft in West-Frankrijk veel mannen in vrouwtjeskleed?',['visarend','paapje','blauwborst'],'Zo krijgt een bruine kiekendief minder ruzie met andere mannen.']]}
+// De hoofdstukken van het leerpad: [sleutel, naam, vijf vogels]. De sleutel zit in de voortgang, dus verander hem niet.
+const HOOFD = {
+  n: [
+    ['tuin', 'In de tuin', ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter']],
+    ['sloot', 'Tuin en waterkant', ['pimpelmees', 'merel', 'huismus', 'winterkoning', 'ijsvogel']],
+    ['bos', 'Tuin en bos', ['boomklever', 'staartmees', 'grotebontespecht', 'spreeuw', 'gaai']],
+    ['park', 'Park en heg', ['boomkruiper', 'zanglijster', 'groenling', 'heggenmus', 'ekster']],
+    ['stad', 'Stad en tuin', ['houtduif', 'turksetortel', 'kauw', 'sijs', 'zwartekraai']],
+    ['water', 'Op en langs het water', ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger']],
+    ['zang', 'Zangers en zwaluwen', ['wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan']]
+  ]
+};
+const GROEP = Object.fromEntries(Object.entries(HOOFD).flatMap(([r, l]) => l.map(([k, naam]) => [r + k, naam])));
+// Verhalen, na de tweede les van een hoofdstuk. d: [soort, kleed, detail waarop de tekening inzoomt of -1, kop, tekst, vraag, foute antwoorden, uitleg]
+const UITLEG = {
+  ntuin: {
+    n: 'De snavel verklapt het menu',
+    t: 'Kijk eerst naar de snavel, dan weet je hoe hij eet.',
+    d: [
+      ['putter', 'm', 'snavel', 'Een pincet', 'De putter heeft een spitse snavel. Daarmee haalt hij zaden diep uit distels en kaardebollen.', 'Wie haalt met zijn snavel zaden diep uit distels?', ['merel', 'roodborst', 'koolmees'], 'De snavel van de putter werkt als een pincet.'],
+      ['grotebontespecht', 'm', 'snavel', 'Een beitel', 'Een dennenappel klemt hij vast in een spleet. Dan hakt hij hem open. Zijn tong kan vier centimeter buiten zijn snavel steken.', 'Wie klemt een dennenappel vast en hakt hem open?', ['merel', 'ijsvogel', 'winterkoning'], 'De grote bonte specht gebruikt een spleet als bankschroef.'],
+      ['ijsvogel', 'm', 'snavel', 'Een dolk', 'Lang en spits, om vis te vangen. Hij slaat een vis eerst een paar keer tegen zijn tak en slikt hem dan door, met de kop vooruit.', 'Wie slaat zijn vis eerst tegen een tak?', ['putter', 'spreeuw', 'boomkruiper'], 'Pas daarna slikt de ijsvogel hem door, met de kop vooruit.'],
+      ['zanglijster', 'm', -1, 'Een hamer', 'Slakken slaat hij kapot op een vaste steen. Die plek heet een smidse.', 'Wie heeft een vaste steen om slakken op kapot te slaan?', ['merel', 'gaai', 'heggenmus'], 'Vind je een steen vol kapotte slakkenhuisjes, dan is er een zanglijster in de buurt.']
+    ]
+  },
+  nbos: {
+    n: 'Man, vrouw of jong?',
+    t: 'Het mannetje ken je. Nu de rest van de familie.',
+    d: [
+      ['ijsvogel', 'v', 'snavel', 'Lippenstift', 'Man en vrouw zien er bijna hetzelfde uit. Kijk naar de snavel: bij haar is de onderkant oranjerood.', 'Wie herken je als vrouwtje aan een oranjerode ondersnavel?', ['merel', 'spreeuw', 'boomklever'], 'Bij de man van de ijsvogel is de hele snavel zwart.'],
+      ['zwartkop', 'v', 'pet', 'Een andere pet', 'De man heeft een zwarte pet, de vrouw een roodbruine. De rest van hun verenkleed is grijs.', 'Bij wie heeft de vrouw een roodbruine pet?', ['koolmees', 'goudvink', 'sijs'], 'De naam zwartkop past dus alleen bij de man.'],
+      ['merel', 'v', -1, 'Niet elke merel is zwart', 'Alleen de man is zwart met een oranjegele snavel. De vrouw en de jongen zijn bruin.', 'Welke zwarte vogel heeft een bruin vrouwtje?', ['kauw', 'zwartekraai', 'meerkoet'], 'Bij kauw, zwarte kraai en meerkoet zien man en vrouw er hetzelfde uit.'],
+      ['wildeeend', 'm', 'snavel', 'Een man in vermomming', 'Na de broedtijd lijkt de woerd op een vrouwtje. Alleen zijn snavel blijft geel.', 'Welke man lijkt na de broedtijd op een vrouwtje, maar houdt zijn gele snavel?', ['fuut', 'waterhoen', 'blauwereiger'], 'Zie je in de zomer alleen bruine eenden? Kijk dan naar de snavel.']
+    ]
+  },
+  nstad: {
+    n: 'Knappe bouwers',
+    t: 'Van spinrag tot stalen pinnen: vier nesten om over te vertellen.',
+    d: [
+      ['staartmees', 'm', -1, 'Klittenband van spinrag', 'Zijn nest bestaat uit meer dan zesduizend stukjes. Mos en spinrag haken in elkaar als klittenband. Zo rekt het nest mee.', 'Wie bouwt een nest dat meerekt?', ['houtduif', 'ekster', 'kauw'], 'Mos en spinrag houden het nest van de staartmees bij elkaar.'],
+      ['boomklever', 'v', -1, 'De metselaar', 'Is de opening van het nest te groot, dan metselt het vrouwtje hem kleiner met modder.', 'Wie metselt de opening van het nest kleiner?', ['grotebontespecht', 'spreeuw', 'gaai'], 'De boomklever gebruikt daar modder voor.'],
+      ['ekster', 'm', -1, 'Pinnen tegen vogels', 'In Antwerpen bouwden eksters een nest met vijftienhonderd stalen pinnen. Die waren juist bedoeld om vogels weg te houden.', 'Wie bouwde een nest van pinnen tegen vogels?', ['zwartekraai', 'turksetortel', 'merel'], 'Het nest van een ekster heeft vaak ook een dak van takken.'],
+      ['houtduif', 'm', -1, 'Een paar losse takjes', 'Zijn nest is zo losjes gebouwd dat er soms een ei doorheen valt.', 'Bij wie valt er soms een ei door het nest?', ['staartmees', 'boerenzwaluw', 'winterkoning'], 'Toch gaat het goed genoeg: de houtduif zie je bijna overal.']
+    ]
+  },
+  nzang: {
+    n: 'Wie hoor je daar?',
+    t: 'Sommige vogels houden je voor de gek.',
+    d: [
+      ['gaai', 'm', -1, 'De nadoener', 'Hij bootst buizerds en haviken na. Soms zo goed dat je het verschil niet hoort.', 'Wie doet een buizerd na?', ['ekster', 'zwartekraai', 'houtduif'], 'Hoor je een buizerd en zie je er geen? Zoek dan een gaai.'],
+      ['turksetortel', 'm', -1, 'Geen koekoek', 'Zijn gekoer wordt vaak aangezien voor een koekoek. Let op het ritme: "goe-GOE-goe".', 'Wiens gekoer lijkt voor veel mensen op een koekoek?', ['houtduif', 'merel', 'kauw'], 'De Turkse tortel roept in drieën, met de klemtoon op de tweede.'],
+      ['koolmees', 'm', -1, 'Boven het verkeer uit', 'Bij lawaai in de stad zingt hij hoger dan op stille plekken. Zo komt hij boven het verkeer uit.', 'Wie zingt hoger in een lawaaiige stad?', ['roodborst', 'zanglijster', 'winterkoning'], 'Dat hoger zingen is bij de koolmees onderzocht.'],
+      ['grotebontespecht', 'm', -1, 'Zingen met je kop', 'Hij roffelt met tien tot zestien tikken per seconde. Pas in 1943 werd bewezen dat dat echt tikken is, en niet zijn stem.', 'Wie maakt muziek door op hout te tikken?', ['boomklever', 'boomkruiper', 'spreeuw'], 'De grote bonte specht roffelt tien tot zestien keer per seconde.']
+    ]
+  }
 };
 // Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
 function leesKort(tekst){return Object.fromEntries(tekst.trim().split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}))}
-const KORT=leesKort(`grutto;Zwarte dwarsbandjes op de buik|~Zwarte staartband|~Lange, rechte snavel;grut-to
-rosse;Steenrood tot onder de staart|~Snavel licht omhoog|~Kortere poten dan de grutto;ros-se -grut-to
-tureluur;~Fel oranjerode poten|~Witte achterrand aan de vleugel|~Rode snavelbasis;tu-re-luur
-kemphaan;Enorme kraag in het voorjaar|Oorpluimen in het voorjaar|~Geschubde rug;kemp-haan
-kievit;~Lange, dunne kuif|~Groen-paarse glans op de rug|~Diepzwarte borst en keel;kie-vit
-wulp;Roept aanzwellend "kuur-lie"|~Lange snavel, omlaag gebogen|~Groot en bruingestreept;
-scholekster;Roept schel "te-piet, te-piet"|~Lange oranjerode snavel|~Roze poten;schol-ek-ster
-watersnip;Gele lengtestrepen op de rug|~Gestreepte kop|~Zeer lange, rechte snavel;wa-ter-snip
-kluut;~Dunne snavel die omhoog krult|~Blauwgrijze poten|~Zwarte kap op een wit lijf;
-bontbek;~Zwarte borstband|~Oranje snavel met zwarte punt|~Oranje poten;bont-bek-ple-vier
-strandloper;Zwarte buikvlek in de zomer|~Roestbruine rug in de zomer|~Prikt onafgebroken;bon-te -strand-lo-per
-slobeend;Snavel langer dan de kop, en heel breed|~Kastanjebruine flank|~Groene kop;slob-eend
-wintertaling;Groene oogvlek op een bruine kop|Geel driehoekje onder de staart|~Klein, smal snaveltje;win-ter-ta-ling
-lepelaar;Snavel als een platte lepel|~Gele snavelpunt|~Zwarte poten;le-pe-laar
-kiekendief;Grijs, zwart en bruin op de vleugel|~Zweeft laag, vleugels in een V|~Lichte kop;brui-ne -kie-ken-dief
-blauwborst;Staalblauwe keel met witte ster|Zwarte en roestrode band onder de keel|~Roestrood aan de staartbasis;blauw-borst
-baardman;Zwarte baardstreep bij de man|Roept een metalig "ping"|~Lange, oranjebruine staart;baard-man
+const KORT=leesKort(`baardman;Zwarte baardstreep bij de man|Roept een metalig "ping"|~Lange, oranjebruine staart;baard-man
 roodborst;Oranje gezicht en borst|~Blauwgrijze rand om het oranje|~Groot donker oog;rood-borst
 koolmees;~Witte wang op een zwarte kop|~Zwarte streep over een gele buik|~Zingt twee tonen, steeds opnieuw;kool-mees
 vink;Twee witte strepen op de vleugel|~Blauwgrijze kruin bij de man|~Witte randen aan de staart;vink
@@ -65,13 +91,4 @@ wittekwikstaart;Lange staart die steeds wipt|~Zwarte bef en een witte wang|~Rent
 boerenzwaluw;Lange, dunne staartpunten|~Steenrode keel|~Glanzend blauwe rug;boe-ren-zwa-luw
 tjiftjaf;Zingt zijn eigen naam|~Donkere poten|~Vage, lichte wenkbrauw;tjif-tjaf
 zwartkop;Pet tot aan het oog: zwart of roodbruin|~Effen grijs lijf|Roept "tak, tak";zwart-kop
-goudhaan;Gele kruin met een zwarte rand|~Twee witte vleugelstrepen|~Heel klein en rond;goud-haan
-paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
-tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
-leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik
-visdief;~Zwarte kap, oranjerode snavel|~Gevorkte staart|~Duikt in het water;vis-dief
-kraanvogel;Sierveren hangen over de staart|~Rode kruinvlek|~Vliegt met gestrekte nek;kraan-vo-gel
-steltkluut;~Extreem lange roze poten|~Naalddunne, rechte snavel|~Zwart van boven, wit van onder;stelt-kluut
-ooievaar;~Rode snavel en rode poten|~Wit met zwarte slagpennen|Klepperen met de snavel;ooi-e-vaar
-casarca;Helemaal vuuroranje|Smalle zwarte halsring in de broedtijd|~Groot en gansachtig;ca-sar-ca
-visarend;Witte kop met een donkere streep door het oog|~Helderwitte buik|~Duikt met zijn poten naar voren;vis-a-rend`);
+goudhaan;Gele kruin met een zwarte rand|~Twee witte vleugelstrepen|~Heel klein en rond;goud-haan`);

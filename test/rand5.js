@@ -9,7 +9,7 @@ const { chromium, devices } = require('playwright');
     p.setDefaultTimeout(9000);
     p.on('pageerror', e => err.push(e.message));
     await p.addInitScript(([bo, on, st]) => {
-      localStorage['trek-v1'] = JSON.stringify(st === 'leeg' ? { ob: 1, piep: false } : { ob: 1, piep: false, pad: { n1l: 3 }, l: { grutto: { n: 3, d: 1 } }, z: ['kraanvogel', 'kluut', 'visarend'].map((sp, i) => ({ id: 'za' + i, sp, t: Date.now() - i * 9e7, pl: '', no: '', kl: '' })) });
+      localStorage['trek-v1'] = JSON.stringify(st === 'leeg' ? { ob: 1, piep: false } : { ob: 1, piep: false, pad: { ntuinl: 3 }, l: { roodborst: { n: 3, d: 1 } }, z: ['blauwereiger', 'fuut', 'ijsvogel'].map((sp, i) => ({ id: 'za' + i, sp, t: Date.now() - i * 9e7, pl: '', no: '', kl: '' })) });
       document.addEventListener('DOMContentLoaded',()=>{if(bo>90)document.documentElement.classList.add('waas'); for (const e of [document.documentElement, document.body]) { e.style.setProperty('--boven', bo + 'px'); e.style.setProperty('--veilig', on + 'px') } });
     }, [bo, on, st]);
     await p.goto('http://localhost:8099/trek/');

@@ -12,16 +12,16 @@ const { chromium, devices } = require('playwright');
     const foto = async n => { await p.waitForTimeout(700); await p.screenshot({ path: `${__dirname}/nl-${n}-${naam}.png` }); const br = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); T(`${naam} ${n} past`, br <= 0, br); };
     await p.goto('http://localhost:8099/trek/'); await p.waitForSelector('.route'); await foto('leren');
     const d = await p.evaluate(() => ({ n: VOGELS.length, les: hier().length, z: D.z.map(z => [z.sp || '', z.eigen || '', z.no].join('/')), land: D.land, route: D.route, routes: D.routes.length, leer: D.l.bijeneter?.n, hfd: document.querySelectorAll('.route').length, reis: !!document.querySelector('[data-a=reizen]') }));
-    T(naam + ' 61 vogels, 25 in de lessen', d.n === 61 && d.les === 25, d.n + ' ' + d.les);
-    T(naam + ' waarnemingen bewaard', d.z.join() === '/Bijeneter/boven de rivier,/Kea/,ooievaar//,grutto//', d.z.join());
+    T(naam + ' 36 vogels, 35 in de lessen', d.n === 36 && d.les === 35, d.n + ' ' + d.les);
+    T(naam + ' waarnemingen bewaard', d.z.join() === '/Bijeneter/boven de rivier,/Kea/,/Ooievaar/,/Grutto/', d.z.join());
     T(naam + ' oude route weg', d.land === 'n' && d.route === 'grutto' && !d.routes && d.hfd === 1 && !d.reis); T(naam + ' geleerd bewaard', d.leer === 3);
     await p.evaluate(() => document.querySelectorAll('.deel')[4].scrollIntoView({ block: 'start' })); await foto('hoofdstuk5');
-    await p.evaluate(() => DOE.tab('lijst')); await foto('lijst'); T(naam + ' vier soorten', /4/.test(await p.locator('.lijstkop h1 em').innerText())); T(naam + ' kaart', (await p.locator('.gezienkaart h2').innerText()) === '2 van 61');
+    await p.evaluate(() => DOE.tab('lijst')); await foto('lijst'); T(naam + ' vier soorten', /4/.test(await p.locator('.lijstkop h1 em').innerText())); T(naam + ' kaart', (await p.locator('.gezienkaart h2').innerText()) === '0 van 36');
     await p.click('[data-a=lijstf][data-w=open]'); await foto('open');
     await p.evaluate(() => DOE.tab('spotten')); await foto('spotten'); T(naam + ' oud uitstapje', /Spanje/.test(await p.locator('.uitjes').innerText()));
     await p.click('[data-a=opstap]'); await p.waitForTimeout(500); T(naam + ' meteen op pad', await p.evaluate(() => !!D.nu && D.nu.land === 'n')); await foto('oppad');
     await p.evaluate(() => DOE.tab('welke')); await foto('welke'); T(naam + ' geen plekvraag', /groot/.test(await p.locator('.vraagkop h1').innerText()));
-    for (const s of ['ooievaar', 'lepelaar', 'casarca']) { await p.evaluate(s => DOE.soort(s), s); await foto(s); await p.evaluate(() => DOE.sluit()); }
+    for (const s of ['blauwereiger', 'boomkruiper', 'fuut']) { await p.evaluate(s => DOE.soort(s), s); await foto(s); await p.evaluate(() => DOE.sluit()); }
     // een back-up van voor deze versie houdt zijn buitenlandse vogels
     await p.evaluate(() => importeer(new File([JSON.stringify({ app: 'trek', d: { l: {}, z: [{ id: 'zb1', sp: 'hop', t: 1e12, n: 1 }], uit: [], routes: ['rosse'] } })], 'a.json'))); await p.waitForTimeout(400);
     T(naam + ' back-up', await p.evaluate(() => D.z.some(z => z.eigen === 'Hop' && !z.sp)));

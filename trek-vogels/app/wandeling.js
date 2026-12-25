@@ -651,13 +651,13 @@ const WANDEL = (() => {
       ky = mix(kijkR[1], kijkO[1], hh),
       grijp = glad(hef * 2.4),
       arm = (k, ver) => {
-        const a = zw * 0.52 * k * w + 0.05,
-          e = 0.35 + 0.28 * w + 0.22 * Math.max(0, zw * k) * w,
+        const a = zw * 0.56 * k * w + mix(0.05, -0.06, w),
+          e = 0.3 + 0.08 * w + 0.4 * Math.max(0, zw * k) * w,
           hx0 = sx + S(a) * 14.5 + S(a + e) * 14,
           hy0 = sy + 3 + C(a) * 14.5 + C(a + e) * 14,
           hx = mix(hx0, kx - (ver ? -1.5 : 1.5), grijp),
           hyy = mix(hy0, ky + 1.6, grijp),
-          [ex, ey, px, py] = knik(sx, sy + 3, hx, hyy, 14.5, 14.2, 1);
+          [ex, ey, px, py] = knik(sx, sy + 3, hx, hyy, 14.5, 14.2, -1); // -1: de elleboog wijst naar achteren
         const kl = ver ? K.jasd : K.jas;
         lid(mix(ex, px, 0.8), mix(ey, py, 0.8), 2.6, px, py, 3, ver ? K.huidd : K.huid);
         lid(sx, sy + 3, 5.3, ex, ey, 4.2, kl);
@@ -930,8 +930,8 @@ const WANDEL = (() => {
     return DAG;
   };
   const lijst = () => {
-    const l = D.land === 'n' ? Object.keys(PLATEN).map(i => BIJ[i]) : kansrijk().filter(v => heeft(v, 'm'));
-    return l.length ? l : [BIJ.steltkluut];
+    const l = kansrijk();
+    return D.land === 'n' || !l.length ? VOGELS : l;
   };
   const vogelBij = n => {
     const l = lijst();

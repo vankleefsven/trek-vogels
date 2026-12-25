@@ -3,7 +3,7 @@ const {chromium,devices}=require('playwright');const U='http://localhost:8099/tr
  await p.addInitScript(()=>document.addEventListener('DOMContentLoaded',()=>{document.documentElement.classList.add('waas');for(const e of [document.documentElement,document.body]){e.style.setProperty('--boven','96px');e.style.setProperty('--veilig','34px')}}));
  const err=[];p.on('pageerror',e=>err.push(e.message+(e.stack||'').slice(0,200)));p.on('response',r=>r.status()>=400&&err.push(r.status()+r.url()));
 let n=0;const s=async x=>{await p.waitForTimeout(900);await p.screenshot({path:`${__dirname}/s-${KL}-${x}.png`})};
-try{await p.goto(U);await s('01welkom');await p.click('[data-a=welkom]');await p.click('[data-a=welkom]');await s('02niveau');await p.click('.welkom [data-w=n1l]');
+try{await p.goto(U);await s('01welkom');await p.click('[data-a=welkom]');await p.click('[data-a=welkom]');await s('02niveau');await p.click('.welkom [data-w=ntuinl]');
 const gez=new Set();for(let i=0;i<48&&await p.locator('.quiz:not(.einde)').count();i++){const t=(await p.locator('.qin').getAttribute('class')).split('t-')[1];if(!gez.has(t)){gez.add(t);await s('1'+String(gez.size).padStart(2,'0')+t)}
  if(await p.locator('[data-a=verder]').count()){await p.click('[data-a=verder]');continue}
  if(t==='paren'){const l=await p.locator('.paren>div:first-child button').evaluateAll(e=>e.map(x=>x.dataset.w.slice(1)));for(const x of l){await p.click(`[data-w=l${x}]`);await p.click(`[data-w=r${x}]`)}}

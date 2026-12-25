@@ -1009,7 +1009,7 @@ function verschijn(doos, wortel = null) {
 // een nieuwe vogel vliegt naar je levenslijst
 function vliegNaar(w) {
   const b = $(`[data-a=vink][data-w="${w}"]`),
-    im = b?.closest('li')?.querySelector('img') || $('.galerij img'),
+    im = b?.closest('li')?.querySelector('img') || $('.vel.groots .pl-laag.aan'),
     doel = $('#nav [data-w=lijst]');
   if (!im || !doel || rustig() || !im.animate) return;
   const a = im.getBoundingClientRect(),
@@ -1111,7 +1111,6 @@ function pas() {
   const n = $('#nav'),
     grens = innerHeight - (n.offsetHeight + (parseFloat(getComputedStyle(n).bottom) || 0)) - 14,
     q = $('.quiz:not(.einde)'),
-    g = $('.vel.groots .galerij'),
     t = $('.vel.groots .plaat');
   // getekende soort: de cijfers beginnen net onder de vouw, nooit half in beeld
   if (t && !q) {
@@ -1139,20 +1138,6 @@ function pas() {
     im.style.height = '';
     const over = d.scrollHeight - d.clientHeight;
     if (over > 0) im.style.height = knel(im.offsetHeight - over - 4, 120, 900) + 'px';
-    return;
-  }
-  if (g) {
-    const v = $('.vel.groots'),
-      k = $('.kern', v);
-    g.style.removeProperty('--foto');
-    if (k) {
-      const b = $('button', g).offsetWidth,
-        rest = v.clientHeight - plek(k, v) - k.offsetHeight;
-      g.style.setProperty(
-        '--foto',
-        knel(b + (rest < 10 ? rest - 10 : rest > 13 && rest < 82 ? rest - 82 : 0), 200, Math.min(g.clientWidth, 620)) + 'px'
-      );
-    }
     return;
   }
   if (tab === 'spotten') {

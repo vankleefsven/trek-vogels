@@ -211,24 +211,21 @@ function maakVraag(v, soort) {
     if (!(heeft(v, q.k) && heeft(w, q.k))) q.k = 'm';
     return q;
   }
-  const o = schud([v, ...afleiders(v)]).map(x => x.id);
-  return { t, sp: v.id, o, f: t === 'feit' ? v.ft.find(f => !verklapt(f, v)) : '' };
+  const o = schud([v, ...afleiders(v)]).map(x => x.id),
+    d = kies1(PLATEN[v.id].d.map((x, i) => i).filter(i => !NIETVOGEL.includes(PLATEN[v.id].d[i].n))); // het stukje bij dichtbij
+  return { t, sp: v.id, o, d, f: t === 'feit' ? v.ft.find(f => !verklapt(f, v)) : '' };
 }
 
 /* ---------- leerpad ---------- */
-if (!D.v5) {
-  for (const k of PAD) if (k.s === 'k' && D.pad[k.r + k.n + 'l']) D.pad[k.id] ||= D.pad[k.r + k.n + 'l'];
-  D.v5 = 1;
-}
 const SRT = {
   l: ['Les 1', 'Drie nieuwe vogels.', 'ster'],
   k: ['Les 2', 'Twee nieuwe erbij, en de eerste drie herhalen.', 'ster'],
   u: ['Verhaal', '', 'boek'],
-  d: ['Kleden', 'Vrouwtjes, jonge vogels en dubbelgangers.', 'loep'],
+  d: ['Kleden', 'Man, vrouw of jong? En wie lijkt op wie?', 'loep'],
   m: ['Proef', 'Alles van dit hoofdstuk door elkaar.', 'vlag'],
   t: ['Toets', 'Tien vragen. Met acht goed reis je door.', 'beker']
 };
-const uKey = k => k.r + 'u' + k.id.slice(-1),
+const uKey = k => k.r + k.n,
   stopVan = k => STOPS.find(s => s.r === k.r);
 const knoopNaam = k =>
   k.s === 'u' ? UITLEG[uKey(k)].n : k.s === 't' ? `Toets ${stopVan(k).naam}` : `${GROEP[k.r + k.n]}: ${SRT[k.s][0].toLowerCase()}`;
@@ -239,14 +236,14 @@ function speelKnoop(id) {
     b = { soort: 'les', knoop: id, titel: knoopNaam(k), ids: k.ids || [] };
   padOpen = null;
   if (k.s === 'u') {
-    const p = UITLEG[uKey(k)].d.map(([sp, kl, kop, t, q, o, u]) => [
-      { t: 'dia', sp, kl, kop, x: t },
+    const p = UITLEG[uKey(k)].d.map(([sp, kl, wat, kop, t, q, o, u]) => [
+      { t: 'dia', sp, kl, d: PLATEN[sp].d.findIndex(d => d.n === wat), kop, x: t },
       { t: 'stel', sp, q, o: schud([sp, ...o]), u, f: '' }
     ]);
     start({ ...b, ids: [], soort: 'uitleg', st: [p[0][0], p[1][0], p[0][1], p[1][1], p[2][0], p[3][0], p[3][1], p[2][1]] });
   } else if (k.s === 't') {
-    const l = VOGELS.filter(v => v.r === k.r && !v.extra);
-    start({ ...b, soort: 'toets', ids: l.map(v => v.id), st: schud(l).slice(0, 10).map(mengVraag) });
+    const l = hier();
+    start({ ...b, soort: 'toets', ids: l.map(v => v.id), st: schud(l).slice(0, 10).map(toetsVraag) });
   } else start({ ...b, st: { l: planEen, k: planTwee, d: planKleden, m: planProef }[k.s](k.ids) });
 }
 
@@ -299,10 +296,12 @@ const vraagNieuw = (v, t = 'plaat') => ({
   f: ''
 });
 const EXTRA = { klopt: vraagKlopt, drie: vraagDrie, wie: vraagWie, spel: vraagSpel };
-const mengVraag = v => {
+const toetsVraag = v => {
   const t = kies1(['', '', '', 'wie', 'spel', 'drie']);
   return t ? EXTRA[t](v) : maakVraag(v);
 };
+// opfrissen: ook op de tekening zelf
+const mengVraag = v => (Math.random() < 0.35 ? uitPlaat(v.id, kies1(['tik', 'kleed', 'kop'])) : toetsVraag(v));
 const hoor = ids => {
   const v = kies1(ids.map(i => BIJ[i]).filter(v => v.snd));
   return v ? [maakVraag(v, 'geluid')] : [];
@@ -320,18 +319,22 @@ const vier = ids =>
   ].slice(0, 4);
 const K = i => ({ t: 'kennis', sp: i }),
   F = (i, n) => ({ t: 'wist', sp: i, n }),
+  P = (i, t, kl) => uitPlaat(i, t, kl),
   W = (i, t) => (EXTRA[t] ? EXTRA[t](BIJ[i]) : maakVraag(BIJ[i], t));
+// Les 1 en 2: eerst zelf kijken op de tekening, dan meteen aanwijzen wat je zag, dan pas herkennen.
 function planEen(ids) {
   const [a, b, c] = ids;
   return [
     K(a),
+    P(a, 'tik', 'm'),
     vraagNieuw(BIJ[a]),
-    W(a, 'klopt'),
     F(a, 0),
     K(b),
+    P(b, 'tik', 'm'),
     vraagNieuw(BIJ[b], 'naam'),
     W(a, 'drie'),
     K(c),
+    P(c, 'tik', 'm'),
     vraagNieuw(BIJ[c]),
     W(b, 'klopt'),
     W(a, 'spel'),
@@ -347,10 +350,11 @@ function planTwee(ids) {
   const [a, b, c, d, e] = ids;
   return [
     K(d),
+    P(d, 'tik', 'm'),
     vraagNieuw(BIJ[d], 'naam'),
-    W(d, 'klopt'),
     F(d, 0),
     K(e),
+    P(e, 'tik', 'm'),
     vraagNieuw(BIJ[e]),
     W(e, 'drie'),
     W(d, 'duel'),
@@ -358,33 +362,32 @@ function planTwee(ids) {
     ...hoor(ids),
     W(d, 'wie'),
     vraagParen(schud([a, b, c]).slice(0, 2).concat(d, e)),
-    W(c, 'naam'),
+    W(c, 'dichtbij'),
     F(e, 0),
     W(e, 'spel'),
     ...oud(ids, 2)
   ];
 }
+// Kleden: van elke vogel de man, de vrouw en de jonge vogel uit elkaar houden, en twee dubbelgangers naast elkaar.
 function planKleden(ids) {
-  const kl = schud(ids)
-      .flatMap(i => {
-        const v = BIJ[i];
-        return [...(heeft(v, 'v') && v.pf ? [W(i, 'vrouw')] : []), ...(heeft(v, 'j') ? [W(i, 'jong')] : [])];
-      })
-      .slice(0, 6),
-    [a, b] = schud(ids),
+  const [a, b, c, d, e] = schud(ids),
     x = i => [{ t: 'verschil', sp: i }, W(i, 'duel')];
   return [
+    P(a, 'kleed'),
+    P(b, 'kop'),
     ...x(a),
-    ...kl.slice(0, 2),
     F(a, 1),
+    P(c, 'kleed'),
     ...hoor(ids),
+    P(d, 'kop'),
     ...x(b),
-    ...kl.slice(2, 4),
+    P(e, 'kleed'),
     F(b, 1),
+    P(a, 'kop'),
     vraagVolgorde(ids),
-    ...kl.slice(4),
-    W(a, 'klopt'),
-    ...hoor(ids),
+    P(b, 'kleed'),
+    W(c, 'klopt'),
+    P(e, 'kop'),
     ...oud(ids, 1)
   ];
 }
@@ -398,9 +401,11 @@ function planProef(ids) {
     W(x[3], 'wie'),
     ...hoor(x),
     W(x[4], 'dichtbij'),
+    P(x[2], 'tik'),
     vraagParen(x.slice(0, 4)),
     W(x[0], 'drie'),
     W(x[4], 'duel'),
+    P(x[1], 'kop'),
     W(x[1], 'latijn'),
     vraagVolgorde(ids),
     W(x[3], 'spel'),
@@ -431,7 +436,7 @@ function leren() {
         const alle = PAD.filter(n => n.r === s.r),
           kl = alle.filter(knoopKlaar).length;
         let j = 0;
-        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}${reist() ? `Stop ${i + 1}, ${s.land}` : 'Van weide tot wad'}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
+        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}${reist() ? `Stop ${i + 1}, ${s.land}` : 'Van tuin tot waterkant'}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
   ${LESSEN.filter(l => l.r === s.r)
     .map(
       (l, g) =>
@@ -451,7 +456,7 @@ function leren() {
           .map(plaatKaart)
           .join('')}</div>`
     )
-    .join('')}${tuinHtml(s.r)}</section>`;
+    .join('')}</section>`;
       })
       .join('')}${verderReizen()}`
   );
@@ -551,7 +556,6 @@ function knoop(id) {
   $(`[data-a=knoop][data-w=${id}]`)?.focus({ preventScroll: true });
 }
 const gloed = v => (heeft(v, 'm') ? `<div class="gloed" aria-hidden="true" style="background-image:url(${src(v, 'm', 1)})"></div>` : '');
-const kortHtml = v => `<ul class="kort">${KORT[v.id].k.map(x => `<li>${x}</li>`).join('')}</ul>`;
 function gidsje(w) {
   const l = LESSEN.find(x => x.r + x.n === w);
   blad = { t: 'gidsje' };
@@ -561,7 +565,7 @@ function gidsje(w) {
         const v = BIJ[i];
         return `<li><button data-a="soort" data-w="${i}" aria-label="Alles over de ${laag(v)}">${beeld(v, 'm', 1)}</button><div><b>${v.nl}</b>${kenmerken(v)}${v.snd ? `<button class="hoor" data-a="hoor" data-w="${i}">${IC.speel} Beluister</button>` : ''}</div></li>`;
       })
-      .join('')}</ul>`,
+      .join('')}</ul><div class="plak"><button class="kn breed" data-a="oefengroep" data-w="${w}">Oefen op de tekeningen</button></div>`,
     GROEP[w]
   );
 }
@@ -600,16 +604,16 @@ function welkom(st = 0) {
       `<button class="kn" data-a="welkom" data-w="1">Begin</button>`
     ],
     [
-      'strandloper',
+      'roodborst',
       'Zet Trek op je beginscherm',
       'Tik onderin Safari op Deel en kies Zet op beginscherm. Daar werkt Trek zonder bereik en blijft je lijst bewaard.',
       `<button class="kn licht" data-a="welkom" data-w="2">Verder in de browser</button>`
     ],
     [
-      'kievit',
+      'ijsvogel',
       'Hoeveel weet je al?',
       'Ken je veel Nederlandse vogels? Maak dan de toets. Met acht van de tien goed sla je de lessen over.',
-      `<button class="kn" data-a="ob" data-w="n1l">Begin met les 1</button><button class="kn licht" data-a="ob" data-w="nt">Maak de toets</button><button class="kn kaal" data-a="obspot">Ik wil alleen spotten</button>`
+      `<button class="kn" data-a="ob" data-w="${PAD[0].id}">Begin met les 1</button><button class="kn licht" data-a="ob" data-w="ntoets">Maak de toets</button><button class="kn kaal" data-a="obspot">Ik wil alleen spotten</button>`
     ]
   ][st];
   $('#laag').innerHTML =
@@ -657,7 +661,7 @@ function instellingen() {
  ${blok('wolk', 'Offline', `<p id="offl">${offTekst()}</p>`)}
  ${blok('klok', 'Versie', `<p id="versie">Je hebt Trek ${esc(TREK.v)}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>`)}
  ${blok('weg', 'Opnieuw beginnen', `<div id="reset">${resetHtml()}</div>`)}
- <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Foto's en opnames zijn van natuurfotografen op Wikimedia Commons en iNaturalist, met een vrije licentie. De maker staat bij elke foto. Foto's zijn bijgesneden, en soms is de achtergrond verlengd zodat de hele vogel in beeld past. Tekstbronnen staan onder elke soort. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
+ <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Alle vogels zijn eigen tekeningen, gemaakt voor Trek. De opnames zijn van vogelaars op iNaturalist, met een vrije licentie. De maker staat bij elk geluid. Tekstbronnen staan onder elke soort. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
     'Instellingen'
   );
 }
@@ -709,7 +713,7 @@ function quiz() {
   const foto = (k = 'm', x = '') => `<div class="toonstuk ${x}">${beeld(v, k)}</div>`,
     hoorK = v && v.snd ? `<button class="hoor" data-a="hoor" data-w="${v.id}">${IC.speel} Beluister</button>` : '';
   if (T === 'kennis')
-    m = `<p class="pil">Nieuwe vogel</p><div class="vkaart"><div class="draai"><div class="voor">${foto()}<div class="bord"><h2 class="naam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p></div></div></div></div>${kenmerken(v)}${hoorK}`;
+    m = `<p class="nieuw">Nieuwe vogel</p><h2 class="naam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p>${plaatHtml(v.id, 'm', `${v.snd ? `<button class="pl-hoor" data-a="hoor" data-w="${v.id}" aria-label="Beluister">${IC.speel}</button>` : ''}`)}`;
   else if (T === 'wist')
     m = `<div class="feitkaart"><i class="waas" aria-hidden="true" style="background-image:url(${src(v, 'm', 1)})"></i>${foto()}<p class="pil">${IC.lamp} Wist je dat?</p><p class="feit">${v.ft[
       st.n
@@ -717,15 +721,16 @@ function quiz() {
       .split(' ')
       .map((w, i) => `<span style="--i:${i}">${w}</span>`)
       .join(' ')}</p></div>`;
-  else if (T === 'dia') m = `${foto(st.kl)}<h2 class="naam">${st.kop}</h2><p class="kltxt groter">${st.x}</p>`;
+  else if (T === 'dia')
+    m = `${st.d >= 0 ? stukje(v.id, st.kl, st.d) : foto(st.kl)}<h2 class="naam">${st.kop}</h2><p class="kltxt groter">${st.x}</p>`;
   else if (T === 'verschil') {
     const w = BIJ[v.v];
     m = `<h2>Let op het verschil</h2><div class="samen">${[v, w].map(x => `<figure>${beeld(x, 'm', 1)}<figcaption>${x.nl}</figcaption></figure>`).join('')}</div><p class="kltxt groter">${v.vt}</p>`;
   } else if (T === 'tussen')
-    m = `<div class="tussen">${beeld(BIJ.grutto, 'm', 1)}<h2>Nu je missers</h2><p>${st.n === 1 ? 'Eentje ging er mis. Probeer hem nog een keer.' : `${st.n} gingen er mis. Probeer ze nog een keer.`}</p></div>`;
+    m = `<div class="tussen">${beeld(BIJ.roodborst, 'm', 1)}<h2>Nu je missers</h2><p>${st.n === 1 ? 'Eentje ging er mis. Probeer hem nog een keer.' : `${st.n} gingen er mis. Probeer ze nog een keer.`}</p></div>`;
   else if (T === 'paren') {
     const af = Q.af || (Q.af = []);
-    m = `<h2>${TITEL.paren}</h2><div class="paren"><div>${st.l.map((i, n) => `<button data-a="paar" data-w="l${i}" aria-label="Foto ${n + 1}" class="${af.includes(i) ? 'ok' : Q.pk === 'l' + i ? 'gek' : ''}" ${af.includes(i) ? 'disabled' : ''}>${beeld(BIJ[i], 'm', 1)}</button>`).join('')}</div><div>${st.r.map(i => `<button data-a="paar" data-w="r${i}" class="${af.includes(i) ? 'ok' : Q.pk === 'r' + i ? 'gek' : ''}" ${af.includes(i) ? 'disabled' : ''}>${BIJ[i].nl}</button>`).join('')}</div></div>`;
+    m = `<h2>${TITEL.paren}</h2><div class="paren"><div>${st.l.map((i, n) => `<button data-a="paar" data-w="l${i}" aria-label="Tekening ${n + 1}" class="${af.includes(i) ? 'ok' : Q.pk === 'l' + i ? 'gek' : ''}" ${af.includes(i) ? 'disabled' : ''}>${beeld(BIJ[i], 'm', 1)}</button>`).join('')}</div><div>${st.r.map(i => `<button data-a="paar" data-w="r${i}" class="${af.includes(i) ? 'ok' : Q.pk === 'r' + i ? 'gek' : ''}" ${af.includes(i) ? 'disabled' : ''}>${BIJ[i].nl}</button>`).join('')}</div></div>`;
   } else if (T === 'volgorde')
     m = `<h2>${TITEL.volgorde}</h2><p class="tel">Tik eerst op de kleinste.</p><div class="opties platen drie">${st.o
       .map(i => {
@@ -758,8 +763,8 @@ function quiz() {
     const pl = ['plaat', 'duel', 'stel', 'wie'].includes(T),
       h = T === 'geluid' && v.snd,
       naamBij = na || T === 'stel';
-    m = `<h2 class="${T === 'stel' ? 'lang' : ''}">${T === 'stel' ? st.q : TITEL[T]}${['plaat', 'duel'].includes(T) ? ` <mark>${laag(v)}</mark>` : ''}${T === 'duel' ? '?' : ''}</h2>${T === 'wie' ? `<ul class="kort">${st.l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${kl ? foto(kl, `${T === 'flits' && !na ? 'flits' : ''} ${T === 'dichtbij' ? (na ? 'uitgezoomd' : 'dichtbij') : ''}`) : pl ? '' : h ? `<button class="groothoor" data-a="hoor" data-w="${v.id}" aria-label="Speel het geluid af">${IC.speel}<span>Tik om te luisteren</span></button>` : `<blockquote class="${T}">${T === 'latijn' ? v.sci : T === 'geluid' ? v.s : st.f}</blockquote>`}
-  <div class="opties ${pl ? 'platen' : ''} ${pl && st.o.length === 2 ? 'twee' : ''}">${st.o.map((id, i) => `<button data-a="kies" data-w="${id}" ${dis} class="${Q.gek === id ? 'gek' : ''} ${na && id === st.sp ? 'ok' : na && Q.gek === id ? 'mis' : ''}" ${pl && !naamBij ? `aria-label="Foto ${i + 1}"` : ''}>${pl ? beeld(BIJ[id], st.k || 'm', 1) + (naamBij ? `<span>${breek(BIJ[id].nl)}</span>` : '') : breek(BIJ[id].nl)}</button>`).join('')}</div>`;
+    m = `<h2 class="${T === 'stel' ? 'lang' : ''}">${T === 'stel' ? st.q : TITEL[T]}${['plaat', 'duel'].includes(T) ? ` <mark>${laag(v)}</mark>` : ''}${T === 'duel' ? '?' : ''}</h2>${T === 'wie' ? `<ul class="kort">${st.l.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}${kl ? (T === 'dichtbij' && !na ? stukje(v.id, 'm', st.d) : foto(kl, `${T === 'flits' && !na ? 'flits' : ''} ${T === 'dichtbij' ? 'uitgezoomd' : ''}`)) : pl ? '' : h ? `<button class="groothoor" data-a="hoor" data-w="${v.id}" aria-label="Speel het geluid af">${IC.speel}<span>Tik om te luisteren</span></button>` : `<blockquote class="${T}">${T === 'latijn' ? v.sci : T === 'geluid' ? v.s : st.f}</blockquote>`}
+  <div class="opties ${pl ? 'platen' : ''} ${pl && st.o.length === 2 ? 'twee' : ''}">${st.o.map((id, i) => `<button data-a="kies" data-w="${id}" ${dis} class="${Q.gek === id ? 'gek' : ''} ${na && id === st.sp ? 'ok' : na && Q.gek === id ? 'mis' : ''}" ${pl && !naamBij ? `aria-label="Tekening ${i + 1}"` : ''}>${pl ? beeld(BIJ[id], st.k || 'm', 1) + (naamBij ? `<span>${breek(BIJ[id].nl)}</span>` : '') : breek(BIJ[id].nl)}</button>`).join('')}</div>`;
   }
   const w = BIJ[Q.gek],
     k3 = v && KORT[v.id].k,
@@ -830,7 +835,7 @@ function quiz() {
   $('#laag').innerHTML =
     `<div class="quiz ${nieuw ? 'in' : ''}" ${na ? 'data-na="1"' : ''} role="dialog" aria-modal="true" aria-label="${esc(Q.titel)}"><header class="qkop"><div class="qrij"><button class="rond" data-a="stopquiz" aria-label="Stoppen">${IC.x}</button><b>${esc(Q.titel)}</b>${Q.reeks > 1 ? `<span class="reeks" aria-label="${Q.reeks} op rij">${IC.vlam}${Q.reeks}</span>` : ''}</div><div class="vlucht" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${Q.st.length}" aria-valuenow="${Q.i}" style="--van:${was}%;--naar:${vol}%;--y:${boog(vol)}px;--y0:${boog(was)}px">${Array.from({ length: 25 }, (_, j) => `<i class="${(j / 24) * 100 <= vol ? 'aan' : ''}" style="left:${(j / 24) * 100}%;top:${boog((j / 24) * 100)}px"></i>`).join('')}<span>${VLIEGER}</span></div></header>
  ${['kennis', 'wist', 'dia'].includes(T) ? gloed(v) : ''}${zwerm()}<div class="qin t-${T}">${st.her && !les ? '<p class="pil">Nog een keer</p>' : ''}${m}</div>
- <div class="qvoet ${na ? (goed ? 'ok' : 'mis') : ''}">${les ? `<button class="kn" data-a="verder">${T === 'kennis' ? 'Onthouden' : 'Verder'}</button>` : na ? `<div role="status"><b>${goed ? IC.v : IC.x}${kop}</b>${uitleg ? `<p>${uitleg}</p>` : ''}${zij}</div><span class="maatje" aria-hidden="true">${vogel(BIJ.grutto)}</span><button class="kn" data-a="verder">Verder</button>` : T === 'paren' ? '' : `<button class="kn" data-a="controleer" ${klaarOm(st) ? '' : 'disabled'}>Controleer</button>`}</div></div>`;
+ <div class="qvoet ${na ? (goed ? 'ok' : 'mis') : ''}">${les ? `<button class="kn" data-a="verder">${T === 'kennis' ? 'Onthouden' : 'Verder'}</button>` : na ? `<div role="status"><b>${goed ? IC.v : IC.x}${kop}</b>${uitleg ? `<p>${uitleg}</p>` : ''}${zij}</div><span class="maatje" aria-hidden="true">${vogelkop('roodborst', 'm')}</span><button class="kn" data-a="verder">Verder</button>` : T === 'paren' ? '' : `<button class="kn" data-a="controleer" ${klaarOm(st) ? '' : 'disabled'}>Controleer</button>`}</div></div>`;
   pas();
   {
     const q = $('.quiz .qin'),
@@ -862,12 +867,15 @@ function quiz() {
       im.complete ? ga() : (im.onload = ga);
     }
   }
-  if (nieuw && T === 'kennis') PIEP.kaart();
+  if (nieuw && T === 'kennis') {
+    PIEP.kaart();
+    plaatVeeg();
+  }
   if (T === 'geluid' && nieuw && v.snd && !na) geluid(v.id, $('.groothoor'));
   if (na || les) $('.quiz .qvoet .kn')?.focus({ preventScroll: true });
 }
-// Past een vraag niet in beeld, dan worden de foto's kleiner in plaats van dat er iets onder de knop verdwijnt.
-// Alle foto's rekenen met --sh (een honderdste van de vrije hoogte). Na het nakijken krimpen ze zacht mee met de uitslagbalk.
+// Past een vraag niet in beeld, dan worden de tekeningen kleiner in plaats van dat er iets onder de knop verdwijnt.
+// Alle beelden rekenen met --sh (een honderdste van de vrije hoogte). Na het nakijken krimpen ze zacht mee met de uitslagbalk.
 function pasIn(q, zacht) {
   const sh = parseFloat(getComputedStyle(q).getPropertyValue('--sh')),
     oud = Q.maat?.i === Q.i ? Q.maat.f : 1,
@@ -943,7 +951,13 @@ function antwoord(goed) {
       if (!st.her) t.n++;
       const v = BIJ[st.sp];
       Q.st.push({
-        ...(MACHTIG.includes(st.t) ? EXTRA[st.t](v) : bijz || st.t === 'stel' ? { ...st, ...(st.rij ? { rij: [] } : {}) } : maakVraag(v, st.t)),
+        ...(PLV.includes(st.t)
+          ? { ...st, ...(st.o ? { o: schud(st.o) } : {}) }
+          : MACHTIG.includes(st.t)
+            ? EXTRA[st.t](v)
+            : bijz || st.t === 'stel'
+              ? { ...st, ...(st.rij ? { rij: [] } : {}) }
+              : maakVraag(v, st.t)),
         her: (st.her || 0) + 1
       });
     }
