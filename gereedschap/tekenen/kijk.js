@@ -1,0 +1,12 @@
+// Snel bekijken: node kijk.js <uit.png> vink:m vink:v ...   Zet de tekeningen naast elkaar op de achtergrond van de app. BREED=eigen breedte, VAK=x,y,b (eenheden) zoomt in.
+const { chromium } = require('playwright'), fs = require('fs'), lees = f => fs.readFileSync(`${__dirname}/${f}`, 'utf8');
+(async () => {
+  const [uit, ...wat] = process.argv.slice(2), breed = +process.env.BREED || 640, [vx, vy, vb] = (process.env.VAK || '0,0,800').split(',').map(Number), b = await chromium.launch();
+  const beeld = await Promise.all(wat.map(async w => {
+    const p = await b.newPage(); p.on('pageerror', e => console.log(w, e.message)); await p.setContent('<body></body>');
+    await p.addScriptTag({ content: ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'decor.js'].map(lees).join('\n') });
+    const [id, k] = w.split(':'), u = await p.evaluate(([id, k, n, vx, vy, vb]) => { const s = n / vb, d = document.createElement('canvas'); d.width = n; d.height = Math.round(n * 0.95); const c = d.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(tuin(1000, 950), 0, 0, d.width, d.height); c.drawImage(id === 'baardman' ? plaat(k) : plaatVan(id, k), -vx * s, -vy * s, 800 * s, 760 * s); return d.toDataURL('image/png'); }, [id, k, breed, vx, vy, vb]);
+    await p.close(); return u;
+  }));
+  const p = await b.newPage({ viewport: { width: Math.min(3, wat.length) * breed, height: 100 } }); await p.setContent(`<body style="margin:0;display:flex;flex-wrap:wrap">${beeld.map(u => `<img src="${u}" width="${breed}">`).join('')}`); await p.waitForTimeout(200); await p.screenshot({ path: uit, fullPage: true }); await b.close();
+})();

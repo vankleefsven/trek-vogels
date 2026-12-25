@@ -52,10 +52,10 @@ function pen(c, [x0, y0], [x1, y1], bocht, breed, o) {
   c.save(); if (schaduw) { c.shadowColor = `rgba(38,22,14,${schaduw})`; c.shadowBlur = 5 * K; c.shadowOffsetX = 1 * K; c.shadowOffsetY = 2 * K; } c.fillStyle = css(mix(links, rechts, 0.5)); pad(c, om); c.fill(); c.restore();
   c.save(); pad(c, om); c.clip(); c.lineCap = 'butt';
   for (let t = 0; t < 1; t += 0.42 / L) for (const s of [1, -1]) {
-    const [x, y] = as(t), t2 = Math.min(1, t + (breed * 1.1) / L), [ex, ey] = kant(t2, s * 1.06), n = rr(0.9, 1.08), licht = 1 + 0.1 * s, basis = (s > 0 ? links : rechts).map(v => v * n * licht), kr = s > 0 ? rand : randr, rd = randdik * rr(0.85, 1.15), mx = x + (ex - x) * (1 - rd), my = y + (ey - y) * (1 - rd);
+    const [x, y] = as(t), t2 = Math.min(1, t + (breed * 1.1) / L), [ex, ey] = kant(t2, s * 1.06), n = rr(0.9, 1.08), licht = 1 + 0.1 * s, tk = o.kleurT && o.kleurT(t, s), basis = (tk || (s > 0 ? links : rechts)).map(v => v * n * licht), kr = tk ? (o.randT ? mix(tk, s > 0 ? rand : randr, o.randT) : tk) : s > 0 ? rand : randr, rd = randdik * rr(0.85, 1.15), mx = x + (ex - x) * (1 - rd), my = y + (ey - y) * (1 - rd);
     c.lineWidth = rr(0.4, 0.75); c.strokeStyle = css(basis, 0.9); c.beginPath(); c.moveTo(x, y); c.lineTo(mx, my); c.stroke(); c.strokeStyle = css(kr.map(v => v * n), 0.92); c.beginPath(); c.moveTo(mx, my); c.lineTo(ex, ey); c.stroke();
   }
-  c.restore(); c.strokeStyle = css(schacht || mix(links, [20, 12, 10], 0.55), 0.8); c.lineWidth = 0.75; c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, ...as(0.97)); c.stroke();
+  c.restore(); c.strokeStyle = css(schacht || mix(links, [20, 12, 10], 0.55), 0.8); c.lineWidth = 0.75; c.beginPath(); c.moveTo(x0, y0); if (o.schachtTot) for (let t = 0; t < o.schachtTot; t += 0.05) c.lineTo(...as(t)); else c.quadraticCurveTo(cx, cy, ...as(0.97)); c.stroke();
 }
 // rietstengel met vezels, knoop en licht van linksboven
 function stengel(c, a, b, w, kl = hex('#cbb27c')) {
