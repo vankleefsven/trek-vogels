@@ -800,6 +800,7 @@ function soort(id, k = 'm') {
   const fs = KL.filter(([c]) => heeft(v, c)),
     naam = c => (c === 'm' && !heeft(v, 'v') && !v.pf ? 'Volwassen' : KL.find(x => x[0] === c)[1]),
     mt = MAAT[id] || ['', ''],
+    maat = groot(v.cm).replace(id === 'roodborst' ? 'roodborst' : /^$/, 'koolmees'), // niet met zichzelf vergelijken
     Wi = WIKI[id] || {},
     br = BRON[id];
   vel(
@@ -817,7 +818,7 @@ function soort(id, k = 'm') {
  <h2 class="soortnaam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p>
  <div class="acties"><button class="kn" data-a="vink" data-w="${id}">${nu ? `Nog een gezien (${nu.n || 1})` : 'Nu gezien'}</button>${zs.length ? '' : `<button class="kn licht" data-a="ooit" data-w="${id}">Al eerder gezien</button>`}</div>
  <dl class="kern">${[['Lengte', `${v.cm} cm`], ...(mt[0] ? [['Spanwijdte', `${mt[0].replace('-', '–')} cm`]] : []), ...(mt[1] ? [['Gewicht', mt[1].replace('-', '–')]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
- ${blok('oog', 'Hier herken je hem aan', `${kenmerken(v)}<p class="noot">${groot(v.cm)[0].toUpperCase() + groot(v.cm).slice(1)}.</p>`)}
+ ${blok('oog', 'Hier herken je hem aan', `${kenmerken(v)}<p class="noot">${maat[0].toUpperCase() + maat.slice(1)}.</p>`)}
  <section class="blok los"><header><i class="bic">${IC.lamp}</i><h3>Wist je dat?</h3></header><ol class="feitrol" tabindex="0" aria-label="Weetjes, veeg opzij">${v.ft.map((f, i) => `<li><small>${i + 1} van ${v.ft.length}</small><p>${f}</p></li>`).join('')}</ol></section>
  ${
    PLATEN[id]

@@ -451,7 +451,7 @@ function leren() {
           .map(plaatKaart)
           .join('')}</div>`
     )
-    .join('')}</section>`;
+    .join('')}${tuinHtml(s.r)}</section>`;
       })
       .join('')}${verderReizen()}`
   );
@@ -818,7 +818,7 @@ function quiz() {
             : PLV.includes(T)
               ? T === 'tik'
                 ? 'Hij zit hier'
-                : `Het is de ${PLATEN[st.sp].kl[st.juist].toLowerCase()}`
+                : `Het is de ${PLATEN[st.sp].heel[st.juist][0].toLowerCase()}`
               : `Het is de ${laag(v)}`;
   const zij =
     na && !goed && w && w !== v && !['stel', 'plaat', 'duel', 'wie'].includes(T)

@@ -2,6 +2,15 @@
 
 Live staat 5.5.0 (vlaggen en de baardman). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar op main, nog niet live (wacht op "updaten", wordt 5.6.0)
+- **Licht of donker** zelf kiezen: `app/thema.js`, blok "Licht of donker" in Instellingen (Telefoon, Licht, Donker). Test: `test/thema5.js`.
+- **Eerste batch getekende tuinvogels**: roodborst, koolmees, vink, goudvink, putter. In Leren staan ze na hoofdstuk 4 van Friesland in het blok "In de tuin", met een oefening "Door elkaar". Ze tellen niet mee in de lessen (`extra:'tuin'` in `vogels.js`).
+- Tekenen: `gereedschap/tekenen/zanger.js` (algemene zangvogel), `soorten.js` (vorm, kleuren en patroon per soort en kleed), `decor.js` (tuin). Bekijken: `node kijk.js uit.png vink:m vink:v`. Lagen voor de app: `node lagen-zanger.js ../../trek-vogels/app/fotos vink`.
+- `app/platen.js` heeft de gegevens per getekende soort (details, teksten, oefening), `app/plaat.js` de werking. Een nieuwe soort: vorm in `soorten.js`, lagen maken, dan `vogels.js`, `fotos.js`, `uitleg.js`, `platen.js`, geluid en `gereedschap/vogelvak.json`.
+- Test: `test/tuin5.js` (`SOORT=vink` voor een soort).
+- Geluiden: iNaturalist, CC0, gekozen op spectrogram en nog niet beluisterd.
+- Verbeterd voor alle platen: na de vraag met koppen staat de naam nu als label op de tekening (viel eerst buiten beeld).
+
 ## Af in 5.5.0
 - **Vlaggen**: elke stop heeft de vlag van het land (`VLAGGEN` en `vlag()` in `wereld.js`, tekeningen circle-flags, MIT). Ze staan op de stopkaart, routekaarten, "Waar ga je heen?", "Waar ben je?", de ringen op de levenslijst, "Wanneer", "Waar" en eerdere uitstapjes. Test: `test/vlag5.js`, 0 fouten.
 - Alle tests zijn voor 5.5.0 gedraaid en goed, ook `kritisch5` en `rand5` (die liever alleen draaien, anders lopen ze tegen hun tijd aan).
@@ -9,7 +18,7 @@ Live staat 5.5.0 (vlaggen en de baardman). Live zetten gebeurt alleen na "update
 ## Goedgekeurd: de baardman als illustratie
 - `gereedschap/tekenen/baardman-plaat.webp` is de plaat die is goedgekeurd ("Die baardman is top").
 - De vogel wordt met code getekend, veer voor veer: `veer.js` (penseel, vacht, pennen, poten, riet), `baardman.js` (vorm en vier kleden), `maak.js` (maakt `b-m/v/jm/jv.png`), daarna `node plaat.js <pad naar manrope.woff2>` voor de plaat. Foto's zijn alleen bekeken als voorbeeld, niets is overgetrokken.
-- Live sinds 5.5.0, samen met de vlaggen. Wacht op akkoord op het hele voorbeeld, daarna pas andere vogels tekenen.
+- Live sinds 5.5.0, samen met de vlaggen. Akkoord gekregen.
 - `app/plaat.js`: `PLATEN` met per soort de kleden, zes details (stip, zoom, tikvlak, tekst per kleed) en de drie vraagsoorten `tik`, `kleed` en `kop`. Een soort met `extra:'n3'` in vogels.js staat als kaart onder dat hoofdstuk en telt niet mee in de lessen.
 - `node gereedschap/tekenen/lagen.js <map>` maakt de lagen voor de app. De tegels `baardman-w.webp` en `-w-s.webp` gebruikt de app niet.
 - Test: `test/plaat5.js`. Voorbeeldfilm: `gereedschap/tekenen/film.js`.

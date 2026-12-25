@@ -1,105 +1,13 @@
 // Getekende vogels: een plaat waarop je inzoomt op details en per kleed vergelijkt, en een oefening op de tekening zelf.
-// Maten zijn in tekeneenheden (800 breed, 760 hoog). d = details: p = plek van de stip, r = plek van de ring als je bent ingezoomd (per kleed kan het anders), z = midden en vergroting, vak = waar je mag tikken (ellipsen).
 'use strict';
-const PLATEN = {
-  baardman: {
-    kl: { m: 'Man', v: 'Vrouw', j: 'Jonge man', w: 'Jonge vrouw' },
-    kop: {
-      m: 'Zwarte baardstreep, oranjegele snavel',
-      v: 'Zandbruin, zonder zwart',
-      j: 'Zwarte teugel, oranjegele snavel',
-      w: 'Grijze teugel, donkere snavel'
-    },
-    heel: {
-      m: ['Volwassen man', 'Grijze kop, zwarte baardstreep en een zwarte onderstaart.'],
-      v: ['Volwassen vrouw', 'Zandbruine kop, geen baardstreep en een lichte onderstaart.'],
-      j: ['Jonge man', 'Geelbruin met een zwarte rug. In oktober ziet hij eruit als een volwassen man.'],
-      w: ['Jonge vrouw', 'Geelbruin met een zwarte rug. Je kent haar aan de donkere snavel.']
-    },
-    d: [
-      {
-        n: 'baardstreep',
-        p: [136, 166],
-        r: { m: [137, 128], v: [137, 128], j: [133, 97], w: [133, 97] },
-        z: [165, 118, 2.7],
-        vak: [[137, 125, 34, 58]],
-        t: {
-          m: ['Zwarte baardstreep', 'Hangt vanaf het oog naar beneden. Alleen volwassen mannen hebben hem.'],
-          v: ['Geen baardstreep', 'Haar kop is effen zandbruin.'],
-          j: ['Zwarte teugel', 'Een grote zwarte vlek tussen oog en snavel. Een baardstreep heeft hij nog niet.'],
-          w: ['Grijze teugel', 'Kleiner en doffer dan bij een jonge man.']
-        }
-      },
-      {
-        n: 'snavel',
-        p: [46, 126],
-        r: { m: [92, 101], v: [92, 101], j: [92, 101], w: [92, 101] },
-        z: [122, 100, 3.3],
-        vak: [[94, 102, 38, 24]],
-        t: {
-          m: ['Oranjegele snavel', 'Kort en spits. Het oog is geel tot oranje.'],
-          v: ['Vaak wat doffer', 'Haar snavel is meestal minder fel dan die van de man.'],
-          j: ['Al fel gekleurd', 'Zijn oog is eerst donkerbruin, dan grijs en later geel.'],
-          w: ['Donkere snavel', 'Zwartig, bruin of dof geel. Dat verschil met een jonge man zie je al in het nest.']
-        }
-      },
-      {
-        n: 'rug',
-        p: [330, 214],
-        z: [300, 205, 2.1],
-        vak: [[312, 190, 52, 100]],
-        t: {
-          m: ['Oranjebruine rug', 'Warm van kleur, zonder zwarte vlek.'],
-          v: ['Zandbruine rug', 'Soms met donkere streepjes of vlekjes.'],
-          j: ['Zwarte rug', 'Een grote zwarte vlek. Zo groot zie je hem bij volwassen vogels niet.'],
-          w: ['Zwarte rug', 'Net als bij een jonge man.']
-        }
-      },
-      {
-        n: 'vleugel',
-        p: [262, 330],
-        z: [290, 335, 1.9],
-        vak: [[285, 335, 105, 140]],
-        t: {
-          m: ['Zwart, wit en roestbruin', 'De vleugels zijn kort. In vlucht hoor je ze snorren.'],
-          v: ['Dezelfde vleugel', 'Zwart, wit en roestbruin, net als bij de man.'],
-          j: ['Donkere vleugel', 'Meer zwart, met lichte randjes aan de veren.'],
-          w: ['Donkere vleugel', 'Meer zwart, met lichte randjes aan de veren.']
-        }
-      },
-      {
-        n: 'onderstaart',
-        p: [392, 514],
-        z: [385, 490, 2.5],
-        vak: [[392, 508, 100, 36]],
-        t: {
-          m: ['Zwarte onderstaart', 'Alleen de volwassen man heeft die.'],
-          v: ['Lichte onderstaart', 'Het zwart van de man ontbreekt.'],
-          j: ['Lichte onderstaart', 'Nog niet zwart, zoals bij een volwassen man.'],
-          w: ['Lichte onderstaart', 'Bij haar blijft die altijd licht.']
-        }
-      },
-      {
-        n: 'staart',
-        p: [612, 606],
-        z: [585, 590, 1.8],
-        vak: [[590, 595, 190, 130]],
-        t: {
-          m: ['Lange staart', 'Hij heet ernaar. Panurus komt van de Griekse woorden voor uitzonderlijk en staart.'],
-          v: ['Lange staart', 'Met witte randen, net als bij de man.'],
-          j: ['Veel zwart in de staart', 'Bij volwassen vogels is de staart oranjebruin met witte randen.'],
-          w: ['Veel zwart in de staart', 'Net als bij een jonge man.']
-        }
-      }
-    ]
-  }
-};
 const lagenVan = id => [`${TREK.app}fotos/${id}-riet.webp?f=2`, ...Object.keys(PLATEN[id].kl).map(k => `${TREK.app}fotos/${id}-${k}l.webp?f=2`)];
 const laagSrc = (id, k) => `${TREK.app}fotos/${id}-${k}l.webp?f=2`;
 const decor = id => `<img class="pl-riet" src="${TREK.app}fotos/${id}-riet.webp?f=2" alt="" draggable="false">`;
 // een rond of vierkant uitsnede van de tekening: m = midden, en hoeveel eenheden er in de breedte passen
 const uitsnede = (id, k, [x, y], breed) =>
   `<span class="pl-uit" style="--w:${(80000 / breed).toFixed(1)}%;--x:${(((breed / 2 - x) / 800) * 100).toFixed(2)}%;--y:${(((breed / 2 - y) / 760) * 100).toFixed(2)}%">${decor(id)}<img src="${laagSrc(id, k)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
+
+const vogelkop = (id, k, m = PLATEN[id].uit) => uitsnede(id, k, m, m[2]);
 
 /* ---------- de plaat op de soortpagina ---------- */
 let PL = null; // { id, k: kleed, d: detail of -1 }
@@ -109,7 +17,7 @@ const plaatHtml = (id, k) => {
   return `<div class="plaat" id="plaat"><div class="pl-doek">${decor(id)}<div class="pl-cam">${Object.keys(P.kl)
     .map(
       c =>
-        `<img class="pl-laag ${c === k ? 'aan' : ''}" data-k="${c}" src="${laagSrc(id, c)}" alt="${c === k ? `Tekening van een baardman, ${P.heel[c][0].toLowerCase()}` : ''}" decoding="async" draggable="false">`
+        `<img class="pl-laag ${c === k ? 'aan' : ''}" data-k="${c}" src="${laagSrc(id, c)}" alt="${c === k ? `Tekening van een ${laag(BIJ[id])}, ${P.heel[c][0].toLowerCase()}` : ''}" decoding="async" draggable="false">`
     )
     .join('')}</div><button class="pl-vlak" data-a="plaatuit" aria-label="Hele vogel tonen"></button>${P.d
     .map(
@@ -117,7 +25,7 @@ const plaatHtml = (id, k) => {
         `<button class="pl-stip" data-a="plaatd" data-w="${i}" style="left:${d.p[0] / 8}%;top:${d.p[1] / 7.6}%;--i:${i}" aria-label="Zoom in op de ${d.n}"><i>${i + 1}</i></button>`
     )
     .join('')}<i class="pl-ring" aria-hidden="true"></i></div>
- <div class="kleden pl-kl" role="group" aria-label="Kleed">${Object.entries(P.kl)
+ <div class="kleden pl-kl n${Object.keys(P.kl).length}" role="group" aria-label="Kleed">${Object.entries(P.kl)
    .map(([c, n]) => `<button data-a="plaatk" data-w="${c}" aria-pressed="${c === k}">${n}</button>`)
    .join('')}</div>
  <div class="pl-tekst"><button data-a="plaats" data-w="-1" aria-label="Vorige detail">${IC.terug}</button><div id="pltekst" aria-live="polite">${plaatTekst()}</div><button class="vooruit" data-a="plaats" data-w="1" aria-label="Volgende detail">${IC.terug}</button></div></div>`;
@@ -178,62 +86,73 @@ const koppenHtml = id =>
   blok(
     'oog',
     'Kijk naar de kop',
-    `<div class="pl-koppen">${Object.keys(PLATEN[id].kl)
-      .map(
-        k =>
-          `<button data-a="plaatkop" data-w="${k}">${uitsnede(id, k, [172, 118], 250)}<b>${PLATEN[id].kl[k]}</b><small>${PLATEN[id].kop[k]}</small></button>`
-      )
+    `<div class="pl-koppen n${Object.keys(PLATEN[id].kl).length}">${Object.keys(PLATEN[id].kl)
+      .map(k => `<button data-a="plaatkop" data-w="${k}">${vogelkop(id, k)}<b>${PLATEN[id].kl[k]}</b><small>${PLATEN[id].kop[k]}</small></button>`)
       .join('')}</div><button class="kn breed" data-a="oefenplaat" data-w="${id}">Oefen op de tekening</button>`
   );
 
 const plaatKaart = v =>
-  `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${uitsnede(v.id, 'm', [175, 125], 270)}<span><small>Extra, helemaal getekend</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
+  `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<span><small>Extra, helemaal getekend</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
+
+// Tuinvogels staan samen in een eigen blok onder de hoofdstukken van hun land.
+const tuinHtml = r => {
+  const l = VOGELS.filter(v => v.r === r && v.extra === 'tuin');
+  return l.length
+    ? `<div class="tuin"><header class="deel"><div><small>Extra, helemaal getekend</small><h3>In de tuin</h3></div></header><div class="tuinen">${l
+        .map(
+          v =>
+            `<button data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<b>${v.nl}</b>${geleerd(v.id) ? `<i aria-label="geoefend">${IC.v}</i>` : ''}</button>`
+        )
+        .join('')}<button class="mix" data-a="oefentuin" data-w="${r}"><i>${IC.wissel}</i><b>Door elkaar</b></button></div></div>`
+    : '';
+};
 
 /* ---------- oefenen op de tekening ---------- */
 // tik: wijs een detail aan. kleed: man, vrouw of jong? kop: zoek de juiste kop uit vier.
 const PLV = ['tik', 'kleed', 'kop'];
 const vraagTik = (id, k, i) => ({ t: 'tik', sp: id, kl: k, d: i, u: PLATEN[id].d[i].t[k][1], f: '' });
-const vraagKleed = (id, k, dicht) => ({ t: 'kleed', sp: id, kl: k, dicht, juist: k, u: `${PLATEN[id].kop[k]}.`, f: '' });
-const vraagKop = (id, k) => ({ t: 'kop', sp: id, kl: k, juist: k, o: schud(Object.keys(PLATEN[id].kl)), u: `${PLATEN[id].kop[k]}.`, f: '' });
+const vraagKleed = (id, k, dicht) => ({ t: 'kleed', sp: id, kl: k, dicht, juist: k, u: `${(PLATEN[id].weet || PLATEN[id].kop)[k]}.`, f: '' });
+const vraagKop = (id, k) => ({
+  t: 'kop',
+  sp: id,
+  kl: k,
+  juist: k,
+  o: schud(Object.keys(PLATEN[id].kl)),
+  u: `${(PLATEN[id].weet || PLATEN[id].kop)[k]}.`,
+  f: ''
+});
 const wijs = (st, w) => {
   const [x, y] = w.split(' ').map(Number);
   return PLATEN[st.sp].d[st.d].vak.some(([a, b, c, d]) => ((x - a) / c) ** 2 + ((y - b) / d) ** 2 <= 1);
 };
 const plaatGoed = st => (st.t === 'tik' ? wijs(st, Q.gek) : Q.gek === st.juist);
-function plaatLes(id) {
-  const k = schud(Object.keys(PLATEN[id].kl)),
-    j = kies1(['j', 'w']);
-  return [
-    vraagTik(id, 'm', 0),
-    vraagKleed(id, kies1(['v', 'm'])),
-    vraagTik(id, 'm', 4),
-    vraagKop(id, k[0]),
-    vraagTik(id, j, 2),
-    vraagKleed(id, j === 'j' ? 'w' : 'j', 1),
-    vraagKop(id, k[1]),
-    vraagKleed(id, j)
-  ];
-}
+const plaatRij = (id, r) =>
+  r.map(x => {
+    const [t, k, i] = x.split(' ');
+    return t === 'tik' ? vraagTik(id, k, +i) : t === 'kop' ? vraagKop(id, k) : vraagKleed(id, k);
+  });
+const plaatLes = id => PLATEN[id].les();
 function plaatVraag(st, na) {
   const P = PLATEN[st.sp],
     naam = k => P.heel[k][0].toLowerCase(),
     dis = na ? 'disabled' : '';
   if (st.t === 'tik') {
     const [a, b, c, d] = P.d[st.d].vak[0],
-      [x, y] = Q.gek ? Q.gek.split(' ') : [];
-    return `<h2>Tik op de <mark>${P.d[st.d].t[st.kl][0].toLowerCase()}</mark></h2><p class="pl-wie">${P.heel[st.kl][0]}</p><button class="pl-tik" data-a="${na ? '' : 'plaattik'}" ${dis} aria-label="Tekening, tik op het juiste detail">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false">${na ? `<i class="pl-doel" style="left:${(a - c) / 8}%;top:${(b - d) / 7.6}%;width:${c / 4}%;height:${d / 3.8}%"></i>` : ''}${Q.gek ? `<i class="pl-tip ${na ? (Q.ok ? 'ok' : 'mis') : ''}" style="left:${x / 8}%;top:${y / 7.6}%"></i>` : ''}</button>`;
+      [x, y] = Q.gek ? Q.gek.split(' ') : [],
+      wat = P.d[st.d].q?.[st.kl] || 'de ' + P.d[st.d].t[st.kl][0].toLowerCase();
+    return `<h2>Tik op ${wat.slice(0, wat.indexOf(' '))} <mark>${wat.slice(wat.indexOf(' ') + 1)}</mark></h2><p class="pl-wie">${P.heel[st.kl][0]}</p><button class="pl-tik" data-a="${na ? '' : 'plaattik'}" ${dis} aria-label="Tekening, tik op het juiste detail">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false">${na ? `<i class="pl-doel" style="left:${(a - c) / 8}%;top:${(b - d) / 7.6}%;width:${c / 4}%;height:${d / 3.8}%"></i>` : ''}${Q.gek ? `<i class="pl-tip ${na ? (Q.ok ? 'ok' : 'mis') : ''}" style="left:${x / 8}%;top:${y / 7.6}%"></i>` : ''}</button>`;
   }
   const kl = c => `${Q.gek === c ? 'gek' : ''} ${na && c === st.juist ? 'ok' : na && Q.gek === c ? 'mis' : ''}`;
   if (st.t === 'kleed')
-    return `<h2>Wie zie je hier?</h2><div class="pl-toon">${st.dicht ? uitsnede(st.sp, st.kl, [172, 118], 300) : `<span class="pl-heel">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false"></span>`}</div><div class="opties">${Object.entries(
+    return `<h2>Wie zie je hier?</h2><div class="pl-toon">${st.dicht ? vogelkop(st.sp, st.kl, [P.uit[0], P.uit[1], 300]) : `<span class="pl-heel">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false"></span>`}</div><div class="opties ${Object.keys(P.kl).length === 3 ? 'drie' : ''}">${Object.entries(
       P.kl
     )
       .map(([c, n]) => `<button data-a="kies" data-w="${c}" ${dis} class="mid ${kl(c)}">${n}</button>`)
       .join('')}</div>`;
-  return `<h2>Welke is de <mark>${naam(st.juist)}</mark>?</h2><div class="opties platen pl-vier">${st.o
+  return `<h2>Welke is de <mark>${naam(st.juist)}</mark>?</h2><div class="opties platen pl-vier n${st.o.length}">${st.o
     .map(
       (c, i) =>
-        `<button data-a="kies" data-w="${c}" ${dis} class="${kl(c)}" ${na ? '' : `aria-label="Tekening ${i + 1}"`}>${uitsnede(st.sp, c, [172, 118], 262)}${na ? `<span>${P.kl[c]}</span>` : ''}</button>`
+        `<button data-a="kies" data-w="${c}" ${dis} class="${kl(c)}" ${na ? '' : `aria-label="Tekening ${i + 1}"`}>${vogelkop(st.sp, c, P.toets)}${na ? `<span>${P.kl[c]}</span>` : ''}</button>`
     )
     .join('')}</div>`;
 }
@@ -249,6 +168,12 @@ const PLAATDOEN = {
     plaatZet({ k: w, d: 0 });
   },
   oefenplaat: w => start({ soort: 'oefen', titel: `De ${laag(BIJ[w])}`, ids: [w], terug: w, st: plaatLes(w) }),
+  // twee vragen per vogel, door elkaar
+  oefentuin(r) {
+    const l = VOGELS.filter(v => v.r === r && v.extra === 'tuin'),
+      st = l.map(v => schud(plaatLes(v.id)).slice(0, 2));
+    start({ soort: 'oefen', titel: 'In de tuin', ids: l.map(v => v.id), st: [...schud(st.map(x => x[0])), ...schud(st.map(x => x[1]))] });
+  },
   plaattik(w, b, e) {
     if (Q.fase !== 'kies') return;
     const r = $('.pl-tik').getBoundingClientRect();

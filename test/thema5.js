@@ -24,6 +24,8 @@ async function een(b, ip, cs, w, h) {
     }).observe(document, { childList: true, subtree: true });
   });
   const stand = () => p.evaluate(() => ({ s: getComputedStyle(document.documentElement).colorScheme, klas: document.documentElement.classList.contains('donker'), eerst: EERST }));
+  // wacht tot de stand er is (de overgang duurt langer op een druk systeem), hooguit 5 seconden
+  const wordt = k => p.waitForFunction(k => document.documentElement.classList.contains('donker') === k, k, { timeout: 5000 }).catch(() => {});
   const foto = i => p.screenshot({ path: `${__dirname}/th-${cs}-${w}-${i}.png` });
   await p.goto(U);
   await p.waitForSelector('.route');
@@ -36,6 +38,7 @@ async function een(b, ip, cs, w, h) {
   T(n + ' past', past);
   const anders = d ? 'licht' : 'donker';
   await p.click(`[data-a=thema][data-w=${anders}]`);
+  await wordt(!d);
   await p.waitForTimeout(700);
   r = await stand();
   T(n + ` kies ${anders}`, r.klas === !d && r.s === om);
@@ -51,10 +54,11 @@ async function een(b, ip, cs, w, h) {
   T(n + ' eigen keuze wint', (await stand()).klas === !d);
   await p.click('[data-a=instellingen]');
   await p.click('[data-a=thema][data-w=auto]');
+  await wordt(d);
   await p.waitForTimeout(500);
   T(n + ' terug naar telefoon', (await stand()).klas === d);
   await p.emulateMedia({ colorScheme: om });
-  await p.waitForTimeout(150);
+  await wordt(!d);
   T(n + ' beweegt mee', (await stand()).klas === !d);
   await p.evaluate(() => {
     const o = JSON.parse(localStorage['trek-v1']);

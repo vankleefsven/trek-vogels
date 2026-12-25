@@ -61,6 +61,11 @@ lepelaar;Snavel als een platte lepel|~Gele snavelpunt|~Zwarte poten;le-pe-laar
 kiekendief;Grijs, zwart en bruin op de vleugel|~Zweeft laag, vleugels in een V|~Lichte kop;brui-ne -kie-ken-dief
 blauwborst;Staalblauwe keel met witte ster|Zwarte en roestrode band onder de keel|~Roestrood aan de staartbasis;blauw-borst
 baardman;Zwarte baardstreep bij de man|Roept een metalig "ping"|~Lange, oranjebruine staart;baard-man
+roodborst;Oranje gezicht en borst|~Blauwgrijze rand om het oranje|~Groot donker oog;rood-borst
+koolmees;~Witte wang op een zwarte kop|~Zwarte streep over een gele buik|~Zingt twee tonen, steeds opnieuw;kool-mees
+vink;Twee witte strepen op de vleugel|~Blauwgrijze kruin bij de man|~Witte randen aan de staart;vink
+goudvink;Zwarte kap en een korte, dikke snavel|~Witte stuit|~Fluit zacht en wat droevig;goud-vink
+putter;Rood gezicht met een witte wang|~Brede gele vleugelstreep|~Spitse, lichte snavel;put-ter
 paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
 tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
 leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik

@@ -1,7 +1,7 @@
 // Neemt een filmpje op van de baardman in de app (iPhone-formaat), voor een voorbeeld in de chat. De tijd loopt in de pagina TRAAG keer langzamer, zodat elk beeldje scherp en op tijd is.
-// Gebruik: node film.js <map voor de beeldjes> [url]
+// Gebruik: node film.js <map voor de beeldjes> [url], met SCENE (stappen als json) en KAART (waar het begint, bijvoorbeeld .tuin)
 const { chromium, devices } = require('playwright'), fs = require('fs');
-const [map, url = 'http://localhost:8098/trek/'] = process.argv.slice(2), TRAAG = 5, FPS = 25;
+const [map, url = 'http://localhost:8098/trek/'] = process.argv.slice(2), TRAAG = 5, FPS = 25, KAART = process.env.KAART || '.plaatkaart';
 (async () => {
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13'];
   const c = await b.newContext({ ...ip, viewport: { width: 402, height: 874 }, deviceScaleFactor: 1.8, colorScheme: 'light' }), p = await c.newPage();
@@ -19,8 +19,8 @@ const [map, url = 'http://localhost:8098/trek/'] = process.argv.slice(2), TRAAG 
       addEventListener('pointerdown', e => { v.style.left = e.clientX + 'px'; v.style.top = e.clientY + 'px'; v.className = ''; v.offsetWidth; v.className = 'tik'; }, true);
     });
   }, TRAAG);
-  await p.goto(url); await p.waitForSelector('.plaatkaart'); await p.waitForTimeout(1200);
-  await p.evaluate(() => document.querySelector('.plaatkaart').scrollIntoView({ block: 'center' })); await p.waitForTimeout(900);
+  await p.goto(url); await p.waitForSelector(KAART); await p.waitForTimeout(1200);
+  await p.evaluate(k => document.querySelector(k).scrollIntoView({ block: 'center' }), KAART); await p.waitForTimeout(900);
   const cdp = await c.newCDPSession(p); await cdp.send('Animation.enable'); await cdp.send('Animation.setPlaybackRate', { playbackRate: 1 / TRAAG }); await p.evaluate(T => __tempo(T), TRAAG);
   if (process.env.LES) { await p.evaluate(() => (DOE.oefenplaat('baardman'), (Q.st = [vraagTik('baardman', 'm', 0), vraagKleed('baardman', 'v'), vraagKop('baardman', 'w')]), quiz())); }
   let n = 0; const stap = (1000 / FPS) * TRAAG; let klaar = Date.now();

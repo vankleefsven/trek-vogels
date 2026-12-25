@@ -10,6 +10,7 @@ kern.js
 lucht.js
 spotten.js
 leren.js
+platen.js
 plaat.js
 app.js
 manrope.woff2
