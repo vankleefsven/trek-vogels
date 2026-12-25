@@ -808,13 +808,19 @@ function poot(c, [x0, y0], [x1, y1], kl, w = 9, ver = 0) {
 }
 /** Alles bij elkaar: tak achter, vogel, poten. */
 function plaatVan(id, kleed) {
-  const V = SOORT[id],
-    S = V.kleed[kleed],
+  const S = SOORT[id].kleed[kleed],
+    V = { ...SOORT[id], ...S.vorm }, // een kleed mag een eigen vorm hebben, zoals een kortere snavel
     k = document.createElement('canvas');
   k.width = W * K;
   k.height = H * K;
   const c = k.getContext('2d');
   c.scale(K, K);
+  if (V.groot) {
+    const [f, x, y] = V.groot; // hele plaat vergroot rond een punt
+    c.translate(x, y);
+    c.scale(f, f);
+    c.translate(-x, -y);
+  }
   if (V.draai) {
     const [h, x, y] = V.draai; // hele plaat gekanteld, bijvoorbeeld de boomklever met de kop omlaag
     c.translate(x, y);
@@ -826,7 +832,7 @@ function plaatVan(id, kleed) {
   V.zit(c);
   const kl = hex(S.poot || V.poot);
   zaad = 9;
-  if (V.voet) V.voet(c, kl);
+  if (V.voet) V.voet(c, kl, V);
   else {
     const [a, b] = V.poten;
     poot(c, ...b, kl, V.pootw || 9, 1);

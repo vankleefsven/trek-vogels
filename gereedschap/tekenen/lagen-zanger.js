@@ -5,7 +5,7 @@ const { chromium } = require('playwright'),
 (async () => {
   const [uit, ...wat] = process.argv.slice(2),
     b = await chromium.launch(),
-    code = ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'decor.js'].map(lees).join('\n');
+    code = ['veer.js', 'baardman.js', 'zanger.js', 'soorten.js', 'soorten2.js', 'soorten3.js', 'soorten4.js', 'decor.js'].map(lees).join('\n');
   const nieuw = async () => {
     const p = await b.newPage();
     p.on('pageerror', e => {
