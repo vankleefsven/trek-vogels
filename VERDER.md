@@ -2,6 +2,14 @@
 
 Live gezet op 25 december: 5.8.0 (wandeling op Spotten en derde batch getekende vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar op main, nog niet live (wordt 5.9.0)
+
+- **Vierde batch getekend**: boomkruiper (met de taigaboomkruiper als dubbelganger, kleed `n`, geen jong), zanglijster, groenling (man, vrouw, jong), heggenmus en ekster. Vorm in `gereedschap/tekenen/soorten4.js`, blok "Park en heg" (`extra:'park'`).
+- Nieuw in `zanger.js`: `groot` (plaat schalen: [factor, x, y]), `vorm` (andere vorm per kleed) en `nagel` (langere achternagel, via `voet`).
+- De meeste feiten komen van Wikipedia (en/nl). De maten van de heggenmus komen van Kent Wildlife Trust en het gewicht van de groenling van The Wildlife Trusts. De verschillen bij een jonge boomkruiper zijn niet genoeg bevestigd, dus die staat er niet als kleed in.
+- **Wandeling hersteld**: met een aantal vogels dat deelbaar is door 3 kwamen steeds dezelfde 7 langs. De stap past zich nu aan.
+- Geluiden zijn CC0 van iNaturalist. De opname van de boomkruiper is gefilterd vanaf 4,3 kHz, omdat er veel op de achtergrond klonk.
+
 ## Af in 5.8.0
 - **Wandeling op Spotten** in plaats van een vogelfoto: `app/wandeling.js` (`WANDEL`). Een wandelaar stopt, kijkt door de verrekijker en vindt een getekende vogel uit `PLATEN`; tikken opent die vogel. Stopt achter een blad en bij rustige weergave. `WANDEL.zet(t)` zet hem op een vast moment (voor tests en filmpjes). `RICHT` bepaalt welk punt van de vogel midden in de kijker komt. Test: `test/wandel5.js`.
 - **Derde batch getekend**: boomklever, staartmees (ook witkop), grote bonte specht, spreeuw (zomer, winter, jong) en gaai. Vorm in `gereedschap/tekenen/soorten3.js`, blok "Tuin en bos" (`extra:'bos'`). Nieuw in `zanger.js`: `draai` (hele plaat kantelen), `schuif`, `voet` (eigen poten), `staartf` (eigen staart), `knip`, `basiskl` (voet van de ondersnavel) en `buitenT`.

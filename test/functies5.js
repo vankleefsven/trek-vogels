@@ -4,13 +4,18 @@ const {chromium,devices}=require('playwright'),fs=require('fs'),A=require('asser
 const nieuw=async(d,o={})=>{const c=await b.newContext({...ip,deviceScaleFactor:1,...o}),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>err.push(e.stack.slice(0,300)));if(d)await p.addInitScript(d=>{if(!localStorage['trek-v1'])localStorage['trek-v1']=JSON.stringify(d)},d);await p.goto(U);return [p,c]};
 const D=p=>p.evaluate(()=>JSON.parse(localStorage['trek-v1']));
 const uit=await Promise.allSettled([
+(async()=>{ // een zelf ingetypte naam die later een soort werd, schuift mee
+ const [p]=await nieuw({z:['Boomkruiper','Ekster','Heggenmus'].map((e,i)=>({id:'zs'+i,eigen:e,t:Date.now()-8e8-i,pl:'Tuin',no:'',kl:''})),ob:1});await p.waitForSelector('.route');
+ const d=await p.evaluate(()=>({z:D.z}));T('eigen naam wordt soort',d.z.map(x=>x.sp).join()==='boomkruiper,ekster,heggenmus'&&d.z.every(x=>x.pl==='Tuin'));T('naam niet dubbel',await p.evaluate(()=>!NAMEN.some(n=>VOGELS.some(v=>v.nl===n))));
+ await p.click('#nav [data-w=lijst]');T('levenslijst 3',(await p.locator('.lijstkop em').innerText())==='3');
+})(),
 (async()=>{ // voortgang uit versie 4 blijft
  const g=new Date(Date.now()-864e5),ds=g.getFullYear()+'-'+String(g.getMonth()+1).padStart(2,'0')+'-'+String(g.getDate()).padStart(2,'0');
- const [p]=await nieuw({z:[{id:'zoud1',sp:'grutto',t:Date.now()-9e8,pl:'Workum',no:'baltsend',kl:'man'},{id:'zoud2',eigen:'Boomkruiper',t:Date.now()-8e8,pl:'',no:'',kl:''}],l:{grutto:{n:4,d:Date.now()+9e8},rosse:{n:2,d:1}},dag:{[ds]:40},pad:{n1l:3},doel:30,str:{n:6,last:ds,best:9,vrij:1},zk:{zg:1,zf:0,gg:0,gf:0},missies:{x:1},ob:1});
+ const [p]=await nieuw({z:[{id:'zoud1',sp:'grutto',t:Date.now()-9e8,pl:'Workum',no:'baltsend',kl:'man'},{id:'zoud2',eigen:'Kramsvogel',t:Date.now()-8e8,pl:'',no:'',kl:''}],l:{grutto:{n:4,d:Date.now()+9e8},rosse:{n:2,d:1}},dag:{[ds]:40},pad:{n1l:3},doel:30,str:{n:6,last:ds,best:9,vrij:1},zk:{zg:1,zf:0,gg:0,gf:0},missies:{x:1},ob:1});
  await p.waitForSelector('.route');const d=await D(p);T('waarnemingen bewaard',d.z.length===2&&d.z[0].pl==='Workum');T('niveau bewaard',d.l.grutto.n===4);T('streak bewaard',(await p.locator('.boven button').first().innerText()).trim()==='6');T('streak record',d.str.best===9);
  T('oude lessen tellen',await p.locator('.slang .klaar').count()>0);T('geen welkom',!await p.locator('.welkom').count());T('drie tabbladen',await p.locator('#nav button').count()===3);
  await p.click('#nav [data-w=lijst]');T('levenslijst 2',(await p.locator('.lijstkop em').innerText())==='2');T('opfrissen',true);
- await p.click('text=Boomkruiper');T('waarneming open',await p.locator('#w-pl').count()===1);await p.fill('#w-pl','<img src=x onerror=alert(1)>');await p.click('.plak .kn');await p.click('text=Boomkruiper');T('tekst veilig',await p.inputValue('#w-pl')==='<img src=x onerror=alert(1)>'&&!await p.locator('.gps img').count());
+ await p.click('text=Kramsvogel');T('waarneming open',await p.locator('#w-pl').count()===1);await p.fill('#w-pl','<img src=x onerror=alert(1)>');await p.click('.plak .kn');await p.click('text=Kramsvogel');T('tekst veilig',await p.inputValue('#w-pl')==='<img src=x onerror=alert(1)>'&&!await p.locator('.gps img').count());
 })(),
 (async()=>{ // uitstapje, back-up
  const [p,c]=await nieuw({ob:1,piep:false});await p.click('#nav [data-w=spotten]');await p.click('[data-a=opstap]');await p.click('[data-w=m][data-a=land]');await p.click('[data-a=opstapnu]');T('kans Marokko',(await p.locator('#treffers .tel').innerText()).includes('Marokko'));

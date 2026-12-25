@@ -91,7 +91,7 @@ const WANDEL = (() => {
     kijker = null,
     dagdeel = 0;
   const vogels = {},
-    RICHT = { ijsvogel: [0.46, 0.4], baardman: [0.4, 0.34], boomklever: [0.44, 0.5], grotebontespecht: [0.48, 0.37] }; // welk punt van het beeld midden in de kijker komt
+    RICHT = { ijsvogel: [0.46, 0.4], baardman: [0.4, 0.34], boomklever: [0.44, 0.5], grotebontespecht: [0.48, 0.37], boomkruiper: [0.55, 0.27] }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */
   function plaat(naam, w, h, teken) {
@@ -882,7 +882,8 @@ const WANDEL = (() => {
   };
   const vogelBij = n => {
     const l = lijst();
-    return l[(((n * 3 + dagdeel) % l.length) + l.length) % l.length];
+    const stap = [3, 5, 7, 11].find(x => l.length % x) || 1; // een stap die niet op het aantal deelt, anders komen steeds dezelfde vogels langs
+    return l[(((n * stap + dagdeel) % l.length) + l.length) % l.length];
   };
   const zit = v =>
     v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x)) ? 'riet' : v.h.includes('stad') && v.id.length % 2 ? 'paal' : 'tak';
