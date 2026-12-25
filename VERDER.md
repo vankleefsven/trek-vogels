@@ -1,8 +1,9 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.6.0 (tuinvogels en licht of donker). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.7.0 (tweede batch getekende vogels, vlaggen bij de landkeuze, vaste knop op de levenslijst). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live (wordt 5.7.0)
+## Af in 5.7.0
+- **Zip klein houden** (wens van de gebruiker): draai na elke batch `python3 gereedschap/kleiner.py`, voor `uitgeven.py`. Dat scheelde nu 2,5 MB zonder zichtbaar verschil.
 - **Vanaf nu alleen Nederlandse vogels** tekenen en toevoegen. Buitenland pas weer als daar in de chat om gevraagd wordt.
 - **Landkeuze met grote vlaggen** in plaats van vogelfoto's ("Waar ga je heen?" en "Waar ben je?"). Test: `test/land5.js`.
 - **"Vogel toevoegen" blijft staan** boven het menu op de levenslijst (`.erbijknop`). De vervaging `#voet` ligt daar hoger en onder de knop. Test: `test/erbij5.js`.
