@@ -21,8 +21,8 @@ const [, , OUD, NIEUW, DOEL] = process.argv, zet = van => fs.cpSync(van, DOEL, {
   zet(NIEUW);
   await p.goto('http://localhost:8099/trek/'); await p.waitForTimeout(4000); await p.reload(); await p.waitForTimeout(2500);
   const d1 = await lees(), z1 = await p.evaluate(() => D.z); console.log(JSON.stringify(z1)); console.log('nieuw', await versie());
-  ok('nieuwe code draait', await p.evaluate(() => typeof HOOFD !== 'undefined' && VOGELS.length === 36));
-  ok('lessen', JSON.stringify(d0.pad) === JSON.stringify(d1.pad)); ok('streak', d1.str.best === 9 && d1.str.n === 4); ok('geleerde vogels', JSON.stringify(d0.l) === JSON.stringify(d1.l)); ok('waarnemingen', z1.length === 2 && z1[0].eigen === 'Grutto' && z1[0].no === 'eigen notitie' && z1[0].t === d0.z[0].t && z1[1].sp === 'huismus');
+  ok('nieuwe code draait', await p.evaluate(() => typeof HOOFD !== 'undefined' && VOGELS.length === 41));
+  ok('lessen', JSON.stringify(d0.pad) === JSON.stringify(d1.pad)); ok('streak', d1.str.best === 9 && d1.str.n === 4); ok('geleerde vogels', JSON.stringify(d0.l) === JSON.stringify(d1.l)); ok('waarnemingen', z1.length === 2 && z1[0].sp === 'grutto' && z1[0].no === 'eigen notitie' && z1[0].t === d0.z[0].t && z1[1].sp === 'huismus');
   ok('op de gruttoroute', await p.evaluate(() => ROUTE === 'grutto'));
   await p.locator('#nav [data-w=lijst]').click(); await p.waitForTimeout(800); ok('lijst toont twee soorten', (await p.locator('.lijstkop em').textContent()) === '2');
   console.log('fouten', fout); await b.close();

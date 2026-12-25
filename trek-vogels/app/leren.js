@@ -844,7 +844,7 @@ function quiz() {
             : PLV.includes(T)
               ? T === 'tik'
                 ? 'Hij zit hier'
-                : `Het is de ${PLATEN[st.sp].heel[st.juist][0].toLowerCase()}`
+                : `Het is ${lidwoord(PLATEN[st.sp].heel[st.juist][0].toLowerCase())} ${PLATEN[st.sp].heel[st.juist][0].toLowerCase()}`
               : `Het is de ${laag(v)}`;
   const zij =
     na && !goed && w && w !== v && !['stel', 'plaat', 'duel', 'wie'].includes(T)

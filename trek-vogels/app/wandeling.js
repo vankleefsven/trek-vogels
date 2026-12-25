@@ -91,7 +91,18 @@ const WANDEL = (() => {
     kijker = null,
     dagdeel = 0;
   const vogels = {},
-    RICHT = { ijsvogel: [0.46, 0.4], baardman: [0.4, 0.34], boomklever: [0.44, 0.5], grotebontespecht: [0.48, 0.37], boomkruiper: [0.55, 0.27], meerkoet: [0.42, 0.48], wildeeend: [0.42, 0.44] }; // welk punt van het beeld midden in de kijker komt
+    RICHT = {
+      ijsvogel: [0.46, 0.4],
+      baardman: [0.4, 0.34],
+      boomklever: [0.44, 0.5],
+      grotebontespecht: [0.48, 0.37],
+      boomkruiper: [0.55, 0.27],
+      meerkoet: [0.42, 0.48],
+      wildeeend: [0.42, 0.44],
+      grutto: [0.5, 0.35],
+      kievit: [0.52, 0.35],
+      wulp: [0.55, 0.35]
+    }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */
   function plaat(naam, w, h, teken) {
@@ -941,11 +952,13 @@ const WANDEL = (() => {
   const zit = v =>
     ['duck', 'heron'].includes(v.p?.t)
       ? 'plas'
-      : v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x))
-        ? 'riet'
-        : v.h.includes('stad') && v.id.length % 2
-          ? 'paal'
-          : 'tak';
+      : ['wad', 'plov'].includes(v.p?.t)
+        ? 'paal'
+        : v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x))
+          ? 'riet'
+          : v.h.includes('stad') && v.id.length % 2
+            ? 'paal'
+            : 'tak';
   function beeld() {
     if (!doek?.isConnected) return;
     const n = Math.floor(tijd / T.eind),

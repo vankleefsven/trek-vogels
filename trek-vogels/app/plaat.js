@@ -1,8 +1,10 @@
 // Getekende vogels: een plaat waarop je inzoomt op details en per kleed vergelijkt, en een oefening op de tekening zelf.
 'use strict';
 // Er zijn drie achtergronden, die de vogels delen: riet, water en tuin.
-const NAT = ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger'];
-const rietSrc = id => `${TREK.app}fotos/${id === 'baardman' ? id : NAT.includes(id) ? 'fuut' : 'roodborst'}-riet.webp?f=2`;
+const NAT = ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger'],
+  WEI = ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'];
+const rietSrc = id =>
+  `${TREK.app}fotos/${id === 'baardman' ? id : NAT.includes(id) ? 'fuut' : WEI.includes(id) ? 'grutto' : 'roodborst'}-riet.webp?f=2`;
 const lagenVan = id => [rietSrc(id), ...Object.keys(PLATEN[id].kl).flatMap(k => [laagSrc(id, k), kopSrc(id, k)])];
 // een klein kopje, gemaakt met gereedschap/koppen.py
 const kopSrc = (id, k) => `${TREK.app}fotos/${id}-${k}k.webp?f=2`;
@@ -146,6 +148,7 @@ const plaatRij = (id, r) =>
     const [t, k, i] = x.split(' ');
     return t === 'tik' ? vraagTik(id, k, +i) : t === 'kop' ? vraagKop(id, k) : vraagKleed(id, k);
   });
+const lidwoord = w => (/kleed$|kuiken$/.test(w) ? 'het' : 'de');
 const plaatLes = id => PLATEN[id].les();
 // een vraag van één soort uit de oefening van deze vogel, liefst over een ander detail dan de vorige keer
 const uitPlaat = (id, t, kl) => {
@@ -176,7 +179,7 @@ function plaatVraag(st, na) {
     )
       .map(([c, n]) => `<button data-a="kies" data-w="${c}" ${dis} class="mid ${kl(c)}">${n}</button>`)
       .join('')}</div>`;
-  return `<h2>Welke is de <mark>${naam(st.juist)}</mark>?</h2><p class="pl-wie">${BIJ[st.sp].nl}</p><div class="opties platen pl-vier n${st.o.length}">${st.o
+  return `<h2>Welke is ${lidwoord(naam(st.juist))} <mark>${naam(st.juist)}</mark>?</h2><p class="pl-wie">${BIJ[st.sp].nl}</p><div class="opties platen pl-vier n${st.o.length}">${st.o
     .map(
       (c, i) =>
         `<button data-a="kies" data-w="${c}" ${dis} class="${kl(c)}" ${na ? '' : `aria-label="Tekening ${i + 1}"`}>${vogelkop(st.sp, c, P.toets)}${na ? `<span>${P.kl[c]}</span>` : ''}</button>`

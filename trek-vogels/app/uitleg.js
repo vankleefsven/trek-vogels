@@ -7,7 +7,8 @@ const HOOFD = {
     ['park', 'Park en heg', ['boomkruiper', 'zanglijster', 'groenling', 'heggenmus', 'ekster']],
     ['stad', 'Stad en tuin', ['houtduif', 'turksetortel', 'kauw', 'sijs', 'zwartekraai']],
     ['water', 'Op en langs het water', ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger']],
-    ['zang', 'Zangers en zwaluwen', ['wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan']]
+    ['zang', 'Zangers en zwaluwen', ['wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan']],
+    ['wei', 'In de wei', ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp']]
   ]
 };
 const GROEP = Object.fromEntries(Object.entries(HOOFD).flatMap(([r, l]) => l.map(([k, naam]) => [r + k, naam])));
@@ -52,6 +53,16 @@ const UITLEG = {
       ['koolmees', 'm', -1, 'Boven het verkeer uit', 'Bij lawaai in de stad zingt hij hoger dan op stille plekken. Zo komt hij boven het verkeer uit.', 'Wie zingt hoger in een lawaaiige stad?', ['roodborst', 'zanglijster', 'winterkoning'], 'Dat hoger zingen is bij de koolmees onderzocht.'],
       ['grotebontespecht', 'm', -1, 'Zingen met je kop', 'Hij roffelt met tien tot zestien tikken per seconde. Pas in 1943 werd bewezen dat dat echt tikken is, en niet zijn stem.', 'Wie maakt muziek door op hout te tikken?', ['boomklever', 'boomkruiper', 'spreeuw'], 'De grote bonte specht roffelt tien tot zestien keer per seconde.']
     ]
+  },
+  nwei: {
+    n: 'Aan tafel in de wei',
+    t: 'Vier vogels, vier manieren om aan eten te komen.',
+    d: [
+      ['kievit', 'm', 'poten', 'Trappelen voor wormen', 'Hij trappelt met één poot op natte grond. Zo komen de wormen in beweging.', 'Wie trappelt op de grond om wormen te vinden?', ['wulp', 'blauwereiger', 'spreeuw'], 'De kievit heeft een korte snavel en zoekt zijn eten dus vlak onder het gras.'],
+      ['scholekster', 'm', 'snavel', 'Hamer of pincet', 'Eet hij vooral schelpen, dan slijt zijn snavel stomp af. Eet hij wormen, dan blijft de punt spits.', 'Bij wie zie je aan de snavelpunt wat hij eet?', ['grutto', 'kievit', 'meerkoet'], 'De snavel van een scholekster groeit door en slijt af tijdens het eten.'],
+      ['wulp', 'v', 'snavel', 'Voelen in de diepte', 'De punt van zijn snavel kan bewegen. Daarmee voelt en grijpt hij prooien diep in de bodem.', 'Wie voelt met een kromme snavel diep in de bodem?', ['scholekster', 'kievit', 'fuut'], 'Bij de wulp heeft het vrouwtje de langste snavel.'],
+      ['grutto', 'v', 'snavel', 'Haar snavel is langer', 'De snavel van het vrouwtje is 12 tot 15% langer dan die van het mannetje.', 'Welke vogel met een lange, rechte snavel is dit: het vrouwtje heeft de langste?', ['kievit', 'wulp', 'waterhoen'], 'Bij de grutto is het vrouwtje ook groter en fletser dan het mannetje.']
+    ]
   }
 };
 // Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
@@ -91,4 +102,9 @@ wittekwikstaart;Lange staart die steeds wipt|~Zwarte bef en een witte wang|~Rent
 boerenzwaluw;Lange, dunne staartpunten|~Steenrode keel|~Glanzend blauwe rug;boe-ren-zwa-luw
 tjiftjaf;Zingt zijn eigen naam|~Donkere poten|~Vage, lichte wenkbrauw;tjif-tjaf
 zwartkop;Pet tot aan het oog: zwart of roodbruin|~Effen grijs lijf|Roept "tak, tak";zwart-kop
-goudhaan;Gele kruin met een zwarte rand|~Twee witte vleugelstrepen|~Heel klein en rond;goud-haan`);
+goudhaan;Gele kruin met een zwarte rand|~Twee witte vleugelstrepen|~Heel klein en rond;goud-haan
+grutto;Zwarte dwarsbandjes op de buik|~Oranjerode hals en borst|~Lange, rechte snavel;grut-to
+kievit;~Lange, dunne kuif|Groene rug met een paarse glans|~Zwarte borst en een witte buik;kie-vit
+tureluur;Oranjerode poten en een rode snavelbasis|~Bruin gevlekt|~Witte achterrand aan de vleugel;tu-re-luur
+scholekster;Roept schel "te-piet, te-piet"|~Lange oranjerode snavel|~Roze poten;schol-ek-ster
+wulp;Lange snavel die omlaag buigt|~Groot en bruin gestreept|~Roept aanzwellend "kuur-lie";wulp`);

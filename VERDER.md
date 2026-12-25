@@ -2,6 +2,16 @@
 
 Live gezet op 25 december: 5.16.1 (molen blijft staan na een tik). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Vijf weidevogels getekend** (verzoek van de gebruiker): grutto, kievit, tureluur, scholekster en wulp, elk in drie kleden. Vormen en kleden in `gereedschap/tekenen/soorten7.js`: `stelt` (lange poot), `dekveren` (rugveren), `bandjes`, `strepen`, `kuifveren`, `slank7` en `snavelmaat` (snavel dunner, langer of korter), `wei` (achtergrond). De achtergrond staat een keer in de app: `grutto-riet.webp` (`WEI` in `plaat.js`).
+- **Hoofdstuk 8, In de wei** (`wei` in `HOOFD`), met een verhaal (`nwei`), een les met kleden en een eigen toets. De app heeft nu 41 vogels, waarvan 40 in de lessen. Oude waarnemingen en oude voortgang van deze vijf herkent de app vanzelf weer.
+- Nieuw geluid voor de kievit: baltsroep van Christoph Moning (CC BY 4.0, iNaturalist 73021160), gekozen op spectrogram en nog niet beluisterd. "Nu te zien" per maand is opnieuw geteld bij GBIF; dezelfde telling gaf voor de 36 oude vogels precies de oude lijst.
+- Taal: "Welke is het kuiken" en "het winterkleed" in plaats van "de" (`lidwoord` in `plaat.js`). Op Spotten zitten weidevogels op een paaltje en niet in een boom.
+- De tests zijn bijgewerkt op 41 vogels.
+- Gewicht en spanwijdte van de tureluur zijn niet bevestigd en staan er daarom niet in.
+- `kleiner.py` en `randen.py` slaan soms ook een paar oude plaatjes opnieuw op. Zet die terug met git, anders downloadt de telefoon ze voor niets.
+
 ## Af in 5.16.1
 
 - **Molen verdween** na het openen of wegtikken van een les: `leren()` bouwde het pad opnieuw zonder `TAFEREEL.start()`. Ook de wandelaar op Spotten start nu weer na het toevoegen van een vogel. Test: `test/molen5.js`.
@@ -41,7 +51,7 @@ Live gezet op 25 december: 5.16.1 (molen blijft staan na een tik). Live zetten g
 - **Wandelaar**: zijn ellebogen bogen naar voren. Nu naar achteren, met een ruimere armzwaai.
 - "Nu te zien" per maand komt opnieuw uit GBIF (2015 tot en met 2025) voor de getekende vogels.
 
-**Volgorde om te tekenen**: weidevogels eerst (grutto, kievit, tureluur, scholekster, wulp), dan per vijf verder. Acht hebben nog geen geluid: kievit, kemphaan, bontbekplevier, bonte strandloper, slobeend, wintertaling, lepelaar, casarca.
+**Volgorde om te tekenen**: per vijf, nog 20 vogels in `later/nederland/`. Zeven hebben nog geen geluid: kemphaan, bontbekplevier, bonte strandloper, slobeend, wintertaling, lepelaar, casarca.
 
 ## Af in 5.11.0
 

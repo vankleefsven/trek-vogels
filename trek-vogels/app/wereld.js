@@ -36,13 +36,8 @@ const OUDLAND = {
 // Vogels uit eerdere versies. Heb je er een gezien, dan blijft hij met zijn naam op je lijst staan. Komt de soort terug, dan herkent de app hem weer.
 const OUDSOORT = {
   // Nederlandse vogels die nog getekend moeten worden
-  grutto: 'Grutto',
   rosse: 'Rosse grutto',
-  tureluur: 'Tureluur',
   kemphaan: 'Kemphaan',
-  kievit: 'Kievit',
-  wulp: 'Wulp',
-  scholekster: 'Scholekster',
   watersnip: 'Watersnip',
   kluut: 'Kluut',
   bontbek: 'Bontbekplevier',
