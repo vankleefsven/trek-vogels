@@ -163,12 +163,12 @@ function opstap() {
 function opstapBlad() {
   blad = { t: 'opstap' };
   vel(
-    `<div class="v-kop"><h2>Waar ga je heen?</h2><p>Dan zetten we de kansrijke vogels vast klaar.</p></div><div class="keus landen">${landen()
+    `<div class="v-kop"><h2>Waar ga je heen?</h2><p>We zetten kansrijke vogels klaar.</p></div><div class="keus ${landen().length > 4 ? 'k-w' : 'landen'}">${landen()
       .map(
         ([k, n]) =>
           `<button data-a="land" data-w="${k}" aria-pressed="${D.land === k}">${beeld(BIJ[STOPS.find(s => s.r === k).gezicht], 'm', 1)}<span>${n}</span></button>`
       )
-      .join('')}</div><button class="kn breed" data-a="opstapnu">Start</button>`,
+      .join('')}</div><div class="acties plak"><button class="kn" data-a="opstapnu">Start</button></div>`,
     'Waar ga je heen?',
     'klein'
   );
@@ -351,7 +351,7 @@ function waarn(id) {
  ${v ? `<div id="kl">${kleedKeus(v, k)}</div>` : ''}
  <div class="velden"><label for="w-t">Wanneer<input id="w-t" data-veld="t" type="datetime-local" value="${z.t ? lt(z.t) : ''}"></label><label for="w-pl">Plek<input id="w-pl" data-veld="pl" value="${esc(z.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label><div class="gps" id="gpsvak">${gpsHtml(z)}</div>
  <label for="w-no">Notitie<textarea id="w-no" data-veld="no" rows="2" placeholder="Wat deed hij?">${esc(z.no)}</textarea></label></div><button class="wis" data-a="wisz" data-w="${id}">${IC.weg} Verwijderen</button>
- <div class="acties plak"><button class="kn" data-a="${terug ? 'uitje' : 'sluit'}" data-w="${terug || ''}">Klaar</button>${v ? `<button class="kn licht" data-a="soort" data-w="${v.id}">Alles over deze vogel</button>` : ''}</div>`,
+ <div class="acties plak"><button class="kn" data-a="${terug ? 'uitje' : 'sluit'}" data-w="${terug || ''}">Klaar</button>${v ? `<button class="kn licht" data-a="soort" data-w="${v.id}">Over deze vogel</button>` : ''}</div>`,
     naamVan(z)
   );
   if (z.ft)

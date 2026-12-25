@@ -60,7 +60,7 @@ const DOE = {
   land(w) {
     D.land = w;
     bewaar();
-    $$('.landen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
+    $$('[data-a=land]').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
   },
   uitklaar() {
     const u = klaarUit();

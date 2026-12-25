@@ -6,7 +6,7 @@ Niets live zetten zonder "updaten". Na elk onderdeel committen en pushen.
 - [x] 3. Wereld: trekroutes op een wereldbol, elk gebied een eigen pakket. Nu vier routes en 120 vogels: de grutto (60), de rosse grutto van Alaska naar Nieuw-Zeeland (20), de robijnkeelkolibrie van Ontario naar Costa Rica (20) en de amoerroodpootvalk van India naar Zuid-Afrika (20)
 - [x] 4. Onderzoek naar app-ontwerp, conclusies hieronder, toegepast
 - [x] 5. Volledige testronde na elk onderdeel. Extra: `test/telefoon5.js` meet elke vraag en elk blad op de maat van de echte telefoon, met de brede balk bovenin
-- [ ] 6. Verslag, voorbeeldbeelden, vragen of 5.4.0 live mag
+- [x] 6. Verslag, voorbeeldbeelden, vragen of 5.4.0 live mag
 
 ## Beveiliging, wat er nu in zit
 - Automatische updates kunnen alleen `app/` veranderen. PHP, `sw.js` en `.htaccess` liggen vast (`TREK_VAST`), html en svg komen er niet in.
