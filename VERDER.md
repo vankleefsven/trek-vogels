@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.7.0 (tweede batch getekende vogels, vlaggen bij de landkeuze, vaste knop op de levenslijst). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.8.0 (wandeling op Spotten en derde batch getekende vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live (wordt 5.8.0)
+## Af in 5.8.0
 - **Wandeling op Spotten** in plaats van een vogelfoto: `app/wandeling.js` (`WANDEL`). Een wandelaar stopt, kijkt door de verrekijker en vindt een getekende vogel uit `PLATEN`; tikken opent die vogel. Stopt achter een blad en bij rustige weergave. `WANDEL.zet(t)` zet hem op een vast moment (voor tests en filmpjes). `RICHT` bepaalt welk punt van de vogel midden in de kijker komt. Test: `test/wandel5.js`.
 - **Derde batch getekend**: boomklever, staartmees (ook witkop), grote bonte specht, spreeuw (zomer, winter, jong) en gaai. Vorm in `gereedschap/tekenen/soorten3.js`, blok "Tuin en bos" (`extra:'bos'`). Nieuw in `zanger.js`: `draai` (hele plaat kantelen), `schuif`, `voet` (eigen poten), `staartf` (eigen staart), `knip`, `basiskl` (voet van de ondersnavel) en `buitenT`.
 - Zoomen bij een vogel aan een stam: houd het midden zo dat het beeld binnen 800 bij 760 blijft, anders zie je het eind van de stam.
