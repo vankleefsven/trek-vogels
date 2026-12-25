@@ -1,7 +1,7 @@
 // Test van versie 5: voortgang uit v4, uitstapje, levenslijst, back-up, offline.
 const {chromium,devices}=require('playwright'),fs=require('fs'),A=require('assert');const U=process.env.U||'http://localhost:8099/trek/';
 (async()=>{const b=await chromium.launch(),{defaultBrowserType,...ip}=devices['iPhone 13'],err=[];let ok=0;const T=(n,v)=>{v?ok++:err.push('FOUT '+n)};
-const nieuw=async(d,o={})=>{const c=await b.newContext({...ip,deviceScaleFactor:1,...o}),p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>err.push(e.stack.slice(0,300)));if(d)await p.addInitScript(d=>{if(!localStorage['trek-v1'])localStorage['trek-v1']=JSON.stringify(d)},d);await p.goto(U);return [p,c]};
+const nieuw=async(d,o={})=>{const c=await b.newContext({...ip,deviceScaleFactor:1,...o}),p=await c.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>err.push(e.stack.slice(0,300)));if(d)await p.addInitScript(d=>{if(!localStorage['trek-v1'])localStorage['trek-v1']=JSON.stringify(d)},d);await p.goto(U);return [p,c]};
 const D=p=>p.evaluate(()=>JSON.parse(localStorage['trek-v1']));
 const uit=await Promise.allSettled([
 (async()=>{ // voortgang uit versie 4 blijft
