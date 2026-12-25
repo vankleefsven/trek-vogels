@@ -95,7 +95,7 @@ const plaatKaart = v =>
   `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<span><small>Extra, helemaal getekend</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
 
 // Getekende vogels staan per groep in een eigen blok onder de hoofdstukken van hun land.
-const GROEPEN = { tuin: 'In de tuin', sloot: 'Tuin en waterkant' };
+const GROEPEN = { tuin: 'In de tuin', sloot: 'Tuin en waterkant', bos: 'Tuin en bos' };
 const groep = (r, g) => VOGELS.filter(v => v.r === r && v.extra === g);
 const tuinHtml = r =>
   Object.keys(GROEPEN)

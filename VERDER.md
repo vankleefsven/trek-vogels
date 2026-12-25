@@ -2,6 +2,13 @@
 
 Live gezet op 25 december: 5.7.0 (tweede batch getekende vogels, vlaggen bij de landkeuze, vaste knop op de levenslijst). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar op main, nog niet live (wordt 5.8.0)
+- **Wandeling op Spotten** in plaats van een vogelfoto: `app/wandeling.js` (`WANDEL`). Een wandelaar stopt, kijkt door de verrekijker en vindt een getekende vogel uit `PLATEN`; tikken opent die vogel. Stopt achter een blad en bij rustige weergave. `WANDEL.zet(t)` zet hem op een vast moment (voor tests en filmpjes). `RICHT` bepaalt welk punt van de vogel midden in de kijker komt. Test: `test/wandel5.js`.
+- **Derde batch getekend**: boomklever, staartmees (ook witkop), grote bonte specht, spreeuw (zomer, winter, jong) en gaai. Vorm in `gereedschap/tekenen/soorten3.js`, blok "Tuin en bos" (`extra:'bos'`). Nieuw in `zanger.js`: `draai` (hele plaat kantelen), `schuif`, `voet` (eigen poten), `staartf` (eigen staart), `knip`, `basiskl` (voet van de ondersnavel) en `buitenT`.
+- Zoomen bij een vogel aan een stam: houd het midden zo dat het beeld binnen 800 bij 760 blijft, anders zie je het eind van de stam.
+- `kleiner.py` bewaart tekeninglagen nu op kwaliteit 66 (was 80): 2,3 MB minder, zonder zichtbaar verschil. Tegels van extra kleden (`-w`, `-n`) gebruikt de app niet: haal ze weg na het tekenen, alleen de laag (`-wl`, `-nl`) is nodig.
+- Gewicht van de staartmees is niet bevestigd en staat er daarom niet in. Geluiden: iNaturalist, CC0, gekozen op spectrogram en nog niet beluisterd.
+
 ## Af in 5.7.0
 - **Zip klein houden** (wens van de gebruiker): draai na elke batch `python3 gereedschap/kleiner.py`, voor `uitgeven.py`. Dat scheelde nu 2,5 MB zonder zichtbaar verschil.
 - **Vanaf nu alleen Nederlandse vogels** tekenen en toevoegen. Buitenland pas weer als daar in de chat om gevraagd wordt.
@@ -30,7 +37,7 @@ Live gezet op 25 december: 5.7.0 (tweede batch getekende vogels, vlaggen bij de 
 - De vogel wordt met code getekend, veer voor veer: `veer.js` (penseel, vacht, pennen, poten, riet), `baardman.js` (vorm en vier kleden), `maak.js` (maakt `b-m/v/jm/jv.png`), daarna `node plaat.js <pad naar manrope.woff2>` voor de plaat. Foto's zijn alleen bekeken als voorbeeld, niets is overgetrokken.
 - Live sinds 5.5.0, samen met de vlaggen. Akkoord gekregen.
 - `app/plaat.js`: `PLATEN` met per soort de kleden, zes details (stip, zoom, tikvlak, tekst per kleed) en de drie vraagsoorten `tik`, `kleed` en `kop`. Een soort met `extra:'n3'` in vogels.js staat als kaart onder dat hoofdstuk en telt niet mee in de lessen.
-- `node gereedschap/tekenen/lagen.js <map>` maakt de lagen voor de app. De tegels `baardman-w.webp` en `-w-s.webp` gebruikt de app niet.
+- `node gereedschap/tekenen/lagen.js <map>` maakt de lagen voor de app.
 - Test: `test/plaat5.js`. Voorbeeldfilm: `gereedschap/tekenen/film.js`.
 - Geluid gekozen op spectrogram, nog niet beluisterd. Gewicht en spanwijdte zijn niet bevestigd en staan er daarom niet in.
 

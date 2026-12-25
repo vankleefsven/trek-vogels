@@ -893,5 +893,386 @@ const PLATEN = {
       }
     ],
     les: () => plaatRij('ijsvogel', ['tik v 0', 'kleed m', 'tik m 3', 'kop v', 'tik j 5', 'kleed j', 'tik m 2', 'kop j'])
+  },
+  boomklever: {
+    kl: { m: 'Man', v: 'Vrouw', j: 'Jong' },
+    kop: { m: 'Zwarte oogstreep en heldere kleuren', v: 'Bruinere oogstreep en wat bleker', j: 'Vage, bruine oogstreep' },
+    heel: {
+      m: ['Man', 'Blauwgrijs met een zwarte oogstreep. De flanken zijn diep roodbruin.'],
+      v: ['Vrouw', 'Lijkt sterk op de man, maar met fletsere flanken.'],
+      j: ['Jonge vogel', 'Nog bleker dan de vrouw, met een vage oogstreep.']
+    },
+    uit: [160, 352, 290],
+    weet: { m: 'Diep roodbruine flanken', v: 'Fletse flanken en een donkere oogstreep', j: 'Vage oogstreep en beige flanken' },
+    toets: [310, 335, 600],
+    d: [
+      {
+        n: 'snavel',
+        p: [62, 408],
+        z: [120, 395, 2.8],
+        vak: [[72, 408, 64, 30]],
+        t: {
+          m: ['Lange, spitse snavel', 'Hiermee haalt hij insecten uit de schors.'],
+          v: ['Lange, spitse snavel', 'Hiermee haalt ze insecten uit de schors.'],
+          j: ['Lange, spitse snavel', 'Dezelfde vorm als bij de ouders.']
+        }
+      },
+      {
+        n: 'oogstreep',
+        p: [225, 330],
+        z: [195, 345, 2.7],
+        vak: [[190, 338, 90, 34]],
+        t: {
+          m: ['Zwarte oogstreep', 'Loopt van de snavel door het oog tot in de nek.'],
+          v: ['Donkere oogstreep', 'Iets bruiner dan bij de man.'],
+          j: ['Vage oogstreep', 'Bruin en minder scherp.']
+        }
+      },
+      {
+        n: 'buik',
+        p: [250, 425],
+        z: [255, 410, 2.3],
+        vak: [[255, 425, 100, 58]],
+        t: {
+          m: ['Oranje buik', 'De keel en wang zijn juist helder wit.'],
+          v: ['Lichtoranje buik', 'De keel en wang zijn juist helder wit.'],
+          j: ['Beige buik', 'Bleker dan bij de ouders.']
+        }
+      },
+      {
+        n: 'flank',
+        p: [445, 350],
+        z: [435, 335, 2.3],
+        vak: [[450, 335, 66, 100]],
+        t: {
+          m: ['Roodbruine flank', 'Diep van kleur. Zo herken je de man.'],
+          v: ['Fletse flank', 'Hier zie je het verschil met de man het best.'],
+          j: ['Beige flank', 'Nog veel bleker dan bij de man.']
+        }
+      },
+      {
+        n: 'rug',
+        p: [330, 245],
+        z: [340, 255, 2.1],
+        vak: [[335, 245, 135, 66]],
+        t: {
+          m: ['Blauwgrijze rug', 'Eén kleur, van zijn kruin tot zijn staart.'],
+          v: ['Blauwgrijze rug', 'Een tintje bleker dan bij de man.'],
+          j: ['Grijzige rug', 'Doffer dan bij de ouders.']
+        }
+      },
+      {
+        n: 'poten',
+        p: [345, 540],
+        z: [370, 515, 2.4],
+        vak: [[370, 515, 80, 62]],
+        t: {
+          m: ['Sterke poten', 'Daarmee klimt hij ook met de kop omlaag.'],
+          v: ['Sterke poten', 'Daarmee klimt ze ook met de kop omlaag.'],
+          j: ['Lichte poten', 'Bleker dan bij een volwassen vogel.']
+        }
+      }
+    ],
+    les: () => plaatRij('boomklever', ['tik m 1', 'kleed v', 'tik m 4', 'tik v 3', 'kop m', 'tik j 1', 'kleed j', 'tik m 5'])
+  },
+  staartmees: {
+    kl: { m: 'Volwassen', n: 'Witkop', j: 'Jong' },
+    kop: { m: 'Zwarte wenkbrauw op een witte kop', n: 'Helemaal witte kop', j: 'Donkere wangen en een witte kruin' },
+    heel: {
+      m: ['Volwassen vogel', 'Wit bolletje met zwart en roze. Man en vrouw zien er hetzelfde uit.'],
+      n: ['Witkop', 'In het noorden zijn alle koppen wit. In Nederland zie je er soms ook een.'],
+      j: ['Jonge vogel', 'Donkere wangen, een rode oogring en nog geen roze.']
+    },
+    uit: [205, 190, 290],
+    d: [
+      {
+        n: 'kop',
+        p: [255, 155],
+        r: { m: [255, 155], n: [245, 150], j: [255, 195] },
+        z: [220, 175, 2.6],
+        vak: [[225, 175, 112, 62]],
+        t: {
+          m: ['Zwarte wenkbrauw', 'Een brede streep van de kop naar de rug.'],
+          n: ['Witte kop', 'Geen spoor van een donkere streep.'],
+          j: ['Donkere wangen', 'Een brede, vage band rond het oog.']
+        },
+        q: { j: 'de donkere band' }
+      },
+      {
+        n: 'snavel',
+        p: [118, 215],
+        z: [155, 212, 3.1],
+        vak: [[122, 214, 38, 30]],
+        t: {
+          m: ['Kort snaveltje', 'Stomp en heel klein. Hij eet vooral insecten.'],
+          n: ['Kort snaveltje', 'Stomp en heel klein. Hij eet vooral insecten.'],
+          j: ['Kort snaveltje', 'Net zo klein als bij de ouders.']
+        },
+        q: { m: 'het korte snaveltje', n: 'het korte snaveltje', j: 'het korte snaveltje' }
+      },
+      {
+        n: 'schouder',
+        p: [345, 310],
+        z: [340, 320, 2.3],
+        vak: [[345, 320, 62, 95]],
+        t: {
+          m: ['Roze schouder', 'Een zachtroze vlak tussen al het zwart.'],
+          n: ['Roze schouder', 'Net als bij een vogel met een zwarte wenkbrauw.'],
+          j: ['Bruine schouder', 'Voor zijn eerste winter ruit hij. Dan komt het roze.']
+        }
+      },
+      {
+        n: 'buik',
+        p: [195, 370],
+        z: [215, 370, 2],
+        vak: [[205, 370, 82, 105]],
+        t: {
+          m: ['Donzige buik', 'Hij zet zijn veren vaak op. Zo lijkt hij wel een balletje.'],
+          n: ['Donzige buik', 'Wit, met een vleugje roze onderaan.'],
+          j: ['Donzige buik', 'Wit, zonder roze.']
+        }
+      },
+      {
+        n: 'poten',
+        p: [285, 520],
+        z: [280, 510, 2.4],
+        vak: [[262, 525, 82, 66]],
+        t: {
+          m: ['Dunne pootjes', 'Vaak hangt hij ondersteboven aan een takje.'],
+          n: ['Dunne pootjes', 'Vaak hangt hij ondersteboven aan een takje.'],
+          j: ['Dunne pootjes', 'Donker, net als bij de ouders.']
+        }
+      },
+      {
+        n: 'staart',
+        p: [560, 560],
+        z: [545, 550, 1.9],
+        vak: [[560, 565, 165, 150]],
+        t: {
+          m: ['Lange staart', 'Meer dan de helft van zijn lengte is staart.'],
+          n: ['Lange staart', 'Zwart, met wit langs de rand.'],
+          j: ['Lange staart', 'Al zwart, met wit langs de rand.']
+        }
+      }
+    ],
+    les: () => plaatRij('staartmees', ['tik m 0', 'kleed j', 'tik m 5', 'kop n', 'tik m 2', 'kleed n', 'kop j', 'tik m 1'])
+  },
+  grotebontespecht: {
+    kl: { m: 'Man', v: 'Vrouw', j: 'Jong' },
+    kop: { m: 'Rode vlek in de nek', v: 'Geen rood op de kop', j: 'Rode kruin' },
+    heel: {
+      m: ['Man', 'Zwart-wit, met een rode vlek in de nek.'],
+      v: ['Vrouw', 'Dezelfde tekening, maar zonder rood in de nek.'],
+      j: ['Jonge vogel', 'Rode kruin en een roze onderbuik.']
+    },
+    uit: [396, 142, 300],
+    d: [
+      {
+        n: 'kruin',
+        p: [405, 82],
+        z: [410, 138, 2.8],
+        vak: [[410, 90, 76, 36]],
+        t: {
+          m: ['Zwarte kruin', 'Alleen een jonge vogel heeft hier rood.'],
+          v: ['Zwarte kruin', 'Alleen een jonge vogel heeft hier rood.'],
+          j: ['Rode kruin', 'Bij jonge vrouwtjes is die vaak kleiner.']
+        }
+      },
+      {
+        n: 'nek',
+        p: [478, 140],
+        z: [450, 140, 2.8],
+        vak: [[478, 136, 42, 52]],
+        t: {
+          m: ['Rode nekvlek', 'Alleen de man heeft hem.'],
+          v: ['Zwarte nek', 'Geen rood, dus een vrouw.'],
+          j: ['Zwarte nek', 'Bij een jong zit het rood op de kruin.']
+        }
+      },
+      {
+        n: 'snavel',
+        p: [292, 152],
+        z: [330, 145, 2.7],
+        vak: [[305, 148, 64, 30]],
+        t: {
+          m: ['Stevige snavel', 'Hiermee roffelt hij tien tot zestien keer per seconde.'],
+          v: ['Stevige snavel', 'Ook de vrouw roffelt, maar minder vaak.'],
+          j: ['Stevige snavel', 'Gemaakt om in hout te hakken.']
+        }
+      },
+      {
+        n: 'schouder',
+        p: [462, 310],
+        z: [460, 310, 2.2],
+        vak: [[462, 322, 46, 95]],
+        t: {
+          m: ['Witte schoudervlek', 'Groot en ovaal. Ook van ver goed te zien.'],
+          v: ['Witte schoudervlek', 'Groot en ovaal. Ook van ver goed te zien.'],
+          j: ['Witte schoudervlek', 'Bij een jong is het wit iets doffer.']
+        }
+      },
+      {
+        n: 'buik',
+        p: [402, 500],
+        z: [410, 495, 2.5],
+        vak: [[410, 505, 62, 66]],
+        t: {
+          m: ['Rode onderbuik', 'Felrood, tot onder de staart.'],
+          v: ['Rode onderbuik', 'Net zo rood als bij de man.'],
+          j: ['Roze onderbuik', 'Nog niet zo fel als bij de ouders.']
+        }
+      },
+      {
+        n: 'staart',
+        p: [365, 640],
+        z: [370, 584, 2.2],
+        vak: [[368, 640, 92, 105]],
+        t: {
+          m: ['Stijve staart', 'Daarmee steunt hij tegen de stam.'],
+          v: ['Stijve staart', 'Daarmee steunt ze tegen de stam.'],
+          j: ['Stijve staart', 'Meteen al een steun bij het klimmen.']
+        }
+      }
+    ],
+    les: () => plaatRij('grotebontespecht', ['tik m 1', 'kleed v', 'tik m 3', 'kop j', 'tik j 0', 'kleed m', 'kop v', 'tik m 5'])
+  },
+  spreeuw: {
+    kl: { m: 'Zomer', w: 'Winter', j: 'Jong' },
+    kop: { m: 'Gele snavel en veel glans', w: 'Donkere snavel en veel stippen', j: 'Grijsbruin met een lichte keel' },
+    heel: {
+      m: ['Spreeuw in de zomer', 'Glanzend zwart met een gele snavel. Dit is een man.'],
+      w: ['Spreeuw in de winter', 'Vol lichte stippen, met een donkere snavel.'],
+      j: ['Jonge spreeuw', 'Grijsbruin, zonder glans.']
+    },
+    uit: [172, 158, 300],
+    d: [
+      {
+        n: 'snavel',
+        p: [82, 172],
+        z: [125, 165, 2.8],
+        vak: [[95, 170, 64, 30]],
+        t: {
+          m: ['Gele snavel', 'Blauwgrijs aan de voet: een man. Bij een vrouw is die roze.'],
+          w: ['Donkere snavel', 'Pas tegen de zomer wordt hij geel.'],
+          j: ['Donkere snavel', 'Net zo spits als bij de ouders.']
+        }
+      },
+      {
+        n: 'borst',
+        p: [165, 285],
+        z: [190, 290, 2],
+        vak: [[185, 305, 66, 118]],
+        t: {
+          m: ['Glanzende borst', 'Van dichtbij zie je paars en groen.'],
+          w: ['Gestippelde borst', 'Nieuwe veren hebben witte puntjes. Die slijten er langzaam af.'],
+          j: ['Grijsbruine borst', 'Nog zonder glans.']
+        }
+      },
+      {
+        n: 'rug',
+        p: [372, 250],
+        z: [380, 250, 2.1],
+        vak: [[400, 260, 92, 115]],
+        t: {
+          m: ['Donkere rug', 'Met nog een paar lichte stipjes.'],
+          w: ['Gestippelde rug', 'Op de rug zijn de stippen beige.'],
+          j: ['Bruine rug', 'Egaal, zonder stippen.']
+        }
+      },
+      {
+        n: 'vleugel',
+        p: [350, 385],
+        z: [360, 390, 2.1],
+        vak: [[360, 385, 95, 95]],
+        t: {
+          m: ['Donkere vleugel', 'Elke veer heeft een smal, bruin randje.'],
+          w: ['Donkere vleugel', 'Elke veer heeft een smal, bruin randje.'],
+          j: ['Bruine vleugel', 'Elke veer heeft een lichter randje.']
+        }
+      },
+      {
+        n: 'poten',
+        p: [290, 555],
+        z: [300, 550, 2.4],
+        vak: [[295, 565, 90, 68]],
+        t: {
+          m: ['Rozerode poten', 'Op de grond loopt hij een beetje waggelend.'],
+          w: ['Rozerode poten', 'In de winter zijn ze wat donkerder.'],
+          j: ['Rozerode poten', 'Op de grond loopt hij een beetje waggelend.']
+        }
+      },
+      {
+        n: 'staart',
+        p: [585, 605],
+        z: [570, 585, 2.2],
+        vak: [[580, 605, 85, 80]],
+        t: {
+          m: ['Korte staart', 'Een merel heeft juist een lange staart.'],
+          w: ['Korte staart', 'Een merel heeft juist een lange staart.'],
+          j: ['Korte staart', 'Zo herken je hem naast een jonge merel.']
+        }
+      }
+    ],
+    les: () => plaatRij('spreeuw', ['tik m 0', 'kleed w', 'tik m 5', 'kop j', 'tik w 1', 'kleed j', 'kop m', 'tik m 1'])
+  },
+  gaai: {
+    kl: { m: 'Volwassen', j: 'Jong' },
+    kop: { m: 'Lichte kruin met zwarte streepjes', j: 'Roodbruine kruin en een grijzere snavel' },
+    heel: {
+      m: ['Volwassen vogel', 'Roze-bruin met blauw in de vleugel. Man en vrouw lijken sterk op elkaar.'],
+      j: ['Jonge vogel', 'Donkerder en roder bruin.']
+    },
+    uit: [170, 145, 310],
+    d: [
+      {
+        n: 'kruin',
+        p: [215, 80],
+        z: [200, 100, 2.7],
+        vak: [[205, 90, 92, 42]],
+        t: { m: ['Gestreepte kruin', 'Die zet hij op als hij opgewonden is.'], j: ['Roodbruine kruin', 'Donkerder dan bij een volwassen vogel.'] }
+      },
+      {
+        n: 'snavel',
+        p: [78, 155],
+        z: [120, 155, 2.8],
+        vak: [[88, 155, 58, 34]],
+        t: { m: ['Sterke snavel', 'Daarmee hakt hij noten en slakkenhuizen open.'], j: ['Grijze snavel', 'Lichter dan bij een volwassen vogel.'] }
+      },
+      {
+        n: 'snor',
+        p: [165, 210],
+        z: [180, 195, 2.8],
+        vak: [[160, 205, 42, 58]],
+        t: { m: ['Zwarte snorstreep', 'Een brede streep langs een witte keel.'], j: ['Zwarte snorstreep', 'Meteen al goed te zien.'] }
+      },
+      {
+        n: 'blauw',
+        p: [282, 318],
+        z: [285, 310, 2.7],
+        vak: [[280, 315, 66, 60]],
+        t: {
+          m: ['Blauwe vleugelvlek', 'Lichtblauwe veertjes met fijne, zwarte bandjes.'],
+          j: ['Blauwe vleugelvlek', 'Net zo blauw als bij de ouders.']
+        }
+      },
+      {
+        n: 'wit',
+        p: [362, 392],
+        z: [365, 385, 2.4],
+        vak: [[355, 385, 72, 68]],
+        t: { m: ['Witte vleugelvlek', 'Die valt vooral op als hij vliegt.'], j: ['Witte vleugelvlek', 'Die valt vooral op als hij vliegt.'] }
+      },
+      {
+        n: 'stuit',
+        p: [495, 480],
+        z: [490, 480, 2.3],
+        vak: [[502, 502, 90, 66]],
+        t: {
+          m: ['Witte stuit', 'Vliegt hij weg, dan zie je wit boven een zwarte staart.'],
+          j: ['Witte stuit', 'Vliegt hij weg, dan zie je wit boven een zwarte staart.']
+        }
+      }
+    ],
+    les: () => plaatRij('gaai', ['tik m 3', 'kleed j', 'tik m 2', 'kop m', 'tik m 0', 'tik j 1', 'kop j', 'tik m 5'])
   }
 };

@@ -52,44 +52,46 @@ function vogel(c, V, S) {
   const op = (x, y) => [x0 + ((x - 91) / 355) * (x1 - x0), y0 + ((y - 35) / 467) * (y1 - y0)];
   // ---- staart
   const T = { n: 5, lang: 1, dik: 1, ...V.staart, ...S.staart };
-  plaats(c, STAART, [T.van, T.naar], T.dik, () => {
-    const st = q(T.kl),
-      rd = q(T.rand || T.kl),
-      bu = q(T.buiten || T.kl);
-    [
-      [[404, 484], [700, 742], 8],
-      [[407, 480], [712, 738], 6]
-    ].forEach(([a, b, k], i) =>
-      pen(c, a, b, k, 11, {
-        links: bu,
-        rechts: mix(st, bu, i ? 0.1 : 0.4),
-        rand: bu,
-        randr: rd,
-        randdik: 0.35,
-        punt: 0.88,
-        schaduw: 0.3,
-        kleurT: T.kleurT
-      })
-    );
-    for (const [a, b, k, d] of [
-      [[411, 474], [716, 730], 4, 0.14],
-      [[414, 464], [718, 722], 2, 0.05],
-      [[417, 454], [T.vork ? 700 : 720, T.vork ? 700 : 714], 0, 0.1],
-      [[422, 444], [T.vork ? 716 : 720, T.vork ? 698 : 704], -4, 0]
-    ])
-      pen(c, a, b, k, 11, {
-        links: st.map(v => v * (1 - d * 1.4)),
-        rechts: st.map(v => v * (1 - d)),
-        rand: rd,
-        randr: rd,
-        randdik: 0.16,
-        punt: 0.88,
-        spits: 1.8,
-        schacht: st.map(v => v * 0.45),
-        schaduw: 0.36,
-        kleurT: T.kleurT
-      });
-  });
+  if (V.staartf) V.staartf(c, S, q);
+  else
+    plaats(c, STAART, [T.van, T.naar], T.dik, () => {
+      const st = q(T.kl),
+        rd = q(T.rand || T.kl),
+        bu = q(T.buiten || T.kl);
+      [
+        [[404, 484], [700, 742], 8],
+        [[407, 480], [712, 738], 6]
+      ].forEach(([a, b, k], i) =>
+        pen(c, a, b, k, 11, {
+          links: bu,
+          rechts: mix(st, bu, i ? 0.1 : 0.4),
+          rand: bu,
+          randr: rd,
+          randdik: 0.35,
+          punt: 0.88,
+          schaduw: 0.3,
+          kleurT: T.buitenT || T.kleurT
+        })
+      );
+      for (const [a, b, k, d] of [
+        [[411, 474], [716, 730], 4, 0.14],
+        [[414, 464], [718, 722], 2, 0.05],
+        [[417, 454], [T.vork ? 700 : 720, T.vork ? 700 : 714], 0, 0.1],
+        [[422, 444], [T.vork ? 716 : 720, T.vork ? 698 : 704], -4, 0]
+      ])
+        pen(c, a, b, k, 11, {
+          links: st.map(v => v * (1 - d * 1.4)),
+          rechts: st.map(v => v * (1 - d)),
+          rand: rd,
+          randr: rd,
+          randdik: 0.16,
+          punt: 0.88,
+          spits: 1.8,
+          schacht: st.map(v => v * 0.45),
+          schaduw: 0.36,
+          kleurT: T.kleurT
+        });
+    });
   // ---- kleur: vloeiende ondergrond met daaroverheen de vlekken van de soort (de laatste wint)
   const basis = veld(
       S.veld.map(([x, y, k, r]) => [x, y, q(k), r || 1]),
@@ -257,13 +259,14 @@ function vogel(c, V, S) {
     nx = dy / L0,
     ny = -dx / L0,
     punt = (u, v) => [s[0] + dx * u + nx * v, s[1] + dy * u + ny * v],
+    kn = V.knip || 1, // hoe ver de punt buiten de rug mag
     knip = new Path2D();
   for (const P of [
     lijn(
       V.romp.map(([x, y]) => [x, y]),
       1
     ),
-    [punt(0.56, 60), punt(0.8, 88), punt(1.12, 62), punt(1.12, -80), punt(0.56, -80)]
+    [punt(0.56, 60 * kn), punt(0.8, 88 * kn), punt(1.12, 62 * kn), punt(1.12, -80), punt(0.56, -80)]
   ]) {
     P.forEach((p, i) => (i ? knip.lineTo(...p) : knip.moveTo(...p)));
     knip.closePath();
@@ -507,6 +510,17 @@ function bek(c, V, S, q) {
   };
   vorm(V.beneden, mix(onder[0], onder[1], 0.35), mix(onder[0], onder[1], 0.6), onder[1], S.onderpunt ? q(S.onderpunt) : punt);
   vorm(V.boven, mix(a, [255, 250, 236], 0.3), a, mix(a, b, 0.65), punt);
+  if (S.basiskl) {
+    // andere kleur aan de voet van de ondersnavel, zoals bij de spreeuw
+    const [l, , r] = doos(V.beneden),
+      g = c.createLinearGradient(r, 0, r - (r - l) * 0.55, 0);
+    g.addColorStop(0, css(q(S.basiskl)));
+    g.addColorStop(0.5, css(q(S.basiskl), 0.75));
+    g.addColorStop(1, css(q(S.basiskl), 0));
+    c.fillStyle = g;
+    pad(c, lijn(V.beneden, 1, 10));
+    c.fill();
+  }
   c.strokeStyle = css(
     b.map(v => v * 0.42),
     0.85
@@ -801,13 +815,23 @@ function plaatVan(id, kleed) {
   k.height = H * K;
   const c = k.getContext('2d');
   c.scale(K, K);
+  if (V.draai) {
+    const [h, x, y] = V.draai; // hele plaat gekanteld, bijvoorbeeld de boomklever met de kop omlaag
+    c.translate(x, y);
+    c.rotate((h * Math.PI) / 180);
+    c.translate(-x, -y);
+  }
+  if (V.schuif) c.translate(...V.schuif);
   zaad = 5;
   V.zit(c);
   const kl = hex(S.poot || V.poot);
   zaad = 9;
-  const [a, b] = V.poten;
-  poot(c, ...b, kl, V.pootw || 9, 1);
-  poot(c, ...a, kl, V.pootw || 9);
+  if (V.voet) V.voet(c, kl);
+  else {
+    const [a, b] = V.poten;
+    poot(c, ...b, kl, V.pootw || 9, 1);
+    poot(c, ...a, kl, V.pootw || 9);
+  }
   vogel(c, V, S);
   if (V.voor) {
     zaad = 11;

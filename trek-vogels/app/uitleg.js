@@ -71,6 +71,11 @@ merel;Zwart met een oranjegele snavel|~Gele ring om het oog|~Vrouw en jong zijn 
 huismus;~Grijze kruin en zwarte bef bij de man|~Gestreepte rug|~Tjilpt, vaak in een groep;huis-mus
 winterkoning;Klein en rond met een opgewipte staart|~Lichte wenkbrauw|~Zingt heel hard;win-ter-ko-ning
 ijsvogel;Felblauwe rug en oranje borst|~Lange, spitse snavel|~Duikt naar vis;ijs-vo-gel
+boomklever;~Zwarte oogstreep|~Blauwgrijze rug en oranje buik|Klimt ook met de kop omlaag;boom-kle-ver
+staartmees;Klein bolletje met een heel lange staart|~Roze schouders|~Trekt rond in een groep;staart-mees
+grotebontespecht;Zwart-wit met een rode onderbuik|~Grote, witte schoudervlek|~Roffelt op hout;gro-te -bon-te -specht
+spreeuw;Donker met een paarse en groene glans|~Korte staart|~Doet andere geluiden na;spreeuw
+gaai;Felblauwe vlek in de vleugel|~Zwarte snorstreep|~Witte stuit als hij wegvliegt;gaai
 paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
 tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
 leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik

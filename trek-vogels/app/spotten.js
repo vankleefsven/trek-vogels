@@ -798,7 +798,14 @@ function soort(id, k = 'm') {
   const fs = KL.filter(([c]) => heeft(v, c)),
     naam = c => (c === 'm' && !heeft(v, 'v') && !v.pf ? 'Volwassen' : KL.find(x => x[0] === c)[1]),
     mt = MAAT[id] || ['', ''],
-    maat = { roodborst: 'ongeveer als een koolmees', merel: 'iets groter dan een spreeuw' }[id] || groot(v.cm), // niet met zichzelf vergelijken
+    maat =
+      {
+        roodborst: 'ongeveer als een koolmees',
+        merel: 'iets groter dan een spreeuw',
+        spreeuw: 'iets kleiner dan een merel',
+        staartmees: 'een klein bolletje met een lange staart',
+        grotebontespecht: 'ongeveer als een merel'
+      }[id] || groot(v.cm), // niet met zichzelf vergelijken
     Wi = WIKI[id] || {},
     br = BRON[id];
   vel(

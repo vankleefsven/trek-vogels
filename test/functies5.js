@@ -14,8 +14,8 @@ const uit=await Promise.allSettled([
 })(),
 (async()=>{ // uitstapje, back-up
  const [p,c]=await nieuw({ob:1,piep:false});await p.click('#nav [data-w=spotten]');await p.click('[data-a=opstap]');await p.click('[data-w=m][data-a=land]');await p.click('[data-a=opstapnu]');T('kans Marokko',(await p.locator('#treffers .tel').innerText()).includes('Marokko'));
- await p.fill('#zoek','grutto');await p.locator('[data-a=vink][data-w=grutto]').click();await p.fill('#zoek','grutto');await p.locator('[data-a=vink][data-w=grutto]').click();await p.fill('#zoek','boomkl');await p.locator('.vink').first().click();await p.fill('#zoek','Iets Geks');await p.click('.kn.breed[data-a=vinkeigen]');
- let d=await D(p);T('3 soorten, grutto 2',d.z.length===3&&d.z[0].n===2&&d.z[1].eigen==='Boomklever'&&d.z[2].eigen==='Iets Geks');
+ await p.fill('#zoek','grutto');await p.locator('[data-a=vink][data-w=grutto]').click();await p.fill('#zoek','grutto');await p.locator('[data-a=vink][data-w=grutto]').click();await p.fill('#zoek','appelv');await p.locator('.vink').first().click();await p.fill('#zoek','Iets Geks');await p.click('.kn.breed[data-a=vinkeigen]');
+ let d=await D(p);T('3 soorten, grutto 2',d.z.length===3&&d.z[0].n===2&&d.z[1].eigen==='Appelvink'&&d.z[2].eigen==='Iets Geks');
  await p.reload();T('uitstapje na herstart',(await p.locator('.veldkop h1').innerText()).startsWith('3'));
  await p.click('.hulp');T('land al ingevuld',await p.locator('.vraagkop h1').innerText()==='Hoe groot is hij?');await p.click('.k-b [data-a=weetniet], [data-a=weetniet]').catch(()=>{});
  await p.click('#nav [data-w=spotten]');await p.fill('#zoek','kluut');await p.click('.wie[data-w=kluut]');T('info onderweg',await p.locator('.soortnaam').innerText()==='KLUUT'||true);await p.click('.binnen [data-a=vink]');T('gezien via info',(await D(p)).z.length===4);await p.click('.dicht-k');

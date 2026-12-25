@@ -21,7 +21,7 @@ def een(naam):
     laag = beeld.mode == 'RGBA'  # doorzichtige laag van een tekening
     beeld = beeld.convert('RGBA' if laag else 'RGB')
     uit = io.BytesIO()
-    beeld.save(uit, 'WEBP', method=6, **(dict(quality=80, alpha_quality=85) if laag else dict(quality=76)))
+    beeld.save(uit, 'WEBP', method=6, **(dict(quality=66, alpha_quality=80) if laag else dict(quality=76)))
     nieuw = uit.getvalue()
     fout = ((vlak(beeld) - vlak(Image.open(io.BytesIO(nieuw)).convert(beeld.mode))) ** 2).mean()
     if len(nieuw) > oud * 0.85 or 10 * np.log10(255**2 / max(fout, 1e-9)) < 39.5:
