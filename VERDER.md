@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.8.0 (wandeling op Spotten en derde batch getekende vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.9.0 (vierde batch getekende vogels en de wandeling hersteld). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live (wordt 5.9.0)
+## Af in 5.9.0
 
 - **Vierde batch getekend**: boomkruiper (met de taigaboomkruiper als dubbelganger, kleed `n`, geen jong), zanglijster, groenling (man, vrouw, jong), heggenmus en ekster. Vorm in `gereedschap/tekenen/soorten4.js`, blok "Park en heg" (`extra:'park'`).
 - Nieuw in `zanger.js`: `groot` (plaat schalen: [factor, x, y]), `vorm` (andere vorm per kleed) en `nagel` (langere achternagel, via `voet`).
