@@ -658,8 +658,22 @@ async function haalAlles() {
   if (haalt) return (haalt = haalt.then(haalNu)); // een nieuw gebied erbij terwijl hij nog bezig is
   haalt = haalNu();
 }
+// Pas ophalen als de telefoon klaar is met overschakelen op een nieuwe versie: tegelijk kan het scherm bij herladen blijven hangen.
+async function overgezet() {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    await Promise.race([reg.update(), new Promise(k => setTimeout(k, 8000))]);
+    const w = reg.installing || reg.waiting || reg.active;
+    if (w.state === 'activated') return;
+    await new Promise(k => {
+      w.addEventListener('statechange', () => /^(activated|redundant)$/.test(w.state) && k());
+      setTimeout(k, 60000);
+    });
+  } catch (e) {} // zonder internet valt er niets over te schakelen
+}
 async function haalNu() {
   try {
+    await overgezet();
     caches.delete('trekmedia-1');
     const c = await caches.open('trekmedia-2'),
       l = [
@@ -841,7 +855,7 @@ const klaarMet = k => k in ant;
 
 // de beste treffer groot in beeld, met wat er klopt en twee duidelijke knoppen
 const treffer = ({ v, waarom }) =>
-  `<section class="treffer"><button data-a="soort" data-w="${v.id}" aria-label="Bekijk ${v.nl}">${beeld(v, 'm')}<span><b>${breek(v.nl)}</b><em>${v.sci}</em></span></button>${waarom.length ? `<ul aria-label="Dit klopt">${waarom.map(x => `<li>${IC.v}${x[0].toUpperCase() + x.slice(1)}</li>`).join('')}</ul>` : ''}<div class="acties"><button class="kn" data-a="vink" data-w="${v.id}">Dit is hem</button><button class="kn licht" data-a="soort" data-w="${v.id}">Bekijk</button></div></section>`;
+  `<section class="treffer"><button data-a="soort" data-w="${v.id}" aria-label="Bekijk ${v.nl}">${beeld(v, 'm')}<span><b style="--l:${Math.max(...v.nl.split(' ').map(x => x.length))}">${v.nl}</b><em>${v.sci}</em>${waarom.length ? `<span class="klopt" role="list" aria-label="Dit klopt">${waarom.map(x => `<i role="listitem">${IC.v}${x[0].toUpperCase() + x.slice(1)}</i>`).join('')}</span>` : ''}</span></button><div class="acties"><button class="kn" data-a="vink" data-w="${v.id}">Dit is hem</button><button class="kn licht" data-a="soort" data-w="${v.id}">Bekijk</button></div></section>`;
 const kansRij = (x, beste) =>
   `<li><button class="wie" data-a="soort" data-w="${x.v.id}">${beeld(x.v, 'm', 1)}<span><b>${breek(x.v.nl)}</b><small>${x.waarom.length ? 'Klopt: ' + x.waarom.join(', ') : 'Past gedeeltelijk'}</small><em><i style="width:${Math.round((x.s / beste) * 100)}%"></i></em></span></button><button class="vink" data-a="vink" data-w="${x.v.id}" aria-label="Dit is hem: ${x.v.nl}">${IC.v}</button></li>`;
 

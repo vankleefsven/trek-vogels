@@ -63,6 +63,12 @@ const DOE = {
     bewaar();
     speelKnoop(w);
   },
+  obtoets(w) {
+    D.ob = 1;
+    bewaar();
+    speelToets(w);
+  },
+  toetsje: speelToets,
   obspot() {
     D.ob = 1;
     bewaar();

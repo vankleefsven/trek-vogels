@@ -23,6 +23,8 @@ const { chromium, devices } = require('playwright');
         await p.locator('.boekje').click(); await p.waitForTimeout(700); T(n + ' tik op het boekje', /Vogel toevoegen/.test(await p.locator('.vel h2').first().innerText())); await p.evaluate(() => DOE.sluit()); await p.waitForTimeout(500);
       }
     }
+    await p.evaluate(() => welkom(2)); await p.waitForTimeout(1200); const q = () => p.evaluate(() => { const k = document.querySelector('.welkom>.tafereel'), d = k.getContext('2d').getImageData(0, 0, k.width, k.height).data; let s = 0; for (let i = 0; i < d.length; i += 52) s = (s * 31 + d[i]) | 0; return s; }), a1 = await q(); await p.waitForTimeout(400);
+    T(`${n} polder ${stil ? 'staat stil' : 'beweegt'}`, ((await q()) === a1) === !!stil); const o = await p.evaluate(() => { const e = document.querySelector('.welkom'), l = [...e.querySelectorAll('.kn')].at(-1).getBoundingClientRect(); return [e.scrollHeight - e.clientHeight, Math.round(innerHeight - l.bottom)]; }); T(n + ' polder: alle knoppen in beeld', o[0] <= 0 && o[1] >= 0, o.join()); await p.screenshot({ path: `${__dirname}/ta-${n}-polder.png` });
     await c.close();
   };
   await Promise.all([[402, 874, 96, 34, 'light'], [402, 874, 96, 34, 'dark'], [320, 568, 20, 0, 'dark'], [375, 667, 20, 0, 'light', 1]].map(x => een(x).catch(e => T(x.join(), 0, e.message.slice(0, 300)))));

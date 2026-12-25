@@ -2,6 +2,14 @@
 
 Live gezet op 25 december: 5.15.0 (bewegend veldboekje, molen en verrekijker). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Molen met vogels op "Hoeveel weet je al?"** (verzoek van de gebruiker): tafereel `polder` in `tafereel.js`, met koeien, kerkje, weerspiegeling en trekvogels. Licht en donker.
+- **Een vogel staat helemaal in beeld of is op de kop uitgesneden, nooit ertussenin** (verzoek van de gebruiker). De uitslag van Herkennen heeft nu een vierkant beeld met de naam en wat er klopt ernaast. `--l` is het langste woord van de naam, zodat een naam nooit afbreekt. Test: `test/kader5.js` meet alle vogels.
+- **Een toets gaat over een hoofdstuk** (verzoek van de gebruiker: met een toets waren alle lessen klaar). `speelToets(hoofdstuk)`: tien vragen, elke vogel twee keer, waarvan een keer op de tekening. Bij acht goed is alleen dat hoofdstuk klaar en kun je door met de volgende toets. Te vinden op het beginscherm, bij les 1 van elk hoofdstuk en in het spiekbriefje. De Eindtoets (`ntoets`, twintig vragen) sluit het pad af en geeft geen lessen cadeau. Oude voortgang blijft staan. Test: `test/toets5.js`.
+- **Hangend scherm na een update** (zat er al in): herladen terwijl de telefoon overschakelt op een nieuwe versie en tegelijk alle tekeningen ophaalt, kon het scherm laten hangen tot je de app opnieuw opende. `overgezet()` in `spotten.js` wacht nu eerst op de overschakeling.
+- `test/tuin5.js` maakt alleen nog schermfoto's met `FOTO=1`. `test/donker5.js` en `test/treffer5.js` gebruiken nog buitenlandse vogels en werken niet meer.
+
 ## Af in 5.15.0
 
 - **Tafereeltjes in plaats van losse vogels** (verzoek van de gebruiker), `app/tafereel.js` (`TAFEREEL`): een veldboekje op de lege levenslijst (een potlood schrijft, schetst en vinkt af, daarna slaat het blad om; tikken opent Vogel toevoegen), een molen bij Nederland op Leren en een verrekijker bij Nederland op Nog te zien. Stil bij rustige weergave en achter een blad. `TAFEREEL.zet(t)` zet ze op een vast moment. `MODEL` = vogels waarvan de kop (`-mk`) los op papier past. Handschrift: `caveat.woff2` (OFL, alleen letters). Test: `test/tafereel5.js`.

@@ -684,6 +684,333 @@ const TAFEREEL = (() => {
     }
   }
 
+  /* ---------- de polder in het groot, bij Hoeveel weet je al? ---------- */
+  // een grondzeiler met stelling; (0, 0) is de voet, omhoog is negatief
+  function groteMolen(c, t, n) {
+    const vlak = (kl, ...p) => {
+        c.fillStyle = kl;
+        c.beginPath();
+        for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+        c.fill();
+      },
+      lijn = (kl, b, ...p) => {
+        c.strokeStyle = kl;
+        c.lineWidth = b;
+        c.beginPath();
+        for (let i = 0; i < p.length; i += 4) {
+          c.moveTo(p[i], p[i + 1]);
+          c.lineTo(p[i + 2], p[i + 3]);
+        }
+        c.stroke();
+      };
+    c.lineCap = 'round';
+    // stenen voet in drie vlakken
+    const steen = n ? ['#7a5340', '#664435', '#4b3229'] : ['#c07a54', '#a96343', '#844a33'];
+    vlak(steen[0], -11.5, 0, -9.8, -19, -4, -19, -4.7, 0);
+    vlak(steen[1], -4.7, 0, -4, -19, 4, -19, 4.7, 0);
+    vlak(steen[2], 4.7, 0, 4, -19, 9.8, -19, 11.5, 0);
+    for (let y = -1.8, r = 0; y > -18; y -= 1.55, r++) {
+      const h = mix(11.5, 9.8, -y / 19);
+      lijn(n ? '#0000001f' : '#5b2f1e26', 0.18, -h, y, h, y);
+      for (let x = -h + 1.2 + (r % 2) * 1.1; x < h - 0.4; x += 2.2) lijn(n ? '#0000001a' : '#5b2f1e1f', 0.16, x, y, x, y - 1.55);
+    }
+    // rieten romp
+    const riet = n ? ['#7d6a4b', '#675640', '#473b2d'] : ['#c2a26c', '#a58554', '#7b613c'];
+    vlak(riet[0], -9, -19, -5.5, -45, -2.3, -45, -3.8, -19);
+    vlak(riet[1], -3.8, -19, -2.3, -45, 2.3, -45, 3.8, -19);
+    vlak(riet[2], 3.8, -19, 2.3, -45, 5.5, -45, 9, -19);
+    for (let i = 0; i < 9; i++) {
+      const y = -21.6 - i * 2.7,
+        h = mix(9, 5.5, (-y - 19) / 26);
+      c.strokeStyle = n ? '#00000024' : '#4d381c24';
+      c.lineWidth = 0.32;
+      c.beginPath();
+      for (let k = 0; k <= 14; k++) c.lineTo(mix(-h, h, k / 14), y + (k % 2) * 0.45 + S(k * 2.1 + i) * 0.2);
+      c.stroke();
+    }
+    lijn(n ? '#d7c79a40' : '#fff0c866', 0.3, -3.8, -19, -2.3, -45);
+    lijn(n ? '#00000033' : '#3d2b1530', 0.3, 3.8, -19, 2.3, -45);
+    // deur en ramen
+    const ruit = (x, y, b, h) => {
+      c.fillStyle = n ? '#f4ecd1' : '#fbf5e4';
+      c.fillRect(x - b / 2 - 0.35, y - 0.35, b + 0.7, h + 0.7);
+      c.fillStyle = n ? '#f6c56d' : '#40604f';
+      c.fillRect(x - b / 2, y, b, h);
+      lijn(n ? '#f4ecd1' : '#fbf5e4', 0.26, x, y, x, y + h, x - b / 2, y + h / 2, x + b / 2, y + h / 2);
+    };
+    ruit(0, -29.5, 2.1, 2.9);
+    ruit(0, -38.6, 1.7, 2.3);
+    ruit(-7, -13.5, 1.9, 2.8);
+    ruit(7.1, -13.5, 1.9, 2.8);
+    c.fillStyle = n ? '#f4ecd1' : '#fbf5e4';
+    c.beginPath();
+    c.roundRect(-2.6, -9.3, 5.2, 9.3, [2.6, 2.6, 0, 0]);
+    c.fill();
+    c.fillStyle = n ? '#2d5a41' : '#2f6b4a';
+    c.beginPath();
+    c.roundRect(-2, -8.6, 4, 8.6, [2, 2, 0, 0]);
+    c.fill();
+    lijn(n ? '#1d3f2d' : '#1f4d35', 0.26, 0, -8.4, 0, 0, -2, -4.2, 2, -4.2);
+    // stelling: de omloop met schoren en hek
+    const hout = n ? '#cbbd95' : '#f4ead0',
+      donkerHout = n ? '#3c3126' : '#6d5235';
+    lijn(donkerHout, 0.55, -13.6, -19, -10.2, -13.6, 13.6, -19, 10.2, -13.6, -7.4, -19, -6.4, -14.6, 7.4, -19, 6.4, -14.6);
+    vlak(donkerHout, -14.6, -19.9, 14.6, -19.9, 14.2, -18.7, -14.2, -18.7);
+    for (let i = 0; i <= 10; i++) lijn(hout, 0.36, -14.2 + i * 2.84, -19.8, -14.2 + i * 2.84, -22.8);
+    lijn(hout, 0.45, -14.4, -22.9, 14.4, -22.9);
+    lijn(hout, 0.3, -14.3, -21.4, 14.3, -21.4);
+    // kap
+    c.fillStyle = verloop(c, -53, -44, n ? ['#57493a', '#382e24'] : ['#8a6a45', '#5b4329']);
+    c.beginPath();
+    c.moveTo(-6.9, -44.4);
+    c.bezierCurveTo(-6.6, -50, -3.6, -53, 0, -53.2);
+    c.bezierCurveTo(3.6, -53, 6.6, -50, 6.9, -44.4);
+    c.closePath();
+    c.fill();
+    vlak(n ? '#d7c79a' : '#f4ead0', -7.1, -45.1, 7.1, -45.1, 6.9, -44.1, -6.9, -44.1);
+    // wieken: tegen de klok in, het zeil aan één kant van de roede
+    c.save();
+    c.translate(0, -47.4);
+    c.rotate(-t * 0.5 - 0.42);
+    for (let i = 0; i < 4; i++) {
+      c.rotate(PI / 2);
+      c.fillStyle = n ? '#d9bd8b80' : '#f8e8c6e6';
+      c.beginPath();
+      c.moveTo(0.4, -25.6);
+      c.lineTo(4.9, -25.6);
+      c.quadraticCurveTo(5.4, -15, 4.7, -5.2);
+      c.lineTo(0.4, -5.2);
+      c.fill();
+      c.strokeStyle = n ? '#e0cda2' : '#7a5a3a';
+      c.lineWidth = 0.24;
+      c.beginPath();
+      for (let y = -25.6; y <= -5; y += 1.7) {
+        c.moveTo(-1.5, y);
+        c.lineTo(5, y);
+      }
+      for (const x of [1.7, 3.3, 5]) {
+        c.moveTo(x, -25.6);
+        c.lineTo(x, -5.2);
+      }
+      c.moveTo(-1.5, -25.6);
+      c.lineTo(-1.5, -7);
+      c.stroke();
+      lijn(n ? '#eadab3' : '#5e4128', 0.95, 0, 0, 0, -26.4);
+    }
+    c.fillStyle = n ? '#e9b56a' : '#c4693c';
+    c.beginPath();
+    c.arc(0, 0, 1.5, 0, 7);
+    c.fill();
+    c.fillStyle = '#ffffff66';
+    c.beginPath();
+    c.arc(-0.4, -0.4, 0.5, 0, 7);
+    c.fill();
+    c.restore();
+  }
+  const koe = (c, x, y, g, k, t, n) => {
+    c.save();
+    c.translate(x, y);
+    c.scale(g * k, g);
+    c.fillStyle = n ? '#cfcdb4' : '#fbf6e6';
+    c.beginPath();
+    c.roundRect(-3.4, -4.4, 6.6, 2.9, 1);
+    for (const q of [-3, -2, 1.7, 2.6]) c.rect(q, -2, 0.6, 2);
+    c.fill();
+    // de kop graast
+    c.save();
+    c.translate(3, -3.8);
+    c.rotate(0.75 + S(t * 0.8 + x) * 0.12);
+    c.beginPath();
+    c.roundRect(-0.3, -0.7, 2.7, 1.4, 0.6);
+    c.fill();
+    c.restore();
+    c.fillStyle = n ? '#2b2b25' : '#3d332b';
+    c.beginPath();
+    c.ellipse(-1.9, -3.7, 1.2, 0.8, 0.2, 0, 7);
+    c.ellipse(1.4, -3.2, 1.1, 0.9, -0.3, 0, 7);
+    c.fill();
+    c.restore();
+  };
+  function polder(c, W0, H0, t) {
+    const n = donker(),
+      s = H0 / 100,
+      W = W0 / s,
+      wal = 79,
+      mx = W * 0.64;
+    c.scale(s, s);
+    c.lineCap = c.lineJoin = 'round';
+    c.fillStyle = verloop(c, 0, 72, n ? ['#17332f', '#2f5a4d', '#789076'] : ['#a9d0cd', '#d6e6d2', '#fbeccb']);
+    c.fillRect(0, 0, W, 100);
+    // zon of maan met een zachte gloed
+    const zx = W * 0.24,
+      zy = 27,
+      g = c.createRadialGradient(zx, zy, 5, zx, zy, 34);
+    g.addColorStop(0, n ? '#f6efd366' : '#fff4c9e6');
+    g.addColorStop(1, n ? '#f6efd300' : '#fff4c900');
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, 70);
+    c.fillStyle = n ? '#f3ecd0' : '#fff7d6';
+    c.beginPath();
+    c.arc(zx, zy, 6.6, 0, 7);
+    c.fill();
+    if (n) {
+      c.fillStyle = '#d9d2b480';
+      for (const [a, b, r] of [
+        [-1.8, -1.2, 1.5],
+        [2, 1.6, 1.9],
+        [1.6, -2.8, 0.9]
+      ]) {
+        c.beginPath();
+        c.arc(zx + a, zy + b, r, 0, 7);
+        c.fill();
+      }
+    }
+    for (const [y, m, v, o, a] of [
+      [12, 1.05, 1.5, 88, 0.85],
+      [22, 0.7, 1, 20, 0.6],
+      [40, 0.55, 0.7, 60, 0.45]
+    ]) {
+      c.fillStyle = n ? `rgba(200,222,200,${a * 0.16})` : `rgba(255,255,255,${a})`;
+      wolk(c, ((t * v + o) % (W + 50)) - 30, y, m);
+    }
+    // ver weg: een sliert ganzen
+    c.fillStyle = c.strokeStyle = n ? '#cfdcc4' : '#5d7d70';
+    const gx = ((t * 3.6 + W * 0.62) % (W + 70)) - 6;
+    for (let i = 0; i < 9; i++) {
+      const r = Math.ceil(i / 2),
+        k = i % 2 ? 1 : -0.55;
+      tekenVogel(c, gx - r * 4.6, 15 + k * r * 1.9 - gx * 0.03 + S(t * 0.8 + i) * 0.35, 2.7, t * 9 + i * 1.6, 0.8, -0.03);
+    }
+    // horizon met bomen, kerkje en een molentje
+    c.fillStyle = n ? '#3f6656' : '#b4cbab';
+    c.beginPath();
+    c.moveTo(0, 72);
+    for (let x = 0; x <= W + 3; x += 2.4) c.lineTo(x, 65.8 - Math.abs(S(x * 0.41)) * 1.1 - Math.max(0, S(x * 0.083 + 0.6)) * 1.5);
+    c.lineTo(W, 72);
+    c.fill();
+    c.fillStyle = n ? '#35594a' : '#9dba96';
+    c.beginPath();
+    c.moveTo(W * 0.1, 67);
+    c.lineTo(W * 0.1, 58.6);
+    c.lineTo(W * 0.1 + 1.6, 52.4);
+    c.lineTo(W * 0.1 + 3.2, 58.6);
+    c.lineTo(W * 0.1 + 3.2, 61);
+    c.lineTo(W * 0.1 + 9, 61);
+    c.lineTo(W * 0.1 + 10.4, 67);
+    c.fill();
+    c.save();
+    c.translate(W * 0.36, 66.5);
+    c.beginPath();
+    c.moveTo(-2, 0);
+    c.lineTo(-1.1, -7);
+    c.lineTo(1.1, -7);
+    c.lineTo(2, 0);
+    c.fill();
+    c.translate(0, -7);
+    c.rotate(-t * 0.7);
+    c.strokeStyle = c.fillStyle;
+    c.lineWidth = 0.75;
+    c.beginPath();
+    for (const q of [0, 1, 2, 3]) {
+      c.moveTo(0, 0);
+      c.lineTo(C((q * PI) / 2) * 4.6, S((q * PI) / 2) * 4.6);
+    }
+    c.stroke();
+    c.restore();
+    // weiland met sloten
+    c.fillStyle = verloop(c, 65, wal, n ? ['#456c4b', '#2c5037'] : ['#b7cd8b', '#8bb064']);
+    c.fillRect(0, 66, W, wal - 64);
+    c.strokeStyle = n ? '#6d927a80' : '#d3e6d6cc';
+    for (const [y, b] of [
+      [68.4, 0.45],
+      [71.4, 0.7]
+    ]) {
+      c.lineWidth = b;
+      c.beginPath();
+      c.moveTo(0, y);
+      c.lineTo(W, y - 0.5);
+      c.stroke();
+    }
+    koe(c, W * 0.2, 75, 0.82, 1, t, n);
+    koe(c, W * 0.29, 73.4, 0.62, -1, t, n);
+    koe(c, W * 0.93, 74.4, 0.72, -1, t, n);
+    // vogels achter de molen langs
+    const door = (v, o, y, gr, kl, golf, hoek, b = W + 50) => {
+      const x = ((t * v + o) % b) - 22;
+      c.fillStyle = c.strokeStyle = kl;
+      // slaan, even glijden, weer slaan
+      tekenVogel(c, x, y + S(t * 0.7 + o) * golf, gr, t * 10 + o, 0.35 + 0.65 * glad(0.5 + S(t * 0.9 + o) * 1.3), hoek + C(t * 0.7 + o) * 0.05);
+    };
+    const ver = n ? '#dfe5cb' : '#41614f',
+      dicht = n ? '#f3eed8' : '#24402f';
+    door(7.6, 34, 46, 5.6, ver, 2, -0.04);
+    door(7.6, 24, 50.5, 5.2, ver, 1.6, -0.04);
+    door(7.6, 21, 42.6, 5, ver, 1.7, -0.04);
+    // de dijk en de molen, met zijn spiegeling in het water
+    c.fillStyle = verloop(c, 73, wal + 2, n ? ['#3b6343', '#274731'] : ['#a3c178', '#7da358']);
+    c.beginPath();
+    c.moveTo(mx - 36, wal + 2);
+    c.quadraticCurveTo(mx - 14, 74.6, mx, 74.8);
+    c.quadraticCurveTo(mx + 16, 74.6, mx + 40, wal + 2);
+    c.fill();
+    c.save();
+    c.translate(mx, 76);
+    c.scale(0.98, 0.98);
+    groteMolen(c, t, n);
+    c.restore();
+    c.fillStyle = verloop(c, wal, 100, n ? ['#638d7c', '#2a4d42'] : ['#d7e8d9', '#86b4ab']);
+    const water = new Path2D();
+    water.moveTo(0, wal);
+    water.quadraticCurveTo(W * 0.5, wal - 1.6, W, wal + 0.4);
+    water.lineTo(W, 100);
+    water.lineTo(0, 100);
+    water.closePath();
+    c.fill(water);
+    c.save();
+    c.clip(water);
+    c.globalAlpha = n ? 0.3 : 0.34;
+    c.translate(mx, wal + 1);
+    c.transform(1, 0, S(t * 0.9) * 0.025, -0.62, 0, 0);
+    groteMolen(c, t, n);
+    c.restore();
+    c.strokeStyle = n ? '#e6f0d633' : '#ffffff99';
+    for (let i = 0; i < 15; i++) {
+      const y = wal + 2.2 + ((i * 11) % 18),
+        b = 3 + (y - wal) * 0.45 + (i % 3) * 1.6,
+        x = ((i * 41 + t * (1 + (i % 4) * 0.35)) % (W + 24)) - 12;
+      c.lineWidth = 0.3 + (y - wal) * 0.022;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.quadraticCurveTo(x + b / 2, y - 0.5, x + b, y);
+      c.stroke();
+    }
+    // vogels voor de molen langs, dichterbij en groter
+    door(12.5, W * 0.42, 31, 13.5, dicht, 3, -0.07, W + 62);
+    door(12.5, W * 0.42 - 21, 38.5, 11.5, dicht, 2.4, -0.07, W + 62);
+    // riet vooraan
+    for (let i = 0; i < 34; i++) {
+      const links = i < 19,
+        j = links ? i : i - 19,
+        x = links ? j * 1.75 - 1 : W + 1 - j * 1.8,
+        h = (links ? 25 : 20) * (1 - j / (links ? 27 : 21)) + ((i * 53) % 9),
+        w = (S(t * 1.15 + i * 0.4) * 1.5 + 1.5) * (h / 22);
+      c.strokeStyle = (n ? ['#234a32', '#2f5b3d', '#183626', '#3b6a47'] : ['#5b8a45', '#7ba457', '#416d37', '#93b468'])[i % 4];
+      c.lineWidth = 0.75 + (i % 3) * 0.22;
+      c.beginPath();
+      c.moveTo(x, 102);
+      c.quadraticCurveTo(x, 100 - h * 0.6, x + w, 100 - h);
+      c.stroke();
+      if (i % 4 === 1) {
+        c.strokeStyle = n ? '#86643f' : '#8a5a34';
+        c.lineWidth = 1.7;
+        c.beginPath();
+        c.moveTo(x + w, 100 - h);
+        c.lineTo(x + w * 1.13, 96.2 - h);
+        c.stroke();
+      }
+    }
+  }
+
   /* ---------- verrekijker die de lucht afzoekt ---------- */
   function verrekijker(c, W, H, t) {
     const n = donker();
@@ -801,10 +1128,11 @@ const TAFEREEL = (() => {
   }
 
   /* ---------- draaien ---------- */
-  const SOORT = { boek, molen, verrekijker };
+  const SOORT = { boek, molen, polder, verrekijker };
   const TEKST = {
     boek: 'Een potlood schrijft vogels in een veldboekje en vinkt ze af',
     molen: 'Een molen draait in de polder',
+    polder: 'Vogels vliegen langs een draaiende molen in de polder',
     verrekijker: 'Een verrekijker zoekt naar vogels'
   };
   function een(e) {

@@ -223,12 +223,12 @@ const SRT = {
   u: ['Verhaal', '', 'boek'],
   d: ['Kleden', 'Man, vrouw of jong? En wie lijkt op wie?', 'loep'],
   m: ['Proef', 'Alles van dit hoofdstuk door elkaar.', 'vlag'],
-  t: ['Toets', 'Tien vragen. Met acht goed reis je door.', 'beker']
+  t: ['Eindtoets', 'Twintig vragen over alle vogels door elkaar.', 'beker']
 };
 const uKey = k => k.r + k.n,
   stopVan = k => STOPS.find(s => s.r === k.r);
 const knoopNaam = k =>
-  k.s === 'u' ? UITLEG[uKey(k)].n : k.s === 't' ? `Toets ${stopVan(k).naam}` : `${GROEP[k.r + k.n]}: ${SRT[k.s][0].toLowerCase()}`;
+  k.s === 'u' ? UITLEG[uKey(k)].n : k.s === 't' ? `Eindtoets ${stopVan(k).naam}` : `${GROEP[k.r + k.n]}: ${SRT[k.s][0].toLowerCase()}`;
 const knoopKlaar = k => !!D.pad[k.id] || ('lk'.includes(k.s) && k.ids.every(geleerd));
 const volgende = () => PAD.find(k => k.rt === ROUTE && !knoopKlaar(k));
 function speelKnoop(id) {
@@ -243,8 +243,25 @@ function speelKnoop(id) {
     start({ ...b, ids: [], soort: 'uitleg', st: [p[0][0], p[1][0], p[0][1], p[1][1], p[2][0], p[3][0], p[3][1], p[2][1]] });
   } else if (k.s === 't') {
     const l = hier();
-    start({ ...b, soort: 'toets', ids: l.map(v => v.id), st: schud(l).slice(0, 10).map(toetsVraag) });
+    start({ ...b, soort: 'toets', ids: l.map(v => v.id), st: schud(l).slice(0, 20).map(toetsVraag) });
   } else start({ ...b, st: { l: planEen, k: planTwee, d: planKleden, m: planProef }[k.s](k.ids) });
+}
+
+// Ken je de vogels van een hoofdstuk al? Tien vragen, elke vogel twee keer op een andere manier. Alleen dit hoofdstuk telt dan als klaar.
+const hoofdstukVan = w => LESSEN.find(l => l.r + l.n === w);
+const knopen = w => PAD.filter(k => k.r + k.n === w);
+function speelToets(w) {
+  const { ids } = hoofdstukVan(w),
+    twee = ['kleed', 'kop', 'kop', 'tik', 'tik'];
+  padOpen = null;
+  start({
+    soort: 'toets',
+    hs: w,
+    knoop: knopen(w).at(-1).id,
+    titel: `Toets ${GROEP[w]}`,
+    ids,
+    st: [...schud(ids).map(i => toetsVraag(BIJ[i])), ...schud(ids).map((i, n) => uitPlaat(i, twee[n]))]
+  });
 }
 
 /* vragen voor in de lessen */
@@ -422,8 +439,8 @@ let padOpen = null;
 const GOLF = [0, -1, -1.55, -1, 0, 1, 1.55, 1];
 function wolk(n, ok, nu) {
   const st = D.pad[n.id] || 0,
-    open = ok || nu || n.s === 't';
-  return `<div class="wolk ${open ? '' : 'slot'}"><b>${knoopNaam(n)}</b><p>${n.s === 'u' ? UITLEG[uKey(n)].t : n.s === 't' && !ok ? 'Ken je deze vogels al? Haal acht van de tien en sla de lessen over.' : open ? SRT[n.s][1] : 'Deze komt later. Eerst de lessen hiervoor.'}</p>${ok && st ? `<em aria-label="${st} van 3 sterren">${'★'.repeat(st)}<s>${'★'.repeat(3 - st)}</s></em>` : ''}<button class="kn" data-a="speelknoop" data-w="${n.id}">${ok ? 'Nog een keer' : open ? 'Start' : 'Toch alvast doen'}</button></div>`;
+    open = ok || nu;
+  return `<div class="wolk ${open ? '' : 'slot'}"><b>${knoopNaam(n)}</b><p>${n.s === 'u' ? UITLEG[uKey(n)].t : open ? SRT[n.s][1] : 'Deze komt later. Eerst de lessen hiervoor.'}</p>${ok && st ? `<em aria-label="${st} van 3 sterren">${'★'.repeat(st)}<s>${'★'.repeat(3 - st)}</s></em>` : ''}<button class="kn" data-a="speelknoop" data-w="${n.id}">${ok ? 'Nog een keer' : open ? 'Start' : 'Toch alvast doen'}</button>${n.s === 'l' && !ok ? `<button class="kn kaal" data-a="toetsje" data-w="${n.r + n.n}">Ken ik al, doe de toets</button>` : ''}</div>`;
 }
 function leren() {
   const nu = volgende(),
@@ -565,7 +582,9 @@ function gidsje(w) {
         const v = BIJ[i];
         return `<li><button data-a="soort" data-w="${i}" aria-label="Alles over de ${laag(v)}">${beeld(v, 'm', 1)}</button><div><b>${v.nl}</b>${kenmerken(v)}${v.snd ? `<button class="hoor" data-a="hoor" data-w="${i}">${IC.speel} Beluister</button>` : ''}</div></li>`;
       })
-      .join('')}</ul><div class="plak"><button class="kn breed" data-a="oefengroep" data-w="${w}">Oefen op de tekeningen</button></div>`,
+      .join(
+        ''
+      )}</ul><div class="plak"><button class="kn breed" data-a="oefengroep" data-w="${w}">Oefen op de tekeningen</button>${knopen(w).every(knoopKlaar) ? '' : `<button class="kn kaal breed" data-a="toetsje" data-w="${w}">Ken ik al, doe de toets</button>`}</div>`,
     GROEP[w]
   );
 }
@@ -610,15 +629,16 @@ function welkom(st = 0) {
       `<button class="kn licht" data-a="welkom" data-w="2">Verder in de browser</button>`
     ],
     [
-      'ijsvogel',
+      'polder',
       'Hoeveel weet je al?',
-      'Ken je veel Nederlandse vogels? Maak dan de toets. Met acht van de tien goed sla je de lessen over.',
-      `<button class="kn" data-a="ob" data-w="${PAD[0].id}">Begin met les 1</button><button class="kn licht" data-a="ob" data-w="ntoets">Maak de toets</button><button class="kn kaal" data-a="obspot">Ik wil alleen spotten</button>`
+      'Ken je de eerste vijf vogels al? Haal acht van de tien vragen en je slaat hoofdstuk 1 over.',
+      `<button class="kn" data-a="ob" data-w="${PAD[0].id}">Begin met les 1</button><button class="kn licht" data-a="obtoets" data-w="${LESSEN[0].r + LESSEN[0].n}">Maak de eerste toets</button><button class="kn kaal" data-a="obspot">Ik wil alleen spotten</button>`
     ]
   ][st];
   $('#laag').innerHTML =
-    `<div class="welkom" role="dialog" aria-modal="true" aria-label="${s[1]}">${s[0] ? beeld(BIJ[s[0]]) : '<canvas id="bol" aria-hidden="true"></canvas>'}<div><h1>${s[1]}</h1><p>${s[2]}</p>${s[3]}</div></div>`;
+    `<div class="welkom" role="dialog" aria-modal="true" aria-label="${s[1]}">${s[0] === 'polder' ? TAFEREEL.html('polder') : s[0] ? beeld(BIJ[s[0]]) : '<canvas id="bol" aria-hidden="true"></canvas>'}<div><h1>${s[1]}</h1><p>${s[2]}</p>${s[3]}</div></div>`;
   if ($('#bol')) maakBol($('#bol'), { route: 'trek', draai: true });
+  TAFEREEL.start();
 }
 
 /* ---------- instellingen ---------- */
@@ -1021,7 +1041,7 @@ function quizKlaar() {
   } else if (Q.soort === 'toets') {
     const nodig = Math.ceil(Q.n * 0.8);
     gehaald = Q.goed >= nodig;
-    if (gehaald) {
+    if (gehaald && Q.hs) {
       Q.ids.forEach(id => {
         const l = (D.l[id] ||= { n: 0, d: 0 });
         if (l.n < 3) {
@@ -1029,16 +1049,17 @@ function quizKlaar() {
           l.d = Date.now() + (4 + Math.random() * 8) * DAG;
         }
       });
-      const r = PAD.find(k => k.id === Q.knoop).r;
-      if (!D.pad[Q.knoop] && reist()) reis = r;
-      PAD.filter(k => k.r === r).forEach(k => (D.pad[k.id] ||= 1));
+      knopen(Q.hs).forEach(k => (D.pad[k.id] ||= 1));
     }
+    if (gehaald && !Q.hs && !D.pad[Q.knoop] && reist()) reis = PAD.find(k => k.id === Q.knoop).r;
     Q.fout.forEach(id => {
       D.l[id] = { n: Math.max(gehaald ? 2 : 0, Math.min(niv(id), 2)), d: Date.now() };
     });
-    kop = gehaald ? (reist() ? 'Je reist door' : 'Toets gehaald') : 'Nog even oefenen';
+    kop = gehaald ? (reis ? 'Je reist door' : 'Toets gehaald') : 'Nog even oefenen';
     txt = gehaald
-      ? 'Je kent deze vogels. De lessen kun je later altijd nog doen.'
+      ? Q.hs
+        ? `Je kent hoofdstuk ${LESSEN.indexOf(hoofdstukVan(Q.hs)) + 1} en slaat het over. De lessen kun je later altijd nog doen.`
+        : 'Je kent de vogels uit alle hoofdstukken.'
       : `Je had er ${Q.goed} goed en ${nodig} nodig. De lessen helpen je op weg.`;
   } else {
     if (Q.soort === 'les')
@@ -1063,6 +1084,8 @@ function quizKlaar() {
   }
   if (Q.knoop && gehaald) D.pad[Q.knoop] = Math.max(D.pad[Q.knoop] || 0, sterren);
   if (Q.knoop) volg = volgende()?.id || '';
+  // na een gehaalde toets meteen door kunnen met die van het volgende hoofdstuk
+  const door = Q.hs && gehaald && LESSEN.find(l => l.r === hoofdstukVan(Q.hs).r && knopen(l.r + l.n).some(k => !knoopKlaar(k)));
   const id = kies1(Q.ids.length ? Q.ids : [Q.st[0].sp]),
     v = BIJ[id];
   bewaar();
@@ -1083,7 +1106,7 @@ function quizKlaar() {
          .join('')}</div></section>`
      : ''
  }
-</div><div class="qvoet"><button class="kn" data-a="klaarverder">Verder</button></div></div>`;
+</div><div class="qvoet ${door ? 'paar' : ''}"><button class="kn" data-a="klaarverder">Verder</button>${door ? `<button class="kn licht" data-a="toetsje" data-w="${door.r + door.n}">Volgende toets: ${laagNaam(GROEP[door.r + door.n])}</button>` : ''}</div></div>`;
   {
     const q = $('.einde .qin');
     q.classList.toggle('krap', q.scrollHeight > q.clientHeight + 2);
@@ -1115,6 +1138,7 @@ function reisScherm(r) {
   $('.qvoet .kn').focus({ preventScroll: true });
 }
 const duizend = n => (Math.round(n / 10) * 10).toLocaleString('nl-NL');
+const laagNaam = t => t[0].toLowerCase() + t.slice(1);
 function klaarVerder() {
   const r = R;
   if (!r) return dicht();
