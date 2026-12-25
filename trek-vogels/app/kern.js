@@ -106,8 +106,9 @@ let LESSEN = [],
 const geladen = id => VOGELS.some(v => v.rt === id);
 const stopsVan = id => STOPS.filter(s => s.rt === id);
 const landen = () => STOPS.filter(s => geladen(s.rt)).map(s => [s.r, WAAR[s.r]]);
-const hier = () => VOGELS.filter(v => v.rt === ROUTE);
-const rond = v => VOGELS.filter(x => x.rt === v.rt); // soorten uit dezelfde route, voor de foute antwoorden
+const hier = () => VOGELS.filter(v => v.rt === ROUTE && !v.extra);
+const rond = v => VOGELS.filter(x => x.rt === v.rt && (!x.extra || x === v)); // soorten uit dezelfde route, voor de foute antwoorden
+// Een soort met extra (het hoofdstuk waar hij onder staat) telt niet mee in de lessen, wel op de levenslijst. Zo'n vogel heeft een eigen plaat in plaat.js.
 // Per hoofdstuk van vijf vogels: twee lessen, soms een verhaal, dan kleden en een proef. Elke stop eindigt met een toets.
 function indelen() {
   for (const v of VOGELS) {
@@ -116,7 +117,7 @@ function indelen() {
     BIJ[v.id] = v;
   }
   LESSEN = STOPS.flatMap(s => {
-    const v = VOGELS.filter(x => x.r === s.r),
+    const v = VOGELS.filter(x => x.r === s.r && !x.extra),
       u = [];
     for (let i = 0; i < v.length; i += 5) u.push({ r: s.r, n: i / 5 + 1, ids: v.slice(i, i + 5).map(x => x.id) });
     return u;

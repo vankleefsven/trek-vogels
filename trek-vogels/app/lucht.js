@@ -1111,7 +1111,27 @@ function pas() {
   const n = $('#nav'),
     grens = innerHeight - (n.offsetHeight + (parseFloat(getComputedStyle(n).bottom) || 0)) - 14,
     q = $('.quiz:not(.einde)'),
-    g = $('.vel.groots .galerij');
+    g = $('.vel.groots .galerij'),
+    t = $('.vel.groots .plaat');
+  // getekende soort: de cijfers beginnen net onder de vouw, nooit half in beeld
+  if (t && !q) {
+    const v = $('.vel.groots'),
+      k = $('.kern', v);
+    k.style.marginTop = '';
+    // op een kleine telefoon krimpt de tekening tot de knop, of anders de naam, heel in beeld staat
+    const doek = $('.pl-doek', t);
+    t.style.removeProperty('--doek');
+    for (const e of [$('.acties', v), $('.lat', v)]) {
+      const te = plek(e, v) + e.offsetHeight + 12 - v.clientHeight,
+        b = doek.offsetWidth - te * 1.06;
+      if (te > 0 && b < 235) continue;
+      if (te > 0) t.style.setProperty('--doek', Math.floor(b) + 'px');
+      break;
+    }
+    const rest = v.clientHeight - plek(k, v);
+    if (rest > 0 && rest < k.offsetHeight + 8) k.style.marginTop = rest + parseFloat(getComputedStyle(k).marginTop) + 'px';
+    return;
+  }
   if (q) {
     const d = $('.qin', q),
       im = $('.toonstuk img', d);

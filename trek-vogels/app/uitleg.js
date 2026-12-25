@@ -60,6 +60,7 @@ wintertaling;Groene oogvlek op een bruine kop|Geel driehoekje onder de staart|~K
 lepelaar;Snavel als een platte lepel|~Gele snavelpunt|~Zwarte poten;le-pe-laar
 kiekendief;Grijs, zwart en bruin op de vleugel|~Zweeft laag, vleugels in een V|~Lichte kop;brui-ne -kie-ken-dief
 blauwborst;Staalblauwe keel met witte ster|Zwarte en roestrode band onder de keel|~Roestrood aan de staartbasis;blauw-borst
+baardman;Zwarte baardstreep bij de man|Roept een metalig "ping"|~Lange, oranjebruine staart;baard-man
 paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
 tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
 leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik

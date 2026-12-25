@@ -2,6 +2,7 @@
 'use strict';
 /* ---------- bediening ---------- */
 const DOE = {
+  ...PLAATDOEN,
   tab(w) {
     if (w !== 'welke' && tab === 'welke') {
       ant = {};
@@ -134,7 +135,7 @@ const DOE = {
   },
   herhaal() {
     const l = schud(teHerhalen()).slice(0, 12);
-    if (l.length) start({ soort: 'herhaal', titel: 'Opfrissen', ids: [], st: l.map(mengVraag) });
+    if (l.length) start({ soort: 'herhaal', titel: 'Opfrissen', ids: [], st: l.map(v => (PLATEN[v.id] ? kies1(plaatLes(v.id)) : mengVraag(v))) });
   },
   kies(w) {
     if (Q.fase === 'kies') {
@@ -300,7 +301,7 @@ document.addEventListener('click', e => {
     const a = b.dataset.a,
       g = GELUIDJE[a] ?? 'tik';
     if (g) PIEP[g]();
-    DOE[a](b.dataset.w);
+    DOE[a](b.dataset.w, b, e);
   } else if (padOpen && tab === 'leren' && !e.target.closest('.wolk') && !$('#laag').firstChild) {
     padOpen = null;
     leren();

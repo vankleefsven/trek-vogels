@@ -511,7 +511,8 @@ async function haalNu() {
     const c = await caches.open('trekmedia-2'),
       l = VOGELS.flatMap(v => [
         ...Object.keys(FOTOS[v.id] || {}).flatMap(k => [src(v, k), src(v, k, 1)]),
-        ...(v.snd ? [`${TREK.app}geluid/${v.id}.mp3`] : [])
+        ...(v.snd ? [`${TREK.app}geluid/${v.id}.mp3`] : []),
+        ...(PLATEN[v.id] ? lagenVan(v.id) : [])
       ]),
       heb = new Set((await c.keys()).map(r => r.url)),
       rest = l.filter(u => !heb.has(new URL(u, location).href));
@@ -802,28 +803,36 @@ function soort(id, k = 'm') {
     Wi = WIKI[id] || {},
     br = BRON[id];
   vel(
-    `${gloed(v)}<div class="galerij" id="gal">${fs
-      .map(([c]) => {
-        const f = FOTOS[id][c];
-        return `<figure data-k="${c}"><button data-a="kijk" data-w="${id} ${c}" aria-label="Bekijk de foto groot">${beeld(v, c, 0, `${v.nl}, ${naam(c).toLowerCase()}`)}</button><a href="${esc(f.p)}" target="_blank" rel="noopener">${esc(f.a)}, ${esc(f.l)}</a></figure>`;
-      })
-      .join('')}</div>
- <div class="binnen">${fs.length > 1 ? `<div class="kleden gal-k" role="group" aria-label="Kleed">${fs.map(([c]) => `<button data-a="gal" data-w="${c}" aria-pressed="${c === k}">${naam(c)}</button>`).join('')}</div>` : ''}
+    `${gloed(v)}${
+      PLATEN[id]
+        ? plaatHtml(id, k)
+        : `<div class="galerij" id="gal">${fs
+            .map(([c]) => {
+              const f = FOTOS[id][c];
+              return `<figure data-k="${c}"><button data-a="kijk" data-w="${id} ${c}" aria-label="Bekijk de foto groot">${beeld(v, c, 0, `${v.nl}, ${naam(c).toLowerCase()}`)}</button><a href="${esc(f.p)}" target="_blank" rel="noopener">${esc(f.a)}, ${esc(f.l)}</a></figure>`;
+            })
+            .join('')}</div>`
+    }
+ <div class="binnen">${fs.length > 1 && !PLATEN[id] ? `<div class="kleden gal-k" role="group" aria-label="Kleed">${fs.map(([c]) => `<button data-a="gal" data-w="${c}" aria-pressed="${c === k}">${naam(c)}</button>`).join('')}</div>` : ''}
  <h2 class="soortnaam">${breek(v.nl)}</h2><p class="lat">${v.sci}</p>
  <div class="acties"><button class="kn" data-a="vink" data-w="${id}">${nu ? `Nog een gezien (${nu.n || 1})` : 'Nu gezien'}</button>${zs.length ? '' : `<button class="kn licht" data-a="ooit" data-w="${id}">Al eerder gezien</button>`}</div>
  <dl class="kern">${[['Lengte', `${v.cm} cm`], ...(mt[0] ? [['Spanwijdte', `${mt[0].replace('-', '–')} cm`]] : []), ...(mt[1] ? [['Gewicht', mt[1].replace('-', '–')]] : [])].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
  ${blok('oog', 'Hier herken je hem aan', `${kenmerken(v)}<p class="noot">${groot(v.cm)[0].toUpperCase() + groot(v.cm).slice(1)}.</p>`)}
  <section class="blok los"><header><i class="bic">${IC.lamp}</i><h3>Wist je dat?</h3></header><ol class="feitrol" tabindex="0" aria-label="Weetjes, veeg opzij">${v.ft.map((f, i) => `<li><small>${i + 1} van ${v.ft.length}</small><p>${f}</p></li>`).join('')}</ol></section>
- ${blok(
-   'veer',
-   'Kleden',
-   `<ul class="herken">${KL.filter(([c]) => tekstVan(v, c))
-     .map(
-       ([c]) =>
-         `<li>${heeft(v, c) ? `<button data-a="kijk" data-w="${id} ${c}" aria-label="Foto groot: ${naam(c)}">${beeld(v, c, 1)}</button>` : ''}<p><b>${naam(c)}</b>${tekstVan(v, c)}</p></li>`
-     )
-     .join('')}</ul>`
- )}
+ ${
+   PLATEN[id]
+     ? koppenHtml(id)
+     : blok(
+         'veer',
+         'Kleden',
+         `<ul class="herken">${KL.filter(([c]) => tekstVan(v, c))
+           .map(
+             ([c]) =>
+               `<li>${heeft(v, c) ? `<button data-a="kijk" data-w="${id} ${c}" aria-label="Foto groot: ${naam(c)}">${beeld(v, c, 1)}</button>` : ''}<p><b>${naam(c)}</b>${tekstVan(v, c)}</p></li>`
+           )
+           .join('')}</ul>`
+       )
+ }
  ${blok('speel', 'Geluid', `${hoorHtml(v)}<p>${v.s}</p>`)}
  ${blok('wissel', 'Lijkt op', `<button class="verwar" data-a="soort" data-w="${w.id}" aria-label="Bekijk de ${laag(w)}"><figure>${beeld(v, 'm', 1)}<figcaption>${breek(v.nl)}</figcaption></figure><i class="vs" aria-hidden="true">of</i><figure>${beeld(w, 'm', 1)}<figcaption>${breek(w.nl)}</figcaption></figure></button><p>${v.vt}</p><button class="kn licht breed" data-a="duelmet" data-w="${id}">Oefen het verschil</button>`)}
  <div id="jaar">${jaarHtml(v, D.land)}</div>
@@ -846,10 +855,13 @@ function soort(id, k = 'm') {
      l =>
        `<li><a href="https://${l}.wikipedia.org/wiki/${encodeURIComponent(Wi[l].replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia, ${l === 'en' ? 'Engels' : 'Nederlands'}: ${esc(Wi[l])}</a></li>`
    )
-   .join('')}${br ? `<li><a href="${esc(br[1])}" target="_blank" rel="noopener">${esc(br[0])}</a></li>` : ''}</ul></details></div>`,
+   .join(
+     ''
+   )}${PLATEN[id] ? "<li>Tekening: eigen werk voor Trek, gemaakt naar foto's en beschrijvingen</li>" : ''}${br ? `<li><a href="${esc(br[1])}" target="_blank" rel="noopener">${esc(br[0])}</a></li>` : ''}</ul></details></div>`,
     v.nl,
     'groots'
   );
+  if (PLATEN[id]) return plaatVeeg();
   const g = $('#gal'),
     naar = (c, s) => {
       const f = $(`[data-k=${c}]`, g);

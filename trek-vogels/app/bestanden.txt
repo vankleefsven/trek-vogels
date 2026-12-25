@@ -9,6 +9,7 @@ kern.js
 lucht.js
 spotten.js
 leren.js
+plaat.js
 app.js
 manrope.woff2
 trek-180.png

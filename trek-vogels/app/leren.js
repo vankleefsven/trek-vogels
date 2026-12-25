@@ -245,7 +245,7 @@ function speelKnoop(id) {
     ]);
     start({ ...b, ids: [], soort: 'uitleg', st: [p[0][0], p[1][0], p[0][1], p[1][1], p[2][0], p[3][0], p[3][1], p[2][1]] });
   } else if (k.s === 't') {
-    const l = VOGELS.filter(v => v.r === k.r);
+    const l = VOGELS.filter(v => v.r === k.r && !v.extra);
     start({ ...b, soort: 'toets', ids: l.map(v => v.id), st: schud(l).slice(0, 10).map(mengVraag) });
   } else start({ ...b, st: { l: planEen, k: planTwee, d: planKleden, m: planProef }[k.s](k.ids) });
 }
@@ -447,7 +447,9 @@ function leren() {
               foto = q === 2 ? l.ids[(g + 3) % 5] : '';
             return `<li style="--x:${x}">${laatst ? '' : `<svg class="spoor ${ok ? 'af' : ''}" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M${100 + x * 46} 0C${100 + x * 46} 50 ${100 + y * 46} 50 ${100 + y * 46} 100"/></svg>`}${is && !op ? '<span class="hier" aria-hidden="true">Start</span>' : ''}<button data-a="knoop" data-w="${n.id}" aria-expanded="${op}" aria-label="${esc(knoopNaam(n))}${ok ? ', klaar' : is ? ', nu aan de beurt' : ', nog op slot'}" class="${ok ? 'klaar' : is ? 'nu' : 'straks'} s-${n.s}">${ok ? IC.v : IC[SRT[n.s][2]]}</button><small>${SRT[n.s][0]}</small>${foto ? `<span class="langs ${x < 0 ? '' : 'links'} ${geleerd(foto) ? '' : 'grijs'}">${beeld(BIJ[foto], 'm', 1)}</span>` : ''}${op ? wolk(n, ok, is) : ''}</li>`;
           })
-          .join('')}</ol></div>`
+          .join('')}</ol>${VOGELS.filter(v => v.extra === l.r + l.n)
+          .map(plaatKaart)
+          .join('')}</div>`
     )
     .join('')}</section>`;
       })
@@ -467,7 +469,7 @@ const verderReizen = () =>
     .join('');
 function reisHtml(gekozen) {
   return ROUTES.map(r => {
-    const l = VOGELS.filter(v => v.rt === r.id),
+    const l = VOGELS.filter(v => v.rt === r.id && !v.extra),
       n = l.filter(v => geleerd(v.id)).length,
       op = r.id === gekozen;
     return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-pressed="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${breek(r.naam)}</b><small>${r.van}</small><span class="vlagrij">${r.stops.map(s => vlag(s.r)).join('')}</span></span>${n ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button></li>`;
@@ -740,6 +742,7 @@ function quiz() {
       .join('')}</div>`;
   else if (T === 'spel')
     m = `<h2>${TITEL.spel}</h2>${foto()}<div class="regel" aria-label="Jouw antwoord: ${spelNaam()}">${Q.leg.map(i => `<button data-a="leg" data-w="${i}" ${dis}>${st.o[i].trim()}</button>`).join('')}</div><div class="woorden">${st.o.map((x, i) => `<button data-a="leg" data-w="${i}" ${Q.leg.includes(i) || na ? 'disabled' : ''} class="${Q.leg.includes(i) ? 'op' : ''}">${x.trim()}</button>`).join('')}</div>`;
+  else if (PLV.includes(T)) m = plaatVraag(st, na);
   else {
     const pl = ['plaat', 'duel', 'stel', 'wie'].includes(T),
       h = T === 'geluid' && v.snd,
@@ -801,7 +804,11 @@ function quiz() {
           ? 'Bijna. Groen hoort erbij'
           : ['volgorde', 'paren', 'spel'].includes(T)
             ? 'Net niet'
-            : `Het is de ${laag(v)}`;
+            : PLV.includes(T)
+              ? T === 'tik'
+                ? 'Hij zit hier'
+                : `Het is de ${PLATEN[st.sp].kl[st.juist].toLowerCase()}`
+              : `Het is de ${laag(v)}`;
   const zij =
     na && !goed && w && w !== v && !['stel', 'plaat', 'duel', 'wie'].includes(T)
       ? `<div class="zij"><figure>${beeld(w, st.k || 'm', 1)}<figcaption>Jij koos:<br>${breek(laag(w))}</figcaption></figure><figure>${beeld(v, st.k || kl || 'm', 1)}<figcaption>Goed:<br>${breek(laag(v))}</figcaption></figure></div>`
@@ -891,7 +898,9 @@ function controleer() {
           ? kaal(spelNaam()) === kaal(BIJ[st.sp].nl)
           : st.t === 'klopt'
             ? (Q.gek === 'ja') === st.waar
-            : Q.gek === st.sp
+            : PLV.includes(st.t)
+              ? plaatGoed(st)
+              : Q.gek === st.sp
   );
 }
 function antwoord(goed) {
@@ -1032,7 +1041,7 @@ function quizKlaar() {
   const id = kies1(Q.ids.length ? Q.ids : [Q.st[0].sp]),
     v = BIJ[id];
   bewaar();
-  const r = (R = { volg, reis, knoop: !!Q.knoop }),
+  const r = (R = { volg, reis, knoop: !!Q.knoop, terug: Q.terug }),
     t = Math.round((Date.now() - Q.t0) / 1000),
     st = Q.knoop && gehaald ? sterren : 0,
     fout = [...new Set(Q.fout)];
@@ -1042,7 +1051,7 @@ function quizKlaar() {
  <div class="cijfers"><div>${IC.v}<b data-tel="${Math.round(pc * 100)}" data-na="%">${Math.round(pc * 100)}%</b>goed</div><div>${IC.vlam}<b data-tel="${Q.top}">${Q.top}</b>op rij</div><div>${IC.klok}<b>${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}</b>tijd</div></div>
  <section class="blok vertelblok">${beeld(v, 'm', 1)}<div><small>${IC.lamp} Leuk om te vertellen</small><p><b>${v.nl}.</b> ${kies1(v.ft)}</p></div></section>
  ${
-   fout.length
+   fout.length && !Q.terug
      ? `<section class="blok"><header><i class="bic">${IC.oog}</i><h3>Nog even op letten</h3></header><div class="oefen">${fout
          .slice(0, 8)
          .map(i => `<button data-a="soort" data-w="${i}">${beeld(BIJ[i], 'm', 1)}<small>${breek(BIJ[i].nl)}</small></button>`)
@@ -1101,6 +1110,7 @@ function klaarVerder() {
   }
   if (r.reis) return reisScherm(r);
   R = null;
+  if (r.terug) return soort(r.terug);
   if (r.volg) {
     padOpen = r.volg;
     tab = 'leren';
