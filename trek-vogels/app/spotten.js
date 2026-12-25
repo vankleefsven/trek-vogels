@@ -206,6 +206,7 @@ function zet(o) {
       had = !!zoek;
     zoek = '';
     spotten();
+    WANDEL.start();
     nav();
     if (!had) scrollTo(0, y);
   } else if (tab === 'lijst' && !blad) toon();

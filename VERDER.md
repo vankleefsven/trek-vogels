@@ -2,6 +2,10 @@
 
 Live gezet op 25 december: 5.16.0 (molen op het beginscherm, vogels heel in beeld, toets per hoofdstuk). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Molen verdween** na het openen of wegtikken van een les: `leren()` bouwde het pad opnieuw zonder `TAFEREEL.start()`. Ook de wandelaar op Spotten start nu weer na het toevoegen van een vogel. Test: `test/molen5.js`.
+
 ## Af in 5.16.0
 
 - **Molen met vogels op "Hoeveel weet je al?"** (verzoek van de gebruiker): tafereel `polder` in `tafereel.js`, met koeien, kerkje, weerspiegeling en trekvogels. Licht en donker.

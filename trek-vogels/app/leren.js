@@ -478,6 +478,7 @@ function leren() {
       .join('')}${verderReizen()}`
   );
   for (const c of $$('[data-bol]')) maakBol(c, { route: c.dataset.bol, rand: 3, klein: true });
+  TAFEREEL.start(); // ook als alleen het pad opnieuw komt, zoals bij een les openen of sluiten
 }
 // de reisgids: een wereldbol met alle trekroutes
 let BOL = null;
