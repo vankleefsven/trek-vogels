@@ -1,10 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live staat 5.4.0. Alles hieronder staat wel in deze repo, maar nog niet live. Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live staat 5.5.0 (vlaggen en de baardman). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Af, nog niet live
+## Af in 5.5.0
 - **Vlaggen**: elke stop heeft de vlag van het land (`VLAGGEN` en `vlag()` in `wereld.js`, tekeningen circle-flags, MIT). Ze staan op de stopkaart, routekaarten, "Waar ga je heen?", "Waar ben je?", de ringen op de levenslijst, "Wanneer", "Waar" en eerdere uitstapjes. Test: `test/vlag5.js`, 0 fouten.
-- De andere tests zijn daarna gedraaid. `kritisch5` en `rand5` liepen tegen hun tijd aan toen er veel tegelijk draaide. `kritisch5` moet nog een keer alleen draaien voor de volgende uitgave.
+- Alle tests zijn voor 5.5.0 gedraaid en goed, ook `kritisch5` en `rand5` (die liever alleen draaien, anders lopen ze tegen hun tijd aan).
 
 ## Goedgekeurd: de baardman als illustratie
 - `gereedschap/tekenen/baardman-plaat.webp` is de plaat die is goedgekeurd ("Die baardman is top").
