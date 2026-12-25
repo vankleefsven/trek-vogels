@@ -1,0 +1,33 @@
+// De wereld, trekroute voor trekroute. Elke route heeft stops; r is de code van een stop en komt terug in alle gegevens.
+// De eerste route zit in de app zelf. De andere staan in een eigen pakket: gebied-<id>.js. Dat komt pas binnen als je de route kiest.
+// op = lengte- en breedtegraad.
+'use strict';
+const ROUTES = [
+  {
+    id: 'grutto',
+    naam: 'De grutto',
+    van: 'Friesland naar Senegal',
+    gezicht: 'grutto',
+    uitleg: 'Elke zomer steekt de grutto Europa en de Sahara over, naar de rijstvelden en moerassen van West-Afrika.',
+    stops: [
+      { r: 'n', naam: 'Friesland', land: 'Nederland', gezicht: 'grutto', op: [5.6, 53] },
+      { r: 'e', naam: 'Extremadura', land: 'Spanje', gezicht: 'bijeneter', op: [-5.9, 39.1] },
+      { r: 'm', naam: 'Souss-Massa', land: 'Marokko', gezicht: 'flamingo', op: [-9.6, 30] },
+      { r: 's', naam: 'Djoudj', land: 'Senegal', gezicht: 'zeearend', op: [-16.2, 16.4] }
+    ]
+  },
+  {
+    id: 'rosse',
+    naam: 'De rosse grutto',
+    van: 'Alaska naar Nieuw-Zeeland',
+    gezicht: 'rosse',
+    pakket: true,
+    aantal: 20,
+    mb: 5,
+    uitleg: 'In één keer over de Stille Oceaan, dagen en nachten achter elkaar, zonder te landen.',
+    stops: [
+      { r: 'ak', naam: 'Alaska', land: 'Verenigde Staten', waar: 'Alaska', gezicht: 'zeearend-am', op: [-162, 60.5] },
+      { r: 'nz', naam: 'Nieuw-Zeeland', land: 'Oceanië', waar: 'Nieuw-Zeeland', gezicht: 'kea', op: [175, -38.5] }
+    ]
+  }
+];

@@ -184,7 +184,7 @@ const verklapt = (t, v) =>
   stam(v).some(s => s.length > 3 && !['afrik', 'europ', 'grote', 'bonte', 'roze', 'zwart'].includes(s) && t.toLowerCase().includes(s));
 function afleiders(v, n = 3) {
   const l = [BIJ[v.v]],
-    rest = schud(VOGELS.filter(x => x !== v && x !== BIJ[v.v]));
+    rest = schud(rond(v).filter(x => x !== v && x !== BIJ[v.v]));
   rest.sort((a, b) => lijkt(b, v) - lijkt(a, v));
   return schud(
     l.concat(
@@ -216,20 +216,6 @@ function maakVraag(v, soort) {
 }
 
 /* ---------- leerpad ---------- */
-// Per hoofdstuk van vijf vogels: twee lessen, soms een verhaal, dan kleden en een proef. Elke stop eindigt met een toets.
-const PAD = STOPS.flatMap(s => {
-  const g = LESSEN.filter(l => l.r === s.r),
-    half = Math.ceil(g.length / 2),
-    u = [];
-  g.forEach((l, i) => {
-    const N = (t, ids) => ({ id: s.r + l.n + t, r: s.r, g: i, s: t, ids, n: l.n });
-    u.push(N('l', l.ids.slice(0, 3)), N('k', l.ids));
-    if (i === 0 || i === half) u.push({ id: s.r + (i ? 'u2' : 'u1'), r: s.r, g: i, s: 'u' });
-    u.push(N('d', l.ids), N('m', l.ids));
-  });
-  u.push({ id: s.r + 't', r: s.r, g: g.length - 1, s: 't' });
-  return u;
-});
 if (!D.v5) {
   for (const k of PAD) if (k.s === 'k' && D.pad[k.r + k.n + 'l']) D.pad[k.id] ||= D.pad[k.r + k.n + 'l'];
   D.v5 = 1;
@@ -247,7 +233,7 @@ const uKey = k => k.r + 'u' + k.id.slice(-1),
 const knoopNaam = k =>
   k.s === 'u' ? UITLEG[uKey(k)].n : k.s === 't' ? `Toets ${stopVan(k).naam}` : `${GROEP[k.r + k.n]}: ${SRT[k.s][0].toLowerCase()}`;
 const knoopKlaar = k => !!D.pad[k.id] || ('lk'.includes(k.s) && k.ids.every(geleerd));
-const volgende = () => PAD.find(k => !knoopKlaar(k));
+const volgende = () => PAD.find(k => k.rt === ROUTE && !knoopKlaar(k));
 function speelKnoop(id) {
   const k = PAD.find(x => x.id === id),
     b = { soort: 'les', knoop: id, titel: knoopNaam(k), ids: k.ids || [] };
@@ -268,7 +254,7 @@ function speelKnoop(id) {
 const vraagParen = ids => ({ t: 'paren', sp: ids[0], l: schud(ids), r: schud(ids), f: '' });
 function vraagVolgorde(ids) {
   for (let i = 0; i < 60; i++) {
-    const l = schud([...ids, ...schud(VOGELS.map(v => v.id)).slice(0, 6)].filter((x, i, a) => a.indexOf(x) === i)),
+    const l = schud([...ids, ...schud(rond(BIJ[ids[0]]).map(v => v.id)).slice(0, 6)].filter((x, i, a) => a.indexOf(x) === i)),
       p = [];
     for (const x of l) {
       if (p.every(y => Math.max(BIJ[x].cm, BIJ[y].cm) / Math.min(BIJ[x].cm, BIJ[y].cm) >= 1.25)) p.push(x);
@@ -279,7 +265,7 @@ function vraagVolgorde(ids) {
   return maakVraag(BIJ[ids[0]], 'plaat');
 }
 const fout = v =>
-  schud(VOGELS.filter(x => x !== v))
+  schud(rond(v).filter(x => x !== v))
     .sort((a, b) => (lijkt(b, v) > 1) - (lijkt(a, v) > 1))
     .flatMap(x => KORT[x.id].e.slice(0, 1).map(t => [t, x.id]));
 const vraagKlopt = v => {
@@ -303,13 +289,13 @@ const vraagWie = v => ({ t: 'wie', sp: v.id, k: 'm', o: schud([v, ...afleiders(v
 const vraagSpel = v => {
   const n = KORT[v.id].n;
   if (!n) return maakVraag(v, 'naam');
-  const rest = [...new Set(VOGELS.flatMap(x => (x === v ? [] : KORT[x.id].n || [])))].filter(x => !n.includes(x) && !x.includes(' '));
+  const rest = [...new Set(rond(v).flatMap(x => (x === v ? [] : KORT[x.id].n || [])))].filter(x => !n.includes(x) && !x.includes(' '));
   return { t: 'spel', sp: v.id, o: schud([...n, ...schud(rest).slice(0, n.length > 4 ? 1 : 2)]), f: '' };
 };
 const vraagNieuw = (v, t = 'plaat') => ({
   t,
   sp: v.id,
-  o: schud([v, ...schud(VOGELS.filter(x => x !== v && x.id !== v.v && lijkt(x, v) < 2)).slice(0, 3)]).map(x => x.id),
+  o: schud([v, ...schud(rond(v).filter(x => x !== v && x.id !== v.v && lijkt(x, v) < 2)).slice(0, 3)]).map(x => x.id),
   f: ''
 });
 const EXTRA = { klopt: vraagKlopt, drie: vraagDrie, wie: vraagWie, spel: vraagSpel };
@@ -328,7 +314,7 @@ const oud = (ids, n) =>
 const vier = ids =>
   [
     ...ids,
-    ...schud(VOGELS.filter(v => geleerd(v.id) && !ids.includes(v.id)))
+    ...schud(hier().filter(v => geleerd(v.id) && !ids.includes(v.id)))
       .slice(0, Math.max(0, 4 - ids.length))
       .map(v => v.id)
   ].slice(0, 4);
@@ -425,7 +411,7 @@ function planProef(ids) {
 /* leren: het pad */
 const balkje = () => {
   const s = streak();
-  return `<header class="boven"><button data-a="streakblad" class="${s.nu ? 'brandt' : ''}" aria-label="Streak: ${mv(s.n, 'dag', 'dagen')}">${IC.vlam}<b>${s.n}</b></button><span><b>${VOGELS.filter(v => geleerd(v.id)).length}</b> van ${VOGELS.length} geleerd</span><button data-a="instellingen" aria-label="Instellingen">${IC.tandwiel}</button></header>`;
+  return `<header class="boven"><button data-a="streakblad" class="${s.nu ? 'brandt' : ''}" aria-label="Streak: ${mv(s.n, 'dag', 'dagen')}">${IC.vlam}<b>${s.n}</b></button><button data-a="reizen" class="routekn" aria-label="Kies een trekroute. Nu: ${ROUTES.find(r => r.id === ROUTE).naam}, ${hier().filter(v => geleerd(v.id)).length} van ${hier().length} vogels geleerd">${IC.bol}<span><b>${hier().filter(v => geleerd(v.id)).length}</b> van ${hier().length} geleerd</span>${IC.neer}</button><button data-a="instellingen" aria-label="Instellingen">${IC.tandwiel}</button></header>`;
 };
 let padOpen = null;
 const GOLF = [0, -1, -1.55, -1, 0, 1, 1.55, 1];
@@ -438,12 +424,14 @@ function leren() {
   const nu = volgende(),
     her = teHerhalen();
   uit(
-    `${balkje()}<h1 class="lees">Leren</h1>${her.length > 2 ? `<div class="wrap"><button class="opfris" data-a="herhaal"><b>${her.length}</b><span>vogels opfrissen</span>${IC.pijl}</button></div>` : ''}${STOPS.map(
-      (s, i) => {
+    `${balkje()}<h1 class="lees">Leren</h1>${her.length > 2 ? `<div class="wrap"><button class="opfris" data-a="herhaal"><b>${her.length}</b><span>vogels opfrissen</span>${IC.pijl}</button></div>` : ''}${stopsVan(
+      ROUTE
+    )
+      .map((s, i) => {
         const alle = PAD.filter(n => n.r === s.r),
           kl = alle.filter(knoopKlaar).length;
         let j = 0;
-        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[GEZICHT[s.r]], 'm', 1)}<div><small>Stop ${i + 1}, ${s.land}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
+        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>Stop ${i + 1}, ${s.land}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
   ${LESSEN.filter(l => l.r === s.r)
     .map(
       (l, g) =>
@@ -462,9 +450,71 @@ function leren() {
           .join('')}</ol></div>`
     )
     .join('')}</section>`;
-      }
-    ).join('')}`
+      })
+      .join('')}${verderReizen()}`
   );
+  for (const c of $$('[data-bol]')) maakBol(c, { route: c.dataset.bol, rand: 3, klein: true });
+}
+// de reisgids: een wereldbol met alle trekroutes
+let BOL = null;
+const andereRoutes = () => ROUTES.filter(r => r.id !== ROUTE);
+const verderReizen = () =>
+  andereRoutes()
+    .map(
+      r =>
+        `<section class="route verder"><button class="reiskaart" data-a="reizen" data-w="${r.id}"><canvas data-bol="${r.id}" aria-hidden="true"></canvas><span><small>Andere trekroute</small><b>${r.naam}</b><span>${r.van}</span></span>${IC.pijl}</button></section>`
+    )
+    .join('');
+function reisHtml(gekozen) {
+  return ROUTES.map(r => {
+    const l = VOGELS.filter(v => v.rt === r.id),
+      n = l.filter(v => geleerd(v.id)).length,
+      op = r.id === gekozen;
+    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-expanded="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${r.naam}</b><small>${r.van}</small></span>${l.length ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button>${
+      op
+        ? `<div><p>${r.uitleg}</p><button class="kn breed" data-a="reisstart" data-w="${r.id}">${r.id === ROUTE ? 'Ga verder' : l.length ? 'Reis hierheen' : `Haal ${r.aantal} vogels op`}</button>${l.length ? '' : `<p class="tel">Ongeveer ${r.mb} MB. Daarna werkt de route ook zonder internet.</p>`}</div>`
+        : ''
+    }</li>`;
+  }).join('');
+}
+function reizen(w) {
+  const id = w || ROUTE;
+  blad = { t: 'reizen', id };
+  vel(
+    `<div class="bolvak"><canvas id="bol" role="img" aria-label="Wereldbol met de trekroutes"></canvas></div><div class="v-kop"><h2>Trekroutes</h2><p>Draai de wereld en kies je reis.</p></div><ul class="reizen" id="reisl">${reisHtml(id)}</ul>`,
+    'Trekroutes',
+    'wereld'
+  );
+  BOL = maakBol($('#bol'), { route: id, draai: true });
+}
+function reisKeus(id) {
+  blad.id = id;
+  $('#reisl').innerHTML = reisHtml(id);
+  BOL.kies(id);
+  $(`#reisl [data-w=${id}]`).focus({ preventScroll: true });
+}
+async function reisStart(id, knop) {
+  if (!geladen(id)) {
+    knop.disabled = true;
+    knop.textContent = 'Even ophalen…';
+    try {
+      await laadRoute(id);
+    } catch (e) {
+      knop.disabled = false;
+      knop.textContent = 'Probeer opnieuw';
+      return toast('Ophalen lukt niet. Heb je internet?');
+    }
+    D.routes = [...new Set([...D.routes, id])];
+    haalAlles();
+  }
+  ROUTE = D.route = id;
+  bewaar();
+  PIEP.vlucht();
+  tab = 'leren';
+  padOpen = null;
+  dicht();
+  toon(true);
+  naarNu();
 }
 function naarNu(zacht) {
   if (tab !== 'leren') return;
@@ -918,7 +968,7 @@ function quizKlaar() {
       });
     kop = pc === 1 ? 'Foutloos' : pc < 0.5 ? 'Goed geoefend' : 'Les gehaald';
     const s = PAD.find(k => k.id === Q.knoop).s,
-      n = VOGELS.filter(v => geleerd(v.id)).length;
+      n = hier().filter(v => geleerd(v.id)).length;
     txt =
       s === 'u'
         ? 'Weer iets om op te letten als je buiten bent.'
@@ -926,7 +976,7 @@ function quizKlaar() {
           ? 'Nu herken je ook de vrouwtjes en jonge vogels.'
           : s === 'm'
             ? 'Dit hoofdstuk zit erin.'
-            : `Je kent nu ${n} van de ${VOGELS.length} vogels.`;
+            : `Je kent nu ${n} van de ${hier().length} vogels op deze route.`;
   }
   if (Q.knoop && gehaald) D.pad[Q.knoop] = Math.max(D.pad[Q.knoop] || 0, sterren);
   if (Q.knoop) volg = volgende()?.id || '';

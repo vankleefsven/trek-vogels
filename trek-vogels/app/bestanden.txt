@@ -3,6 +3,8 @@ vogels.js
 teken.js
 fotos.js
 uitleg.js
+wereld.js
+bol.js
 kern.js
 lucht.js
 spotten.js

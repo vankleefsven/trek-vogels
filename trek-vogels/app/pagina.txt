@@ -21,6 +21,8 @@
 <script src="{{APP}}teken.js?v={{V}}"></script>
 <script src="{{APP}}fotos.js?v={{V}}"></script>
 <script src="{{APP}}uitleg.js?v={{V}}"></script>
+<script src="{{APP}}wereld.js?v={{V}}"></script>
+<script src="{{APP}}bol.js?v={{V}}"></script>
 <script src="{{APP}}kern.js?v={{V}}"></script>
 <script src="{{APP}}lucht.js?v={{V}}"></script>
 <script src="{{APP}}spotten.js?v={{V}}"></script>

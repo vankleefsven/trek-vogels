@@ -368,12 +368,16 @@ body,.th-n{--g1:#2f6e49;--g2:#1d4a32;--licht:light-dark(#2c5f3e,#a9d8a4)}
 [data-th=e],.th-e{--g1:#b05a20;--g2:#8f4213;--licht:light-dark(#96430f,#f8b47c)}
 [data-th=m],.th-m{--g1:#8e6012;--g2:#704a06;--licht:light-dark(#75500a,#f1c86f)}
 [data-th=s],.th-s{--g1:#286b60;--g2:#184a43;--licht:light-dark(#1c5a50,#95d8c6)}
+[data-th=ak],.th-ak{--g1:#7a3f3c;--g2:#5b2927;--licht:light-dark(#7c3330,#eeb3a8)}
+[data-th=nz],.th-nz{--g1:#5f6a22;--g2:#434c12;--licht:light-dark(#4c5614,#d3da8c)}
 [data-th=l],.th-l{--g1:#2f6e49;--g2:#1d4a32;--licht:light-dark(#2c5f3e,#a9d8a4)}
 body{--a:light-dark(#d3e0ae,#1f4a31);--b:light-dark(#e5e8c8,#20402b);--c:light-dark(#f5e8cf,#2b3a1d)}
 #lucht{transition:--a 1.1s,--b 1.1s,--c 1.1s} /* alleen hier, anders rekent de hele pagina elk beeld mee */
 [data-th=e]{--a:light-dark(#f8d0a4,#64330f);--b:light-dark(#f8dcbc,#56300f);--c:light-dark(#f8e9cf,#4a3012)}
 [data-th=m]{--a:light-dark(#f3d898,#59400b);--b:light-dark(#f5e2b8,#4d380e);--c:light-dark(#f7ecd2,#413010)}
 [data-th=s]{--a:light-dark(#c5dfcf,#15473f);--b:light-dark(#d9e6cf,#1b3f35);--c:light-dark(#f2ebd2,#2a3820)}
+[data-th=ak]{--a:light-dark(#ecc9bd,#4d2624);--b:light-dark(#efdccb,#45302a);--c:light-dark(#f4e8d2,#33271f)}
+[data-th=nz]{--a:light-dark(#dbe0a0,#3b4413);--b:light-dark(#e8e8bf,#383f18);--c:light-dark(#f5ead0,#2d3116)}
 [data-th=l]{--a:light-dark(#f6dfbd,#33401f);--b:light-dark(#e6e8c8,#20402b);--c:light-dark(#f6ead2,#3a3217)}
 :root{--bg:light-dark(#fbf4e6,#11160f);--ink:light-dark(#1f2a1c,#f7f1e3);--stil:light-dark(#4c5140,#d7d8c4);--lijn:light-dark(#2b1d131c,#ffffff1f);--rand2:light-dark(#2b1d131f,#ffffff26);
  --vlak:light-dark(#fffaf09e,#ffedd617);--glas:light-dark(#fffaf08c,#ffedd614);--glas2:light-dark(#fffaf1d1,#1f281dd9);--rand:light-dark(#fffdf7e6,#ffe9cf2b);
@@ -776,10 +780,33 @@ body::before{content:none!important}
 .land{position:absolute;left:0;right:0;bottom:0;height:300px;opacity:0;transition:opacity 1.2s;color:var(--licht)}
 .land svg{position:absolute;left:0;bottom:0;width:100%;height:260px;fill:currentColor}
 .land .l0{opacity:light-dark(.09,.1);opacity:.1;transform:translateY(calc(var(--sy)*-26px))}.land .l1{opacity:.13;transform:translateY(calc(18px - var(--sy)*52px))}
-body[data-th=n] .land-n,body[data-th=l] .land-n,body[data-th=e] .land-e,body[data-th=m] .land-m,body[data-th=s] .land-s{opacity:1}
+.land.aan{opacity:1}
 .land path[style]{animation:wuif 5s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes wuif{from{transform:rotate(-1.6deg)}to{transform:rotate(3deg)}}
-body:not([data-th=n],[data-th=l]) .land-n path,body:not([data-th=m]) .land-m path,body:not([data-th=s]) .land-s path{animation-play-state:paused}
+.land:not(.aan) path{animation-play-state:paused}
 .zon{position:absolute;left:var(--x);top:var(--y);width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle,#fffdf4 0 27%,#fffdf499 28%,#fffdf400 70%)}
 .maan{display:none;position:absolute;right:26px;top:47%;width:46px;height:46px;fill:#f3ecd2;opacity:.36;overflow:visible;filter:drop-shadow(0 0 14px #f3ecd299)}
 @media(prefers-color-scheme:dark){.zon{display:none}.maan{display:block}}
 @media(prefers-reduced-motion:reduce){.land path[style]{animation:none}}
+
+/* =====================================================================
+   Trekroutes: de wereldbol en de keuze van een reis
+   ===================================================================== */
+.boven .routekn{gap:7px;padding:0 10px 0 12px;font-size:14px;font-weight:600}.boven .routekn .ic{width:19px;height:19px;opacity:.95}.boven .routekn .ic:last-child{width:15px;height:15px;margin-left:-2px;stroke-width:2.4}
+.boven .routekn span{white-space:nowrap}@media(max-width:350px){.boven .routekn{font-size:13px;padding:0 8px}.boven .routekn .ic:first-child{display:none}}
+.boven .routekn b{font:inherit;font-weight:800;color:inherit;padding:0}
+.vel.wereld{display:flex;flex-direction:column;height:calc(100% - var(--boven) - 14px);padding-top:10px}
+.wereld .bolvak{position:relative;flex:1 1 220px;min-height:190px;max-height:440px;margin:0 -8px;display:grid;place-items:center}.wereld .v-kop{margin:12px 0 0;padding:0}.wereld .v-kop p{margin:2px 0 0}
+#bol{width:100%;height:100%;touch-action:pan-y;cursor:grab;--bolzee:#3d7f58;--boldiep:#123421;--bolland:#ece4c6}#bol:active{cursor:grabbing}
+.bolvak::after{content:'';position:absolute;z-index:-1;left:50%;bottom:-2px;width:min(56%,230px);height:20px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,light-dark(#2b1d1345,#000a),#0000)}
+.reizen{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;flex:none}
+.reizen li{border-radius:26px;background:var(--ruit);box-shadow:var(--rib),var(--val);overflow:hidden}
+.reizen li>button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px 11px 11px;text-align:left}
+.reizen img{width:58px;height:58px;border-radius:18px;object-fit:cover;flex:none}
+.reizen span{flex:1;min-width:0}.reizen b{display:block;font:800 18px/1.15 var(--kop);letter-spacing:-.02em}.reizen small{font-size:14px;color:var(--stil);font-weight:600}
+.reizen em{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:conic-gradient(var(--licht) calc(var(--p)*360deg),light-dark(#1f2a1c1c,#ffffff24) 0)}
+.reizen em i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--kop);background:light-dark(#fffaf0,#263022)}
+.reizen li>div{padding:0 14px 14px}.reizen li>div p{margin:0 0 12px}.reizen li>div .tel{margin:10px 0 0;text-align:center}.reizen li.op>div{animation:rijs .35s cubic-bezier(.2,.8,.2,1) both}
+.route.verder{padding-top:0;padding-bottom:24px}
+.reiskaart{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;text-align:left;border-radius:30px;background:var(--ruit);box-shadow:var(--rib),var(--val)}
+.reiskaart canvas{width:92px;height:92px;flex:none;--bolzee:#3d7f58;--boldiep:#123421;--bolland:#ece4c6}
+.reiskaart>span{flex:1;min-width:0}.reiskaart small,.reiskaart span span{display:block;font-size:14px;color:var(--stil);font-weight:600}.reiskaart b{display:block;font:800 20px/1.15 var(--kop);letter-spacing:-.02em;margin:2px 0}

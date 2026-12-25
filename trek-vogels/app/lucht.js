@@ -33,7 +33,8 @@ function nav() {
 // De lucht kleurt mee met de plek op de route: Friesland, Extremadura, Marokko, Senegal.
 // Een vliegende grutto, elk beeld opnieuw getekend: arm en hand bewegen los van elkaar, de hand sleept na.
 function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
-  const [L, K, rust] = soort === 'pelikaan' ? [1.22, 1.5, 0.02] : soort === 'flamingo' ? [0.98, 1.02, 0.16] : [1, 1, 0.66];
+  const [L, K, rust] =
+    soort === 'pelikaan' ? [1.22, 1.5, 0.02] : soort === 'flamingo' ? [0.98, 1.02, 0.16] : soort === 'kraan' ? [1.16, 1.16, 0.2] : [1, 1, 0.66];
   const S = Math.sin,
     C = Math.cos,
     ph = fase + 0.35 * S(fase),
@@ -78,7 +79,7 @@ function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
   c.globalAlpha = a * 0.72;
   vleugel(1);
   c.globalAlpha = a;
-  if (soort === 'flamingo') {
+  if (soort === 'flamingo' || soort === 'kraan') {
     c.beginPath();
     c.moveTo(0.2, -0.06);
     c.bezierCurveTo(0.4, -0.05, 0.55, 0.03, 0.8, 0.005);
@@ -147,6 +148,32 @@ const PANORAMA = (() => {
     `M${x - s * 0.06} ${y}l${s * 0.02} ${-s * 0.5}h${s * 0.09}l${s * 0.03} ${s * 0.5}zM${x - s * 0.55} ${y - s * 0.42}c${-s * 0.12} ${-s * 0.22} ${s * 0.1} ${-s * 0.42} ${s * 0.3} ${-s * 0.38}c${s * 0.1} ${-s * 0.2} ${s * 0.5} ${-s * 0.18} ${s * 0.56} ${s * 0.02}c${s * 0.26} ${-s * 0.02} ${s * 0.36} ${s * 0.24} ${s * 0.22} ${s * 0.38}c${-s * 0.3} ${s * 0.1} ${-s * 0.8} ${s * 0.1} ${-s * 1.08} ${-s * 0.02}z`;
   const acacia = (x, y, s) =>
     `M${x - s * 0.04} ${y}l${s * 0.01} ${-s * 0.45}l${-s * 0.34} ${-s * 0.34}l${s * 0.05} ${-s * 0.02}l${s * 0.31} ${s * 0.26}l${s * 0.03} ${-s * 0.3}h${s * 0.04}l${s * 0.03} ${s * 0.28}l${s * 0.3} ${-s * 0.25}l${s * 0.05} ${s * 0.03}l${-s * 0.35} ${s * 0.36}l${s * 0.01} ${s * 0.43}zM${x - s * 0.8} ${y - s * 0.74}c${s * 0.1} ${-s * 0.18} ${s * 0.5} ${-s * 0.27} ${s * 0.82} ${-s * 0.25}c${s * 0.36} ${-s * 0.02} ${s * 0.7} ${s * 0.08} ${s * 0.8} ${s * 0.24}c${-s * 0.4} ${s * 0.08} ${-s * 1.2} ${s * 0.09} ${-s * 1.62} ${s * 0.01}z`;
+  const spar = (x, y, s) => {
+    let p = `M${f(x - s * 0.03)} ${y}v${f(-s * 0.12)}`;
+    for (let i = 0; i < 5; i++) p += `H${f(x - s * (0.2 - i * 0.034))}L${f(x - s * (0.075 - i * 0.012))} ${f(y - s * (0.12 + (i + 1) * 0.165))}`;
+    p += `L${f(x)} ${f(y - s * 1.06)}`;
+    for (let i = 4; i >= 0; i--)
+      p += `L${f(x + s * (0.075 - i * 0.012))} ${f(y - s * (0.12 + (i + 1) * 0.165))}L${f(x + s * (0.2 - i * 0.034))} ${f(y - s * (0.12 + i * 0.165))}`;
+    return p + `H${f(x + s * 0.03)}V${y}z`;
+  };
+  // een koolboom: kale stam met bollen van zwaardbladeren
+  const koolboom = (x, y, s) => {
+    let p = `M${f(x - s * 0.035)} ${y}L${f(x - s * 0.02)} ${f(y - s * 0.55)}l${f(-s * 0.2)} ${f(-s * 0.2)}l${f(s * 0.04)} ${f(-s * 0.02)}l${f(s * 0.18)} ${f(s * 0.14)}V${f(y - s * 0.86)}h${f(s * 0.04)}V${f(y - s * 0.6)}l${f(s * 0.17)} ${f(-s * 0.12)}l${f(s * 0.03)} ${f(s * 0.03)}l${f(-s * 0.2)} ${f(s * 0.17)}L${f(x + s * 0.035)} ${y}z`;
+    for (const [dx, dy, r] of [
+      [-0.2, 0.76, 0.2],
+      [0, 0.92, 0.24],
+      [0.2, 0.74, 0.19]
+    ])
+      for (let i = 0; i < 15; i++) {
+        const a = -0.35 + (i / 14) * 3.84,
+          X = x + dx * s,
+          Y = y - dy * s,
+          c = Math.cos(a) * r * s,
+          d = -Math.sin(a) * r * s;
+        p += `M${f(X - d * 0.09)} ${f(Y + c * 0.09)}L${f(X + c)} ${f(Y + d + Math.abs(c) * 0.18)}L${f(X + d * 0.09)} ${f(Y - c * 0.09)}z`;
+      }
+    return p;
+  };
   const riet = (n, x0, x1, y, hoog, zaad) => {
     let s = '';
     for (let i = 0; i < n; i++) {
@@ -161,6 +188,44 @@ const PANORAMA = (() => {
   // terp met kerkje en stelpboerderij; bergrand met steeneiken; kustduinen met arganbomen; lagune met acacia's
   const kerk = 'M905 128v-40l11-13 11 13v13h34l6 9v18zM700 128l10-13h8l14-20h24l14 20h8l8 13z';
   return {
+    ak: [
+      `<path d="M0 ${H}V120L70 92 118 104 190 58 232 82 262 70 330 112 392 88 440 100 520 52 556 66 610 24 648 44 676 34 742 86 790 70 838 92 900 48 936 66 968 54 1040 104 1108 80 1160 96 1240 46 1282 68 1330 58 1410 106 1480 84 1600 116V${H}Z"/>`,
+      `<path d="${golf(150, 5, 1)}${veel(spar, [
+        [622, 154, 58],
+        [642, 156, 42],
+        [664, 156, 66],
+        [690, 156, 36],
+        [905, 152, 50],
+        [930, 154, 72],
+        [952, 154, 44],
+        [985, 152, 58],
+        [1012, 152, 34],
+        [280, 154, 60],
+        [310, 154, 44],
+        [345, 154, 66],
+        [1210, 154, 62],
+        [1240, 154, 44],
+        [1290, 154, 56],
+        [1430, 154, 60]
+      ])}"/>` + riet(22, 700, 900, 160, 26, 5)
+    ],
+    nz: [
+      `<path d="M0 ${H}V104L80 70 130 86 210 40 270 76 330 62 420 100 500 60 548 78 600 38 640 56 690 20 730 52 770 40 850 88 920 58 968 74 1030 36 1090 78 1170 60 1260 98 1330 64 1390 84 1470 50 1600 102V${H}Z"/>`,
+      `<path d="${golf(156, 4, 6)}${veel(koolboom, [
+        [640, 158, 70],
+        [682, 160, 46],
+        [930, 158, 84],
+        [975, 160, 54],
+        [270, 158, 74],
+        [330, 160, 50],
+        [1240, 158, 78],
+        [1300, 160, 48],
+        [1450, 158, 66]
+      ])}"/>` +
+        riet(22, 700, 900, 166, 34, 3) +
+        riet(18, 380, 560, 166, 34, 6) +
+        riet(18, 1040, 1200, 166, 34, 9)
+    ],
     n: [
       `<path d="${golf(127, 1.5, 1)}${kerk}${veel(
         (x, s) => boom(x, 128, s),
@@ -254,7 +319,7 @@ function landschap() {
     )
       .map(
         ([s, l]) =>
-          `<div class="land land-${s}">${l.map((x, i) => `<svg class="l${i}" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">${x}</svg>`).join('')}</div>`
+          `<div class="land" data-r="${s}">${l.map((x, i) => `<svg class="l${i}" viewBox="0 0 1600 260" preserveAspectRatio="xMidYMax slice">${x}</svg>`).join('')}</div>`
       )
       .join('')}${zwerm()}`
   );
@@ -294,7 +359,8 @@ function wijk(x, y, t, ver = 130) {
 const AARD = {
   grutto: { gang: 1.15, slag: 13.5, stap: 1.62 },
   flamingo: { gang: 0.95, slag: 9.5, stap: 1.75 },
-  pelikaan: { gang: 0.8, slag: 6.2, stap: 2.05 }
+  pelikaan: { gang: 0.8, slag: 6.2, stap: 2.05 },
+  kraan: { gang: 0.95, slag: 6.6, stap: 1.7 }
 };
 function troep(c, w, h, t, g, n, zaad, alfa, soort = 'grutto', pauze = 5) {
   const A = AARD[soort],
@@ -463,7 +529,50 @@ function gieren(c, w, h, t, alfa, g = 24, n = 5) {
   }
 }
 // wat er per streek vliegt; in een les kleiner en stiller
+// Albatrossen boven zee: omhoog tegen de wind in, omlaag met de wind mee, zonder een vleugelslag.
+function albatrossen(c, w, h, t, alfa, g = 44, n = 3) {
+  for (let i = 0; i < n; i++) {
+    const T = 34 + i * 7,
+      tt = t + i * 13.7,
+      k = Math.floor(tt / T),
+      p = (tt - k * T) / T,
+      ri = toeval(k * 5 + i) > 0.5 ? 1 : -1,
+      gr = g * [1, 0.62, 0.4][i % 3],
+      fase = tt * (0.95 - i * 0.08),
+      x = ri > 0 ? -gr * 2 + p * (w + gr * 4) : w + gr * 2 - p * (w + gr * 4),
+      y = h * (0.5 + 0.16 * toeval(k + i * 3)) - Math.sin(fase) * h * 0.085,
+      [ux, uy, s] = wijk(x, y, t),
+      kant = Math.cos(fase) * 1.05 * ri + s * 0.5;
+    c.save();
+    c.translate(x + ux, y + uy);
+    c.rotate(kant);
+    c.scale(gr, gr);
+    c.globalAlpha = alfa * (i ? 0.75 : 1);
+    c.beginPath();
+    for (const z of [1, -1]) {
+      c.moveTo(0, -0.05);
+      c.bezierCurveTo(z * 0.3, -0.13, z * 0.46, -0.16, z * 0.6, -0.12);
+      c.quadraticCurveTo(z * 1.05, -0.03, z * 1.42, 0.13);
+      c.quadraticCurveTo(z * 1.0, 0.03, z * 0.58, -0.045);
+      c.quadraticCurveTo(z * 0.3, -0.03, 0, 0.06);
+      c.closePath();
+    }
+    c.fill();
+    c.beginPath();
+    c.ellipse(0, 0.01, 0.1, 0.085, 0, 0, 7);
+    c.fill();
+    c.restore();
+  }
+}
 const LUCHT = {
+  ak(c, w, h, t, q) {
+    troep(c, w, h, t + 13, w > 700 ? 44 : q ? 27 : 34, q ? 5 : 8, 5, q ? 0.13 : 0.19, 'kraan', 6);
+    if (!q) troep(c, w, h * 0.7, t + 47, 17, 9, 12, 0.11, 'kraan', 9);
+  },
+  nz(c, w, h, t, q) {
+    albatrossen(c, w, h, t, q ? 0.13 : 0.2, w > 700 ? 62 : q ? 36 : 48, q ? 2 : 3);
+    if (!q) troep(c, w, h * 0.6, t + 8, 20, 9, 14, 0.12, 'grutto', 11);
+  },
   n(c, w, h, t, q) {
     if (q) troep(c, w, h * 0.8, t + 9, 30, 7, 1, 0.12);
     else {
@@ -538,7 +647,7 @@ function vlieg(nu) {
         e.style.opacity = wis ? 1 - d / 0.6 : Math.min(1, STREEK.was ? (d - 0.6) / 1.2 : 1);
         LUCHT[wis ? STREEK.was : s](c, w, h, t, !!q);
         c.restore();
-        if (q) opvlucht(c, w, h, t - OPVLUCHT, { m: 'flamingo', s: 'pelikaan' }[s] || 'grutto');
+        if (q) opvlucht(c, w, h, t - OPVLUCHT, { m: 'flamingo', s: 'pelikaan', ak: 'kraan' }[s] || 'grutto');
       }
     }
   }
@@ -647,6 +756,7 @@ function kopbalk() {
   }
 }
 const thema = t => {
+  for (const l of $$('.land')) l.classList.toggle('aan', l.dataset.r === (t === 'l' ? 'n' : t));
   if (document.body.dataset.th !== t) document.body.dataset.th = t;
 };
 function luchtje() {

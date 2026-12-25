@@ -20,6 +20,11 @@ const DOE = {
   streakblad: streakBlad,
   instellingen,
   knoop,
+  reizen,
+  reiskeus: reisKeus,
+  reisstart(w) {
+    reisStart(w, $('[data-a=reisstart]'));
+  },
   gidsje,
   controleer,
   leg,
@@ -114,8 +119,8 @@ const DOE = {
     $(`[data-a=jaarl][data-w=${w}]`)?.focus({ preventScroll: true });
   },
   jaarm(w) {
-    const l = w[0],
-      i = +w.slice(1);
+    const l = w.split(' ')[0],
+      i = +w.split(' ')[1];
     $$('.jaar button').forEach(b => b.classList.toggle('op', b.dataset.w === w));
     $('#jtop').innerHTML = `<b>${MND[i][0].toUpperCase() + MND[i].slice(1)}</b> in ${LAND[l]}: ${JAAR[blad.id][l][i]}% van de topmaand.`;
   },
@@ -352,7 +357,6 @@ document.addEventListener('keydown', e => {
     }
   }
 });
-if (!NU[D.land]) D.land = 'n';
 const uitHash = () => {
   let h = location.hash.slice(1);
   h = { gids: 'lijst', jij: 'leren', spelen: 'leren' }[h] || h;
@@ -363,14 +367,21 @@ const uitHash = () => {
 };
 addEventListener('hashchange', uitHash);
 if (D.z.length || Object.keys(D.l).length) D.ob = 1;
-landschap();
-requestAnimationFrame(vlieg);
-if (D.nu) tab = 'spotten';
-toon();
-verschijn($('#app'));
-uitHash();
-naarNu();
-if (!D.ob) welkom();
+function begin() {
+  if (geladen(D.route)) ROUTE = D.route;
+  if (!NU[D.land]) D.land = 'n';
+  landschap();
+  requestAnimationFrame(vlieg);
+  if (D.nu) tab = 'spotten';
+  toon();
+  verschijn($('#app'));
+  uitHash();
+  naarNu();
+  if (!D.ob) welkom();
+}
+// gebieden die je eerder hebt gekozen komen er eerst bij; lukt dat niet, dan start de app gewoon zonder
+if (D.routes.length) Promise.allSettled(D.routes.map(laadRoute)).then(begin);
+else begin();
 setInterval(() => {
   const e = $('#duur');
   if (e && D.nu) e.textContent = duur(Date.now() - D.nu.t) + ' onderweg';

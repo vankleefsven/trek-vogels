@@ -43,7 +43,8 @@ su2:{n:'Wie zorgt voor de jongen?',t:'Vaders, metselaars en bouwvakkers.',d:[
  ['sporenkievit','m','Bewapende ouder','In elke vleugel zit een kleine spoor. Die gebruikt hij soms om dieren bij zijn jongen weg te jagen.','Wie heeft sporen in zijn vleugels?',['tok','malachiet','pelikaan'],'De sporenkievit gebruikt ze soms tegen dieren die te dicht bij zijn jongen komen.']]}
 };
 // Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
-const KORT=Object.fromEntries(`grutto;Zwarte dwarsbandjes op de buik|~Zwarte staartband|~Lange, rechte snavel;grut-to
+function leesKort(tekst){return Object.fromEntries(tekst.trim().split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}))}
+const KORT=leesKort(`grutto;Zwarte dwarsbandjes op de buik|~Zwarte staartband|~Lange, rechte snavel;grut-to
 rosse;Steenrood tot onder de staart|~Snavel licht omhoog|~Kortere poten dan de grutto;ros-se -grut-to
 tureluur;~Fel oranjerode poten|~Witte achterrand aan de vleugel|~Rode snavelbasis;tu-re-luur
 kemphaan;Enorme kraag in het voorjaar|Oorpluimen in het voorjaar|~Geschubde rug;kemp-haan
@@ -102,4 +103,4 @@ visarend;Witte kop met een donkere streep door het oog|~Helderwitte buik|~Duikt 
 kroonkraan;Kroon van gouden veren|Rood-witte wang|~Veel wit in de vleugel;zwar-te -kroon-kraan
 slangenhals;Zwemt met alleen kop en hals boven water|~Smalle witte streep langs de hals|~Dunne, spitse snavel;
 goliath;~Reusachtig|~Kastanjebruine kop en hals|~Leigrijze rug;reu-zen-rei-ger
-nimmerzat;Kaal rood gezicht en een gele snavel|~Roze waas in de broedtijd|~Zwarte staart;`.split('\n').map(r=>{const [id,k,n]=r.split(';');return [id,{k:k.split('|').map(x=>x.replace('~','')),e:k.split('|').filter(x=>x[0]!=='~'),n:n?n.split('-'):null}]}));
+nimmerzat;Kaal rood gezicht en een gele snavel|~Roze waas in de broedtijd|~Zwarte staart;`);

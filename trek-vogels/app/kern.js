@@ -34,6 +34,8 @@ const SLEUTEL = 'trek-v1',
     plek: '',
     gps: false,
     land: 'n',
+    route: 'grutto',
+    routes: [],
     piep: true,
     ob: 0
   });
@@ -46,14 +48,16 @@ try {
   opslagStuk = true;
 }
 // een eigen naam die later een soort in de app wordt, schuift mee
-for (const z of D.z || [])
-  if (z.eigen && !z.sp) {
-    const v = VOGELS.find(v => v.nl.toLowerCase() === z.eigen.trim().toLowerCase());
-    if (v) {
-      z.sp = v.id;
-      delete z.eigen;
+function eigenWordtSoort() {
+  for (const z of D.z || [])
+    if (z.eigen && !z.sp) {
+      const v = VOGELS.find(v => v.nl.toLowerCase() === z.eigen.trim().toLowerCase());
+      if (v) {
+        z.sp = v.id;
+        delete z.eigen;
+      }
     }
-  }
+}
 function bewaar() {
   try {
     localStorage.setItem(SLEUTEL, JSON.stringify(D));
@@ -94,24 +98,88 @@ const FOTO = {
 };
 
 /* ---------- gegevens afleiden ---------- */
-const STOPS = [
-  { r: 'n', naam: 'Friesland', land: 'Nederland' },
-  { r: 'e', naam: 'Extremadura', land: 'Spanje' },
-  { r: 'm', naam: 'Souss-Massa', land: 'Marokko' },
-  { r: 's', naam: 'Djoudj', land: 'Senegal' }
-];
-const WAAR = { n: 'Nederland', e: 'Spanje', m: 'Marokko', s: 'Senegal' };
-const LESSEN = STOPS.flatMap(s => {
-  const v = VOGELS.filter(x => x.r === s.r),
-    u = [];
-  for (let i = 0; i < v.length; i += 5) u.push({ r: s.r, n: i / 5 + 1, ids: v.slice(i, i + 5).map(x => x.id) });
-  return u;
-});
+const STOPS = ROUTES.flatMap(rt => rt.stops.map(s => ({ ...s, rt: rt.id })));
+const WAAR = Object.fromEntries(STOPS.map(s => [s.r, s.waar || s.land]));
+let ROUTE = 'grutto'; // de route die nu open staat
+let LESSEN = [],
+  PAD = [];
+const geladen = id => VOGELS.some(v => v.rt === id);
+const stopsVan = id => STOPS.filter(s => s.rt === id);
+const landen = () => STOPS.filter(s => geladen(s.rt)).map(s => [s.r, WAAR[s.r]]);
+const hier = () => VOGELS.filter(v => v.rt === ROUTE);
+const rond = v => VOGELS.filter(x => x.rt === v.rt); // soorten uit dezelfde route, voor de foute antwoorden
+// Per hoofdstuk van vijf vogels: twee lessen, soms een verhaal, dan kleden en een proef. Elke stop eindigt met een toets.
+function indelen() {
+  for (const v of VOGELS) {
+    v.w = [...v.w];
+    v.rt ||= STOPS.find(s => s.r === v.r).rt;
+    BIJ[v.id] = v;
+  }
+  LESSEN = STOPS.flatMap(s => {
+    const v = VOGELS.filter(x => x.r === s.r),
+      u = [];
+    for (let i = 0; i < v.length; i += 5) u.push({ r: s.r, n: i / 5 + 1, ids: v.slice(i, i + 5).map(x => x.id) });
+    return u;
+  });
+  PAD = STOPS.flatMap(s => {
+    const g = LESSEN.filter(l => l.r === s.r),
+      half = Math.ceil(g.length / 2),
+      u = [];
+    if (!g.length) return u;
+    const N = x => ({ r: s.r, rt: s.rt, ...x });
+    g.forEach((l, i) => {
+      const les = (t, ids) => N({ id: s.r + l.n + t, g: i, s: t, ids, n: l.n });
+      u.push(les('l', l.ids.slice(0, 3)), les('k', l.ids));
+      if (i === 0 || i === half) u.push(N({ id: s.r + (i ? 'u2' : 'u1'), g: i, s: 'u' }));
+      u.push(les('d', l.ids), les('m', l.ids));
+    });
+    u.push(N({ id: s.r + 't', g: g.length - 1, s: 't' }));
+    return u;
+  });
+  eigenWordtSoort();
+}
+// Een gebiedspakket roept deze functie aan met al zijn gegevens. ook = extra plekken voor soorten die al in de app zitten.
+function TREKGEBIED(p) {
+  if (geladen(p.route)) return;
+  VOGELS.push(...p.vogels);
+  Object.assign(FOTOS, p.fotos);
+  Object.assign(MAAT, p.maat);
+  Object.assign(WIKI, p.wiki);
+  Object.assign(BRON, p.bron);
+  Object.assign(NU, p.nu);
+  Object.assign(GROEP, p.groep);
+  Object.assign(UITLEG, p.uitleg);
+  Object.assign(KORT, leesKort(p.kort));
+  for (const [id, j] of Object.entries(p.jaar)) JAAR[id] = { ...JAAR[id], ...j };
+  for (const [id, w] of Object.entries(p.ook || {})) if (BIJ[id]) BIJ[id].w.push(...w);
+  for (const v of p.vogels) {
+    v.snd = p.geluid[v.id];
+    v.rl = p.rodelijst[v.id];
+  }
+  indelen();
+}
+const PAKKET = {};
+function laadRoute(id) {
+  if (geladen(id)) return Promise.resolve();
+  if (!ROUTES.some(r => r.id === id && r.pakket)) return Promise.reject(Error('onbekende route'));
+  return (PAKKET[id] ||= new Promise((ok, nee) => {
+    const s = document.createElement('script');
+    s.src = `${TREK.app}gebied-${id}.js?v=${TREK.v}`;
+    s.onload = () => (geladen(id) ? ok() : nee(Error('leeg pakket')));
+    s.onerror = () => {
+      delete PAKKET[id];
+      s.remove();
+      nee(Error('geen net'));
+    };
+    document.head.append(s);
+  }));
+}
+indelen();
 const niv = id => D.l[id]?.n || 0,
   geleerd = id => niv(id) >= 2,
   gezien = id => D.z.some(z => z.sp === id),
   keer = id => D.z.filter(z => z.sp === id).length;
-const naamVan = z => BIJ[z.sp]?.nl || z.eigen || 'Onbekend';
+const naamVan = z => BIJ[z.sp]?.nl || z.eigen || z.nm || 'Onbekend';
 const teHerhalen = () => VOGELS.filter(v => geleerd(v.id) && (D.l[v.id].d || 0) <= Date.now());
 const soortenGezien = () => new Set(D.z.map(z => z.sp || 'eigen:' + z.eigen.toLowerCase())).size;
 const WACHT = [0, 1, 1, 3, 8, 21];
@@ -156,6 +224,8 @@ const IC = {
   v: I('<path d="M5 12.500l4.500 4.500L19 7"/>'),
   x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
   plus: I('<path d="M12 5v14M5 12h14"/>'),
+  bol: I('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9M12 3c-3 3-4 6-4 9s1 6 4 9"/>'),
+  neer: I('<path d="M7 10l5 5 5-5"/>'),
   pijl: I('<path d="M7 17L17 7M8.500 7H17v8.500"/>'),
   pin: I('<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.400"/>'),
   foto: I('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.400"/>'),
