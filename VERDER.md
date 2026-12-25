@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.18.0 (vijf rietvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.19.0 (vijf wadvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.19.0
 
 - **Vijf wadvogels getekend** (verzoek van de gebruiker): kluut (volwassen, jong, kuiken), rosse grutto en bontbekplevier (man, vrouw, jong), bonte strandloper en visdief (zomer, winter, jong). Vormen en kleden in `gereedschap/tekenen/soorten9.js`, met `wad` als achtergrond en `slik`, `kokkel`, `wadpier` en `zeekraal` als aankleding. De achtergrond staat een keer in de app: `kluut-riet.webp` (`WAD` in `plaat.js`).
 - **Hoofdstuk 10, Op het wad** (`wad` in `HOOFD`), met verhaal (`nwad`), kledenles en eindtoets. De app heeft 51 vogels, waarvan 50 in de lessen.
