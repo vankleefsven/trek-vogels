@@ -9,7 +9,7 @@ Live staat 5.4.0. Alles hieronder staat wel in deze repo, maar nog niet live. Li
 ## Goedgekeurd: de baardman als illustratie
 - `gereedschap/tekenen/baardman-plaat.webp` is de plaat die is goedgekeurd ("Die baardman is top").
 - De vogel wordt met code getekend, veer voor veer: `veer.js` (penseel, vacht, pennen, poten, riet), `baardman.js` (vorm en vier kleden), `maak.js` (maakt `b-m/v/jm/jv.png`), daarna `node plaat.js <pad naar manrope.woff2>` voor de plaat. Foto's zijn alleen bekeken als voorbeeld, niets is overgetrokken.
-- In de app gebouwd, nog niet live en nog niet goedgekeurd. Eerst akkoord op het hele voorbeeld, daarna pas andere vogels tekenen.
+- Live sinds 5.5.0, samen met de vlaggen. Wacht op akkoord op het hele voorbeeld, daarna pas andere vogels tekenen.
 - `app/plaat.js`: `PLATEN` met per soort de kleden, zes details (stip, zoom, tikvlak, tekst per kleed) en de drie vraagsoorten `tik`, `kleed` en `kop`. Een soort met `extra:'n3'` in vogels.js staat als kaart onder dat hoofdstuk en telt niet mee in de lessen.
 - `node gereedschap/tekenen/lagen.js <map>` maakt de lagen voor de app. De tegels `baardman-w.webp` en `-w-s.webp` gebruikt de app niet.
 - Test: `test/plaat5.js`. Voorbeeldfilm: `gereedschap/tekenen/film.js`.
