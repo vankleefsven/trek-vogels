@@ -2,7 +2,7 @@
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13']; let fout = 0; const mis = (...x) => (fout++, console.log('FOUT', ...x));
-  const maten = [[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark']], alle = ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter', 'pimpelmees', 'merel', 'huismus', 'winterkoning', 'ijsvogel', 'boomklever', 'staartmees', 'grotebontespecht', 'spreeuw', 'gaai', 'boomkruiper', 'zanglijster', 'groenling', 'heggenmus', 'ekster'], soorten = process.env.SOORT ? process.env.SOORT.split(',') : alle, werk = maten.flatMap(m => soorten.map(s => [m, s]));
+  const maten = [[402, 874, 96, 34, 'light'], [320, 568, 20, 0, 'dark']], alle = ['roodborst', 'koolmees', 'vink', 'goudvink', 'putter', 'pimpelmees', 'merel', 'huismus', 'winterkoning', 'ijsvogel', 'boomklever', 'staartmees', 'grotebontespecht', 'spreeuw', 'gaai', 'boomkruiper', 'zanglijster', 'groenling', 'heggenmus', 'ekster', 'houtduif', 'turksetortel', 'kauw', 'sijs', 'zwartekraai', 'wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger', 'wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan'], soorten = process.env.SOORT ? process.env.SOORT.split(',') : alle, werk = maten.flatMap(m => soorten.map(s => [m, s]));
   const doe = async ([[w, h, bo, on, cs], id]) => {
     const c = await b.newContext({ ...ip, viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: cs }), p = await c.newPage(), n = `${id}-${w}`; p.setDefaultTimeout(9000); p.on('pageerror', e => mis(n, e.stack.slice(0, 300))); p.on('response', r => r.status() >= 400 && mis(n, r.status(), r.url()));
     await p.addInitScript(([bo, on]) => {
@@ -21,7 +21,7 @@ const { chromium, devices } = require('playwright');
     await p.evaluate(() => document.querySelector('.pl-koppen').closest('.blok').scrollIntoView()); await p.evaluate(() => document.querySelector('.vel').scrollBy(0, -170)); await s('2koppen', 700);
     await p.evaluate(() => document.querySelector('[data-a=oefenplaat]').click()); await p.waitForTimeout(500); const n8 = await p.evaluate(() => Q.st.length);
     for (let i = 0; i < n8; i++) {
-      const st = await p.evaluate(() => ({ t: Q.st[Q.i].t, j: Q.st[Q.i].juist, v: Q.st[Q.i].t === 'tik' && PLATEN[Q.st[Q.i].sp].d[Q.st[Q.i].d].vak[0] })), goed = i !== 5 && i !== 2;
+      const st = await p.evaluate(() => ({ t: Q.st[Q.i].t, j: Q.st[Q.i].juist, v: Q.st[Q.i].t === 'tik' && detail(Q.st[Q.i].sp, Q.st[Q.i].kl, Q.st[Q.i].d).vak[0] })), goed = i !== 5 && i !== 2;
       if (st.t === 'tik') { const r = await p.locator('.pl-tik').boundingBox(), [x, y] = goed ? st.v : [740, 60]; await p.mouse.click(r.x + (x / 800) * r.width, r.y + (y / 760) * r.height); } else await p.locator(goed ? `.opties [data-w=${st.j}]` : `.opties button:not([data-w=${st.j}])`).first().click();
       const over = await p.evaluate(() => { const q = document.querySelector('.quiz .qin'); return q.scrollHeight - q.clientHeight; }); if (over > 2) mis(n, 'vraag past niet', st.t, over);
       await p.click('[data-a=controleer]'); await p.waitForTimeout(600); if (await p.evaluate(() => Q.ok) !== goed) mis(n, 'antwoord', st.t, goed); if (w > 400) await s(`q${i}${st.t}`, 500);
@@ -29,7 +29,7 @@ const { chromium, devices } = require('playwright');
       await p.click('.qvoet [data-a=verder]');
     }
     await p.waitForTimeout(900); if (!(await p.evaluate(id => geleerd(id), id))) mis(n, 'niet geleerd'); while (await p.locator('[data-a=klaarverder]').count()) { await p.click('[data-a=klaarverder]'); await p.waitForTimeout(400); } if (!(await p.locator('#plaat').count())) mis(n, 'niet terug op de plaat');
-    for (const g of id === soorten[0] ? ['tuin', 'sloot', 'bos', 'park'] : []) { await p.evaluate(() => DOE.sluit?.()); await p.evaluate(g => DOE.oefentuin('n ' + g), g); await p.waitForTimeout(500); const q = await p.evaluate(() => [Q.st.length, new Set(Q.st.map(x => x.sp)).size]); if (q[0] !== 10 || q[1] !== 5) mis(n, 'mix', q); }
+    for (const g of id === soorten[0] ? ['tuin', 'sloot', 'bos', 'park', 'stad', 'water', 'zang'] : []) { await p.evaluate(() => DOE.sluit?.()); await p.evaluate(g => DOE.oefentuin('n ' + g), g); await p.waitForTimeout(500); const q = await p.evaluate(() => [Q.st.length, new Set(Q.st.map(x => x.sp)).size]); if (q[0] !== 10 || q[1] !== 5) mis(n, 'mix', q); }
     await c.close();
   };
   await Promise.all([0, 1, 2, 3].map(async () => { for (let x; (x = werk.shift()); ) await doe(x).catch(e => mis(x[1], x[0][0], e.message.slice(0, 300))); }));

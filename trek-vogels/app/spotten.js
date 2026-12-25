@@ -807,7 +807,18 @@ function soort(id, k = 'm') {
         grotebontespecht: 'ongeveer als een merel',
         zanglijster: 'iets kleiner dan een merel',
         boomkruiper: 'iets kleiner dan een koolmees',
-        ekster: 'groter dan een gaai, vooral door de staart'
+        ekster: 'groter dan een gaai, vooral door de staart',
+        houtduif: 'groter en zwaarder dan een Turkse tortel',
+        turksetortel: 'kleiner en slanker dan een houtduif',
+        kauw: 'duidelijk kleiner dan een zwarte kraai',
+        zwartekraai: 'duidelijk groter dan een kauw',
+        wildeeend: 'groter dan een meerkoet',
+        meerkoet: 'kleiner dan een wilde eend',
+        waterhoen: 'iets kleiner dan een meerkoet',
+        fuut: 'iets kleiner dan een wilde eend, met een veel langere hals',
+        blauwereiger: 'bijna een meter lang',
+        wittekwikstaart: 'zo klein als een mus, met een lange staart',
+        boerenzwaluw: 'zo klein als een mus, met een lange staart'
       }[id] || groot(v.cm), // niet met zichzelf vergelijken
     Wi = WIKI[id] || {},
     br = BRON[id];

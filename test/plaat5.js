@@ -25,7 +25,7 @@ const { chromium, devices } = require('playwright');
     await p.locator('.pl-koppen button').nth(3).click(); await p.waitForTimeout(1300); if (await p.evaluate(() => PL.k + PL.d + (document.querySelector('.vel').scrollTop < 5)) !== 'w0true') mis(n, 'kop');
     await p.evaluate(() => document.querySelector('[data-a=oefenplaat]').click()); await p.waitForTimeout(500);
     for (let i = 0; i < 8; i++) {
-      const st = await p.evaluate(() => ({ t: Q.st[Q.i].t, j: Q.st[Q.i].juist, v: Q.st[Q.i].t === 'tik' && PLATEN[Q.st[Q.i].sp].d[Q.st[Q.i].d].vak[0] })), goed = i !== 5 && i !== 2;
+      const st = await p.evaluate(() => ({ t: Q.st[Q.i].t, j: Q.st[Q.i].juist, v: Q.st[Q.i].t === 'tik' && detail(Q.st[Q.i].sp, Q.st[Q.i].kl, Q.st[Q.i].d).vak[0] })), goed = i !== 5 && i !== 2;
       if (i < 4 || i === 5) await s(`7${i}${st.t}`, 700);
       if (st.t === 'tik') { const r = await p.locator('.pl-tik').boundingBox(), [x, y] = goed ? st.v : [700, 80]; await p.mouse.click(r.x + (x / 800) * r.width, r.y + (y / 760) * r.height); } else await p.locator(goed ? `.opties [data-w=${st.j}]` : `.opties button:not([data-w=${st.j}])`).first().click();
       const over = await p.evaluate(() => { const q = document.querySelector('.quiz .qin'); return q.scrollHeight - q.clientHeight; }); if (over > 2) mis(n, 'vraag past niet', st.t, over);

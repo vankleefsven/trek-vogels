@@ -81,6 +81,21 @@ zanglijster;~Donkere vlekjes op de borst|~Effen bruine rug|Slaat slakken kapot o
 groenling;~Dikke, bleke snavel|~Geel in de vleugel en de staart|Olijfgroen, ook van onderen;groen-ling
 heggenmus;~Grijze kop en borst|~Zwarte strepen op de rug|~Dunne snavel;heg-gen-mus
 ekster;Zwart-wit met een heel lange staart|~Blauwe en groene glans|~Droog, ratelend geluid;ek-ster
+houtduif;Witte vlek in de hals|~Brede witte vleugelstreep|~Roze borst;hout-duif
+turksetortel;Zwarte nekband op een licht lijf|~Rood oog, van ver zwart|"goe-GOE-goe" van het dak;turk-se tor-tel
+kauw;Bijna wit oog|~Grijze nek|Roept "tsjak!";kauw
+sijs;~Zwarte pet bij de man|~Gele vleugelstreep|Hangt ondersteboven aan elzenproppen;sijs
+zwartekraai;Helemaal zwart, ook de snavel|Buigt bij elke "kraa"|~Meestal alleen of met zijn tweeën;zwar-te kraai
+wildeeend;Zwarte krulveren boven de staart|~Groene kop met een witte ring|~Blauwe spiegel in de vleugel;wil-de eend
+meerkoet;Witte bles en witte snavel|~Helemaal zwart|Rent over het water;meer-koet
+waterhoen;Rode bles en een gele snavelpunt|~Wit streepje op de flank|~Lange groene tenen;wa-ter-hoen
+fuut;Roodbruine kraag en een zwarte kuif|~Lange witte hals|~Spitse roze snavel;fuut
+blauwereiger;Zwarte kuif op een witte kop|~Grijze vleugels|~Staat doodstil in het water;blau-we rei-ger
+wittekwikstaart;Lange staart die steeds wipt|~Zwarte bef en een witte wang|~Rent over de grond;wit-te kwik-staart
+boerenzwaluw;Lange, dunne staartpunten|~Steenrode keel|~Glanzend blauwe rug;boe-ren-zwa-luw
+tjiftjaf;Zingt zijn eigen naam|~Donkere poten|~Vage, lichte wenkbrauw;tjif-tjaf
+zwartkop;Pet tot aan het oog: zwart of roodbruin|~Effen grijs lijf|Roept "tak, tak";zwart-kop
+goudhaan;Gele kruin met een zwarte rand|~Twee witte vleugelstrepen|~Heel klein en rond;goud-haan
 paapje;~Brede witte wenkbrauw|~Wit aan de staartbasis|~Abrikooskleurige borst;paap-je
 tapuit;~Witte halsvlek|~Zwarte kop, oranjerode borst|~Klinkt als twee tikkende steentjes;rood-borst-ta-puit
 leeuwerik;Zingt minutenlang, hoog in de lucht|~Klein kuifje|~Witte buitenstaart in vlucht;veld-leeu-we-rik

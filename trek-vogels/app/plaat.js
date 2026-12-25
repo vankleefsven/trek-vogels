@@ -7,7 +7,13 @@ const decor = id => `<img class="pl-riet" src="${TREK.app}fotos/${id}-riet.webp?
 const uitsnede = (id, k, [x, y], breed) =>
   `<span class="pl-uit" style="--w:${(80000 / breed).toFixed(1)}%;--x:${(((breed / 2 - x) / 800) * 100).toFixed(2)}%;--y:${(((breed / 2 - y) / 760) * 100).toFixed(2)}%">${decor(id)}<img src="${laagSrc(id, k)}" alt="" loading="lazy" decoding="async" draggable="false"></span>`;
 
-const vogelkop = (id, k, m = PLATEN[id].uit) => uitsnede(id, k, m, m[2]);
+// een kuiken is kleiner dan zijn ouders: dan heeft een kleed een eigen uitsnede (uitk) en eigen plekken per detail (bij)
+const uitVan = (id, k) => PLATEN[id].uitk?.[k] || PLATEN[id].uit;
+const detail = (id, k, i) => {
+  const d = PLATEN[id].d[i];
+  return d?.bij?.[k] ? { ...d, r: 0, ...d.bij[k] } : d;
+};
+const vogelkop = (id, k, m = uitVan(id, k)) => uitsnede(id, k, m, m[2]);
 
 /* ---------- de plaat op de soortpagina ---------- */
 let PL = null; // { id, k: kleed, d: detail of -1 }
@@ -20,6 +26,7 @@ const plaatHtml = (id, k) => {
         `<img class="pl-laag ${c === k ? 'aan' : ''}" data-k="${c}" src="${laagSrc(id, c)}" alt="${c === k ? `Tekening van een ${laag(BIJ[id])}, ${P.heel[c][0].toLowerCase()}` : ''}" decoding="async" draggable="false">`
     )
     .join('')}</div><button class="pl-vlak" data-a="plaatuit" aria-label="Hele vogel tonen"></button>${P.d
+    .map((d, i) => detail(id, k, i))
     .map(
       (d, i) =>
         `<button class="pl-stip" data-a="plaatd" data-w="${i}" style="left:${d.p[0] / 8}%;top:${d.p[1] / 7.6}%;--i:${i}" aria-label="Zoom in op de ${d.n}"><i>${i + 1}</i></button>`
@@ -39,7 +46,7 @@ function plaatZet(o) {
   const el = $('#plaat');
   if (!el || !PL) return;
   Object.assign(PL, o);
-  const d = PLATEN[PL.id].d[PL.d],
+  const d = detail(PL.id, PL.k, PL.d),
     cam = $('.pl-cam', el),
     [x, y, s] = d ? d.z : [400, 380, 1];
   el.classList.toggle('in', !!d);
@@ -52,6 +59,11 @@ function plaatZet(o) {
     r.style.left = 50 + ((a - x) / 8) * s + '%';
     r.style.top = 50 + ((b - y) / 7.6) * s + '%';
   }
+  $$('.pl-stip', el).forEach((b, i) => {
+    const [a, c] = detail(PL.id, PL.k, i).p;
+    b.style.left = a / 8 + '%';
+    b.style.top = c / 7.6 + '%';
+  });
   for (const i of $$('.pl-laag', el)) i.classList.toggle('aan', i.dataset.k === PL.k);
   for (const b of $$('.pl-kl button', el)) b.setAttribute('aria-pressed', b.dataset.w === PL.k);
   const t = $('#pltekst');
@@ -95,7 +107,15 @@ const plaatKaart = v =>
   `<button class="reiskaart plaatkaart" data-a="soort" data-w="${v.id}">${vogelkop(v.id, 'm')}<span><small>Extra, helemaal getekend</small><b>${v.nl}</b><span>Bekijk hem van dichtbij</span></span>${IC.pijl}</button>`;
 
 // Getekende vogels staan per groep in een eigen blok onder de hoofdstukken van hun land.
-const GROEPEN = { tuin: 'In de tuin', sloot: 'Tuin en waterkant', bos: 'Tuin en bos', park: 'Park en heg' };
+const GROEPEN = {
+  tuin: 'In de tuin',
+  sloot: 'Tuin en waterkant',
+  bos: 'Tuin en bos',
+  park: 'Park en heg',
+  stad: 'Stad en tuin',
+  water: 'Op en langs het water',
+  zang: 'Zangers en zwaluwen'
+};
 const groep = (r, g) => VOGELS.filter(v => v.r === r && v.extra === g);
 const tuinHtml = r =>
   Object.keys(GROEPEN)
@@ -130,7 +150,7 @@ const vraagKop = (id, k) => ({
 });
 const wijs = (st, w) => {
   const [x, y] = w.split(' ').map(Number);
-  return PLATEN[st.sp].d[st.d].vak.some(([a, b, c, d]) => ((x - a) / c) ** 2 + ((y - b) / d) ** 2 <= 1);
+  return detail(st.sp, st.kl, st.d).vak.some(([a, b, c, d]) => ((x - a) / c) ** 2 + ((y - b) / d) ** 2 <= 1);
 };
 const plaatGoed = st => (st.t === 'tik' ? wijs(st, Q.gek) : Q.gek === st.juist);
 const plaatRij = (id, r) =>
@@ -144,14 +164,14 @@ function plaatVraag(st, na) {
     naam = k => P.heel[k][0].toLowerCase(),
     dis = na ? 'disabled' : '';
   if (st.t === 'tik') {
-    const [a, b, c, d] = P.d[st.d].vak[0],
+    const [a, b, c, d] = detail(st.sp, st.kl, st.d).vak[0],
       [x, y] = Q.gek ? Q.gek.split(' ') : [],
       wat = P.d[st.d].q?.[st.kl] || 'de ' + P.d[st.d].t[st.kl][0].toLowerCase();
     return `<h2>Tik op ${wat.slice(0, wat.indexOf(' '))} <mark>${wat.slice(wat.indexOf(' ') + 1)}</mark></h2><p class="pl-wie">${P.heel[st.kl][0]}</p><button class="pl-tik" data-a="${na ? '' : 'plaattik'}" ${dis} aria-label="Tekening, tik op het juiste detail">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false">${na ? `<i class="pl-doel" style="left:${(a - c) / 8}%;top:${(b - d) / 7.6}%;width:${c / 4}%;height:${d / 3.8}%"></i>` : ''}${Q.gek ? `<i class="pl-tip ${na ? (Q.ok ? 'ok' : 'mis') : ''}" style="left:${x / 8}%;top:${y / 7.6}%"></i>` : ''}</button>`;
   }
   const kl = c => `${Q.gek === c ? 'gek' : ''} ${na && c === st.juist ? 'ok' : na && Q.gek === c ? 'mis' : ''}`;
   if (st.t === 'kleed')
-    return `<h2>Wie zie je hier?</h2><div class="pl-toon">${st.dicht ? vogelkop(st.sp, st.kl, [P.uit[0], P.uit[1], 300]) : `<span class="pl-heel">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false"></span>`}</div><div class="opties ${Object.keys(P.kl).length === 3 ? 'drie' : ''}">${Object.entries(
+    return `<h2>Wie zie je hier?</h2><div class="pl-toon">${st.dicht ? vogelkop(st.sp, st.kl, [...uitVan(st.sp, st.kl).slice(0, 2), 300]) : `<span class="pl-heel">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false"></span>`}</div><div class="opties ${Object.keys(P.kl).length === 3 ? 'drie' : ''}">${Object.entries(
       P.kl
     )
       .map(([c, n]) => `<button data-a="kies" data-w="${c}" ${dis} class="mid ${kl(c)}">${n}</button>`)

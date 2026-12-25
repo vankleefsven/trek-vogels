@@ -400,9 +400,30 @@ const WANDEL = (() => {
   }
 
   /* ---------- waar de vogel zit ---------- */
-  const zitY = soort => (soort === 'riet' ? 171 : soort === 'paal' ? 196 : 168);
+  const zitY = soort => (soort === 'plas' ? 235 : soort === 'riet' ? 171 : soort === 'paal' ? 196 : 168);
   function zitplek(soort, x, t) {
-    if (soort === 'riet') {
+    if (soort === 'plas') {
+      wieg(pol(3, 58, P.riet, 18, true), x + 40, 240, t, 1, 0.03);
+      const g = c.createLinearGradient(0, 228, 0, 247);
+      g.addColorStop(0, P.water[1]);
+      g.addColorStop(1, P.water[0]);
+      c.fillStyle = g;
+      c.beginPath();
+      c.ellipse(x + 4, 238, 58, 8.5, 0, 0, 7);
+      c.fill();
+      c.strokeStyle = P.water[0];
+      c.lineWidth = 0.9;
+      c.lineCap = 'round';
+      for (let i = 0; i < 4; i++) {
+        const u = (t * 0.22 + i / 4) % 1;
+        c.globalAlpha = S(PI * u) * 0.8;
+        c.beginPath();
+        c.ellipse(x + 2, 237, 14 + u * 34, 2 + u * 4.4, 0, 0.15, PI - 0.15);
+        c.stroke();
+      }
+      c.globalAlpha = 1;
+      wieg(pol(2, 40, P.riet, 14, true), x - 56, 244, t, 4, 0.04);
+    } else if (soort === 'riet') {
       wieg(pol(3, 62, P.riet, 20, true), x - 44, 246, t, 1, 0.03);
       c.strokeStyle = P.riet[1];
       c.lineCap = 'round';
@@ -465,6 +486,34 @@ const WANDEL = (() => {
       zet(kruin, x - 14, 82);
     }
   }
+  // een zwemmende of wadende vogel op afstand
+  function kleinWater(p, vlek, t, kijk) {
+    const hals = (kl, b, d) => ((c.strokeStyle = kl), (c.lineWidth = b), (c.lineCap = 'round'), c.stroke(new Path2D(d)));
+    if (p.t === 'heron') {
+      hals(p.lg, 0.9, 'M0.6 -9V4M3 -9V4');
+      vlek(p.wg, 2.4, -11.5, 6.4, 3.3, 0.36);
+      vlek(p.bk, 0.6, -12.6, 4.6, 2.2, 0.3);
+      hals(p.nk || p.hd, 2, 'M-2.4 -12.5C-5.4 -16 -0.6 -19 -3 -23');
+      c.translate(kijk, 0);
+      hals(p.bi, 1.3, 'M-4 -23.2L-10 -21.8');
+      vlek(p.hd, -3.2, -23.6, 2, 1.5, -0.1);
+      hals('#26282e', 0.8, 'M-3.4 -24.8Q0 -24.8 2 -22.4');
+      return vlek('#111', -3.8, -23.7, 0.4, 0.4, 0);
+    }
+    c.translate(0, 3 + S(t * 1.6) * 0.35);
+    c.beginPath();
+    c.rect(-20, -20, 40, 21.5); // wat onder water zit, zie je niet
+    c.clip();
+    vlek(p.be, 1.6, -0.6, 8, 4.2, -0.06);
+    vlek(p.br, -4, -0.8, 3.4, 3.9, 0.1);
+    vlek(p.bk, 3, -2.8, 6.4, 2, 0.02);
+    vlek(p.wg, 4.2, -1.8, 4, 1.4, 0.1);
+    hals(p.hd, 2.6, 'M-4.8 -3L-5 -8');
+    c.translate(kijk, 0);
+    hals(p.bi, 1.5, `M-7 -8.6L${-8.4 - (p.bl || 14) / 11} -7.9`);
+    vlek(p.hd, -5.4, -9, 2.7, 2.4, 0);
+    vlek('#111', -6.2, -9.5, 0.5, 0.5, 0);
+  }
   // de vogel op afstand: klein, in zijn eigen kleuren
   function klein(v, x, y, t) {
     const p = v.p || {},
@@ -476,8 +525,12 @@ const WANDEL = (() => {
     const vlek = (kl, ...e) => ((c.fillStyle = kl || '#6b5a45'), c.beginPath(), c.ellipse(...e, 0, 7), c.fill());
     c.save();
     c.rotate(wip);
-    vlek(p.tl, 6.4, 3.4, 5, 1.2, 0.75);
+    if (p.tl) vlek(p.tl, 6.4, 3.4, 5, 1.2, 0.75);
     c.restore();
+    if (p.t === 'duck' || p.t === 'heron') {
+      kleinWater(p, vlek, t, kijk);
+      return c.restore();
+    }
     vlek(p.br, -0.3, 0.2, 4.3, 5, 0.5);
     vlek(p.wg, 1.8, 0.4, 2.6, 4.9, -0.62);
     vlek(p.hd, -2.7 + kijk, -4.6, 2.9, 2.7, 0);
@@ -886,7 +939,13 @@ const WANDEL = (() => {
     return l[(((n * stap + dagdeel) % l.length) + l.length) % l.length];
   };
   const zit = v =>
-    v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x)) ? 'riet' : v.h.includes('stad') && v.id.length % 2 ? 'paal' : 'tak';
+    ['duck', 'heron'].includes(v.p?.t)
+      ? 'plas'
+      : v.h.some(x => ['moeras', 'rivier', 'water', 'kust', 'eide'].includes(x))
+        ? 'riet'
+        : v.h.includes('stad') && v.id.length % 2
+          ? 'paal'
+          : 'tak';
   function beeld() {
     if (!doek?.isConnected) return;
     const n = Math.floor(tijd / T.eind),
