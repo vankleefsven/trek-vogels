@@ -1,7 +1,7 @@
 // Gegevens van de getekende vogels, gebruikt door plaat.js. Maten in tekeneenheden (800 breed, 760 hoog).
 // kl = kleden, kop = korte tekst bij de kop, heel = tekst bij de hele vogel, uit = uitsnede van de kop [x, y, breedte], toets = andere uitsnede voor de vraag met koppen, weet = uitleg na een vraag.
 // d = details: p = plek van de stip, r = plek van de ring als je bent ingezoomd, z = midden en vergroting, vak = waar je mag tikken (ellipsen), t = tekst per kleed, q = hoe het detail in de vraag heet.
-// uitk en bij = eigen uitsnede en eigen plekken voor een kleed dat kleiner getekend is, zoals een kuiken.
+// ruim = een grotere ring, om een oog heen. uitk en bij = eigen uitsnede en eigen plekken voor een kleed dat kleiner getekend is, zoals een kuiken.
 'use strict';
 const PLATEN = {
   baardman: {
@@ -143,6 +143,7 @@ const PLATEN = {
       },
       {
         n: 'ogen',
+        ruim: 1,
         p: [200, 92],
         r: { m: [190, 144], j: [190, 144] },
         z: [195, 140, 3.2],
@@ -1668,7 +1669,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [310, 565],
+        p: [333, 552],
         z: [310, 550, 2.3],
         vak: [[292, 565, 88, 60]],
         t: { m: ['Korte roze poten', 'Hij stapt rond op zoek naar zaden en bessen.'], j: ['Korte roze poten', 'Net als bij de ouders.'] }
@@ -1697,6 +1698,7 @@ const PLATEN = {
     d: [
       {
         n: 'ogen',
+        ruim: 1,
         p: [170, 104],
         z: [175, 118, 2.9],
         vak: [[170, 106, 36, 34]],
@@ -1726,7 +1728,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [310, 565],
+        p: [333, 552],
         z: [310, 550, 2.3],
         vak: [[292, 565, 88, 60]],
         t: { m: ['Korte rode poten', 'Hij trippelt vaak rond bij huizen en boerderijen.'], j: ['Korte rode poten', 'Net als bij de ouders.'] }
@@ -1734,7 +1736,7 @@ const PLATEN = {
       {
         n: 'staart',
         p: [625, 650],
-        z: [590, 620, 2.1],
+        z: [590, 577, 2.1],
         vak: [[630, 655, 90, 78]],
         t: {
           m: ['Wit in de staart', 'Van onderen is de staart voor de helft wit.'],
@@ -1756,6 +1758,7 @@ const PLATEN = {
     d: [
       {
         n: 'ogen',
+        ruim: 1,
         p: [160, 132],
         z: [160, 140, 2.9],
         vak: [[160, 132, 36, 34]],
@@ -1785,7 +1788,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [300, 550],
+        p: [314, 535],
         z: [300, 545, 2.3],
         vak: [[278, 550, 88, 66]],
         t: { m: ['Zwarte poten', 'Met korte pasjes stapt hij vlot en rechtop rond.'], j: ['Zwarte poten', 'Net als bij de ouders.'] }
@@ -1793,7 +1796,7 @@ const PLATEN = {
       {
         n: 'schoorsteen',
         p: [345, 690],
-        z: [360, 610, 1.9],
+        z: [360, 558, 1.9],
         vak: [[345, 690, 235, 72]],
         t: {
           m: ['Bakstenen schoorsteen', 'In het voorjaar keurt hij schoorstenen als plek voor een nest.'],
@@ -1872,7 +1875,7 @@ const PLATEN = {
       {
         n: 'elzentak',
         p: [690, 430],
-        z: [620, 430, 2],
+        z: [598, 430, 2],
         vak: [[690, 420, 56, 130]],
         t: {
           m: ['Proppen van de els', 'Zaad van els en berk vindt hij het lekkerst.'],
@@ -1901,6 +1904,7 @@ const PLATEN = {
       },
       {
         n: 'ogen',
+        ruim: 1,
         p: [172, 128],
         z: [165, 135, 2.9],
         vak: [[172, 128, 34, 32]],
@@ -1923,7 +1927,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [305, 545],
+        p: [328, 545],
         z: [305, 545, 2.3],
         vak: [[288, 550, 90, 66]],
         t: { m: ['Zwarte poten', 'Een roek heeft een broek van losse veren. Een kraai niet.'], j: ['Zwarte poten', 'Net als bij de ouders.'] }
@@ -2000,6 +2004,7 @@ const PLATEN = {
       {
         n: 'staart',
         p: [668, 418],
+        r: { v: [715, 441] },
         z: [645, 440, 2.4],
         vak: [[666, 420, 52, 42]],
         t: {
@@ -2164,7 +2169,7 @@ const PLATEN = {
       {
         n: 'tenen',
         p: [330, 665],
-        z: [350, 630, 2.1],
+        z: [350, 575, 2.1],
         vak: [[350, 660, 150, 50]],
         t: {
           m: ['Lange groene tenen', 'Zonder zwemvliezen. Zo loopt hij makkelijk over de oever.'],
@@ -2222,7 +2227,10 @@ const PLATEN = {
           w: ['Witte wang', 'De kraag komt in het voorjaar terug.'],
           j: ['Gestreepte hals', 'Net een snoepje met strepen.']
         },
-        bij: { j: { p: [285, 400], z: [285, 385, 2.3], vak: [[288, 390, 54, 60]] } }
+        bij: {
+          w: { p: [226, 186], z: [230, 165, 2.6], vak: [[228, 184, 42, 46]] },
+          j: { p: [285, 400], z: [285, 385, 2.3], vak: [[288, 390, 54, 60]] }
+        }
       },
       {
         n: 'hals',
@@ -2319,7 +2327,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [445, 580],
+        p: [410, 588],
         z: [440, 565, 2],
         vak: [[445, 575, 88, 92]],
         t: {
@@ -2353,7 +2361,7 @@ const PLATEN = {
       },
       {
         n: 'wang',
-        p: [182, 158],
+        p: [208, 186],
         z: [190, 155, 2.8],
         vak: [[195, 160, 54, 52]],
         t: {
@@ -2364,7 +2372,8 @@ const PLATEN = {
       },
       {
         n: 'bef',
-        p: [180, 262],
+        p: [172, 278],
+        r: { m: [180, 262], w: [180, 262], j: [180, 262] },
         z: [195, 245, 2.4],
         vak: [[186, 262, 54, 58]],
         t: {
@@ -2375,7 +2384,7 @@ const PLATEN = {
       },
       {
         n: 'rug',
-        p: [395, 285],
+        p: [370, 272],
         z: [375, 285, 2.1],
         vak: [[395, 285, 60, 80]],
         t: {
@@ -2386,7 +2395,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [290, 560],
+        p: [316, 552],
         z: [290, 560, 2.3],
         vak: [[275, 570, 90, 74]],
         t: {
@@ -2398,7 +2407,7 @@ const PLATEN = {
       {
         n: 'staart',
         p: [630, 650],
-        z: [595, 610, 1.9],
+        z: [588, 558, 1.9],
         vak: [[625, 640, 118, 118]],
         t: {
           m: ['Lange, wippende staart', 'Die gaat de hele dag op en neer.'],
@@ -2423,7 +2432,7 @@ const PLATEN = {
     d: [
       {
         n: 'keel',
-        p: [158, 186],
+        p: [153, 178],
         z: [185, 170, 2.8],
         vak: [[166, 190, 36, 38]],
         t: {
@@ -2434,7 +2443,7 @@ const PLATEN = {
       },
       {
         n: 'borstband',
-        p: [212, 256],
+        p: [213, 258],
         z: [215, 235, 2.6],
         vak: [[190, 248, 60, 28]],
         t: {
@@ -2456,7 +2465,7 @@ const PLATEN = {
       },
       {
         n: 'rug',
-        p: [350, 215],
+        p: [308, 212],
         z: [335, 225, 2.2],
         vak: [[345, 218, 70, 72]],
         t: {
@@ -2480,7 +2489,7 @@ const PLATEN = {
         n: 'staart',
         p: [660, 655],
         r: { m: [670, 660], v: [650, 645], j: [610, 625] },
-        z: [610, 610, 2],
+        z: [598, 578, 2],
         vak: [[645, 645, 115, 105]],
         t: {
           m: ['Lange staartveren', 'Vrouwtjes kiezen het liefst een man met een lange staart.'],
@@ -2525,7 +2534,7 @@ const PLATEN = {
       },
       {
         n: 'rug',
-        p: [385, 260],
+        p: [360, 262],
         z: [370, 260, 2.1],
         vak: [[380, 262, 70, 82]],
         t: { m: ['Bruingroene rug', 'Tussen de blaadjes zie je hem bijna niet.'], n: ['Olijfgroene rug', 'Een tikje groener.'] }
@@ -2543,7 +2552,7 @@ const PLATEN = {
       },
       {
         n: 'poten',
-        p: [305, 555],
+        p: [325, 550],
         z: [305, 550, 2.4],
         vak: [[290, 555, 86, 70]],
         t: {
@@ -2586,14 +2595,14 @@ const PLATEN = {
       },
       {
         n: 'rug',
-        p: [385, 260],
+        p: [360, 262],
         z: [370, 260, 2.1],
         vak: [[380, 262, 70, 82]],
         t: { m: ['Grijze rug', 'Egaal grijs, met een vleugje bruin.'], v: ['Bruingrijze rug', 'Bruiner dan bij de man.'] }
       },
       {
         n: 'poten',
-        p: [305, 555],
+        p: [325, 550],
         z: [305, 550, 2.4],
         vak: [[290, 555, 86, 70]],
         t: { m: ['Grijze poten', 'Hij hipt verstopt door de struiken.'], v: ['Grijze poten', 'Ze hipt verstopt door de struiken.'] }
@@ -2601,7 +2610,7 @@ const PLATEN = {
       {
         n: 'bramen',
         p: [715, 690],
-        z: [625, 640, 2],
+        z: [598, 568, 2],
         vak: [[708, 700, 86, 66]],
         t: {
           m: ['Rijpe bramen', 'Zijn nest zit laag, vaak midden tussen de bramen.'],
@@ -2635,7 +2644,8 @@ const PLATEN = {
       },
       {
         n: 'ogen',
-        p: [165, 158],
+        ruim: 1,
+        p: [158, 166],
         r: { m: [192, 146], v: [192, 146], j: [192, 146] },
         z: [185, 148, 3],
         vak: [[192, 146, 34, 32]],
@@ -2648,7 +2658,7 @@ const PLATEN = {
       },
       {
         n: 'vleugel',
-        p: [310, 300],
+        p: [295, 322],
         z: [310, 315, 2.4],
         vak: [[308, 308, 64, 62]],
         t: {
@@ -2670,7 +2680,7 @@ const PLATEN = {
       },
       {
         n: 'rug',
-        p: [405, 255],
+        p: [376, 250],
         z: [385, 260, 2.1],
         vak: [[400, 268, 66, 82]],
         t: {
@@ -2682,7 +2692,7 @@ const PLATEN = {
       {
         n: 'sparrentak',
         p: [710, 385],
-        z: [630, 400, 2],
+        z: [598, 400, 2],
         vak: [[710, 385, 92, 88]],
         t: {
           m: ['Tak van een spar', 'Hij leeft graag tussen naaldbomen en bouwt daar ook zijn nest.'],

@@ -55,6 +55,7 @@ function plaatZet(o) {
   $('.pl-doek>.pl-riet', el).style.transform = d ? `translate(${(400 - x) / 26}%,${(380 - y) / 26}%) scale(${1.16 + s * 0.06})` : '';
   const r = $('.pl-ring', el);
   if (d) {
+    r.classList.toggle('ruim', !!d.ruim);
     const [a, b] = d.r?.[PL.k] || d.p;
     r.style.left = 50 + ((a - x) / 8) * s + '%';
     r.style.top = 50 + ((b - y) / 7.6) * s + '%';
