@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.17.1 (oude foto's weg bij de weidevogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.18.0 (vijf rietvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.18.0
 
 - **Vijf rietvogels getekend** (verzoek van de gebruiker): blauwborst, bruine kiekendief en lepelaar in drie kleden, watersnip en ooievaar in twee. Vormen en kleden in `gereedschap/tekenen/soorten8.js`, met `moeras` als achtergrond. Die staat een keer in de app: `blauwborst-riet.webp` (`RIET` in `plaat.js`).
 - **Hoofdstuk 9, In het riet** (`riet` in `HOOFD`), met verhaal (`nriet`), kledenles en eindtoets. De baardman staat er nu als extra vogel onder en niet meer bij hoofdstuk 6. De app heeft 46 vogels, waarvan 45 in de lessen.
