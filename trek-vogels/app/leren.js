@@ -1028,6 +1028,10 @@ function quizKlaar() {
      : ''
  }
 </div><div class="qvoet"><button class="kn" data-a="klaarverder">Verder</button></div></div>`;
+  {
+    const q = $('.einde .qin');
+    q.classList.toggle('krap', q.scrollHeight > q.clientHeight + 2);
+  }
   telOp();
   if (st) for (let i = 0; i < st; i++) PIEP.ster(i);
   if (gehaald) setTimeout(() => PIEP.klaar(), st ? 350 + st * 220 : 0);

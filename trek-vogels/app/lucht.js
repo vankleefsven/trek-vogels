@@ -824,8 +824,19 @@ function maat(e) {
 }
 let STREEK = { nu: '', t: 0 },
   vorigY = 0,
-  waai = 0;
+  waai = 0,
+  vorigB = 0,
+  druk = 0,
+  beurt = 0;
+// Komt het toestel niet mee, dan gaat scrollen voor: de lucht tekent dan om het andere beeld.
 function vlieg(nu) {
+  druk += (Math.min(60, nu - vorigB) - druk) * 0.08;
+  vorigB = nu;
+  if (++beurt % (druk > 23 ? 2 : 1) === 0) teken(nu);
+  if (!document.hidden) requestAnimationFrame(vlieg);
+  else document.addEventListener('visibilitychange', () => requestAnimationFrame(vlieg), { once: true });
+}
+function teken(nu) {
   const t = nu / 1000,
     q = $('#laag .zwerm'),
     e = q || ($('.vel.groots') ? null : $('#lucht .zwerm'));
@@ -862,8 +873,6 @@ function vlieg(nu) {
       slag = 1 - rem * (1 - Math.max(0, Math.sin(a * 0.8 - 2)) ** 3 * 0.7);
     tekenVogel(c, w * 0.46, h * 0.56, w * 0.72, stil ? 1.3 : a * 17 - rem * a * 4, stil ? 1 : 0.2 + 0.8 * slag, -0.06);
   }
-  if (!document.hidden) requestAnimationFrame(vlieg);
-  else document.addEventListener('visibilitychange', () => requestAnimationFrame(vlieg), { once: true });
 }
 const rustig = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 // blokken onder de vouw komen op als je er bij bent

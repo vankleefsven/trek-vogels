@@ -186,7 +186,7 @@ blockquote.latijn{font-size:32px;font-style:italic;text-align:center;font-weight
 .sterren i:nth-child(2){animation-delay:.18s}
 .sterren i:nth-child(3){animation-delay:.36s}
 .einde .cijfers{margin-top:18px}
-.oefen{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.oefen{display:grid;align-items:start;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .oefen img{width:100%;aspect-ratio:1;border-radius:14px;object-fit:cover}
 .oefen small{display:block;font-size:12px;line-height:1.25;margin-top:5px;hyphens:auto;overflow-wrap:break-word}
 .streakscherm .qin{align-items:center;justify-content:center;text-align:center;padding-top:20px}
@@ -464,7 +464,7 @@ h1,.stopkop h2,.soortnaam,.uitkop h2,.vuur b,.einde h2{font-weight:800!important
 .opties .mis,.woorden .mis{border-color:#b2452c!important}
 /* antwoorden zonder scrollen: de foto geeft ruimte */
 .t-klopt>.toonstuk img{height:min(100vw - 56px,var(--sh)*25,320px);max-height:none}.t-naam>.toonstuk img,.t-vrouw>.toonstuk img,.t-jong>.toonstuk img,.t-flits>.toonstuk img{height:min(100vw - 56px,var(--sh)*28,360px);max-height:none}.t-spel>.toonstuk img{height:min(100vw - 56px,var(--sh)*23,320px);max-height:none}
-.t-klopt .stelling{margin:12px 0;padding:10px 16px}.t-plaat .platen img,.t-wie .platen img{height:min(38vw,var(--sh)*19,220px)}
+.t-klopt .stelling{margin:12px 0;padding:10px 16px}.t-plaat .platen img,.t-wie .platen img{height:min(41vw,var(--sh)*22,220px)}
 .toonstuk{margin-bottom:12px}
 .groothoor>*{z-index:1}.groothoor::before,.groothoor::after{z-index:0;opacity:.7}
 .cijfers b{letter-spacing:-.05em}
@@ -672,7 +672,7 @@ body::before{content:none!important}
 .land path[style]{animation:wuif 5s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes wuif{from{transform:rotate(-1.6deg)}to{transform:rotate(3deg)}}
 .land:not(.aan) path{animation-play-state:paused}
 .zon{position:absolute;left:var(--x);top:var(--y);width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle,#fffdf4 0 27%,#fffdf499 28%,#fffdf400 70%)}
-.maan{display:none;position:absolute;right:26px;top:47%;width:46px;height:46px;fill:#f3ecd2;opacity:.36;overflow:visible;filter:drop-shadow(0 0 14px #f3ecd299)}
+.maan{display:none;position:absolute;right:26px;top:47%;width:46px;height:46px;fill:#f3ecd2;opacity:.24;overflow:visible;filter:drop-shadow(0 0 14px #f3ecd299)}
 @media(prefers-color-scheme:dark){.zon{display:none}.maan{display:block}}
 @media(prefers-reduced-motion:reduce){.land path[style]{animation:none}}
 /* =====================================================================
@@ -745,3 +745,5 @@ body::before{content:none!important}
 /* na het nakijken: een duel naast elkaar, en de geluidsknop klein */
 [data-na] .opties.twee{grid-template-columns:1fr 1fr}[data-na] .opties.twee button{width:auto;min-width:0}[data-na] .opties.twee img{width:auto;height:min((100vw - 80px)/2,var(--sh)*30,300px)}
 [data-na] .qin>.groothoor{height:92px;min-height:0;margin-bottom:14px}[data-na] .groothoor span{display:none}[data-na] .groothoor .ic{width:60px;height:60px;padding:17px}
+/* slotscherm met veel erop: iets dichter op elkaar, zodat alles boven de knop past */
+.einde .krap .sterren{margin-bottom:8px}.einde .krap .sterren .ic{width:42px;height:42px}.einde .krap>h2{font-size:33px}.einde .krap .cijfers{margin-top:10px}.einde .krap .cijfers div{padding-block:10px}.einde .krap .blok{margin-top:10px;padding-block:10px}.einde .krap .bic{display:none}.einde .krap .oefen{margin-top:8px}.einde .krap .vertelblok{grid-template-columns:78px 1fr}.einde .krap .vertelblok img{width:78px;height:78px}
