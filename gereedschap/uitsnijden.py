@@ -37,6 +37,12 @@ def verleng(im, l, t, r, b, ruimte):
         q = Image.composite(q.filter(ImageFilter.GaussianBlur(straal)), q, Image.fromarray((k*255).astype('uint8')))
     return q
 
+def onrust(im, a, b):
+    """Hoeveel detail er in de strook tussen vogel en rand zit; een strook die te smal is om te spiegelen telt als druk."""
+    if b-a < 12: return 1e9
+    p = np.asarray(im.crop((0, int(a), im.width, int(b))).convert('L').filter(ImageFilter.GaussianBlur(1)), dtype=float)
+    return np.abs(np.diff(p, axis=0)).mean() + np.abs(np.diff(p, axis=1)).mean()
+
 def maak(j):
     id, k, c = j; n = f'{id}-{c}'
     im = ImageOps.exif_transpose(Image.open(f'vol/{n}.jpg')).convert('RGB'); W, H = im.size
@@ -50,6 +56,10 @@ def maak(j):
     if s > H:                               # vogel raakt de rand: daar niet verlengen
         if y1 > .97*H: y = H-s
         elif y0 < .03*H: y = 0
+        else:                               # verleng alleen de rustigste kant, in een bloem of tak zie je het
+            boven, onder = onrust(im, 0, y0), onrust(im, y1, H)
+            if boven < .6*onder: y = H-s
+            elif onder < .6*boven: y = 0
     w = max(s, min(s*1.5, W)); x = plek(cx, w, W)
     x = min(max(x, xs+s-w), xs)
     l, t, r, b = [int(np.ceil(max(0, q))) for q in (-x, -y, x+w-W, y+s-H)]

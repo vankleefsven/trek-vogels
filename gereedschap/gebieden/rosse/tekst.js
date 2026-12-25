@@ -365,6 +365,6 @@ const geluid = {
 const ook = { rosse: ['ak', 'nz'], visarend: ['ak'], tapuit: ['ak'], strandloper: ['ak'], slobeend: ['ak'] };
 // kader rond de vogel (links, boven, rechts, onder) waar de herkenning hem miste
 // foto's die precies passen: liever krap dan een rand verzinnen
-const krap = ['kea-16'];
+const krap = ['kea-16', 'tui-113', 'tui-23'];
 const hand = { 'kiwi-19': [0.17, 0.14, 0.55, 0.83] };
 module.exports = { route: 'rosse', vogels: V, kort, groep, uitleg, maat, foto, geluid, ook, hand, krap };

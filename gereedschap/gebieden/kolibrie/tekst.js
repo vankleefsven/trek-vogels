@@ -350,6 +350,6 @@ const geluid = {
   'quetzal': [0, 0, 400], 'zwavelborsttoekan': [0, 0, 500], 'klokvogel': [7, 0, 700], 'montezuma': [0, 0, 300], 'geelvleugelara': [0, 3.5, 400]
 };
 const ook = { visarend: ['on', 'cr'], visdief: ['on', 'cr'], strandloper: ['on'], slobeend: ['on'] };
-const krap = [];
+const krap = ['amerikaanse-oehoe-229', 'sparrenzanger-6'];
 const hand = {};
 module.exports = { route: 'kolibrie', vogels: V, kort, groep, uitleg, maat, foto, geluid, ook, hand, krap };

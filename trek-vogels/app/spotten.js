@@ -241,7 +241,8 @@ function perSoort() {
 }
 function levenslijst() {
   const l = perSoort(),
-    open = VOGELS.filter(v => !gezien(v.id));
+    voorop = x => +(x.rt !== ROUTE), // de route waar je mee bezig bent staat vooraan
+    open = VOGELS.filter(v => !gezien(v.id)).sort((a, b) => voorop(a) - voorop(b));
   uit(`<header class="top lijstkop"><h1><em>${l.length}</em> ${l.length === 1 ? 'soort' : 'soorten'} gezien</h1><div class="tweeluik" role="group" aria-label="Toon">${[
     ['gezien', 'Gezien'],
     ['open', `Nog te zien (${open.length})`]
@@ -254,6 +255,7 @@ function levenslijst() {
      : `${
          l.length
            ? `<ul class="ringen" aria-label="Gezien per stop">${STOPS.filter(x => geladen(x.rt))
+               .sort((a, b) => voorop(a) - voorop(b))
                .map(x => {
                  const a = VOGELS.filter(v => v.r === x.r),
                    n = a.filter(v => gezien(v.id)).length;
