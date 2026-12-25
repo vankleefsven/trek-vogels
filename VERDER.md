@@ -2,6 +2,15 @@
 
 Live gezet op 25 december: 5.18.0 (vijf rietvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Vijf wadvogels getekend** (verzoek van de gebruiker): kluut (volwassen, jong, kuiken), rosse grutto en bontbekplevier (man, vrouw, jong), bonte strandloper en visdief (zomer, winter, jong). Vormen en kleden in `gereedschap/tekenen/soorten9.js`, met `wad` als achtergrond en `slik`, `kokkel`, `wadpier` en `zeekraal` als aankleding. De achtergrond staat een keer in de app: `kluut-riet.webp` (`WAD` in `plaat.js`).
+- **Hoofdstuk 10, Op het wad** (`wad` in `HOOFD`), met verhaal (`nwad`), kledenles en eindtoets. De app heeft 51 vogels, waarvan 50 in de lessen.
+- Nieuwe geluiden voor bontbekplevier (iNaturalist 316296991) en bonte strandloper (337422845), beide van Yves Bas, CC BY 4.0. Gekozen op spectrogram en nog niet beluisterd.
+- Feiten nagekeken bij Wikipedia (Nederlands en Engels) en de bronnen in `later/nederland/fotovogels.js`.
+- "Nu te zien" per maand opnieuw geteld: geen van de vijf haalt de twaalf meest geziene, dus die lijst is gelijk gebleven.
+- In een verhaal kan een detail als `vleugel` de kop half afsnijden. Gebruik dan `-1`: dan staat de hele vogel in beeld.
+
 ## Af in 5.18.0
 
 - **Vijf rietvogels getekend** (verzoek van de gebruiker): blauwborst, bruine kiekendief en lepelaar in drie kleden, watersnip en ooievaar in twee. Vormen en kleden in `gereedschap/tekenen/soorten8.js`, met `moeras` als achtergrond. Die staat een keer in de app: `blauwborst-riet.webp` (`RIET` in `plaat.js`).
@@ -66,7 +75,7 @@ Live gezet op 25 december: 5.18.0 (vijf rietvogels). Live zetten gebeurt alleen 
 - **Wandelaar**: zijn ellebogen bogen naar voren. Nu naar achteren, met een ruimere armzwaai.
 - "Nu te zien" per maand komt opnieuw uit GBIF (2015 tot en met 2025) voor de getekende vogels.
 
-**Volgorde om te tekenen**: per vijf, nog 15 vogels in `later/nederland/`. Zes hebben nog geen geluid: kemphaan, bontbekplevier, bonte strandloper, slobeend, wintertaling, casarca.
+**Volgorde om te tekenen**: per vijf, nog 10 vogels in `later/nederland/`. Vier hebben nog geen geluid: kemphaan, slobeend, wintertaling, casarca.
 
 ## Af in 5.11.0
 

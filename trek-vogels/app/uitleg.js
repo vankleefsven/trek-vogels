@@ -9,7 +9,8 @@ const HOOFD = {
     ['water', 'Op en langs het water', ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger']],
     ['zang', 'Zangers en zwaluwen', ['wittekwikstaart', 'boerenzwaluw', 'tjiftjaf', 'zwartkop', 'goudhaan']],
     ['wei', 'In de wei', ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp']],
-    ['riet', 'In het riet', ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar']]
+    ['riet', 'In het riet', ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar']],
+    ['wad', 'Op het wad', ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief']]
   ]
 };
 const GROEP = Object.fromEntries(Object.entries(HOOFD).flatMap(([r, l]) => l.map(([k, naam]) => [r + k, naam])));
@@ -74,6 +75,16 @@ const UITLEG = {
       ['kiekendief', 'v', 'vleugel', 'Mannetjes in vermomming', "In West-Frankrijk draagt zo'n 40% van de mannetjes het bruine kleed van een vrouwtje. Andere mannetjes vallen hen dan minder aan.", 'Bij wie lijken sommige mannetjes op een vrouwtje?', ['blauwborst', 'wildeeend', 'fuut'], 'Een gewoon mannetje heeft grijs in de vleugels en een grijze staart.'],
       ['ooievaar', 'm', 'snavel', 'Klepperen als begroeting', 'Een ooievaar zingt niet. Een paar begroet elkaar door hard met de snavel te klepperen.', 'Wie begroet zijn partner met luid geklepper?', ['blauwereiger', 'kiekendief', 'scholekster'], 'Een keelzak maakt het geklepper nog luider.']
     ]
+  },
+  nwad: {
+    n: 'Kampioenen van het wad',
+    t: 'Vier vogels die iets kunnen waar je mond van openvalt.',
+    d: [
+      ['rosse', 'j', -1, 'Elf dagen zonder stop', "In 2022 vloog een jonge rosse grutto van Alaska naar Tasmanië. Zo'n 13.560 kilometer in elf dagen, zonder één keer te landen.", 'Wie vloog elf dagen achter elkaar door?', ['ooievaar', 'wulp', 'visdief'], 'Geen andere vogel vliegt zulke afstanden zonder tussenlanding.'],
+      ['bontbek', 'm', -1, 'Toneelspelen', 'Komt er een roofdier bij zijn nest, dan doet hij alsof zijn vleugel gebroken is. Het roofdier gaat achter hem aan, weg van de eieren.', 'Wie doet alsof zijn vleugel gebroken is?', ['lepelaar', 'meerkoet', 'ooievaar'], 'Is het roofdier ver genoeg weg, dan vliegt de bontbekplevier gewoon op.'],
+      ['strandloper', 'w', 'snavel', 'Een levende naaimachine', 'Zijn snavel gaat razendsnel op en neer in de modder. De punt zit vol zenuwuiteinden, dus hij voelt zijn prooi.', 'Wie prikt als het naaldje van een naaimachine?', ['visdief', 'bontbek', 'ooievaar'], 'Zoeken op de tast werkt ook in het donker.'],
+      ['visdief', 'm', 'snavel', 'Een vis als cadeau', 'In de balts brengt het mannetje vis. Hoe meer hij aanvoert, hoe zwaarder het legsel van zijn vrouwtje.', 'Wie geeft zijn vrouwtje vis in de balts?', ['kluut', 'scholekster', 'bontbek'], 'Zo laat de visdief zien dat hij goed kan vissen.']
+    ]
   }
 };
 // Korte kenmerken uit de nagekeken soortteksten, en de naam in stukjes. Een ~ betekent: klopt ook bij andere soorten, dus nooit gebruiken als fout antwoord bij een ander.
@@ -123,4 +134,9 @@ blauwborst;Blauwe keel met een witte ster|~Roestrode vlakken in de staart|~Licht
 kiekendief;Zweeft laag, met de vleugels in een V|~Haaksnavel en een lichte kop|~Lange, gele poten;brui-ne kie-ken-dief
 lepelaar;Snavel als een platte lepel|~Helemaal wit|~Kuif in de broedtijd;le-pe-laar
 watersnip;Gele strepen over de rug|~Heel lange, rechte snavel|~Vliegt zigzaggend weg;wa-ter-snip
-ooievaar;Rode snavel én lange rode poten|~Wit met zwarte vleugelveren|~Klepert met zijn snavel;ooi-e-vaar`);
+ooievaar;Rode snavel én lange rode poten|~Wit met zwarte vleugelveren|~Klepert met zijn snavel;ooi-e-vaar
+kluut;Dunne snavel die omhoog krult|~Wit met zwarte banden op de vleugels|~Lange, blauwgrijze poten;kluut
+rosse;In de zomer steenrood tot onder de staart|~Snavel wipt iets omhoog|~Gestreepte rug;ros-se grut-to
+bontbek;Zwarte band over een witte borst|~Oranje snavel met een zwarte punt|~Rent, stopt en pikt;bont-bek-ple-vier
+strandloper;In de zomer een zwarte vlek op de buik|~Snavel buigt iets omlaag|~Prikt aan één stuk door;bon-te strand-lo-per
+visdief;Zwarte kap en een rode snavel met een zwarte punt|~Diep gevorkte staart|~Duikt naar vis;vis-dief`);

@@ -36,7 +36,7 @@ const TAFEREEL = (() => {
     BT = { begin: 0.35, klaar: 0.35 + 3 * RIJ, om: 0.35 + 3 * RIJ + 1.5, eind: 0.35 + 3 * RIJ + 2.75 };
   // vogels met een kop die mooi los op papier staat
   const MODEL =
-    'roodborst ijsvogel putter fuut goudvink pimpelmees wildeeend gaai baardman vink merel koolmees staartmees winterkoning groenling spreeuw ekster goudhaan sijs kievit scholekster blauwborst ooievaar'.split(
+    'roodborst ijsvogel putter fuut goudvink pimpelmees wildeeend gaai baardman vink merel koolmees staartmees winterkoning groenling spreeuw ekster goudhaan sijs kievit scholekster blauwborst ooievaar kluut visdief'.split(
       ' '
     );
   const koppen = {};

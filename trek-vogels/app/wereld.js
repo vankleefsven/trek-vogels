@@ -36,17 +36,12 @@ const OUDLAND = {
 // Vogels uit eerdere versies. Heb je er een gezien, dan blijft hij met zijn naam op je lijst staan. Komt de soort terug, dan herkent de app hem weer.
 const OUDSOORT = {
   // Nederlandse vogels die nog getekend moeten worden
-  rosse: 'Rosse grutto',
   kemphaan: 'Kemphaan',
-  kluut: 'Kluut',
-  bontbek: 'Bontbekplevier',
-  strandloper: 'Bonte strandloper',
   slobeend: 'Slobeend',
   wintertaling: 'Wintertaling',
   paapje: 'Paapje',
   tapuit: 'Roodborsttapuit',
   leeuwerik: 'Veldleeuwerik',
-  visdief: 'Visdief',
   kraanvogel: 'Kraanvogel',
   visarend: 'Visarend',
   steltkluut: 'Steltkluut',

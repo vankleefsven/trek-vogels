@@ -1,11 +1,22 @@
 // Getekende vogels: een plaat waarop je inzoomt op details en per kleed vergelijkt, en een oefening op de tekening zelf.
 'use strict';
-// Er zijn drie achtergronden, die de vogels delen: riet, water en tuin.
+// Vogels uit hetzelfde landschap delen hun achtergrond.
 const NAT = ['wildeeend', 'meerkoet', 'waterhoen', 'fuut', 'blauwereiger'],
   WEI = ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'],
-  RIET = ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar'];
+  RIET = ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar'],
+  WAD = ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief'];
 const rietVan = id =>
-  id === 'baardman' ? id : NAT.includes(id) ? 'fuut' : WEI.includes(id) ? 'grutto' : RIET.includes(id) ? 'blauwborst' : 'roodborst';
+  id === 'baardman'
+    ? id
+    : NAT.includes(id)
+      ? 'fuut'
+      : WEI.includes(id)
+        ? 'grutto'
+        : RIET.includes(id)
+          ? 'blauwborst'
+          : WAD.includes(id)
+            ? 'kluut'
+            : 'roodborst';
 const rietSrc = id => `${TREK.app}fotos/${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`;
 const lagenVan = id => [rietSrc(id), ...Object.keys(PLATEN[id].kl).flatMap(k => [laagSrc(id, k), kopSrc(id, k)])];
 // een klein kopje, gemaakt met gereedschap/koppen.py
