@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.10.0 (batch 5, 6 en 7: vijftien getekende vogels en een sneller overzicht). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.11.0 (alleen Nederlandse vogels, zip van 51 naar 31 MB). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live
+## Af in 5.11.0
 
 - **Tekeningen kleiner zonder zichtbaar verschil**: `python3 gereedschap/randen.py` vervangt alleen de doorzichtigheid, de kleuren blijven byte voor byte gelijk. Volgorde na het tekenen: `koppen.py`, `kleiner.py`, `randen.py`. Zip van 51,2 naar 49,4 MB.
 - De 19 ongebruikte `-riet`-bestanden zijn weg.
@@ -12,7 +12,7 @@ Live gezet op 25 december: 5.10.0 (batch 5, 6 en 7: vijftien getekende vogels en
 - De telefoon ruimt media op die de app niet meer gebruikt (`haalNu`). Test: `test/nl5.js`. Zip nu 31,2 MB.
 - Gemeten: foto's kunnen niet kleiner zonder zichtbaar verlies. **Tekeningen wel: AVIF kwaliteit 40 is de helft van WebP** en bij de sterkste zoom bijna niet te onderscheiden.
 
-## Voorstel voor heel veel vogels (nog niet gebouwd, wacht op akkoord)
+## Voorstel voor heel veel vogels (afgesproken: later, bij een zip van ongeveer 80 MB; dan de gebruiker een seintje geven)
 
 - Tekeningen naar AVIF. De bijwerker op de site laat alleen webp, png en mp3 toe, dus dit vraagt andere servercode en een handmatige upload.
 - De app zelf klein, met vogels in pakketten van ongeveer twintig, elk met een eigen controlecode in `versie.json`. De site haalt alleen gewijzigde pakketten op, de telefoon alleen de pakketten die je kiest.
