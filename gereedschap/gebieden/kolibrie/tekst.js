@@ -289,9 +289,9 @@ const V = [
 const kort = `robijnkeelkolibrie;Rode keel die soms zwart lijkt|~Hangt stil in de lucht|~Groene rug;ro-bijn-keel-ko-li-brie
 rode-kardinaal;Helemaal knalrood met een kuif|~Zwart masker|~Dikke koraalrode snavel;ro-de -kar-di-naal
 blauwe-gaai;Zwarte band om de hals|~Blauwe kuif|~Gestreepte vleugels en staart;blau-we -gaai
-roodborstlijster;Oranjerode borst, bruine rug|~Gele snavel|~Witte vlekjes om het oog;rood-borst-lijs-ter
+roodborstlijster;Oranjerode borst, grijsbruine rug|~Gele snavel|~Witte vlekjes om het oog;rood-borst-lijs-ter
 baltimoretroepiaal;Oranje buik, zwarte kop|~Witte strepen op de vleugel|~Zoet gefluit;bal-ti-more-troe-pi-aal
-helmspecht;Vuurrode kuif op een zwart lijf|~Zo groot als een kraai|~Witte streep langs de hals;noord-a-me-ri-kaan-se -helm-specht
+helmspecht;Vuurrode kuif op een zwart lijf|~Hakt rechthoekige gaten|~Witte streep langs de hals;noord-a-me-ri-kaan-se -helm-specht
 amerikaanse-oehoe;Twee oorpluimen|~Felgele ogen|~Witte keel;a-me-ri-kaan-se -oe-hoe
 carolina-eend;Witte lijnen over een groene kop|~Hangende kuif|~Rood oog;ca-ro-li-na-eend
 epauletspreeuw;Rode schouders|~Geel randje onder het rood|~Verder pikzwart;e-pau-let-spreeuw

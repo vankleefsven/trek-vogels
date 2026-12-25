@@ -12,7 +12,7 @@ await Promise.all([
   if(st.t==='paren')for(const x of st.l){kl(`[data-w="l${x}"]`);kl(`[data-w="r${x}"]`)}
   else if(st.t==='volgorde')for(const x of [...st.o].sort((a,b)=>BIJ[a].cm-BIJ[b].cm))kl(`[data-a=rij][data-w="${x}"]`);
   else if(st.t==='drie')st.o.forEach((x,i)=>st.goed.includes(x)&&kl(`[data-a=leg][data-w="${i}"]`));
-  else if(st.t==='spel'){let r=BIJ[st.sp].nl.toLowerCase();const vrij=st.o.map((x,i)=>i);const zoek=(r,v)=>{if(!r)return [];for(const i of v){const s=st.o[i].toLowerCase();if(r.startsWith(s)){const q=zoek(r.slice(s.length),v.filter(j=>j!==i));if(q)return [i,...q]}}return null};(zoek(r,vrij)||[]).forEach(i=>kl(`.woorden [data-w="${i}"]`))}
+  else if(st.t==='spel'){const kaal=t=>t.toLowerCase().replace(/[\s-]/g,'');let r=kaal(BIJ[st.sp].nl);const vrij=st.o.map((x,i)=>i);const zoek=(r,v)=>{if(!r)return [];for(const i of v){const s=kaal(st.o[i]);if(r.startsWith(s)){const q=zoek(r.slice(s.length),v.filter(j=>j!==i));if(q)return [i,...q]}}return null};(zoek(r,vrij)||[]).forEach(i=>kl(`.woorden [data-w="${i}"]`))}
   else kl(`.opties [data-w="${st.t==='klopt'?(st.waar?'ja':'nee'):st.sp}"]`)});
   await p.waitForTimeout(120);const t=await p.evaluate(()=>Q&&Q.st[Q.i].t);if(!gez.has(t)){gez.add(t);await p.waitForTimeout(700);await meet(p,k+' '+t);
    const over=await p.evaluate(()=>{const q=document.querySelector('.qin');return q.scrollHeight-q.clientHeight});if(over>4&&i)meld.add(`${k} ${t}: ${over}px scrollen nodig`)}

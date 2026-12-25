@@ -462,7 +462,7 @@ const verderReizen = () =>
   andereRoutes()
     .map(
       r =>
-        `<section class="route verder"><button class="reiskaart" data-a="reizen" data-w="${r.id}"><canvas data-bol="${r.id}" aria-hidden="true"></canvas><span><small>Andere trekroute</small><b>${r.naam}</b><span>${r.van}</span></span>${IC.pijl}</button></section>`
+        `<section class="route verder"><button class="reiskaart" data-a="reizen" data-w="${r.id}"><canvas data-bol="${r.id}" aria-hidden="true"></canvas><span><small>Andere trekroute</small><b>${breek(r.naam)}</b><span>${r.van}</span></span>${IC.pijl}</button></section>`
     )
     .join('');
 function reisHtml(gekozen) {
@@ -660,6 +660,8 @@ const GEENVRAAG = ['kennis', 'wist', 'dia', 'verschil', 'tussen'],
   BIJZ = ['paren', 'volgorde'],
   MACHTIG = ['klopt', 'drie', 'wie', 'spel'];
 let flitsT;
+// spaties en streepjes tellen niet mee bij het leggen van een naam
+const kaal = t => t.toLowerCase().replace(/[\s-]/g, '');
 const spelNaam = () => Q.leg.map(i => Q.st[Q.i].o[i]).join('');
 const klaarOm = st =>
   st.t === 'volgorde' ? st.rij.length === st.o.length : st.t === 'drie' ? Q.leg.length === 3 : st.t === 'spel' ? Q.leg.length > 0 : !!Q.gek;
@@ -842,7 +844,7 @@ function controleer() {
       : st.t === 'drie'
         ? Q.leg.every(i => st.goed.includes(st.o[i]))
         : st.t === 'spel'
-          ? spelNaam().toLowerCase() === BIJ[st.sp].nl.toLowerCase()
+          ? kaal(spelNaam()) === kaal(BIJ[st.sp].nl)
           : st.t === 'klopt'
             ? (Q.gek === 'ja') === st.waar
             : Q.gek === st.sp

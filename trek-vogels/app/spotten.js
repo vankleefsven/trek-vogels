@@ -292,7 +292,7 @@ function vel(h, label, kl = '') {
   document.body.classList.add('vast');
   const was = $('.vel');
   $('#laag').innerHTML =
-    `<div class="achter" data-a="sluit"></div><div class="vel ${kl} ${was ? '' : 'in'}" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1"><button class="rond dicht-k" data-a="sluit" aria-label="Sluiten">${IC.x}</button><div class="velbalk" aria-hidden="true"><b>${esc(label)}</b></div>${h}</div>`;
+    `<div class="achter" data-a="sluit"></div><div class="vel ${kl} ${was ? '' : 'in'}" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1"><button class="rond dicht-k" data-a="sluit" aria-label="Sluiten">${IC.x}</button><div class="velbalk" aria-hidden="true"><b style="--n:${label.length}">${esc(label)}</b></div>${h}</div>`;
   const e = $('.vel');
   e.focus({ preventScroll: true });
   pas();
@@ -550,6 +550,7 @@ const VR = [
     k: 'w',
     n: 'Plek',
     v: 'Waar ben je?',
+    u: 'Dan zoek ik in dat gebied.',
     get o() {
       return landen();
     }
@@ -558,6 +559,7 @@ const VR = [
     k: 'maat',
     n: 'Formaat',
     v: 'Hoe groot is hij?',
+    u: 'Vergelijk met een vogel die je kent.',
     beeld: 1,
     o: [
       ['0', 'Kleiner dan een spreeuw', 'tapuit', 24],
@@ -571,35 +573,37 @@ const VR = [
     k: 'g',
     n: 'Gedrag',
     v: 'Wat doet hij?',
+    u: 'Kies er maximaal 2.',
     max: 2,
     o: [
       ['prikt', 'Prikt in de grond'],
       ['zwemt', 'Zwemt'],
       ['loopt', 'Loopt rustig rond'],
       ['rent', 'Rent en stopt'],
-      ['uitkijk', 'Zit op een uitkijkpost'],
+      ['uitkijk', 'Zit op de uitkijk'],
       ['zweeft', 'Zweeft of cirkelt'],
-      ['bidt', 'Hangt stil in de lucht'],
+      ['bidt', 'Hangt in de lucht'],
       ['duikt', 'Duikt in het water'],
-      ['maait', 'Maait met de snavel'],
+      ['maait', 'Maait door water'],
       ['zingt', 'Zingt'],
-      ['grondzoeker', 'Scharrelt op de grond'],
-      ['luchtjager', 'Jaagt vliegend op insecten'],
+      ['grondzoeker', 'Scharrelt rond'],
+      ['luchtjager', 'Vangt insecten'],
       ['groep', 'Zit in een groep'],
-      ['paraplu', 'Maakt een paraplu van zijn vleugels']
+      ['paraplu', 'Maakt een paraplu']
     ]
   },
   {
     k: 'b',
     n: 'Snavel',
-    v: 'Welke snavel lijkt het meest?',
+    v: 'Welke snavel heeft hij?',
+    u: 'Let op de vorm, niet op de kleur.',
     beeld: 1,
     o: [
       ['dun', 'Kort en fijn', 'M43,25 L58,28 L43,31Z'],
       ['recht', 'Lang en recht', 'M43,25 L88,29 L43,32Z'],
       ['neer', 'Omlaag gebogen', 'M43,24 Q72,24 84,44 Q66,32 43,32Z'],
       ['op', 'Omhoog gebogen', 'M43,27 Q70,30 88,14 Q72,35 43,31Z'],
-      ['breed', 'Breed, lepel of geknikt', 'M43,23 L70,26 Q86,22 86,30 Q84,38 68,33 L43,33Z'],
+      ['breed', 'Lepel of geknikt', 'M43,23 L70,26 Q86,22 86,30 Q84,38 68,33 L43,33Z'],
       ['haak', 'Haak', 'M42,20 Q60,18 60,38 Q55,30 42,34Z'],
       ['dik', 'Dik en stevig', 'M42,19 L62,30 L42,37Z']
     ]
@@ -608,6 +612,7 @@ const VR = [
     k: 'c',
     n: 'Kleur',
     v: 'Welke kleuren vallen op?',
+    u: 'Kies er maximaal 3.',
     max: 3,
     o: [
       ['bruin', 'Bruin', '#8a6444'],
@@ -626,6 +631,7 @@ const VR = [
     k: 'h',
     n: 'Leefgebied',
     v: 'Waar zit hij?',
+    u: 'Kies de plek waar je hem zag.',
     o: ['weide', 'akker', 'moeras', 'water', 'rivier', 'kust', 'heide', 'droog', 'bos', 'berg', 'stad'].map(h => [h, HAB[h]])
   }
 ];
@@ -669,6 +675,12 @@ function score(v) {
 const uitslag = () => VOGELS.map(score).sort((a, b) => b.s - a.s || a.v.nl.localeCompare(b.v.nl));
 const klaarMet = k => k in ant;
 
+// de beste treffer groot in beeld, met wat er klopt en twee duidelijke knoppen
+const treffer = ({ v, waarom }) =>
+  `<section class="treffer"><button data-a="soort" data-w="${v.id}" aria-label="Bekijk ${v.nl}">${beeld(v, 'm')}<span><b>${v.nl}</b><em>${v.sci}</em></span></button>${waarom.length ? `<ul aria-label="Dit klopt">${waarom.map(x => `<li>${IC.v}${x[0].toUpperCase() + x.slice(1)}</li>`).join('')}</ul>` : ''}<div class="acties"><button class="kn" data-a="vink" data-w="${v.id}">Dit is hem</button><button class="kn licht" data-a="soort" data-w="${v.id}">Bekijk</button></div></section>`;
+const kansRij = (x, beste) =>
+  `<li><button class="wie" data-a="soort" data-w="${x.v.id}">${beeld(x.v, 'm', 1)}<span><b>${x.v.nl}</b><small>${x.waarom.length ? 'Klopt: ' + x.waarom.join(', ') : 'Past gedeeltelijk'}</small><em><i style="width:${Math.round((x.s / beste) * 100)}%"></i></em></span></button><button class="vink" data-a="vink" data-w="${x.v.id}" aria-label="Dit is hem: ${x.v.nl}">${IC.v}</button></li>`;
+
 function welke() {
   const open = VR.filter(q => !klaarMet(q.k)),
     q = vraagNu ? VR.find(x => x.k === vraagNu) : open[0],
@@ -686,14 +698,31 @@ function welke() {
           .map(i => x.o.find(o => o[0] === String(i))[1])
           .join(', ');
   };
-  uit(`<header class="top"><button class="terugkn" data-a="tab" data-w="spotten">${IC.terug} Spotten</button><div><h1>Herkennen</h1><p>${q ? `Vraag ${VR.indexOf(q) + 1} van ${VR.length}. Sla over wat je niet zag.` : 'Vergelijk en bevestig.'}</p></div>${gegeven.length ? `<div class="chips gegeven">${gegeven.map(x => `<button data-a="herzie" data-w="${x.k}">${oms(x)}</button>`).join('')}<button class="op" data-a="opnieuw">Opnieuw</button></div>` : ''}</header><div class="wrap">
+  const raak = echt > 0 && r[0].s >= 0.02,
+    zeker = raak && r[1].s < r[0].s * 0.6,
+    held = !q && raak ? top.shift() : null;
+  const nr = VR.indexOf(q),
+    vorige = nr > 0 && VR[nr - 1].k,
+    chipjes = gegeven.map(x => `<button data-a="herzie" data-w="${x.k}">${oms(x)}</button>`).join('');
+  const kop = q
+    ? `<header class="top vraagkop"><div class="stapbalk"><button class="terugkn" data-a="${vorige ? 'herzie' : 'tab'}" data-w="${vorige || 'spotten'}">${IC.terug} ${vorige ? 'Vorige' : 'Spotten'}</button><ol aria-label="Vraag ${nr + 1} van ${VR.length}">${VR.map((x, i) => `<li class="${i < nr ? 'af' : i === nr ? 'nu' : ''}"></li>`).join('')}</ol></div><h1>${q.v}</h1><p>${q.u}</p></header>`
+    : `<header class="top"><button class="terugkn" data-a="tab" data-w="spotten">${IC.terug} Spotten</button><div><h1>${!raak ? 'Geen goede match' : zeker ? 'Dit lijkt hem' : 'Waarschijnlijk deze'}</h1><p>${raak ? 'Vergelijk de foto met wat jij zag.' : 'Tik op een antwoord om het aan te passen.'}</p></div><div class="chips gegeven">${chipjes}<button class="op" data-a="opnieuw">Opnieuw</button></div></header>`;
+  uit(`${kop}<div class="wrap">
  ${
    q
-     ? `<section class="vraag"><h2>${q.v}</h2>${q.max ? `<p class="tel">Kies er maximaal ${q.max}.</p>` : ''}<div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : ''}<span>${o[1]}</span></button>`).join('')}${q.max ? '' : `<button class="geenidee" data-a="weetniet"><i aria-hidden="true">?</i><span>Weet ik niet</span></button>`}</div>
+     ? `<section class="vraag"><div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : q.k === 'w' ? beeld(BIJ[STOPS.find(x => x.r === o[0]).gezicht], 'm', 1) : ''}<span>${o[1]}</span></button>`).join('')}${q.max ? '' : `<button class="geenidee" data-a="weetniet"><i aria-hidden="true">?</i><span>Weet ik niet</span></button>`}</div>
  ${q.max ? `<div class="acties"><button class="kn" data-a="volgende" ${sel.length ? '' : 'disabled'}>Volgende</button><button class="kn licht" data-a="weetniet">Weet ik niet</button></div>` : ''}</section>`
      : ''
  }
- ${echt ? `<section class="kans"><h2>${r[0].s < 0.02 ? 'Geen goede match' : q ? 'Voorlopig' : 'Waarschijnlijk deze'}</h2>${r[0].s < 0.02 ? `<p>Deze combinatie past bij geen van de ${VOGELS.length} soorten in de app. Pas een antwoord aan, of voeg de vogel zelf toe bij Spotten.</p>` : `<ul>${top.map(x => `<li><button class="wie" data-a="soort" data-w="${x.v.id}">${beeld(x.v, 'm', 1)}<span><b>${x.v.nl}</b><small>${x.waarom.length ? 'Klopt: ' + x.waarom.join(', ') : 'Past gedeeltelijk'}</small><em><i style="width:${Math.round((x.s / r[0].s) * 100)}%"></i></em></span></button><button class="vink" data-a="vink" data-w="${x.v.id}" aria-label="Dit is hem: ${x.v.nl}">${IC.v}</button></li>`).join('')}</ul><p class="tel">Tik op een vogel om alle kleden te bekijken, of op het vinkje als dit hem is. De app kent ${VOGELS.length} soorten, dus het kan ook een andere zijn.</p>`}</section>` : ''}</div>`);
+ ${held ? treffer(held) : ''}
+ ${
+   !q && !raak
+     ? `<section class="kans"><p>Deze combinatie past bij geen van de ${VOGELS.length} soorten in de app. Pas een antwoord aan, of voeg de vogel zelf toe bij Spotten.</p></section>`
+     : raak && top.length
+       ? `<section class="kans"><h2>${q ? 'Voorlopig' : 'Of een van deze'}</h2><ul>${top.map(x => kansRij(x, r[0].s)).join('')}</ul></section>`
+       : ''
+ }
+ ${held ? `<p class="tel">De app kent ${VOGELS.length} soorten, dus het kan ook een andere vogel zijn.</p>` : ''}</div>`);
 }
 const LAND = WAAR,
   kies1 = a => a[(Math.random() * a.length) | 0];

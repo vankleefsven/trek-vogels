@@ -341,6 +341,6 @@ const laag = v => (/^(Afr|Eur|Iber|Sen|Amer|Can|Steller|Nieuw-Z|Noord-A)/.test(v
 // zacht afbreekstreepje in lange samenstellingen, zodat ze op een klein scherm netjes breken
 const breek = t =>
   t.replace(
-    /(eiland|snavel|sneeuw|papegaai|waaier|paradijs|harlekijn|konings|vorkstaart|diadeem|malachiet|geeloog|sahel)(?=[a-zï]{4})/gi,
+    /(eiland|snavel|sneeuw|papegaai|waaier|paradijs|harlekijn|konings|vorkstaart|diadeem|malachiet|geeloog|sahel|robijnkeel|montezuma|geelvleugel|geelbroek|wenkbrauw|schuitbek|zwavelborst|roodborst|baltimore|epaulet|drielel)(?=[a-zï]{4})/gi,
     '$1\u00ad'
   );
