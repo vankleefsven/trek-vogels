@@ -3,7 +3,7 @@ Niets live zetten zonder "updaten". Na elk onderdeel committen en pushen.
 
 - [x] 1. Restpunten: nieuwe lessen doorspelen, formaten, soepelheid
 - [x] 2. Netjes en veilig: bestandslijst van de service worker uit PHP halen vóór 5.4.0, plugin nog eens nalopen, meer inbraaktests
-- [x] 3. Wereld: trekroutes op een wereldbol, elk gebied een eigen pakket. Nu drie routes en honderd vogels: de grutto (60), de rosse grutto van Alaska naar Nieuw-Zeeland (20) en de robijnkeelkolibrie van Ontario naar Costa Rica (20)
+- [x] 3. Wereld: trekroutes op een wereldbol, elk gebied een eigen pakket. Nu vier routes en 120 vogels: de grutto (60), de rosse grutto van Alaska naar Nieuw-Zeeland (20), de robijnkeelkolibrie van Ontario naar Costa Rica (20) en de amoerroodpootvalk van India naar Zuid-Afrika (20)
 - [x] 4. Onderzoek naar app-ontwerp, conclusies hieronder, toegepast
 - [x] 5. Volledige testronde na elk onderdeel. Extra: `test/telefoon5.js` meet elke vraag en elk blad op de maat van de echte telefoon, met de brede balk bovenin
 - [ ] 6. Verslag, voorbeeldbeelden, vragen of 5.4.0 live mag
@@ -21,5 +21,6 @@ Niets live zetten zonder "updaten". Na elk onderdeel committen en pushen.
 - **Lijkende soorten door elkaar oefenen** (Kang en Pashler, Tanaka): beter dan soort voor soort, ook al voelt het lastiger. Vandaar de dubbelgangers, het duel en de gemengde proef.
 - **Eerst de vogel, dan de tekst**: foto's zijn groot, scherp en nooit afgesneden. `test/beeld5.js` meet elke foto op vijf schermmaten.
 - **Alles in één beeld, op de échte telefoon**: maten rekenen met `--sh`, een honderdste van de hoogte tussen de veilige randen. Past een vraag dan nog niet, dan krimpen alleen de foto's (`pasIn` in leren.js).
+- **Trekroutes zijn kaarten waar je doorheen veegt**, met de wereldbol erboven en één knop eronder. Dat past altijd in één beeld, ook als er later tien routes bij komen.
 - **De vraag is de kop**: bij Herkennen staat de vraag zelf bovenaan met een voortgangsbalk, en eindigt het met één grote treffer in plaats van een lijstje.
 - Bronnen: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass, https://developer.apple.com/news/?id=jhkvppla, https://link.springer.com/article/10.3758/s13423-012-0319-6

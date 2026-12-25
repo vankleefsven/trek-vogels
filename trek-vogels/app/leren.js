@@ -470,28 +470,42 @@ function reisHtml(gekozen) {
     const l = VOGELS.filter(v => v.rt === r.id),
       n = l.filter(v => geleerd(v.id)).length,
       op = r.id === gekozen;
-    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-expanded="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${r.naam}</b><small>${r.van}</small></span>${l.length ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button>${
-      op
-        ? `<div><p>${r.uitleg}</p><button class="kn breed" data-a="reisstart" data-w="${r.id}">${r.id === ROUTE ? 'Ga verder' : l.length ? 'Reis hierheen' : `Haal ${r.aantal} vogels op`}</button>${l.length ? '' : `<p class="tel">Ongeveer ${r.mb} MB. Daarna werkt de route ook zonder internet.</p>`}</div>`
-        : ''
-    }</li>`;
+    return `<li class="${op ? 'op' : ''}"><button data-a="reiskeus" data-w="${r.id}" aria-pressed="${op}"><img src="${TREK.app}fotos/${r.gezicht}-m-s.webp?f=2" alt=""><span><b>${breek(r.naam)}</b><small>${r.van}</small></span>${n ? `<em style="--p:${n / l.length}" aria-label="${n} van ${l.length} geleerd"><i>${n}</i></em>` : ''}</button></li>`;
   }).join('');
+}
+// uitleg en knop horen bij de gekozen route en staan vast onderin, hoeveel routes er ook bij komen
+function reisVoet(id) {
+  const r = ROUTES.find(x => x.id === id);
+  return `<p>${r.uitleg}${geladen(id) ? '' : ` Ongeveer ${r.mb} MB, daarna werkt alles zonder internet.`}</p><button class="kn breed" data-a="reisstart" data-w="${id}">${id === ROUTE ? 'Ga verder' : geladen(id) ? 'Reis hierheen' : `Haal ${r.aantal} vogels op`}</button>`;
 }
 function reizen(w) {
   const id = w || ROUTE;
   blad = { t: 'reizen', id };
   vel(
-    `<div class="bolvak"><canvas id="bol" role="img" aria-label="Wereldbol met de trekroutes"></canvas></div><div class="v-kop"><h2>Trekroutes</h2><p>Draai de wereld en kies je reis.</p></div><ul class="reizen" id="reisl">${reisHtml(id)}</ul>`,
+    `<div class="bolvak"><canvas id="bol" role="img" aria-label="Wereldbol met de trekroutes"></canvas></div><div class="v-kop"><h2>Trekroutes</h2><p>Draai de wereld en kies je reis.</p></div><ul class="reizen" id="reisl">${reisHtml(id)}</ul><div class="plak" id="reisv">${reisVoet(id)}</div>`,
     'Trekroutes',
     'wereld'
   );
+  naarReis();
   BOL = maakBol($('#bol'), { route: id, draai: true });
+}
+// de gekozen kaart in het midden van de rij
+function naarReis(zacht) {
+  const l = $('#reisl'),
+    e = $('#reisl .op');
+  l.scrollTo({ left: e.offsetLeft - (l.clientWidth - e.offsetWidth) / 2, behavior: zacht ? 'smooth' : 'auto' });
 }
 function reisKeus(id) {
   blad.id = id;
-  $('#reisl').innerHTML = reisHtml(id);
+  for (const li of $$('#reisl li')) {
+    const k = li.firstChild,
+      op = k.dataset.w === id;
+    li.classList.toggle('op', op);
+    k.setAttribute('aria-pressed', op);
+  }
+  $('#reisv').innerHTML = reisVoet(id);
   BOL.kies(id);
-  $(`#reisl [data-w=${id}]`).focus({ preventScroll: true });
+  naarReis(true);
 }
 async function reisStart(id, knop) {
   if (!geladen(id)) {
@@ -1023,7 +1037,7 @@ function quizKlaar() {
    fout.length
      ? `<section class="blok"><header><i class="bic">${IC.oog}</i><h3>Nog even op letten</h3></header><div class="oefen">${fout
          .slice(0, 8)
-         .map(i => `<button data-a="soort" data-w="${i}">${beeld(BIJ[i], 'm', 1)}<small>${BIJ[i].nl}</small></button>`)
+         .map(i => `<button data-a="soort" data-w="${i}">${beeld(BIJ[i], 'm', 1)}<small>${breek(BIJ[i].nl)}</small></button>`)
          .join('')}</div></section>`
      : ''
  }

@@ -4,7 +4,8 @@ const { chromium, devices } = require('playwright');
 const R = {
   // twee stops, soorten om te bekijken, en wat Herkennen in de tweede stop moet vinden
   rosse: { a: 'ak', b: 'nz', naam: 'Nieuw-Zeeland', kijk: ['zeearend-am', 'kea', 'scheefsnavel', 'koningsalbatros'], van: 'zeearend-am', zoek: ['kea', { b: 'haak', c: ['groen'] }] },
-  kolibrie: { a: 'on', b: 'cr', naam: 'Costa Rica', kijk: ['robijnkeelkolibrie', 'helmspecht', 'quetzal', 'zonneral'], van: 'rode-kardinaal', zoek: ['geelvleugelara', { b: 'haak', c: ['rood', 'geel'] }] }
+  kolibrie: { a: 'on', b: 'cr', naam: 'Costa Rica', kijk: ['robijnkeelkolibrie', 'helmspecht', 'quetzal', 'zonneral'], van: 'rode-kardinaal', zoek: ['geelvleugelara', { b: 'haak', c: ['rood', 'geel'] }] },
+  amoervalk: { a: 'in', b: 'za', naam: 'Zuid-Afrika', kijk: ['amoervalk', 'pauw', 'paradijsmonarch', 'bateleur'], van: 'amoervalk', zoek: ['bateleur', { b: 'haak', c: ['zwart', 'rood'] }] }
 }, W = process.env.ROUTE || 'rosse', T = R[W], VOGEL = T.zoek[0];
 (async () => {
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13'], err = [], uit = [];

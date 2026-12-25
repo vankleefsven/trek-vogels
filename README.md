@@ -1,6 +1,6 @@
 # Trek
 
-Een app om vogels te leren en te spotten langs de trekroutes van de wereld, als WordPress-plugin. Drie routes, honderd vogels: de grutto (Friesland naar Senegal), de rosse grutto (Alaska naar Nieuw-Zeeland) en de robijnkeelkolibrie (Ontario naar Costa Rica). De app staat na activeren op `/trek/` en werkt offline op een iPhone.
+Een app om vogels te leren en te spotten langs de trekroutes van de wereld, als WordPress-plugin. Vier routes, 120 vogels: de grutto (Friesland naar Senegal), de rosse grutto (Alaska naar Nieuw-Zeeland), de robijnkeelkolibrie (Ontario naar Costa Rica) en de amoerroodpootvalk (India naar Zuid-Afrika). De app staat na activeren op `/trek/` en werkt offline op een iPhone.
 
 - `trek-vogels/`: de plugin met de app.
 - `trek-vogels-<versie>.zip`: het bestand om in WordPress te uploaden.
@@ -11,7 +11,7 @@ Een app om vogels te leren en te spotten langs de trekroutes van de wereld, als 
 - `gereedschap/gebieden/`: alles om een nieuw stuk wereld toe te voegen, met een stappenplan in `README.md`.
 - `gereedschap/vervang-foto.py`: vervangt één foto door een betere.
 - `gereedschap/css-opruimen.js`: haalt regels weg die later toch overschreven worden. `test/stijl.js` bewijst dat er niets verandert.
-- `test/`: tests met Playwright tegen een lokale WordPress op poort 8099. `functies5.js` test voortgang, uitstapje, levenslijst, back-up en offline. `beeld5.js` meet of op elk scherm de hele vogel in beeld is. `stijl.js` controleert na opruimen van de CSS of elk element er precies hetzelfde uitziet. `telefoon5.js` speelt lessen op de maat van echte iPhones, met de randen boven en onder, en meldt alles wat half buiten beeld valt. `keuzes5.js` en `treffer5.js` doen dat voor Herkennen, `route5.js` voor een heel gebied. `namen.js` controleert zonder browser of elke lettergrepenpuzzel op te lossen is. `kijk5.js`, `nakijk5.js` en `breed5.js` maken schermafbeeldingen.
+- `test/`: tests met Playwright tegen een lokale WordPress op poort 8099. `functies5.js` test voortgang, uitstapje, levenslijst, back-up en offline. `lijst5.js` zet alle vogels op de levenslijst en let op lange namen en op de knop bij Trekroutes. `beeld5.js` meet of op elk scherm de hele vogel in beeld is. `stijl.js` controleert na opruimen van de CSS of elk element er precies hetzelfde uitziet. `telefoon5.js` speelt lessen op de maat van echte iPhones, met de randen boven en onder, en meldt alles wat half buiten beeld valt. `keuzes5.js` en `treffer5.js` doen dat voor Herkennen, `route5.js` voor een heel gebied. `namen.js` controleert zonder browser of elke lettergrepenpuzzel op te lossen is. `kijk5.js`, `nakijk5.js` en `breed5.js` maken schermafbeeldingen.
 
 ## Concept
 

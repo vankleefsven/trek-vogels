@@ -1,0 +1,88 @@
+{
+ "streken": {
+  "in": "country=IN",
+  "za": "country=ZA"
+ },
+ "soorten": {
+  "amoervalk": [
+   "Falco amurensis",
+   "in"
+  ],
+  "neushoornvogel": [
+   "Buceros bicornis",
+   "in"
+  ],
+  "pauw": [
+   "Pavo cristatus",
+   "in"
+  ],
+  "smyrna": [
+   "Halcyon smyrnensis",
+   "in"
+  ],
+  "saruskraan": [
+   "Antigone antigone",
+   "in"
+  ],
+  "glansfazant": [
+   "Lophophorus impejanus",
+   "in"
+  ],
+  "vlaggendrongo": [
+   "Dicrurus paradiseus",
+   "in"
+  ],
+  "paradijsmonarch": [
+   "Terpsiphone paradisi",
+   "in"
+  ],
+  "argala": [
+   "Leptoptilos dubius",
+   "in"
+  ],
+  "kopersmid": [
+   "Psilopogon haemacephalus",
+   "in"
+  ],
+  "zwartvoetpinguin": [
+   "Spheniscus demersus",
+   "za"
+  ],
+  "secretarisvogel": [
+   "Sagittarius serpentarius",
+   "za"
+  ],
+  "struisvogel": [
+   "Struthio camelus",
+   "za"
+  ],
+  "vorkstaartscharrelaar": [
+   "Coracias caudatus",
+   "za"
+  ],
+  "stanleykraan": [
+   "Grus paradisea",
+   "za"
+  ],
+  "hoornraaf": [
+   "Bucorvus leadbeateri",
+   "za"
+  ],
+  "suikervogel": [
+   "Promerops cafer",
+   "za"
+  ],
+  "malachiethoningzuiger": [
+   "Nectarinia famosa",
+   "za"
+  ],
+  "bateleur": [
+   "Terathopius ecaudatus",
+   "za"
+  ],
+  "geelsnaveltok": [
+   "Tockus leucomelas",
+   "za"
+  ]
+ }
+}

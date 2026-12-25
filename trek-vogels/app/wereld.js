@@ -43,5 +43,19 @@ const ROUTES = [
       { r: 'on', naam: 'Ontario', land: 'Canada', waar: 'Ontario', gezicht: 'rode-kardinaal', op: [-79.5, 44.2] },
       { r: 'cr', naam: 'Costa Rica', land: 'Midden-Amerika', waar: 'Costa Rica', gezicht: 'zwavelborsttoekan', op: [-84.1, 9.9] }
     ]
+  },
+  {
+    id: 'amoervalk',
+    naam: 'De amoerroodpootvalk',
+    van: 'India naar Zuid-Afrika',
+    gezicht: 'amoervalk',
+    pakket: true,
+    aantal: 20,
+    mb: 5,
+    uitleg: 'Een kleine valk die elk najaar van Azië via India en de Arabische Zee naar Afrika vliegt.',
+    stops: [
+      { r: 'in', naam: 'India', land: 'Azië', waar: 'India', gezicht: 'neushoornvogel', op: [94, 26] },
+      { r: 'za', naam: 'Zuid-Afrika', land: 'Afrika', waar: 'Zuid-Afrika', gezicht: 'secretarisvogel', op: [27, -28] }
+    ]
   }
 ];

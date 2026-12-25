@@ -42,7 +42,9 @@ function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
           ? [1.16, 1.16, 0.2]
           : soort === 'ara'
             ? [0.92, 1.1, 0.3]
-            : [1, 1, 0.66];
+            : soort === 'valk'
+              ? [1.2, 0.86, 0.1]
+              : [1, 1, 0.66];
   const S = Math.sin,
     C = Math.cos,
     ph = fase + 0.35 * S(fase),
@@ -51,7 +53,7 @@ function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
     hand = arm - 0.1 + 0.62 * kracht * S(ph - 1.05),
     vouw = 1 - 0.34 * kracht * Math.max(0, C(ph - 0.35)),
     yw = 0.5,
-    pt = 0.42;
+    pt = soort === 'valk' ? 0.86 : 0.42; // een valk zie je schuin van onderen
   const P = (px, h, z) => [px * K * C(yw) - z * S(yw) * 0.9, -(h * C(pt)) + z * S(pt) * 0.55];
   c.save();
   c.translate(x, y + wip * g);
@@ -117,6 +119,19 @@ function tekenVogel(c, x, y, g, fase, kracht, helling = 0, soort = 'grutto') {
     c.bezierCurveTo(-0.15, 0.09, 0.05, 0.12, 0.2, 0.095);
     c.bezierCurveTo(0.32, 0.075, 0.38, 0.055, 0.44, 0.04);
     c.quadraticCurveTo(0.49, 0.04, 0.5, 0.075);
+    c.closePath();
+    c.fill();
+  } else if (soort === 'valk') {
+    c.beginPath();
+    c.moveTo(0.46, 0.035);
+    c.quadraticCurveTo(0.47, -0.03, 0.39, -0.055);
+    c.bezierCurveTo(0.28, -0.085, 0.16, -0.085, 0, -0.07);
+    c.bezierCurveTo(-0.14, -0.055, -0.25, -0.035, -0.36, -0.028);
+    c.lineTo(-0.7, -0.055);
+    c.lineTo(-0.73, 0.045);
+    c.lineTo(-0.36, 0.035);
+    c.bezierCurveTo(-0.2, 0.075, 0.02, 0.105, 0.17, 0.085);
+    c.bezierCurveTo(0.29, 0.07, 0.36, 0.05, 0.42, 0.022);
     c.closePath();
     c.fill();
   } else if (soort === 'pelikaan') {
@@ -223,9 +238,65 @@ const PANORAMA = (() => {
       p += `M${f(tx)} ${f(ty)}Q${f(tx + dx * s * 0.45)} ${f(ty + dy * s * 0.5 + k * s)} ${f(tx + dx * s)} ${f(ty + dy * s)}Q${f(tx + dx * s * 0.5)} ${f(ty + dy * s * 0.5 + k * s * 0.35)} ${f(tx)} ${f(ty + s * 0.035)}z`;
     return p;
   };
+  // een pol bamboe: gebogen stengels met hangende bladeren
+  const bamboe = (x, y, s) => {
+    let p = '';
+    for (let i = 0; i < 6; i++) {
+      const k = (i - 2.5) / 2.5,
+        h = s * (1 - 0.22 * Math.abs(k) - 0.1 * (i % 2)),
+        px = q => x + k * s * (0.05 + 0.46 * q * q),
+        py = q => y - h * (q - 0.16 * q * q * q * Math.abs(k));
+      p += `M${f(px(0) - s * 0.011)} ${y}Q${f(px(0.5) - s * 0.013)} ${f(py(0.55))} ${f(px(1))} ${f(py(1))}Q${f(px(0.5) + s * 0.013)} ${f(py(0.5))} ${f(px(0) + s * 0.014)} ${y}z`;
+      for (let j = 0; j < 7; j++) {
+        const q = 0.42 + j * 0.095,
+          z = j % 2 ? 1 : -1,
+          l = s * (0.2 - 0.012 * j);
+        p += `M${f(px(q))} ${f(py(q))}q${f(z * l * 0.55)} ${f(-l * 0.12)} ${f(z * l)} ${f(l * 0.42)}q${f(-z * l * 0.6)} ${f(-l * 0.2)} ${f(-z * l)} ${f(-l * 0.42)}z`;
+      }
+    }
+    return p;
+  };
   // terp met kerkje en stelpboerderij; bergrand met steeneiken; kustduinen met arganbomen; lagune met acacia's
   const kerk = 'M905 128v-40l11-13 11 13v13h34l6 9v18zM700 128l10-13h8l14-20h24l14 20h8l8 13z';
   return {
+    in: [
+      `<path d="M0 ${H}V112C15 107 61 93 90 84C118 74 141 57 170 58C198 58 232 85 260 88C287 90 306 78 330 72C353 65 374 46 400 48C425 49 452 79 480 82C507 84 532 69 560 60C587 50 612 24 640 26C667 27 696 60 720 70C743 79 757 85 780 82C802 78 828 54 850 50C871 45 884 50 905 56C925 61 947 86 970 84C992 81 1019 50 1040 42C1060 33 1066 24 1090 32C1113 39 1152 78 1180 84C1207 89 1227 71 1250 66C1272 60 1284 46 1310 50C1335 53 1372 81 1400 86C1427 90 1447 77 1470 74C1492 70 1507 60 1530 64C1552 67 1588 90 1600 96V${H}Z"/>`,
+      `<path d="M0 ${H}V150C130 132 240 158 380 146 500 134 600 150 690 158 780 164 850 150 960 142 1100 134 1200 156 1330 148 1430 140 1520 150 1600 144V${H}Z${veel(
+        bamboe,
+        [
+          [650, 162, 96],
+          [708, 164, 60],
+          [950, 156, 84],
+          [290, 158, 100],
+          [360, 156, 64],
+          [1230, 158, 96],
+          [1300, 158, 62],
+          [1470, 152, 86]
+        ]
+      )}${veel(boom, [
+        [612, 160, 40],
+        [1000, 150, 46],
+        [1040, 150, 32],
+        [430, 150, 44],
+        [1380, 154, 42]
+      ])}"/>` + riet(18, 740, 900, 172, 28, 4)
+    ],
+    za: [
+      `<path d="M0 ${H}V122C90 112 160 116 240 104 300 94 330 110 400 108 470 106 520 104 566 92 590 84 598 62 612 44L624 41 660 43 700 40 742 42 786 40 802 44C814 60 826 82 850 90 872 78 884 62 900 60 916 66 930 88 960 98 1060 110 1140 104 1220 100 1300 90 1340 108 1420 110 1500 108 1550 114 1600 112V${H}Z"/>`,
+      `<path d="${golf(152, 3, 3)}${veel(acacia, [
+        [664, 156, 62],
+        [950, 156, 78],
+        [1012, 158, 40],
+        [260, 156, 70],
+        [345, 158, 42],
+        [1240, 156, 74],
+        [1330, 158, 44],
+        [1480, 156, 62]
+      ])}"/>` +
+        riet(26, 690, 910, 168, 34, 5) +
+        riet(24, 380, 600, 168, 36, 2) +
+        riet(22, 1050, 1200, 168, 34, 8)
+    ],
     ak: [
       `<path d="M0 ${H}V120L70 92 118 104 190 58 232 82 262 70 330 112 392 88 440 100 520 52 556 66 610 24 648 44 676 34 742 86 790 70 838 92 900 48 936 66 968 54 1040 104 1108 80 1160 96 1240 46 1282 68 1330 58 1410 106 1480 84 1600 116V${H}Z"/>`,
       `<path d="${golf(150, 5, 1)}${veel(spar, [
@@ -758,7 +829,44 @@ function aras(c, w, h, t, alfa, g = 34) {
     }
   }
 }
+// Amoervalken jagen in de schemering met honderden op insecten: los door elkaar, zweven, een paar slagen, een bocht.
+function valken(c, w, h, t, alfa, g = 24, n = 9) {
+  const T = 46,
+    gang = (tt, i) => {
+      const p = (tt % T) / T,
+        r = 0.5 + toeval(i * 3 + 1),
+        b = Math.min(w, 700);
+      return [
+        -g * 4 + p * (w + g * 8) + Math.sin(tt * 0.42 * r + i * 2.1) * b * 0.2 + Math.sin(tt * 0.9 * r + i) * b * 0.05,
+        h * (0.16 + 0.44 * toeval(i * 5 + 2)) + Math.cos(tt * 0.5 * r + i * 1.3) * h * 0.075 - Math.sin(tt * 1.1 * r + i) * h * 0.02
+      ];
+    };
+  for (let i = 0; i < n; i++) {
+    const tt = t + 11 + (i % 3) * 15.3 + i * 0.7,
+      [x, y] = gang(tt, i),
+      [x2, y2] = gang(tt + 0.12, i),
+      gr = g * [1, 0.66, 0.44][i % 3] * (0.9 + 0.2 * toeval(i)),
+      dx = (x2 - x) / 0.12,
+      ri = Math.max(-1, Math.min(1, dx / 14)),
+      slag = zacht(0.1, 0.6, Math.sin(tt * 1.1 + i * 2.4)),
+      [ux, uy, s] = wijk(x, y, t);
+    if (x < -gr * 3 || x > w + gr * 3 || x2 < x - w / 2) continue;
+    c.save();
+    c.globalAlpha = alfa * [1, 0.8, 0.62][i % 3];
+    c.translate(x + ux, y + uy);
+    c.scale(Math.abs(ri) < 0.14 ? 0.14 : ri, 1);
+    tekenVogel(c, 0, 0, gr, tt * 15 + i, 0.12 + 0.78 * slag, Math.max(-0.4, Math.min(0.4, (y2 - y) / 0.12 / 70)) + s * 0.3, 'valk');
+    c.restore();
+  }
+}
 const LUCHT = {
+  in(c, w, h, t, q) {
+    valken(c, w, h, t, q ? 0.14 : 0.23, w > 700 ? 40 : q ? 23 : 30, q ? 6 : 14);
+  },
+  za(c, w, h, t, q) {
+    troep(c, w, h, t + 13, w > 700 ? 46 : q ? 28 : 35, q ? 4 : 6, 7, q ? 0.13 : 0.19, 'kraan', 7);
+    if (!q) valken(c, w, h * 0.8, t + 20, 0.14, w > 700 ? 24 : 18, 6);
+  },
   on(c, w, h, t, q) {
     kolibries(c, w, h, t, q ? 0.15 : 0.24, w > 700 ? 36 : q ? 21 : 28, q ? 1 : 2);
     if (!q) troep(c, w, h * 0.6, t + 21, 16, 9, 9, 0.1, 'kraan', 12);
@@ -860,7 +968,7 @@ function teken(nu) {
         e.style.opacity = wis ? 1 - d / 0.6 : Math.min(1, STREEK.was ? (d - 0.6) / 1.2 : 1);
         LUCHT[wis ? STREEK.was : s](c, w, h, t, !!q);
         c.restore();
-        if (q) opvlucht(c, w, h, t - OPVLUCHT, { m: 'flamingo', s: 'pelikaan', ak: 'kraan', cr: 'ara' }[s] || 'grutto');
+        if (q) opvlucht(c, w, h, t - OPVLUCHT, { m: 'flamingo', s: 'pelikaan', ak: 'kraan', cr: 'ara', in: 'valk', za: 'kraan' }[s] || 'grutto');
       }
     }
   }

@@ -37,7 +37,7 @@ function spotten() {
    .slice(0, 8)
    .map(
      v =>
-       `<button data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<b>${v.nl}</b><small>${gezien(v.id) ? 'Gezien' : 'Nog niet gezien'}</small></button>`
+       `<button data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<b>${breek(v.nl)}</b><small>${gezien(v.id) ? 'Gezien' : 'Nog niet gezien'}</small></button>`
    )
    .join('')}</div>
  ${
@@ -61,7 +61,7 @@ function spotten() {
 }
 const gezienuHtml = l =>
   l.length
-    ? `<div class="strook">${l.map(z => `<button data-a="waarn" data-w="${z.id}">${plaatje(z)}${z.n > 1 ? `<em>${z.n}×</em>` : ''}<b>${esc(naamVan(z))}</b></button>`).join('')}</div>`
+    ? `<div class="strook">${l.map(z => `<button data-a="waarn" data-w="${z.id}">${plaatje(z)}${z.n > 1 ? `<em>${z.n}×</em>` : ''}<b>${breek(esc(naamVan(z)))}</b></button>`).join('')}</div>`
     : '';
 /* zoeken: eerst de vogels uit de app, dan andere Nederlandse namen, dan wat je zelf typt */
 function vind(q) {
@@ -83,7 +83,7 @@ function vind(q) {
   };
 }
 const rij = (v, n, knop) =>
-  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${v.nl}</b><small>${gezien(v.id) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${D.z.some(z => z.eigen?.toLowerCase() === n.toLowerCase()) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></span>`}${knop}</li>`;
+  `<li>${v ? `<button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${gezien(v.id) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></button>` : `<span class="wie">${letter(n)}<span><b>${esc(n)}</b><small>${D.z.some(z => z.eigen?.toLowerCase() === n.toLowerCase()) ? 'Staat op je levenslijst' : 'Nieuw voor jou'}</small></span></span>`}${knop}</li>`;
 const plusKnop = (v, n) => {
   const z = D.nu && D.z.find(z => z.u === D.nu.id && (v ? z.sp === v.id : z.eigen?.toLowerCase() === n.toLowerCase())),
     nm = esc(v ? v.nl : n);
@@ -193,7 +193,7 @@ function uitje(id, vers) {
   vel(
     `${vers ? `<div class="uitkop">${beeld(BIJ[(nw.find(z => z.sp) || l.find(z => z.sp) || { sp: 'grutto' }).sp], 'm', 1)}<h2>Mooie dag</h2><p>${mv(l.length, 'soort', 'soorten')} in ${duur(u.e - u.t)}${nw.length ? `, waarvan <b>${nw.length} nieuw</b>` : ''}.</p></div>` : `<div class="v-kop"><h2>${esc(u.pl || WAAR[u.land])}</h2><p>${datum(u.t)}, ${duur(u.e - u.t)}</p></div>`}
  <div class="velden"><label for="u-pl">Waar was je?<input id="u-pl" data-uitpl="${u.id}" value="${esc(u.pl)}" placeholder="Bijvoorbeeld Lauwersmeer" autocomplete="off"></label></div>
- <ul class="rijen">${l.map(z => `<li><button class="wie" data-a="waarn" data-w="${z.id}">${plaatje(z)}<span><b>${esc(naamVan(z))}</b><small>${tijd(z.t)}${z.n > 1 ? `, ${z.n} stuks` : ''}${nw.includes(z) ? ', nieuw' : ''}</small></span>${IC.pijl}</button></li>`).join('')}</ul><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
+ <ul class="rijen">${l.map(z => `<li><button class="wie" data-a="waarn" data-w="${z.id}">${plaatje(z)}<span><b>${breek(esc(naamVan(z)))}</b><small>${tijd(z.t)}${z.n > 1 ? `, ${z.n} stuks` : ''}${nw.includes(z) ? ', nieuw' : ''}</small></span>${IC.pijl}</button></li>`).join('')}</ul><div class="acties plak"><button class="kn" data-a="sluit">Klaar</button></div>`,
     'Uitstapje'
   );
 }
@@ -250,7 +250,7 @@ function levenslijst() {
     .join('')}</div>${LAND_}</header><div class="wrap">
  ${
    lijstF === 'open'
-     ? `<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${v.nl}</b><small>${geleerd(v.id) ? 'Geleerd' : [...v.w].map(x => WAAR[x]).join(', ')}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
+     ? `<p class="tel">Tik op een vogel voor informatie. Heb je hem al eens gezien? Tik op het plusje.</p><ul class="rijen">${open.map(v => `<li><button class="wie" data-a="soort" data-w="${v.id}">${beeld(v, 'm', 1)}<span><b>${breek(v.nl)}</b><small>${geleerd(v.id) ? 'Geleerd' : [...v.w].map(x => WAAR[x]).join(', ')}</small></span></button><button class="vink" data-a="ooit" data-w="${v.id}" aria-label="${v.nl} al eerder gezien">${IC.plus}</button></li>`).join('')}</ul>`
      : `${
          l.length
            ? `<ul class="ringen" aria-label="Gezien per stop">${STOPS.filter(x => geladen(x.rt))
@@ -261,7 +261,7 @@ function levenslijst() {
                })
                .join(
                  ''
-               )}</ul><h2 class="kop">Jouw soorten</h2><div class="tegels">${l.map(({ z, eerst }, i) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${esc(naamVan(z))}</b><small>${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
+               )}</ul><h2 class="kop">Jouw soorten</h2><div class="tegels">${l.map(({ z, eerst }, i) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${breek(esc(naamVan(z)))}</b><small>${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
            : `<div class="leeg">${beeld(BIJ.kievit, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
        }<button class="kn licht breed" data-a="erbij">${IC.plus} Eerder geziene vogel toevoegen</button>`
  }</div>`);
@@ -677,9 +677,9 @@ const klaarMet = k => k in ant;
 
 // de beste treffer groot in beeld, met wat er klopt en twee duidelijke knoppen
 const treffer = ({ v, waarom }) =>
-  `<section class="treffer"><button data-a="soort" data-w="${v.id}" aria-label="Bekijk ${v.nl}">${beeld(v, 'm')}<span><b>${v.nl}</b><em>${v.sci}</em></span></button>${waarom.length ? `<ul aria-label="Dit klopt">${waarom.map(x => `<li>${IC.v}${x[0].toUpperCase() + x.slice(1)}</li>`).join('')}</ul>` : ''}<div class="acties"><button class="kn" data-a="vink" data-w="${v.id}">Dit is hem</button><button class="kn licht" data-a="soort" data-w="${v.id}">Bekijk</button></div></section>`;
+  `<section class="treffer"><button data-a="soort" data-w="${v.id}" aria-label="Bekijk ${v.nl}">${beeld(v, 'm')}<span><b>${breek(v.nl)}</b><em>${v.sci}</em></span></button>${waarom.length ? `<ul aria-label="Dit klopt">${waarom.map(x => `<li>${IC.v}${x[0].toUpperCase() + x.slice(1)}</li>`).join('')}</ul>` : ''}<div class="acties"><button class="kn" data-a="vink" data-w="${v.id}">Dit is hem</button><button class="kn licht" data-a="soort" data-w="${v.id}">Bekijk</button></div></section>`;
 const kansRij = (x, beste) =>
-  `<li><button class="wie" data-a="soort" data-w="${x.v.id}">${beeld(x.v, 'm', 1)}<span><b>${x.v.nl}</b><small>${x.waarom.length ? 'Klopt: ' + x.waarom.join(', ') : 'Past gedeeltelijk'}</small><em><i style="width:${Math.round((x.s / beste) * 100)}%"></i></em></span></button><button class="vink" data-a="vink" data-w="${x.v.id}" aria-label="Dit is hem: ${x.v.nl}">${IC.v}</button></li>`;
+  `<li><button class="wie" data-a="soort" data-w="${x.v.id}">${beeld(x.v, 'm', 1)}<span><b>${breek(x.v.nl)}</b><small>${x.waarom.length ? 'Klopt: ' + x.waarom.join(', ') : 'Past gedeeltelijk'}</small><em><i style="width:${Math.round((x.s / beste) * 100)}%"></i></em></span></button><button class="vink" data-a="vink" data-w="${x.v.id}" aria-label="Dit is hem: ${x.v.nl}">${IC.v}</button></li>`;
 
 function welke() {
   const open = VR.filter(q => !klaarMet(q.k)),
