@@ -638,10 +638,21 @@ async function reset() {
   history.replaceState(null, '', location.pathname);
   location.reload();
 }
+const themaHtml = () =>
+  `<div class="themas" role="group" aria-label="Licht of donker">${[
+    ['auto', 'Telefoon', '<b></b><b class="nacht"></b>'],
+    ['licht', 'Licht', '<b></b>'],
+    ['donker', 'Donker', '<b class="nacht"></b>']
+  ]
+    .map(
+      ([k, n, p]) =>
+        `<button data-a="thema" data-w="${k}" aria-pressed="${document.documentElement.dataset.thema === k}"><i>${p}${IC.v}</i>${n}</button>`
+    )
+    .join('')}</div><p class="tel">Telefoon wisselt mee met de stand van je toestel.</p>`;
 function instellingen() {
   blad = { t: 'inst' };
   vel(
-    `<div class="v-kop"><h2>Instellingen</h2></div><section class="blok"><button class="schakel" role="switch" aria-checked="${!!D.piep}" data-a="piep"><i class="bic">${IC.speel}</i><span>Geluidjes</span><i></i></button></section>
+    `<div class="v-kop"><h2>Instellingen</h2></div>${blok('oog', 'Licht of donker', themaHtml())}<section class="blok"><button class="schakel" role="switch" aria-checked="${!!D.piep}" data-a="piep"><i class="bic">${IC.speel}</i><span>Geluidjes</span><i></i></button></section>
  ${blok('schild', 'Back-up', `<p>Alles staat alleen op dit toestel. Bewaar af en toe een kopie, bijvoorbeeld in Bestanden.</p><div class="acties"><button class="kn" data-a="export">Maken</button><label class="kn licht" for="imp">Terugzetten<input id="imp" type="file" accept=".json,application/json"></label></div>`)}
  ${blok('wolk', 'Offline', `<p id="offl">${offTekst()}</p>`)}
  ${blok('klok', 'Versie', `<p id="versie">Je hebt Trek ${esc(TREK.v)}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>`)}

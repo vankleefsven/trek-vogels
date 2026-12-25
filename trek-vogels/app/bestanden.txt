@@ -1,4 +1,5 @@
 app.css
+thema.js
 vogels.js
 teken.js
 fotos.js

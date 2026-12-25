@@ -42,6 +42,19 @@ const DOE = {
     $('.schakel').setAttribute('aria-checked', D.piep);
     if (D.piep) PIEP.goed(1);
   },
+  thema(w) {
+    if (D.thema === w) return;
+    D.thema = w;
+    bewaar();
+    const zet = () => {
+      themaZet(w);
+      $$('.themas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.w === w));
+    };
+    if (!document.startViewTransition || rustig()) return zet();
+    // lukt de overgang niet, dan is de stand toch gewoon gewisseld
+    const o = document.startViewTransition(zet);
+    for (const b of [o.ready, o.finished]) b.catch(() => {});
+  },
   welkom(w) {
     welkom(+w);
   },

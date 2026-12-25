@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Trek"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#275f40">
 <link rel="manifest" href="{{PAGINA}}?trek=manifest"><link rel="apple-touch-icon" href="{{APP}}trek-180.png"><link rel="icon" href="{{APP}}trek-192.png">
+<script src="{{APP}}thema.js?v={{V}}"></script>
 <link rel="stylesheet" href="{{APP}}app.css?v={{V}}">
 </head><body data-app="{{APP}}" data-pagina="{{PAGINA}}" data-v="{{V}}">
 <div id="lucht" aria-hidden="true"><i></i><i></i><i></i></div>

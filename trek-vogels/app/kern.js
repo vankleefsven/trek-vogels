@@ -37,6 +37,7 @@ const SLEUTEL = 'trek-v1',
     route: 'grutto',
     routes: [],
     piep: true,
+    thema: 'auto',
     ob: 0
   });
 let D = LEEG(),
