@@ -436,7 +436,7 @@ function leren() {
         const alle = PAD.filter(n => n.r === s.r),
           kl = alle.filter(knoopKlaar).length;
         let j = 0;
-        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}${reist() ? `Stop ${i + 1}, ${s.land}` : 'Van tuin tot waterkant'}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
+        return `<section class="route th-${s.r}" data-r="${s.r}"><div class="stopkop">${s.r === 'n' ? TAFEREEL.html('molen') : beeld(BIJ[s.gezicht], 'm', 1)}<div><small>${vlag(s.r)}${reist() ? `Stop ${i + 1}, ${s.land}` : 'Van tuin tot waterkant'}</small><h2>${s.naam}</h2><p>${kl} van ${alle.length} klaar</p><span class="voort" aria-hidden="true"><i style="width:${(kl / alle.length) * 100}%"></i></span></div></div>
   ${LESSEN.filter(l => l.r === s.r)
     .map(
       (l, g) =>
@@ -661,7 +661,7 @@ function instellingen() {
  ${blok('wolk', 'Offline', `<p id="offl">${offTekst()}</p>`)}
  ${blok('klok', 'Versie', `<p id="versie">Je hebt Trek ${esc(TREK.v)}. Nieuwe versies komen vanzelf binnen als je de app met internet opent.</p>`)}
  ${blok('weg', 'Opnieuw beginnen', `<div id="reset">${resetHtml()}</div>`)}
- <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Alle vogels zijn eigen tekeningen, gemaakt voor Trek. De opnames zijn van vogelaars op iNaturalist, met een vrije licentie. De maker staat bij elk geluid. Tekstbronnen staan onder elke soort. De lijst met alle vogels van Nederland: Wikipedia (CC BY-SA 4.0) en GBIF. Alle vogels van de wereld: IOC World Bird List (CC BY 4.0) en Wikipedia (CC BY-SA 4.0), met Engelse namen uit de eBird/Clements Checklist (CC BY 4.0). Waar ze zijn gezien: eBird en andere waarnemingen via GBIF. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertype: Manrope (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
+ <details class="blok bronblok"><summary>Bronnen en makers${IC.plus}</summary><p class="tel">Alle vogels zijn eigen tekeningen, gemaakt voor Trek. De opnames zijn van vogelaars op iNaturalist, met een vrije licentie. De maker staat bij elk geluid. Tekstbronnen staan onder elke soort. De lijst met alle vogels van Nederland: Wikipedia (CC BY-SA 4.0) en GBIF. Alle vogels van de wereld: IOC World Bird List (CC BY 4.0) en Wikipedia (CC BY-SA 4.0), met Engelse namen uit de eBird/Clements Checklist (CC BY 4.0). Waar ze zijn gezien: eBird en andere waarnemingen via GBIF. Maandgrafieken: GBIF. Rode Lijst: IUCN via GBIF. Lettertypen: Manrope en Caveat (OFL). Vlaggen: circle-flags (MIT).</p></details>`,
     'Instellingen'
   );
 }

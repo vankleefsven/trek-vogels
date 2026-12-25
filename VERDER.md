@@ -2,6 +2,10 @@
 
 Live gezet op 25 december: 5.14.0 (alle 11.001 vogels van de wereld, filter op land en soort). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet live
+
+- **Tafereeltjes in plaats van losse vogels** (verzoek van de gebruiker), `app/tafereel.js` (`TAFEREEL`): een veldboekje op de lege levenslijst (een potlood schrijft, schetst en vinkt af, daarna slaat het blad om; tikken opent Vogel toevoegen), een molen bij Nederland op Leren en een verrekijker bij Nederland op Nog te zien. Stil bij rustige weergave en achter een blad. `TAFEREEL.zet(t)` zet ze op een vast moment. `MODEL` = vogels waarvan de kop (`-mk`) los op papier past. Handschrift: `caveat.woff2` (OFL, alleen letters). Test: `test/tafereel5.js`.
+
 ## Af in 5.14.0
 
 - **Alle vogels van de wereld** (verzoek van de gebruiker): 11.001 levende soorten in 246 landen, `wereldlijst.js` (1,1 MB), gemaakt met `gereedschap/wereldlijst/maak.py` uit `bron.json`. Wordt pas geladen als de app draait (`laadWereld`), en staat wel in `bestanden.txt` zodat het zonder internet werkt. Niet in `pagina.txt`.

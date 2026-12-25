@@ -1151,12 +1151,14 @@ function pas() {
     }
   }
   if (tab === 'lijst') {
-    const im = $('.leeg img'),
-      h = $('.leeg~.kn');
+    const im = $('.boekje'),
+      h = $('.leeg .kn');
     if (im && h) {
-      im.style.width = im.style.height = '';
-      const over = plek(h) + h.offsetHeight - grens;
-      if (over > 0) im.style.width = im.style.height = knel(im.offsetHeight - over, 84, 190) + 'px';
+      // het boekje vult de ruimte tot de knoppen onderaan
+      im.style.height = '';
+      const vak = $('.erbijknop'),
+        over = plek(h) + h.offsetHeight + 14 - (innerWidth < 760 && vak ? grens - $('.kn', vak).offsetHeight - 10 : grens);
+      im.style.height = knel(im.offsetHeight - over, 118, 270) + 'px';
     }
   }
   if (tab === 'leren') {
@@ -1188,6 +1190,7 @@ function toon(omhoog) {
   ({ leren, spotten, lijst: levenslijst, welke })[tab]();
   pas();
   WANDEL.start();
+  TAFEREEL.start();
   laadEigen();
   if (omhoog) {
     const a = $('#app');

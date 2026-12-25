@@ -10,6 +10,7 @@ bol.js
 kern.js
 lucht.js
 wandeling.js
+tafereel.js
 spotten.js
 filter.js
 wereldlijst.js
@@ -18,5 +19,6 @@ platen.js
 plaat.js
 app.js
 manrope.woff2
+caveat.woff2
 trek-180.png
 trek-192.png

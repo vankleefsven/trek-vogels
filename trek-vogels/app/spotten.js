@@ -301,7 +301,7 @@ function perSoort(waar = D.z) {
 // zonder landen om te vergelijken: een kaart met hoeveel vogels uit de app je al hebt gezien
 function gezienKaart() {
   const n = VOGELS.filter(v => gezien(v.id)).length;
-  return `<div class="stopkop gezienkaart">${beeld(BIJ.ijsvogel, 'm', 1)}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>getekende vogels gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
+  return `<div class="stopkop gezienkaart">${TAFEREEL.html('verrekijker')}<div><small>${vlag('n')}Nederland</small><h2>${n} van ${VOGELS.length}</h2><p>getekende vogels gezien</p><span class="voort" aria-hidden="true"><i style="width:${(n / VOGELS.length) * 100}%"></i></span></div></div>`;
 }
 // vlaggen op een tegel, alleen als je de vogel ook buiten Nederland zag
 const vlaggetjes = s => {
@@ -344,7 +344,7 @@ function levenslijst() {
                .join(
                  ''
                )}</ul><h2 class="kop">${zeef ? mv(toon.length, 'soort', 'soorten') : 'Jouw soorten'}</h2>${zeef ? `<p class="tel">${lijstGroep >= 0 ? WL.g[lijstGroep] : 'Gezien'} ${lijstLand ? `in ${esc(landNaam(lijstLand))}` : 'in alle landen'}.</p>` : ''}<div class="tegels">${toon.map(({ z, eerst, in: waar }) => `<button data-a="${BIJ[z.sp] ? 'soort' : 'waarn'}" data-w="${BIJ[z.sp] ? z.sp : z.id}"><span ${z.sp ? `data-eigen="${z.sp}"` : ''}>${BIJ[z.sp] ? beeld(BIJ[z.sp], 'm', 1) : letter(naamVan(z))}</span><b>${breek(esc(naamVan(z)))}</b><small>${vlaggetjes(waar)}${eerst ? datum(eerst) : 'Eerder gezien'}</small></button>`).join('')}</div>`
-           : `<div class="leeg">${beeld(BIJ.boerenzwaluw, 'm', 1)}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn licht" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
+           : `<div class="leeg">${TAFEREEL.html('boek', 'data-a="erbij"')}<h2>Je lijst begint hier</h2><p>Ga op pad, of zet er vogels op die je al eens hebt gezien.</p><button class="kn licht" data-a="tab" data-w="spotten">Ik ga vogelspotten</button></div>`
        }`
  }<div class="erbijknop"><button class="kn breed" data-a="erbij">${IC.plus} Vogel toevoegen</button></div></div>`);
 }
