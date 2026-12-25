@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.14.0 (alle 11.001 vogels van de wereld, filter op land en soort). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.15.0 (bewegend veldboekje, molen en verrekijker). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.15.0
 
 - **Tafereeltjes in plaats van losse vogels** (verzoek van de gebruiker), `app/tafereel.js` (`TAFEREEL`): een veldboekje op de lege levenslijst (een potlood schrijft, schetst en vinkt af, daarna slaat het blad om; tikken opent Vogel toevoegen), een molen bij Nederland op Leren en een verrekijker bij Nederland op Nog te zien. Stil bij rustige weergave en achter een blad. `TAFEREEL.zet(t)` zet ze op een vast moment. `MODEL` = vogels waarvan de kop (`-mk`) los op papier past. Handschrift: `caveat.woff2` (OFL, alleen letters). Test: `test/tafereel5.js`.
 
