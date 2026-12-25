@@ -598,13 +598,13 @@ function welkom(st = 0) {
       `<button class="kn" data-a="welkom" data-w="1">Begin</button>`
     ],
     [
-      'hop',
+      'strandloper',
       'Zet Trek op je beginscherm',
       'Tik onderin Safari op Deel en kies Zet op beginscherm. Daar werkt Trek zonder bereik en blijft je lijst bewaard.',
       `<button class="kn licht" data-a="welkom" data-w="2">Verder in de browser</button>`
     ],
     [
-      'blauwborst',
+      'kievit',
       'Hoeveel weet je al?',
       'Ken je veel Nederlandse vogels? Maak dan de toets. Met acht van de tien goed begin je in Spanje.',
       `<button class="kn" data-a="ob" data-w="n1l">Begin met les 1</button><button class="kn licht" data-a="ob" data-w="nt">Maak de toets</button><button class="kn kaal" data-a="obspot">Ik wil alleen spotten</button>`
