@@ -165,8 +165,7 @@ function opstapBlad() {
   vel(
     `<div class="v-kop"><h2>Waar ga je heen?</h2><p>We zetten kansrijke vogels klaar.</p></div><div class="keus ${landen().length > 4 ? 'k-w' : 'landen'}">${landen()
       .map(
-        ([k, n]) =>
-          `<button data-a="land" data-w="${k}" aria-pressed="${D.land === k}">${beeld(BIJ[STOPS.find(s => s.r === k).gezicht], 'm', 1)}${landen().length > 4 ? vlag(k, 'speld') : ''}<span>${landen().length > 4 ? '' : vlag(k)}${n}</span></button>`
+        ([k, n]) => `<button data-a="land" data-w="${k}" aria-pressed="${D.land === k}"><i class="bolvlag">${vlag(k)}</i><span>${n}</span></button>`
       )
       .join('')}</div><div class="acties plak"><button class="kn" data-a="opstapnu">Start</button></div>`,
     'Waar ga je heen?',
@@ -713,7 +712,7 @@ function welke() {
   uit(`${kop}<div class="wrap">
  ${
    q
-     ? `<section class="vraag"><div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : q.k === 'w' ? beeld(BIJ[STOPS.find(x => x.r === o[0]).gezicht], 'm', 1) + vlag(o[0], 'speld') : ''}<span>${o[1]}</span></button>`).join('')}${q.max ? '' : `<button class="geenidee" data-a="weetniet"><i aria-hidden="true">?</i><span>Weet ik niet</span></button>`}</div>
+     ? `<section class="vraag"><div class="keus k-${q.k}">${q.o.map(o => `<button data-a="antw" data-w="${o[0]}" aria-pressed="${sel.map(String).includes(o[0])}">${q.k === 'maat' ? `<i style="height:${o[3]}px">${vogel(BIJ[o[2]])}</i>` : q.k === 'b' ? kopje(o[2]) : q.k === 'c' ? `<i style="background:${o[2]}"></i>` : q.k === 'w' ? `<i class="bolvlag">${vlag(o[0])}</i>` : ''}<span>${o[1]}</span></button>`).join('')}${q.max ? '' : `<button class="geenidee" data-a="weetniet"><i aria-hidden="true">?</i><span>Weet ik niet</span></button>`}</div>
  ${q.max ? `<div class="acties"><button class="kn" data-a="volgende" ${sel.length ? '' : 'disabled'}>Volgende</button><button class="kn licht" data-a="weetniet">Weet ik niet</button></div>` : ''}</section>`
      : ''
  }
