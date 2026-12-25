@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.11.0 (alleen Nederlandse vogels, zip van 51 naar 31 MB). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.12.0 (alleen getekende vogels, nieuwe lessen, zip van 31 naar 23 MB). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live (wacht op "updaten")
+## Af in 5.12.0
 
 - **Alleen nog getekende vogels** (verzoek van de gebruiker): 36 soorten, geen enkele foto meer. De eigen foto bij een waarneming blijft wel bestaan. De 25 fotovogels staan in `later/nederland/` (`fotovogels.js` met alle gegevens, `fotos/`, `geluid/`). Is er een getekend, zet dan zijn gegevens terug, haal hem uit `OUDSOORT` en voeg hem toe aan `HOOFD` in `uitleg.js`. Waarnemingen herkennen hem dan vanzelf weer.
 - **Nieuwe lessen**: zeven hoofdstukken van vijf (`HOOFD` in `uitleg.js`, met een sleutel in plaats van een nummer, zodat oude voortgang nooit een nieuwe les afvinkt). Een nieuwe vogel is nu de tekening zelf met stippen (`plaatHtml` met derde argument), daarna meteen aanwijzen (`uitPlaat`). De les Kleden vraagt van elke vogel man, vrouw of jong. "Van wie is dit stukje?" zoomt in op een echt detail (`stukje`). Vier nieuwe verhalen, alleen uit al bevestigde weetjes.
