@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live staat 5.5.0 (vlaggen en de baardman). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.6.0 (tuinvogels en licht of donker). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar op main, nog niet live (wacht op "updaten", wordt 5.6.0)
+## Af in 5.6.0
 - **Licht of donker** zelf kiezen: `app/thema.js`, blok "Licht of donker" in Instellingen (Telefoon, Licht, Donker). Test: `test/thema5.js`.
 - **Eerste batch getekende tuinvogels**: roodborst, koolmees, vink, goudvink, putter. In Leren staan ze na hoofdstuk 4 van Friesland in het blok "In de tuin", met een oefening "Door elkaar". Ze tellen niet mee in de lessen (`extra:'tuin'` in `vogels.js`).
 - Tekenen: `gereedschap/tekenen/zanger.js` (algemene zangvogel), `soorten.js` (vorm, kleuren en patroon per soort en kleed), `decor.js` (tuin). Bekijken: `node kijk.js uit.png vink:m vink:v`. Lagen voor de app: `node lagen-zanger.js ../../trek-vogels/app/fotos vink`.
