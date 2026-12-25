@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 25 december: 5.15.0 (bewegend veldboekje, molen en verrekijker). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 25 december: 5.16.0 (molen op het beginscherm, vogels heel in beeld, toets per hoofdstuk). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet live
+## Af in 5.16.0
 
 - **Molen met vogels op "Hoeveel weet je al?"** (verzoek van de gebruiker): tafereel `polder` in `tafereel.js`, met koeien, kerkje, weerspiegeling en trekvogels. Licht en donker.
 - **Een vogel staat helemaal in beeld of is op de kop uitgesneden, nooit ertussenin** (verzoek van de gebruiker). De uitslag van Herkennen heeft nu een vierkant beeld met de naam en wat er klopt ernaast. `--l` is het langste woord van de naam, zodat een naam nooit afbreekt. Test: `test/kader5.js` meet alle vogels.
