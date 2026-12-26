@@ -19,8 +19,8 @@ const uit=await Promise.allSettled([
 })(),
 (async()=>{ // uitstapje, back-up
  const [p,c]=await nieuw({ob:1,piep:false});await p.click('#nav [data-w=spotten]');await p.click('[data-a=opstap]');T('kans Nederland',(await p.locator('#treffers .tel').innerText()).includes('Nederland'));
- await p.fill('#zoek','merel');await p.locator('[data-a=vink][data-w=merel]').click();await p.fill('#zoek','merel');await p.locator('[data-a=vink][data-w=merel]').click();await p.fill('#zoek','appelv');await p.locator('.vink').first().click();await p.fill('#zoek','Iets Geks');await p.click('.kn.breed[data-a=vinkeigen]');
- let d=await D(p);T('3 soorten, merel 2',d.z.length===3&&d.z[0].n===2&&d.z[1].eigen==='Appelvink'&&d.z[2].eigen==='Iets Geks');
+ await p.fill('#zoek','merel');await p.locator('[data-a=vink][data-w=merel]').click();await p.fill('#zoek','merel');await p.locator('[data-a=vink][data-w=merel]').click();await p.fill('#zoek','roze pel');await p.locator('.vink').first().click();await p.fill('#zoek','Iets Geks');await p.click('.kn.breed[data-a=vinkeigen]');
+ let d=await D(p);T('3 soorten, merel 2',d.z.length===3&&d.z[0].n===2&&d.z[1].eigen==='Roze pelikaan'&&d.z[2].eigen==='Iets Geks');
  await p.reload();T('uitstapje na herstart',(await p.locator('.veldkop h1').innerText()).startsWith('3'));
  await p.click('.hulp');T('begint bij formaat',await p.locator('.vraagkop h1').innerText()==='Hoe groot is hij?');await p.click('.k-b [data-a=weetniet], [data-a=weetniet]').catch(()=>{});
  await p.click('#nav [data-w=spotten]');await p.fill('#zoek','vink');await p.click('.wie[data-w=vink]');T('info onderweg',await p.locator('.soortnaam').innerText()==='Vink');await p.click('.binnen [data-a=vink]');T('gezien via info',(await D(p)).z.length===4);await p.click('.dicht-k');

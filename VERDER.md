@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.29.0 (gasten in de winter). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.30.0 (hoog in de bomen: vijf nieuwe vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.30.0
+
+Hoofdstuk 21 **Hoog in de bomen** (`blad`): wielewaal, appelvink, kruisbek, bonte en grauwe vliegenvanger. Tekeningen in `soorten20.js`.
 
 ## Af in 5.29.0
 
