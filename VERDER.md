@@ -2,6 +2,13 @@
 
 Live gezet op 26 december: 5.37.1 (telling per groep). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet uitgegeven (5.38.0)
+
+- **Hoofdstuk 28 "Van riet tot strand"** (`strand`): spotvogel, bosrietzanger, boomvalk, grote zilverreiger en dwergstern. Samen 141 getekende vogels.
+- Tekeningen in `gereedschap/tekenen/soorten27.js`, met een nieuwe achtergrond (`zomeravond`), brandnetels en moerasspirea, een dode tak en een schelpenbank. De zilverreiger gebruikt de achtergrond van de blauwe reiger, de dwergstern die van het wad.
+- De grote zilverreiger heeft geen eigen jong kleed: een jonge vogel ziet eruit als een volwassen vogel in de winter. In `groep.js` staat daarvoor `jongGelijk: 1`.
+- Geluiden: iNaturalist (CC BY 4.0 en CC0), gekozen op spectrogram en nog niet beluisterd.
+
 ## Af in 5.37.1
 
 **Telling per groep** (verzoek van de gebruiker: 748 is niet het aantal vogels van Nederland): bij Vogel toevoegen staat achter elke kop hoeveel je er hebt gezien, 306 gewone soorten, 273 zeldzame gasten, 149 ontsnapt of verwilderd en 20 ondersoorten en vormen. De landenlijst telt voor Nederland alleen wilde soorten (579).

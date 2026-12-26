@@ -75,7 +75,7 @@ const t = { a: 'Trek', l: 'eigen tekening', p: '', w: 1200, h: 1200, x: 50, y: 5
   per = (f, l = I) => Object.fromEntries(l.map(i => [i, f(i)]));
 erin(
   'FOTOS',
-  per(i => (G.vogels[i].f ? { m: t, v: t, j: t } : { m: t, j: t }))
+  per(i => ({ m: t, ...(G.platen[i].kl.v ? { v: t } : {}), ...(G.platen[i].kl.j ? { j: t } : {}) }))
 );
 erin(
   'GELUID',
@@ -102,7 +102,8 @@ erin(
 );
 schrijf('fotos.js', F);
 // een tekst over de vrouw vraagt om een beeld van de vrouw, en een over het jong om een beeld van het jong
-for (const i of I) for (const [veld, k] of [['f', 'v'], ['j', 'j']]) if (!!G.vogels[i][veld] !== !!G.platen[i].kl[k]) stop(`${i}: tekst ${veld} en kleed ${k} horen bij elkaar`);
+// (ziet een jong er precies zo uit als een volwassen vogel, zet dan jongGelijk: 1 bij de plaat)
+for (const i of I) for (const [veld, k] of [['f', 'v'], ['j', 'j']]) if (k !== 'j' || !G.platen[i].jongGelijk) if (!!G.vogels[i][veld] !== !!G.platen[i].kl[k]) stop(`${i}: tekst ${veld} en kleed ${k} horen bij elkaar`);
 // lessen: hoofdstuk, korte regels en verhaal
 let U = lees('uitleg.js');
 const [sl, naam] = G.hoofd,
@@ -154,7 +155,7 @@ schrijf(
     ',\n' +
     Object.entries(G.platen)
       .map(([id, p]) => {
-        const { les, ...r } = p;
+        const { les, jongGelijk, ...r } = p;
         return `${id}: ${q(r).slice(0, -1)}, les: () => plaatRij('${id}', ${q(les)}) }`;
       })
       .join(',\n') +

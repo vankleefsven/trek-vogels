@@ -27,5 +27,6 @@ const PAKKEN = {
   "gans-9f619895": "kolgans brandgans rotgans toendrarietgans canadesegans",
   "beek-2fffd1c3": "oeverzwaluw zwarteroodstaart tuinfluiter rietzanger grotegelekwikstaart",
   "kust-a77f4e92": "stormmeeuw kleinemantelmeeuw grotemantelmeeuw grotestern zwartestern",
+  "strand-ae227dc9": "spotvogel bosrietzanger boomvalk grotezilverreiger dwergstern",
   "extra-85ba15bf": "baardman"
 };

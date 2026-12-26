@@ -15,11 +15,12 @@ const DECOR = {
     'grauwegans',
     'nijlgans',
     'kuifeend',
-    'aalscholver'
+    'aalscholver',
+    'grotezilverreiger'
   ],
   grutto: ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'],
   blauwborst: ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar', 'kemphaan', 'steltkluut', 'visarend', 'rietgors', 'karekiet'],
-  kluut: ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief'],
+  kluut: ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief', 'dwergstern'],
   paapje: ['paapje', 'tapuit', 'leeuwerik', 'geelgors', 'kraanvogel'],
   buizerd: ['buizerd', 'torenvalk', 'sperwer', 'slechtvalk'],
   kerkuil: ['kerkuil', 'bosuil', 'steenuil', 'ransuil', 'oehoe'],
@@ -33,7 +34,8 @@ const DECOR = {
   glanskop: ['glanskop', 'matkop', 'holenduif', 'roek', 'boompieper'],
   kolgans: ['kolgans', 'brandgans', 'rotgans', 'toendrarietgans', 'canadesegans'],
   oeverzwaluw: ['oeverzwaluw', 'zwarteroodstaart', 'tuinfluiter', 'rietzanger', 'grotegelekwikstaart'],
-  stormmeeuw: ['stormmeeuw', 'kleinemantelmeeuw', 'grotemantelmeeuw', 'grotestern', 'zwartestern']
+  stormmeeuw: ['stormmeeuw', 'kleinemantelmeeuw', 'grotemantelmeeuw', 'grotestern', 'zwartestern'],
+  spotvogel: ['spotvogel', 'bosrietzanger', 'boomvalk']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
 const rietSrc = id => media(rietVan(id), `${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`);
