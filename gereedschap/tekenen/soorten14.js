@@ -898,4 +898,5 @@
       iris: '#5f7a72'
     })
   });
+  Object.assign(HULP6, { GANS, GANSHALS, dunner, hoog, randen, RUG14: RUG, ZIJ14: ZIJ });
 }

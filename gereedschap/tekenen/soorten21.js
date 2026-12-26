@@ -1463,7 +1463,15 @@ function graan(B, H2) {
         dik: 3,
         waar: (x, y) => y > 214 + Math.max(0, x - 180) * 0.6
       });
-      strepen(c, e, { vak: [190, 380, 420, 480], n: 26, kl: o.streep, lang: 26, a: 0.5, dik: 3, waar: (x, y) => y < 500 - (420 - x) * 0.14 });
+      strepen(c, e, {
+        vak: [190, 380, 420, 480],
+        n: o.fn || 26,
+        kl: o.streep,
+        lang: 26,
+        a: 0.5,
+        dik: o.fd || 3,
+        waar: (x, y) => y < 500 - (420 - x) * 0.14
+      });
       strepen(c, e, { vak: [150, 84, 276, 134], n: 80, kl: o.streep, lang: 11, a: 0.5, dik: 2, waar: (x, y) => y < 132 });
       // baardstreep
       for (let i = 0; i < 90; i++) {

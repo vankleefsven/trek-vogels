@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.32.0 (Eenden op de plas). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.33.0 (Dubbelgangers). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.33.0
+
+Vijf vogels die op een andere lijken: glanskop, matkop, holenduif, roek en boompieper, met een nieuw hoofdstuk, verhaal en berkenbos als achtergrond.
 
 ## Af in 5.32.0
 

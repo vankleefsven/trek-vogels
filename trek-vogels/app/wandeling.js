@@ -170,7 +170,12 @@ const WANDEL = (() => {
       tafeleend: [0.42, 0.42],
       pijlstaart: [0.42, 0.38],
       krakeend: [0.42, 0.42],
-      bergeend: [0.42, 0.4]
+      bergeend: [0.42, 0.4],
+      glanskop: [0.42, 0.34],
+      matkop: [0.42, 0.34],
+      holenduif: [0.42, 0.34],
+      roek: [0.4, 0.32],
+      boompieper: [0.4, 0.34]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

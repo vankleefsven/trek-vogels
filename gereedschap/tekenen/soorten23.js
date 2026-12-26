@@ -344,7 +344,7 @@ function berken(B, H2) {
     w: gewoon(o.rug, '#5a5148', o.rand, {
       midden: { links: o.rug, rechts: mixh(o.rug, '#5a5148', 0.2), rand: mixh(o.rug, o.rand, 0.4), randdik: 0.16 },
       groot: { links: mixh(o.rug, '#5a5148', 0.2), rechts: mixh(o.rug, '#5a5148', 0.36), rand: o.rand, randdik: 0.18 },
-      arm: { rand: o.paneel || o.rand, randdik: o.paneel ? 0.74 : 0.26 },
+      arm: { rand: o.paneel || o.rand, randdik: o.paneel ? 0.56 : 0.26 },
       tert: { rand: o.paneel || o.rand, randr: o.paneel || o.rand, randdik: o.paneel ? 0.46 : 0.2 }
     }),
     staart: { kl: '#6a6056', rand: o.rand }
@@ -360,7 +360,7 @@ function berken(B, H2) {
       rug: '#927d65',
       stuit: '#a08c72',
       borst: '#e9e2d5',
-      flank: '#ddcfba',
+      flank: '#e2d7c5',
       buik: '#ede7dc',
       rand: '#ab977c'
     }),
@@ -392,10 +392,10 @@ function berken(B, H2) {
       rug: '#8c7a64',
       stuit: '#9d8a71',
       borst: '#eadfcd',
-      flank: '#ddc39c',
+      flank: '#e2cfae',
       buik: '#ebdfca',
       rand: '#a6937a',
-      paneel: '#e6dac3'
+      paneel: '#d6c6aa'
     }),
     j: mees({
       dons: 1.12,
@@ -411,7 +411,7 @@ function berken(B, H2) {
       flank: '#e0cba9',
       buik: '#eee5d4',
       rand: '#ad9b83',
-      paneel: '#e9dfca',
+      paneel: '#dccfb6',
       mondhoek: '#efcf6a'
     })
   });
@@ -447,7 +447,7 @@ function berken(B, H2) {
     m: holen({
       rug: '#868f9b',
       kop: '#7d8896',
-      borst: '#b08e98',
+      borst: '#a9909a',
       buik: '#a9b0ba',
       dek: '#929ba7',
       glans: ['#3f9a78', '#7d6f9c'],
@@ -480,17 +480,17 @@ function berken(B, H2) {
         }
     };
   Object.assign(SOORT.roek.kleed, {
-    m: zwart('#1b1a23', {
-      glans: '#6a5f9c',
-      glans2: '#4f6596',
-      g: 0.24,
+    m: zwart('#1b1a1f', {
+      glans: '#5d5687',
+      glans2: '#46557c',
+      g: 0.17,
       iris: '#3a2820',
       ring: '#36373d',
-      vr: '#4d5382',
+      vr: '#3d4160',
       borstel: '#c9c3b8',
       snavel: ['#77736f', '#3a393c'],
       vlek: [[KAAL, '#d6d0c5', 5, 1]],
-      over: c => broek(c, '#1b1a23', '#4d5382')
+      over: c => broek(c, '#1b1a1f', '#3d4160')
     }),
     j: zwart('#26231f', {
       glans: '#57534a',
@@ -505,9 +505,36 @@ function berken(B, H2) {
     })
   });
   /* ---------- boompieper ---------- */
+  // stevige strepen op de borst, heel dunne op de flank
+  const gestreept = (o, poot) => {
+    const k = pieper(o),
+      na = k.na;
+    return {
+      ...k,
+      poot,
+      na: (c, e) => {
+        na(c, e);
+        strepen(c, e, {
+          vak: [138, 222, 262, 400],
+          n: 84,
+          kl: o.streep,
+          lang: 24,
+          a: 0.72,
+          dik: 4,
+          waar: (x, y) => y > 226 + Math.max(0, x - 170) * 0.8
+        });
+        // lichte wenkbrauw en een licht vlekje achter de wang
+        for (let i = 0; i < 150; i++) {
+          const q = R();
+          pluk(c, 172 + q * 84, 124 - Math.sin(q * 3) * 5 + q * 12 + rr(-3, 3), 0.2, rr(8, 13), hex('#f0e2bd'), 0.75 * (1 - q * 0.5), 0.8, 3, 0.2);
+        }
+        for (let i = 0; i < 40; i++) pluk(c, 256 + rr(-6, 6), 172 + rr(-7, 7), 0.8, rr(6, 9), hex('#f0e2bd'), 0.6, 0.8, 3, 0.2);
+      }
+    };
+  };
   Object.assign(SOORT.boompieper.kleed, {
-    m: {
-      ...pieper({
+    m: gestreept(
+      {
         kruin: '#94805a',
         rug: '#93815a',
         keel: '#f7efdb',
@@ -516,13 +543,15 @@ function berken(B, H2) {
         flank: '#ece0c0',
         buik: '#faf7ec',
         streep: '#33281c',
+        fn: 60,
+        fd: 1,
         dek: '#8d7a53',
         rand: '#e6d3a4'
-      }),
-      poot: '#dba392'
-    },
-    j: {
-      ...pieper({
+      },
+      '#dba392'
+    ),
+    j: gestreept(
+      {
         dons: 1.12,
         kruin: '#a08c62',
         rug: '#a08c64',
@@ -532,12 +561,14 @@ function berken(B, H2) {
         flank: '#efe4c6',
         buik: '#faf6ea',
         streep: '#4e4130',
+        fn: 60,
+        fd: 1,
         dek: '#95835d',
         rand: '#eedcb0',
         schub: 1,
         mondhoek: '#efcb72'
-      }),
-      poot: '#dcae9c'
-    }
+      },
+      '#dcae9c'
+    )
   });
 }
