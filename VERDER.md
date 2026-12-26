@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.27.1 (herstel leefgebied). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.28.0 (in de heg). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.28.0
+
+Hoofdstuk 19 'In de heg' (sleutel `heg`, verhaal 'Het leven in de heg'): ringmus, kneu, grasmus, gekraagde roodstaart, nachtegaal. Tekeningen in `gereedschap/tekenen/soorten18.js` met een nieuwe achtergrond (bloeiende meidoornheg).
 
 ## Af in 5.27.1
 
