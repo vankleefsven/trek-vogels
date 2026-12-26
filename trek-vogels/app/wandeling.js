@@ -125,7 +125,12 @@ const WANDEL = (() => {
       bosuil: [0.4, 0.32],
       steenuil: [0.42, 0.38],
       ransuil: [0.4, 0.32],
-      oehoe: [0.4, 0.32]
+      oehoe: [0.4, 0.32],
+      knobbelzwaan: [0.42, 0.4],
+      grauwegans: [0.42, 0.4],
+      nijlgans: [0.42, 0.4],
+      kuifeend: [0.42, 0.42],
+      aalscholver: [0.4, 0.32]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

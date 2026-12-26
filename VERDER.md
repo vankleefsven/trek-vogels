@@ -1,6 +1,12 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.23.0 (vijf uilen). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.24.0 (vijf vogels van de vijver). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.24.0
+
+- **Vijf vogels van de vijver getekend**: knobbelzwaan en kuifeend (man, vrouw, kuiken), grauwe gans en nijlgans (volwassen, kuiken) en aalscholver (broedkleed, winterkleed, jong). Vormen in `gereedschap/tekenen/soorten14.js`; ze gebruiken de achtergrond van `fuut`.
+- **Hoofdstuk 15, Op de vijver** (`vijver`), met verhaal (`nvijver`, Druk op het water). De app heeft 76 vogels, waarvan 75 in de lessen.
+- Geluid van iNaturalist (alle CC BY 4.0), op spectrogram gekozen en nog niet beluisterd: knobbelzwaan (vleugels in de vlucht, Andrejus Gaidamavičius), grauwe gans (Mateusz Bronikowski), nijlgans (Jono), kuifeend (Christoph Moning) en aalscholver (Donald Davesne).
 
 ## Af in 5.23.0
 
