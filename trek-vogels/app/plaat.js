@@ -7,7 +7,8 @@ const DECOR = {
   blauwborst: ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar', 'kemphaan', 'steltkluut', 'visarend'],
   kluut: ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief'],
   paapje: ['paapje', 'tapuit', 'leeuwerik', 'geelgors', 'kraanvogel'],
-  buizerd: ['buizerd', 'torenvalk', 'sperwer', 'slechtvalk']
+  buizerd: ['buizerd', 'torenvalk', 'sperwer', 'slechtvalk'],
+  kerkuil: ['kerkuil', 'bosuil', 'steenuil', 'ransuil', 'oehoe']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
 const rietSrc = id => `${TREK.app}fotos/${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`;

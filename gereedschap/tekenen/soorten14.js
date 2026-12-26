@@ -86,7 +86,8 @@
       [198, 186],
       [184, 174]
     ],
-    dunner = (P, f, m = 244) => P.map(([x, y]) => (y < 320 && y > 180 ? [m + (x - m) * (1 - (1 - f) * wis(180, 220, y) * (1 - wis(270, 320, y))), y] : [x, y]));
+    dunner = (P, f, m = 244) =>
+      P.map(([x, y]) => (y < 320 && y > 180 ? [m + (x - m) * (1 - (1 - f) * wis(180, 220, y) * (1 - wis(270, 320, y))), y] : [x, y]));
   const GANS = {
     ...WE,
     romp: GANSHALS,
@@ -128,7 +129,9 @@
   };
   // de veld-punten van een eend, met de kop omhoog
   const hoog = (o, kx = 222, ky = 130) =>
-    lijf(o).map(([x, y, k, r], i) => (i < 3 ? [[kx - 20, ky - 20][0], [ky - 24, ky, ky + 40][i], k, r] : i === 3 ? [244, 250, k, 1.3] : [x, y, k, r]));
+    lijf(o).map(([x, y, k, r], i) =>
+      i < 3 ? [[kx - 20, ky - 20][0], [ky - 24, ky, ky + 40][i], k, r] : i === 3 ? [244, 250, k, 1.3] : [x, y, k, r]
+    );
 
   /* ---------- knobbelzwaan ---------- */
   const ZWAAN = {
@@ -206,47 +209,49 @@
     richt: zwemricht(250, 140, 286, 260)
   };
   // zwarte huid tussen oog en snavel, met de knobbel
-  const knobbel = (g, kl = '#201d1d') => c => {
-    const k = hex(kl);
-    c.save();
-    c.fillStyle = css(k);
-    pad(
-      c,
-      lijn(
-        [
-          [236, 128],
-          [222, 122],
-          [206, 120],
-          [196, 131],
-          [205, 142],
-          [214, 158],
-          [216, 170],
-          [224, 160],
-          [229, 144]
-        ],
-        1
-      )
-    );
-    c.fill();
-    if (g) {
-      const [x, y, r] = [207, 118, g],
-        s = c.createRadialGradient(x - r * 0.35, y - r * 0.5, 0, x, y, r * 1.15);
-      s.addColorStop(0, '#6d6868');
-      s.addColorStop(0.35, '#37322f');
-      s.addColorStop(1, '#151313');
-      c.shadowColor = 'rgba(0,0,0,.4)';
-      c.shadowBlur = 5 * K;
-      c.fillStyle = s;
-      c.beginPath();
-      c.ellipse(x, y, r, r * 0.86, -0.7, 0, 7);
+  const knobbel =
+    (g, kl = '#201d1d') =>
+    c => {
+      const k = hex(kl);
+      c.save();
+      c.fillStyle = css(k);
+      pad(
+        c,
+        lijn(
+          [
+            [236, 128],
+            [222, 122],
+            [206, 120],
+            [196, 131],
+            [205, 142],
+            [214, 158],
+            [216, 170],
+            [224, 160],
+            [229, 144]
+          ],
+          1
+        )
+      );
       c.fill();
-    }
-    c.restore();
-    c.fillStyle = 'rgba(25,20,20,.9)';
-    c.beginPath();
-    c.ellipse(166, 170, 7, 3.4, -0.66, 0, 7);
-    c.fill();
-  };
+      if (g) {
+        const [x, y, r] = [207, 118, g],
+          s = c.createRadialGradient(x - r * 0.35, y - r * 0.5, 0, x, y, r * 1.15);
+        s.addColorStop(0, '#6d6868');
+        s.addColorStop(0.35, '#37322f');
+        s.addColorStop(1, '#151313');
+        c.shadowColor = 'rgba(0,0,0,.4)';
+        c.shadowBlur = 5 * K;
+        c.fillStyle = s;
+        c.beginPath();
+        c.ellipse(x, y, r, r * 0.86, -0.7, 0, 7);
+        c.fill();
+      }
+      c.restore();
+      c.fillStyle = 'rgba(25,20,20,.9)';
+      c.beginPath();
+      c.ellipse(166, 170, 7, 3.4, -0.66, 0, 7);
+      c.fill();
+    };
   const zwaan = o => ({
     dons: 1,
     veld: hoog({ kop: o.kop, borst: o.wit, rug: o.wit, flank: o.wit, hals: o.hals }, 256, 130),
@@ -494,13 +499,15 @@
         for (let i = 0; i < 900; i++) {
           const x = rr(196, 480),
             y = rr(190, 580);
-          if (e.M.in(x, y) > 0.9 && Math.sin(x * 0.03 - y * 0.02) > 0.1) pluk(c, x, y, 1.3 + rr(-0.3, 0.3), rr(8, 15), hex(o.glans), 0.24, 0.5, 4, 0.2);
+          if (e.M.in(x, y) > 0.9 && Math.sin(x * 0.03 - y * 0.02) > 0.1)
+            pluk(c, x, y, 1.3 + rr(-0.3, 0.3), rr(8, 15), hex(o.glans), 0.24, 0.5, 4, 0.2);
         }
       if (o.sier)
         for (let i = 0; i < 260; i++) {
           const x = rr(222, 306),
             y = rr(76, 250);
-          if (e.M.in(x, y) > 0.7 && !(x < 250 && y < 150)) pluk(c, x, y, 1.2 + rr(-0.4, 0.4), rr(9, 18), hex('#f2efe6'), 0.62 * (1 - y / 300), 0.5, 2, 0.1);
+          if (e.M.in(x, y) > 0.7 && !(x < 250 && y < 150))
+            pluk(c, x, y, 1.2 + rr(-0.4, 0.4), rr(9, 18), hex('#f2efe6'), 0.62 * (1 - y / 300), 0.5, 2, 0.1);
         }
       // wang en keel
       for (let i = 0; i < 620; i++) {
@@ -519,7 +526,12 @@
           if (e.M.in(x, y) > 0.6) pluk(c, x, y, 1.1 + rr(-0.3, 0.3), rr(9, 17), tint('#f6f3ea', 0.95, 1), 0.8, 0.5, 4, 0.2);
         }
     },
-    over: c => dekveren(c, { s: [344, 276], t: [548, 620] }, { lang: 56, br: 17, rijen: 6, u: [-0.05, 0.46], v: [-42, 42], kl: () => [o.dek, o.zoom, 0.26, null] }),
+    over: c =>
+      dekveren(
+        c,
+        { s: [344, 276], t: [548, 620] },
+        { lang: 56, br: 17, rijen: 6, u: [-0.05, 0.46], v: [-42, 42], kl: () => [o.dek, o.zoom, 0.26, null] }
+      ),
     snavel: o.snavel || ['#b9b2a2', '#716a5e'],
     punt: '#3b3734',
     borstel: o.huid,
@@ -612,7 +624,22 @@
     staart: { kl: '#6d6257', rand: '#f3f0e6', buiten: '#f3f0e6' }
   });
   Object.assign(SOORT.grauwegans.kleed, {
-    m: gans({ kop: '#a89882', hals: '#a5957f', borst: '#b0a28c', rug: '#83776a', flank: '#8f8374', groef: '#6f6150', donker: '#5d5146', licht: '#d9cdb8', dek: '#76695b', snavel: ['#ef9a5a', '#cd6e38'], punt: '#f2e6d4', oogom: '#c98a5c', ring: '#d9875a', buik: 1 }),
+    m: gans({
+      kop: '#a89882',
+      hals: '#a5957f',
+      borst: '#b0a28c',
+      rug: '#83776a',
+      flank: '#8f8374',
+      groef: '#6f6150',
+      donker: '#5d5146',
+      licht: '#d9cdb8',
+      dek: '#76695b',
+      snavel: ['#ef9a5a', '#cd6e38'],
+      punt: '#f2e6d4',
+      oogom: '#c98a5c',
+      ring: '#d9875a',
+      buik: 1
+    }),
     j: kuiken({
       kl: k => (parseInt(k.slice(1, 3), 16) > 0x99 ? '#dcc877' : '#8a7d4c'),
       streep: '#7f7446',
@@ -707,7 +734,17 @@
     staart: { kl: '#2b2624', rand: '#4a3f38', buiten: '#2b2624' }
   });
   Object.assign(SOORT.nijlgans.kleed, {
-    m: nijl({ kop: '#ddcfb8', borst: '#cdb692', rug: '#9a7c5c', flank: '#cbb795', masker: '#7a4527', snavel: ['#e79a94', '#c06a66'], punt: '#5a3a34', iris: '#ee9a2e', schouder: '#f4f0e6' }),
+    m: nijl({
+      kop: '#ddcfb8',
+      borst: '#cdb692',
+      rug: '#9a7c5c',
+      flank: '#cbb795',
+      masker: '#7a4527',
+      snavel: ['#e79a94', '#c06a66'],
+      punt: '#5a3a34',
+      iris: '#ee9a2e',
+      schouder: '#f4f0e6'
+    }),
     j: kuiken({
       kl: k => (parseInt(k.slice(1, 3), 16) > 0x99 ? '#f0e8d8' : '#7b5f45'),
       streep: '#65492f',
@@ -732,7 +769,13 @@
       dons: 0.82,
       veld: lijf({ kop: '#23202c', borst: '#1d1c21', rug: '#232227', flank: '#f3f1ea', stuit: '#1b1a1e' }),
       vlek: [
-        [KOPZW, (x, y) => mix(mix(hex('#1c1b24'), hex('#4b3a6d'), klem(0.5 + Math.sin(x * 0.034 + y * 0.022) * 0.55)), hex('#1f4a48'), klem((y - 250) / 80) * 0.4), 3, 1],
+        [
+          KOPZW,
+          (x, y) =>
+            mix(mix(hex('#1c1b24'), hex('#4b3a6d'), klem(0.5 + Math.sin(x * 0.034 + y * 0.022) * 0.55)), hex('#1f4a48'), klem((y - 250) / 80) * 0.4),
+          3,
+          1
+        ],
         [
           [
             [150, 390],
@@ -796,7 +839,7 @@
       veld: lijf({ kop: '#54382a', borst: '#6a4832', rug: '#49352a', flank: '#93704f', stuit: '#453127' }),
       na: (c, e) => {
         golfjes(c, FLANK, '#6a4a33', 620, 0.4);
-        pannen(c, e, ZIJ, { maat: 26, donker: '#6b4b34', licht: '#b8966e' });
+        randen(c, e, ZIJ, '#b8966e', 30);
         // licht vlekje aan de snavelbasis
         for (let i = 0; i < 120; i++) {
           const x = rr(172, 186),
@@ -825,10 +868,34 @@
       bek: {}
     })
   });
-  const zwart = { kop: '#20242a', borst: '#1f242b', buik: '#1e2329', rug: '#2a2a2a', dek: '#6b5a40', zoom: '#17191c', slag: '#24272b', glans: '#31506a', wang: '#f4f1e8', huid: '#e2ab35', iris: '#2f9c7c' };
+  const zwart = {
+    kop: '#20242a',
+    borst: '#1f242b',
+    buik: '#1e2329',
+    rug: '#2a2a2a',
+    dek: '#6b5a40',
+    zoom: '#17191c',
+    slag: '#24272b',
+    glans: '#31506a',
+    wang: '#f4f1e8',
+    huid: '#e2ab35',
+    iris: '#2f9c7c'
+  };
   Object.assign(SOORT.aalscholver.kleed, {
     m: scholver({ ...zwart, sier: 1, dij: 1 }),
     w: scholver({ ...zwart, dek: '#625544', wang: '#e9e3d4', glans: '#2a4356' }),
-    j: scholver({ kop: '#5b4a3a', borst: '#a89780', buik: '#e6ddcb', buik2: '#6d5a47', rug: '#5d4b3b', dek: '#75614b', zoom: '#43352a', slag: '#3f342b', wang: '#d9cdb8', huid: '#dcae55', iris: '#5f7a72' })
+    j: scholver({
+      kop: '#5b4a3a',
+      borst: '#a89780',
+      buik: '#e6ddcb',
+      buik2: '#6d5a47',
+      rug: '#5d4b3b',
+      dek: '#75614b',
+      zoom: '#43352a',
+      slag: '#3f342b',
+      wang: '#d9cdb8',
+      huid: '#dcae55',
+      iris: '#5f7a72'
+    })
   });
 }

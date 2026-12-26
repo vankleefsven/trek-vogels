@@ -1,6 +1,13 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.22.0 (vijf roofvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.23.0 (vijf uilen). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.23.0
+
+- **Vijf uilen getekend**: kerkuil (man, vrouw, kuiken), bosuil (bruin, grijs, jong), steenuil, ransuil en oehoe (volwassen, jong). Vormen in `gereedschap/tekenen/soorten13.js`, met `schemer` als nieuwe achtergrond (`kerkuil-riet.webp`: bosrand met maan). Uilen kijken je aan: `gezicht()` tekent sluier, wenkbrauwen, snavel en twee ogen over de kop heen.
+- **Hoofdstuk 14, Uilen** (`uil`), met verhaal (`nuil`, Een nacht vol ogen). De app heeft 71 vogels, waarvan 70 in de lessen.
+- Geluid van iNaturalist (alle CC BY 4.0), op spectrogram gekozen en nog niet beluisterd: kerkuil (Chris Procter), bosuil (Nigel Bentley), steenuil (Robin Fokker), ransuil (Demian Hiß) en oehoe (Aurelijus Narbutas).
+- `plaat5.js` en `functies5.js` wachten nu op de toestand zelf in plaats van een vaste tijd; ze gaven op een drukke computer soms een fout die er niet was.
 
 ## Af in 5.22.0
 

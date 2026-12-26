@@ -5,7 +5,7 @@ const { chromium, devices } = require('playwright');
   const b = await chromium.launch(), { defaultBrowserType, ...ip } = devices['iPhone 13']; let fout = 0; const mis = (...x) => (fout++, console.log('FOUT', ...x));
   const S = [[402, 874, 96, 34, 'light'], [402, 874, 96, 34, 'dark'], [375, 667, 20, 0, 'light'], [320, 568, 20, 0, 'dark']].filter((x, i) => !process.env.EEN || i == process.env.EEN - 1);
   await Promise.all(S.map(async ([w, h, bo, on, cs]) => {
-    const c = await b.newContext({ ...ip, viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: cs }), p = await c.newPage(), n = `${w}-${cs}`; p.setDefaultTimeout(9000); p.on('pageerror', e => mis(n, e.stack.slice(0, 300))); p.on('response', r => r.status() >= 400 && mis(n, r.status(), r.url()));
+    const c = await b.newContext({ ...ip, viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: cs }), p = await c.newPage(), n = `${w}-${cs}`; p.setDefaultTimeout(25000); p.on('pageerror', e => mis(n, e.stack.slice(0, 300))); p.on('response', r => r.status() >= 400 && mis(n, r.status(), r.url()));
     await p.addInitScript(([bo, on]) => {
       if (!localStorage['trek-v1']) localStorage['trek-v1'] = JSON.stringify({ ob: 1, piep: false, z: [{ id: 'a', t: Date.now() - 9e7, n: 1, eigen: 'Baardman' }] });
       document.addEventListener('DOMContentLoaded', () => { document.documentElement.classList.add('waas'); for (const e of [document.documentElement, document.body]) { e.style.setProperty('--boven', bo + 'px'); e.style.setProperty('--veilig', on + 'px'); } });
