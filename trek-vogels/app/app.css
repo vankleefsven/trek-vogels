@@ -802,3 +802,4 @@ body:has(.erbijknop) #voet{height:calc(176px + var(--veilig));z-index:3}.erbijkn
 @media(max-height:700px){.welkom>.tafereel{height:calc(var(--sh)*39)}}@media(max-height:640px){.welkom>.tafereel{height:calc(var(--sh)*29)}}
 .wolk .kn.kaal{margin-top:4px;min-height:44px;background:none!important;box-shadow:none!important;color:inherit;font-size:15.5px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.wolk .kn.kaal::after,.wolk .kn.kaal::before{display:none}.einde .qvoet.paar{display:grid;gap:8px}
 .einde .qvoet.paar .kn.licht{--kleur:#0000;background:#fffaf01f;color:#fffaf0;text-shadow:none;box-shadow:inset 0 0 0 1.5px #fffaf052}
+.kop.geteld{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:20px}.kop.geteld small{flex:none;font-size:14px;font-weight:600;letter-spacing:0;color:var(--stil);font-variant-numeric:tabular-nums}.kop.geteld small b{color:var(--inkt,inherit)}

@@ -161,7 +161,8 @@ function landLijst() {
     rij = (k, klein) =>
       `<li><button class="wie" data-a="landkies" data-w="${k}" aria-pressed="${k === nu}"><i class="bolvlag">${vlagW(k)}</i><span><b>${esc(landNaam(k))}</b><small>${klein}</small></span>${k === nu ? IC.v : ''}</button></li>`,
     lijst = l => `<ul class="rijen lang keuzes">${l.join('')}</ul>`,
-    aantal = k => mv(WL.van(k).bij.size.toLocaleString('nl-NL'), 'soort', 'soorten'),
+    // voor Nederland alleen wilde soorten, dus zonder ontsnapte vogels, ondersoorten en vormen
+    aantal = k => mv((k === 'NL' ? SOORTEN.filter(s => s[2] < 2).length : WL.van(k).bij.size).toLocaleString('nl-NL'), 'soort', 'soorten'),
     op = n => `${mv(n, 'soort', 'soorten')} op je lijst`;
   const el = $('#kieslijst');
   if (q) {

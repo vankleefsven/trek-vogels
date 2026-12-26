@@ -2,6 +2,10 @@
 
 Live gezet op 26 december: 5.37.0 (Vogelpakketten). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
+## Klaar, nog niet uitgegeven (5.37.1)
+
+**Telling per groep** (verzoek van de gebruiker: 748 is niet het aantal vogels van Nederland): bij Vogel toevoegen staat achter elke kop hoeveel je er hebt gezien, 306 gewone soorten, 273 zeldzame gasten, 149 ontsnapt of verwilderd en 20 ondersoorten en vormen. De landenlijst telt voor Nederland alleen wilde soorten (579).
+
 ## Af in 5.37.0
 
 **De beelden zitten niet meer in de plugin** (afgesproken bij 80 MB). Ze staan in `media/` en gaan per hoofdstuk als pakket naar `pakketten/` (`gereedschap/pakketten.py`, draait vanzelf bij `uitgeven.py`). De zip van de plugin is daardoor ruim 1 MB. De site zet pakketten in `uploads/trek-media/` en haalt bij een update eerst alleen de nieuwe op; pas daarna komt de nieuwe app. Missen er pakketten, dan geeft /trek/ een 503 met een wachtpagina en houden telefoons hun oude, volledige versie. Op de telefoon heet een bestand nog steeds `app/fotos/naam?f=nummer` (`opToestel` in kern.js, `sleutel` in sw.js), dus niets wordt opnieuw opgehaald. Pakketten mogen webp, avif en mp3 bevatten. AVIF is gemeten: maar 12% kleiner bij gelijke kwaliteit, dus niet gedaan. Later mogelijk zonder handmatige upload: de telefoon laten kiezen welke pakketten hij bewaart. Test: `test/pakketten5.js`, `test/bijwerken.sh` en `test/inbraak.php`.

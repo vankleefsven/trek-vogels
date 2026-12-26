@@ -394,9 +394,10 @@ function erbijLijst() {
   if (land === 'NL') {
     const van = (...m) => SOORTEN.filter(s => m.includes(s[2]) && goed(s[0])).map(s => s[0]);
     delen = [
-      ['Vogels van Nederland', van('0', '3')],
+      ['Vogels van Nederland', van('0')],
       ['Zeldzame gasten', van('1')],
-      ['Ontsnapt of verwilderd', van('2')]
+      ['Ontsnapt of verwilderd', van('2')],
+      ['Ondersoorten en vormen', van('3')]
     ];
   } else if (land) {
     const l = WL.van(land),
@@ -413,13 +414,13 @@ function erbijLijst() {
     return;
   }
   delen = delen.filter(d => d[1].length);
-  const alles = delen.flatMap(d => d[1]),
-    gehad = alles.filter(n => hier.has(n.toLowerCase())).length;
+  // per groep tellen: een ontsnapte emoe of een soepeend hoort niet bij hoeveel vogels van Nederland je kent
+  const gehad = l => l.filter(n => hier.has(n.toLowerCase())).length;
   el.innerHTML = delen.length
-    ? `<p class="tel"><b>${gehad}</b> van ${alles.length.toLocaleString('nl-NL')} gezien. De meest gemelde staan bovenaan.</p>${delen
+    ? `<p class="tel">De meest gemelde staan bovenaan.</p>${delen
         .map(
           ([kop, l]) =>
-            `<h3 class="kop">${kop}</h3><ul class="rijen lang">${l.map(n => rij(OPNAAM.get(n), n, k(OPNAAM.get(n), n), weetje(n, land, hier, ooit, 1))).join('')}</ul>`
+            `<h3 class="kop geteld">${kop}<small><b>${gehad(l)}</b> van ${l.length.toLocaleString('nl-NL')}</small></h3><ul class="rijen lang">${l.map(n => rij(OPNAAM.get(n), n, k(OPNAAM.get(n), n), weetje(n, land, hier, ooit, 1))).join('')}</ul>`
         )
         .join('')}`
     : `<p class="tel">Deze soort is hier niet gemeld. <button class="link" data-a="soortweg">Toon alle soorten</button></p>`;
