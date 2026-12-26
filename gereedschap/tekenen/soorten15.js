@@ -673,7 +673,18 @@
             h = Math.atan2(u[k + 1][1] - u[k][1], u[k + 1][0] - u[k][0]),
             v = rr(-1, 1),
             b = 4.6 * (1 - (k / u.length) * 0.6);
-          pluk(c, u[k][0] - Math.sin(h) * v * b, u[k][1] + Math.cos(h) * v * b, h, rr(9, 15), Math.abs(v) < 0.56 ? hex(o.zwart) : tint(o.wit, 0.94, 1), 0.85, 0.9, 3, 0.16);
+          pluk(
+            c,
+            u[k][0] - Math.sin(h) * v * b,
+            u[k][1] + Math.cos(h) * v * b,
+            h,
+            rr(9, 15),
+            Math.abs(v) < 0.56 ? hex(o.zwart) : tint(o.wit, 0.94, 1),
+            0.85,
+            0.9,
+            3,
+            0.16
+          );
         }
       }
   };

@@ -18,7 +18,7 @@ const DECOR = {
     'aalscholver'
   ],
   grutto: ['grutto', 'kievit', 'tureluur', 'scholekster', 'wulp'],
-  blauwborst: ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar', 'kemphaan', 'steltkluut', 'visarend'],
+  blauwborst: ['blauwborst', 'kiekendief', 'lepelaar', 'watersnip', 'ooievaar', 'kemphaan', 'steltkluut', 'visarend', 'rietgors', 'karekiet'],
   kluut: ['kluut', 'rosse', 'bontbek', 'strandloper', 'visdief'],
   paapje: ['paapje', 'tapuit', 'leeuwerik', 'geelgors', 'kraanvogel'],
   buizerd: ['buizerd', 'torenvalk', 'sperwer', 'slechtvalk'],

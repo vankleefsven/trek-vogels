@@ -267,13 +267,14 @@ function vogel(c, V, S) {
     ny = -dx / L0,
     punt = (u, v) => [s[0] + dx * u + nx * v, s[1] + dy * u + ny * v],
     kn = V.knip || 1, // hoe ver de punt buiten de rug mag
+    kv = V.knipvan || 0.56, // waar de punt begint, bij heel lange vleugels eerder
     knip = new Path2D();
   for (const P of [
     lijn(
       V.romp.map(([x, y]) => [x, y]),
       1
     ),
-    [punt(0.56, 60 * kn), punt(0.8, 88 * kn), punt(1.12, 62 * kn), punt(1.12, -80), punt(0.56, -80)]
+    [punt(kv, 60 * kn), punt(0.8, 88 * kn), punt(1.12, 62 * kn), punt(1.12, -80), punt(kv, -80)]
   ]) {
     P.forEach((p, i) => (i ? knip.lineTo(...p) : knip.moveTo(...p)));
     knip.closePath();

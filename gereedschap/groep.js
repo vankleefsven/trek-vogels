@@ -104,6 +104,8 @@ let U = lees('uitleg.js');
 const [sl, naam] = G.hoofd,
   h = U.match(/\n    \['wad', 'Op het wad'[^\n]*\n(?:    \['[^\n]*\n)*/);
 if (!h) stop('hoofdstukken');
+if (U.includes(`\n    ['${sl}', `) || U.includes(`\n  n${sl}: {`) || U.includes(`', '${naam}', [`))
+  stop('hoofdstuk bestaat al: ' + sl + ' / ' + naam);
 U = U.replace(h[0], () => h[0].replace(/\n$/, `,\n    ['${sl}', '${naam}', [${I.map(i => `'${i}'`).join(', ')}]]\n`).replace(/,,/g, ','));
 const kort = U.indexOf('`)', U.indexOf('visdief;Zwarte kap'));
 if (kort < 0) stop('kort');

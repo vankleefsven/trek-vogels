@@ -1,6 +1,12 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.24.0 (vijf vogels van de vijver). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.25.0 (vijf kleine zangers). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.25.0
+
+- **Vijf kleine zangers getekend**: rietgors (man, vrouw, jong), kleine karekiet (`karekiet`), fitis, kuifmees en zwarte mees (volwassen, jong). Vormen in `gereedschap/tekenen/soorten15.js`; geen nieuwe achtergrond (riet van `blauwborst`, de rest de tuin).
+- **Hoofdstuk 16, Riet en naaldbos** (`rietbos`), met verhaal (`nrietbos`, Luister, daar zit hij). De app heeft 81 vogels, waarvan 80 in de lessen.
+- Geluid van iNaturalist, op spectrogram gekozen en nog niet beluisterd: rietgors (Евгений Маринкин), kleine karekiet (Richard Shirky), fitis (Codrin Bucur), kuifmees (Andrejus Gaidamavičius), allemaal CC BY 4.0, en zwarte mees (Katy, CC0).
 
 ## Af in 5.24.0
 
