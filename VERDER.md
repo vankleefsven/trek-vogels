@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.37.1 (telling per groep). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.38.0 (van riet tot strand). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet uitgegeven (5.38.0)
+## Af in 5.38.0
 
 - **Hoofdstuk 28 "Van riet tot strand"** (`strand`): spotvogel, bosrietzanger, boomvalk, grote zilverreiger en dwergstern. Samen 141 getekende vogels.
 - Tekeningen in `gereedschap/tekenen/soorten27.js`, met een nieuwe achtergrond (`zomeravond`), brandnetels en moerasspirea, een dode tak en een schelpenbank. De zilverreiger gebruikt de achtergrond van de blauwe reiger, de dwergstern die van het wad.
