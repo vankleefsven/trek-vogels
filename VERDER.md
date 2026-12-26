@@ -1,6 +1,12 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.21.0 (vijf vogels van plas en dras). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.22.0 (vijf roofvogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.22.0
+
+- **Vijf roofvogels getekend**: buizerd (donker, licht, jong), torenvalk, sperwer en visarend (man, vrouw, jong) en slechtvalk (volwassen, jong). Vormen in `gereedschap/tekenen/soorten12.js`, met `akker` als nieuwe achtergrond (`buizerd-riet.webp`); de visarend gebruikt die van `blauwborst`.
+- **Hoofdstuk 13, Roofvogels** (`roof`), met verhaal (`nroof`, Meesters van de lucht). De app heeft 66 vogels, waarvan 65 in de lessen.
+- Geluid van iNaturalist, op spectrogram gekozen en nog niet beluisterd: buizerd (Heiko Weber), torenvalk (Jono) en sperwer (Aurelijus Narbutas), alle CC BY 4.0, en slechtvalk (Bettina Grieser Johns, CC0).
 
 ## Af in 5.21.0
 
@@ -92,7 +98,7 @@ Live gezet op 26 december: 5.21.0 (vijf vogels van plas en dras). Live zetten ge
 - **Wandelaar**: zijn ellebogen bogen naar voren. Nu naar achteren, met een ruimere armzwaai.
 - "Nu te zien" per maand komt opnieuw uit GBIF (2015 tot en met 2025) voor de getekende vogels.
 
-**Volgorde om te tekenen**: per vijf, nog 1 vogel in `later/nederland/` (visarend), daarna algemene Nederlandse soorten die nog ontbreken. Vier hebben nog geen geluid: kemphaan, slobeend, wintertaling, casarca.
+**Volgorde om te tekenen**: per vijf, algemene Nederlandse soorten die nog ontbreken (alles uit `later/nederland/` is getekend). Zonder geluid: kemphaan en slobeend.
 
 ## Af in 5.11.0
 

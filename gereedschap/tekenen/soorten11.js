@@ -1323,4 +1323,5 @@
       punt: '#28231f'
     })
   });
+  Object.assign(HULP6, { kuiken, KLEINBEK, gevlekt, eend });
 }

@@ -36,7 +36,6 @@ const OUDLAND = {
 // Vogels uit eerdere versies. Heb je er een gezien, dan blijft hij met zijn naam op je lijst staan. Komt de soort terug, dan herkent de app hem weer.
 const OUDSOORT = {
   // Nederlandse vogels die nog getekend moeten worden
-  visarend: 'Visarend',
   // vogels uit andere landen
   bijeneter: 'Bijeneter',
   hop: 'Hop',

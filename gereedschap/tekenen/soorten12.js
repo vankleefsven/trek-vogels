@@ -158,7 +158,18 @@ function akker(B, H2) {
   const frons = (c, [x, y, r], kl, licht) => {
     for (let i = 0; i < 150; i++) {
       const t = R();
-      pluk(c, x - r * 1.5 + t * r * 3.2, y - r * (0.86 - (t - 0.35) * 0.35) + rr(-2.6, 0.6), 0.16 + rr(-0.08, 0.08), rr(6, 11), hex(kl), 0.8, 0.6, 3, 0.14);
+      pluk(
+        c,
+        x - r * 1.5 + t * r * 3.2,
+        y - r * (0.86 - (t - 0.35) * 0.35) + rr(-2.6, 0.6),
+        0.16 + rr(-0.08, 0.08),
+        rr(6, 11),
+        hex(kl),
+        0.8,
+        0.6,
+        3,
+        0.14
+      );
     }
     if (licht)
       for (let i = 0; i < 46; i++) {
@@ -243,7 +254,10 @@ function akker(B, H2) {
       for (let j = 0; j < 7; j++) pluk(c, x + rr(-1, 1) * o.dik, y + rr(-1.5, 1.5), h, l * rr(0.7, 1.1), hex(o.kl), o.a || 0.7, o.dik * 0.42, 3, 0.1);
     }
   };
-  const banden = (kl, n, d = 0.3, eind) => t => (eind && t > 0.9 ? hex(eind) : Math.sin(t * n * 6.283) > 1 - d * 2 ? hex(kl) : null);
+  const banden =
+    (kl, n, d = 0.3, eind) =>
+    t =>
+      eind && t > 0.9 ? hex(eind) : Math.sin(t * n * 6.283) > 1 - d * 2 ? hex(kl) : null;
   const haak = (o = {}) => ({
       boven: [
         [187, 163],
@@ -605,7 +619,9 @@ function akker(B, H2) {
         };
         c.fillStyle = '#b8a88e';
         c.fillRect(-10, 706, 830, 80);
-        for (let r = 0; r < 2; r++) for (let i = -1; i < 9; i++) steen(i * 104 + (r % 2) * 52, 710 + r * 30, 99, 26, ['#a8664a', '#9a5a42', '#b57454', '#a1614a'][(R() * 4) | 0]);
+        for (let r = 0; r < 2; r++)
+          for (let i = -1; i < 9; i++)
+            steen(i * 104 + (r % 2) * 52, 710 + r * 30, 99, 26, ['#a8664a', '#9a5a42', '#b57454', '#a1614a'][(R() * 4) | 0]);
         c.save();
         c.shadowColor = 'rgba(40,26,14,.45)';
         c.shadowBlur = 10 * K;
@@ -797,7 +813,14 @@ function akker(B, H2) {
       dekveren(
         c,
         { s: [334, 196], t: [600, 590] },
-        { lang: 54, br: 15, rijen: 7, u: [-0.05, 0.38], v: [-44, 46], kl: () => (o.licht && R() < 0.26 ? ['#b39a78', '#efe2c9', 0.3] : [o.rug, o.zoom, 0.2]) }
+        {
+          lang: 54,
+          br: 15,
+          rijen: 7,
+          u: [-0.05, 0.38],
+          v: [-44, 46],
+          kl: () => (o.licht && R() < 0.26 ? ['#b39a78', '#efe2c9', 0.3] : [o.rug, o.zoom, 0.2])
+        }
       );
     },
     snavel: ['#5a5d63', '#33353b'],
@@ -949,7 +972,17 @@ function akker(B, H2) {
         ],
         [o.baard, 7.5, 0.8]
       );
-      vlekjes(c, ROOD, { n: o.vn || 70, br: o.vb || 19, stap: o.vs || 30, lang: (x, y) => (y < 330 ? o.vl || 17 : 13), dik: o.vd || 3, kl: '#33241b', a: 0.72, richting: e.richting, M: e.M });
+      vlekjes(c, ROOD, {
+        n: o.vn || 70,
+        br: o.vb || 19,
+        stap: o.vs || 30,
+        lang: (x, y) => (y < 330 ? o.vl || 17 : 13),
+        dik: o.vd || 3,
+        kl: '#33241b',
+        a: 0.72,
+        richting: e.richting,
+        M: e.M
+      });
     },
     over: (c, e) => {
       broek(
@@ -979,7 +1012,12 @@ function akker(B, H2) {
           rijen: 6,
           u: [-0.05, 0.4],
           v: [-38, 40],
-          kl: () => [o.rug, o.zoom, 0.12, o.dwars ? t => (Math.sin(t * 15 + 1) > 0.3 ? hex(o.dwars) : null) : (t, s) => (t > 0.62 && t < 0.86 ? hex('#2a1c16') : null)]
+          kl: () => [
+            o.rug,
+            o.zoom,
+            0.12,
+            o.dwars ? t => (Math.sin(t * 15 + 1) > 0.3 ? hex(o.dwars) : null) : (t, s) => (t > 0.62 && t < 0.86 ? hex('#2a1c16') : null)
+          ]
         }
       );
     },
@@ -1040,7 +1078,12 @@ function akker(B, H2) {
       vl: 21,
       wT: t => (Math.sin(t * 17 + 0.6) > 0.2 ? hex('#3b271c') : null),
       aT: t => (Math.sin(t * 24) > 0 ? hex('#a9683f') : null),
-      staart: { kl: '#b0764a', buiten: '#c08a5c', rand: '#d9b083', kleurT: t => (t > 0.96 ? hex('#efe2c8') : t > 0.85 ? hex('#33231b') : Math.sin(t * 60) > 0.35 ? hex('#4a3123') : null) }
+      staart: {
+        kl: '#b0764a',
+        buiten: '#c08a5c',
+        rand: '#d9b083',
+        kleurT: t => (t > 0.96 ? hex('#efe2c8') : t > 0.85 ? hex('#33231b') : Math.sin(t * 60) > 0.35 ? hex('#4a3123') : null)
+      }
     }),
     j: toren({
       kruin: '#bd8650',
@@ -1065,7 +1108,12 @@ function akker(B, H2) {
       huid: '#d9cf9a',
       wT: t => (t > 0.86 ? hex('#ecc894') : Math.sin(t * 15 + 0.6) > 0.1 ? hex('#3f2a1d') : null),
       aT: t => (Math.sin(t * 24) > 0 ? hex('#b2713f') : null),
-      staart: { kl: '#b87d4c', buiten: '#c99463', rand: '#e2be90', kleurT: t => (t > 0.96 ? hex('#f3e6cc') : t > 0.86 ? hex('#3a281e') : Math.sin(t * 54) > 0.2 ? hex('#50362a') : null) }
+      staart: {
+        kl: '#b87d4c',
+        buiten: '#c99463',
+        rand: '#e2be90',
+        kleurT: t => (t > 0.96 ? hex('#f3e6cc') : t > 0.86 ? hex('#3a281e') : Math.sin(t * 54) > 0.2 ? hex('#50362a') : null)
+      }
     })
   });
   /* ---------- sperwer ---------- */
@@ -1093,7 +1141,17 @@ function akker(B, H2) {
           [236, 320],
           [234, 262]
         ],
-        { kl: o.band, stap: o.stap || 13, br: o.br || 36, dik: o.dik || 5.4, bol: o.bol ?? 5, a: o.a || 0.86, helling: -0.4, richting: e.richting, M: e.M }
+        {
+          kl: o.band,
+          stap: o.stap || 13,
+          br: o.br || 36,
+          dik: o.dik || 5.4,
+          bol: o.bol ?? 5,
+          a: o.a || 0.86,
+          helling: -0.4,
+          richting: e.richting,
+          M: e.M
+        }
       );
     },
     over: (c, e) => {
@@ -1128,7 +1186,18 @@ function akker(B, H2) {
         ],
         { kl: o.band, stap: 12, br: 22, dik: 4, bol: 3, a: 0.5, richting: () => [0.1, 0.99] }
       );
-      dekveren(c, { s: [322, 200], t: [540, 570] }, { lang: 50, br: 13.4, rijen: 6, u: [-0.05, 0.4], v: [-38, 40], kl: () => [o.rug, o.zoom, o.zd || 0.12, o.wit ? t => (t < 0.32 && R() < 0.4 ? hex('#e6ddcb') : null) : null] });
+      dekveren(
+        c,
+        { s: [322, 200], t: [540, 570] },
+        {
+          lang: 50,
+          br: 13.4,
+          rijen: 6,
+          u: [-0.05, 0.4],
+          v: [-38, 40],
+          kl: () => [o.rug, o.zoom, o.zd || 0.12, o.wit ? t => (t < 0.32 && R() < 0.4 ? hex('#e6ddcb') : null) : null]
+        }
+      );
     },
     snavel: ['#646c78', '#3b4049'],
     punt: '#1d1f25',
@@ -1140,8 +1209,21 @@ function akker(B, H2) {
     },
     oog: { iris: o.iris, om: mixh(o.wang, '#1a120c', 0.45), ring: '#e2c04a', ringa: 0.9, ringw: 1.5 },
     wingschaduw: 0.44,
-    w: gewoon(o.rug, o.slag, o.zoom, { hand: { links: o.slag, rechts: mixh(o.slag, '#101014', 0.3), rand: o.zoom, randdik: 0.12, kleurT: t => (t < 0.8 && Math.sin(t * 34) > 0.62 ? mix(hex(o.slag), [20, 18, 20], 0.4) : null) } }),
-    staart: { kl: o.staart, buiten: mixh(o.staart, '#e8e2d6', 0.2), rand: o.zoom, kleurT: t => (t > 0.965 ? hex('#ded7c8') : [0.24, 0.46, 0.68, 0.88].some(q => Math.abs(t - q) < 0.042) ? hex(o.stband) : null) }
+    w: gewoon(o.rug, o.slag, o.zoom, {
+      hand: {
+        links: o.slag,
+        rechts: mixh(o.slag, '#101014', 0.3),
+        rand: o.zoom,
+        randdik: 0.12,
+        kleurT: t => (t < 0.8 && Math.sin(t * 34) > 0.62 ? mix(hex(o.slag), [20, 18, 20], 0.4) : null)
+      }
+    }),
+    staart: {
+      kl: o.staart,
+      buiten: mixh(o.staart, '#e8e2d6', 0.2),
+      rand: o.zoom,
+      kleurT: t => (t > 0.965 ? hex('#ded7c8') : [0.24, 0.46, 0.68, 0.88].some(q => Math.abs(t - q) < 0.042) ? hex(o.stband) : null)
+    }
   });
   Object.assign(SOORT.sperwer.kleed, {
     m: sper({
@@ -1276,13 +1358,36 @@ function akker(B, H2) {
       }
     },
     over: (c, e) => {
-      broek(c, BR.map(([x, y]) => [x - 6, y - 2]), o.broek, 2300, e);
-      if (!o.lengte) rijen(c, BR.map(([x, y]) => [x - 6, y - 2]), { kl: '#56575e', stap: 13, br: 24, dik: 4, bol: 3, a: 0.55, richting: () => [0.1, 0.99] });
-      else vlekjes(c, BR.map(([x, y]) => [x - 6, y - 2]), { n: 36, br: 15, stap: 20, lang: 18, dik: 2.6, kl: o.lengte, a: 0.6, richting: () => [0.1, 0.99] });
+      broek(
+        c,
+        BR.map(([x, y]) => [x - 6, y - 2]),
+        o.broek,
+        2300,
+        e
+      );
+      if (!o.lengte)
+        rijen(
+          c,
+          BR.map(([x, y]) => [x - 6, y - 2]),
+          { kl: '#56575e', stap: 13, br: 24, dik: 4, bol: 3, a: 0.55, richting: () => [0.1, 0.99] }
+        );
+      else
+        vlekjes(
+          c,
+          BR.map(([x, y]) => [x - 6, y - 2]),
+          { n: 36, br: 15, stap: 20, lang: 18, dik: 2.6, kl: o.lengte, a: 0.6, richting: () => [0.1, 0.99] }
+        );
       dekveren(
         c,
         { s: [330, 194], t: [606, 610] },
-        { lang: 52, br: 14.6, rijen: 6, u: [-0.05, 0.38], v: [-44, 46], kl: () => [o.rug, o.zoom, o.zd || 0.13, o.lengte ? null : t => (Math.sin(t * 17 + 1) > 0.35 ? mix(hex(o.rug), [28, 30, 38], 0.42) : null)] }
+        {
+          lang: 52,
+          br: 14.6,
+          rijen: 6,
+          u: [-0.05, 0.38],
+          v: [-44, 46],
+          kl: () => [o.rug, o.zoom, o.zd || 0.13, o.lengte ? null : t => (Math.sin(t * 17 + 1) > 0.35 ? mix(hex(o.rug), [28, 30, 38], 0.42) : null)]
+        }
       );
     },
     snavel: ['#8492a2', '#4f5a68'],
@@ -1298,7 +1403,12 @@ function akker(B, H2) {
       groot: { links: o.rug, rechts: mixh(o.rug, o.slag, 0.4), rand: o.zoom, randdik: o.zd || 0.14, kleurT: o.wT },
       hand: { links: o.slag, rechts: mixh(o.slag, '#0c0c10', 0.35), rand: mixh(o.slag, o.zoom, 0.6), randdik: 0.12 }
     }),
-    staart: { kl: o.staart, buiten: o.staart, rand: o.zoom, kleurT: t => (t > 0.96 ? hex('#e9e2d2') : Math.sin(t * 52) > 0.35 ? mix(hex(o.staart), [26, 26, 32], 0.55) : null) }
+    staart: {
+      kl: o.staart,
+      buiten: o.staart,
+      rand: o.zoom,
+      kleurT: t => (t > 0.96 ? hex('#e9e2d2') : Math.sin(t * 52) > 0.35 ? mix(hex(o.staart), [26, 26, 32], 0.55) : null)
+    }
   });
   Object.assign(SOORT.slechtvalk.kleed, {
     m: slecht({
@@ -1384,12 +1494,33 @@ function akker(B, H2) {
       );
     },
     over: (c, e) => {
-      broek(c, BR.map(([x, y]) => [x - 10, y - 14]), '#f1ebdd', 2300, e);
-      dekveren(c, { s: [334, 196], t: [610, 620] }, { lang: 54, br: 14.6, rijen: 6, u: [-0.05, 0.38], v: [-42, 44], kl: () => [o.rug, o.zoom, o.zd || 0.1] });
+      broek(
+        c,
+        BR.map(([x, y]) => [x - 10, y - 14]),
+        '#f1ebdd',
+        2300,
+        e
+      );
+      dekveren(
+        c,
+        { s: [334, 196], t: [610, 620] },
+        { lang: 54, br: 14.6, rijen: 6, u: [-0.05, 0.38], v: [-42, 44], kl: () => [o.rug, o.zoom, o.zd || 0.1] }
+      );
       // korte, rafelige kuif
       for (let i = 0; i < 90; i++) {
         const t = R();
-        pluk(c, 318 + t * 40, 96 + t * 62 + rr(-6, 6), 0.55 + t * 0.35 + rr(-0.12, 0.12), rr(18, 32), hex(R() < 0.6 ? '#f0e7d4' : '#6b523d'), 0.7, 0.7, 4, 0.16);
+        pluk(
+          c,
+          318 + t * 40,
+          96 + t * 62 + rr(-6, 6),
+          0.55 + t * 0.35 + rr(-0.12, 0.12),
+          rr(18, 32),
+          hex(R() < 0.6 ? '#f0e7d4' : '#6b523d'),
+          0.7,
+          0.7,
+          4,
+          0.16
+        );
       }
     },
     snavel: ['#4a4d55', '#2b2d34'],
@@ -1407,9 +1538,24 @@ function akker(B, H2) {
       arm: { links: '#4a392c', rechts: '#36291f', rand: o.zoom, randdik: o.zd || 0.12 },
       hand: { links: '#2b211b', rechts: '#1d1714', rand: '#54443a', randdik: 0.12 }
     }),
-    staart: { kl: '#7a6350', buiten: '#8d7762', rand: '#d9cbb2', kleurT: t => (t > 0.95 ? hex('#e9dfca') : Math.sin(t * 44) > 0.3 ? hex('#4a392c') : null) }
+    staart: {
+      kl: '#7a6350',
+      buiten: '#8d7762',
+      rand: '#d9cbb2',
+      kleurT: t => (t > 0.95 ? hex('#e9dfca') : Math.sin(t * 44) > 0.3 ? hex('#4a392c') : null)
+    }
   });
-  const VISK = { kruin: '#f4eee0', nek: '#f0e8d8', wang: '#f7f2e6', keel: '#f9f5ec', borst: '#f8f3e8', buik: '#f7f2e8', buik2: '#f1ebdf', streep: '#4b382a', rug: '#59442f' };
+  const VISK = {
+    kruin: '#f4eee0',
+    nek: '#f0e8d8',
+    wang: '#f7f2e6',
+    keel: '#f9f5ec',
+    borst: '#f8f3e8',
+    buik: '#f7f2e8',
+    buik2: '#f1ebdf',
+    streep: '#4b382a',
+    rug: '#59442f'
+  };
   Object.assign(SOORT.visarend.kleed, {
     m: vis({ ...VISK, rug: '#5b4634', zoom: '#7b6550', iris: '#f0c32c', bn: 16, ba: 0.34 }),
     v: vis({ ...VISK, rug: '#5b4634', zoom: '#7b6550', iris: '#f0c32c', bn: 54, ba: 0.62 }),
