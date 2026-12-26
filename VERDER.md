@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.30.0 (hoog in de bomen: vijf nieuwe vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.31.0 (op de akker: vijf nieuwe vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.31.0
+
+Hoofdstuk 22 **Op de akker** (`akker`): fazant, patrijs, kwartel, gele kwikstaart en graspieper. Tekeningen in `soorten21.js`.
 
 ## Af in 5.30.0
 
