@@ -175,7 +175,12 @@ const WANDEL = (() => {
       matkop: [0.42, 0.34],
       holenduif: [0.42, 0.34],
       roek: [0.4, 0.32],
-      boompieper: [0.4, 0.34]
+      boompieper: [0.4, 0.34],
+      kolgans: [0.42, 0.36],
+      brandgans: [0.42, 0.36],
+      rotgans: [0.42, 0.36],
+      toendrarietgans: [0.42, 0.36],
+      canadesegans: [0.42, 0.34]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

@@ -1545,4 +1545,5 @@ function graan(B, H2) {
     })
   });
   Object.assign(HULP6, { pieper });
+  Object.assign(HULP6, { geel });
 }

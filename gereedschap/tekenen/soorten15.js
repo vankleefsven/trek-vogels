@@ -888,4 +888,5 @@
       mondhoek: '#efcf6a'
     })
   });
+  Object.assign(HULP6, { RIETZIT, rietlijn: lijntje });
 }

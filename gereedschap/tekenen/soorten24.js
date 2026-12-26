@@ -156,7 +156,7 @@ function winterpolder(B, H2) {
     brandgans: { ...bek(hals({ ...G, romp: dunner(GANSHALS, 0.9) }, F.brandgans), 0.56, 0.66), ...polder(), kleed: {} },
     rotgans: { ...bek(hals({ ...G, romp: dunner(GANSHALS, 0.94) }, F.rotgans), 0.6, 0.66), ...polder(), kleed: {} },
     toendrarietgans: { ...bek(hals({ ...G, romp: dunner(GANSHALS, 0.94) }, F.toendrarietgans), 0.9, 0.94), ...polder(), kleed: {} },
-    canadesegans: { ...bek(hals({ ...G, romp: dunner(GANSHALS, 0.84) }, F.canadesegans), 0.96, 0.92), ...polder(), kleed: {} }
+    canadesegans: { ...bek(hals({ ...G, romp: dunner(GANSHALS, 0.84) }, F.canadesegans), 0.86, 0.84), ...polder(), kleed: {} }
   });
   const KONT = [
     [600, 520],
@@ -198,7 +198,7 @@ function winterpolder(B, H2) {
     for (let j = 0; j < n; j++)
       for (let i = 0; i < 240; i++) {
         const q = R(),
-          x = 270 + j * ((590 - 270) / n) + q * 40 + rr(-br, br) * 0.6,
+          x = 318 + j * ((590 - 318) / n) + q * 40 + rr(-br, br) * 0.6,
           y = 470 + q * 126;
         if (!inn(x, y) || e.M.in(x, y) < 0.9) continue;
         pluk(c, x, y, 0.2 + rr(-0.2, 0.2), rr(8, 14), hex(kl), a, 0.8, 4, 0.2);
@@ -224,19 +224,21 @@ function winterpolder(B, H2) {
         // zwarte dwarsvlekken op de buik
         if (o.buik)
           for (const [x0, y0, l, w] of [
-            [226, 500, 60, 7],
-            [250, 528, 96, 9],
-            [330, 514, 70, 8],
-            [356, 544, 104, 9],
-            [440, 528, 64, 7],
-            [268, 556, 70, 7]
+            [212, 512, 44, 5],
+            [238, 532, 70, 8],
+            [300, 520, 50, 5],
+            [330, 546, 84, 8],
+            [402, 534, 52, 6],
+            [262, 554, 54, 6],
+            [452, 552, 46, 5],
+            [386, 556, 40, 5]
           ])
             for (let i = 0; i < l * 3; i++) {
               const q = rr(-0.5, 0.5);
               pluk(
                 c,
                 x0 + q * l + rr(-3, 3),
-                y0 + Math.sin(q * 5 + x0) * 6 + rr(-w, w) * (1 - Math.abs(q) * 1.4),
+                y0 + Math.sin(q * 5 + x0) * 5 + rr(-w, w) * (1 - Math.abs(q) * 1.6),
                 0.1 + rr(-0.3, 0.3),
                 rr(9, 16),
                 hex('#2b2420'),

@@ -839,4 +839,5 @@ function heg(B, H2) {
       spikkel: { licht: '#ecd3a4', donker: '#5c432e' }
     })
   });
+  Object.assign(HULP6, { roodst, braam18: braam, MASK18: MASK, gras18 });
 }

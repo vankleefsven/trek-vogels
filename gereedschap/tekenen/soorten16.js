@@ -1156,4 +1156,5 @@ function stad(B, H2) {
       iris: '#6a5a4a'
     })
   });
+  Object.assign(HULP6, { vorkje });
 }

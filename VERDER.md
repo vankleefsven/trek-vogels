@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.33.0 (Dubbelgangers). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.34.0 (Ganzen in de polder). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.34.0
+
+Vijf ganzen: kolgans, brandgans, rotgans, toendrarietgans en grote Canadese gans, met een nieuw hoofdstuk, verhaal en winterpolder als achtergrond.
 
 ## Af in 5.33.0
 
