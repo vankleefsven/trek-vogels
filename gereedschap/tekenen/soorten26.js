@@ -162,9 +162,9 @@ function branding(B, H2) {
     zwartestern: {
       ...VD,
       decor: branding,
-      boven: VD.boven.map(([x, y]) => (x < 190 ? [x + (190 - x) * 0.2, y - (190 - x) * 0.04] : [x, y])),
-      beneden: VD.beneden.map(([x, y]) => (x < 190 ? [x + (190 - x) * 0.2, y - (190 - x) * 0.04] : [x, y])),
-      mond: VD.mond.map(([x, y]) => (x < 190 ? [x + (190 - x) * 0.2, y - (190 - x) * 0.04] : [x, y])),
+      boven: VD.boven.map(([x, y]) => (x < 190 ? [x + (190 - x) * 0.34, y - (190 - x) * 0.06] : [x, y])),
+      beneden: VD.beneden.map(([x, y]) => (x < 190 ? [x + (190 - x) * 0.34, y - (190 - x) * 0.06] : [x, y])),
+      mond: VD.mond.map(([x, y]) => (x < 190 ? [x + (190 - x) * 0.34, y - (190 - x) * 0.06] : [x, y])),
       zit: strandpaal(420, 508, 230),
       kleed: {}
     }
@@ -219,6 +219,12 @@ function branding(B, H2) {
       ring: '#8f8170',
       poot: '#c79c90'
     });
+  // donkere mantel: ook de onderrug donker, zodat hij niet vergrijst
+  const mantel = o => {
+    const k = meeuw(o);
+    k.veld = velden(ZM.geo, { kruin: WIT, nek: WIT, wang: WIT, hals: WIT, borst: WIT, rug: o.rug, flank: WIT, buik: WIT, stuit: o.rug });
+    return k;
+  };
   /* ---------- stormmeeuw ---------- */
   Object.assign(SOORT.stormmeeuw.kleed, {
     m: meeuw({
@@ -258,7 +264,7 @@ function branding(B, H2) {
   });
   /* ---------- kleine mantelmeeuw ---------- */
   Object.assign(SOORT.kleinemantelmeeuw.kleed, {
-    m: meeuw({
+    m: mantel({
       rug: '#565d65',
       rand: '#7f868d',
       snavel: ['#f0c03a', '#d09a24'],
@@ -284,7 +290,7 @@ function branding(B, H2) {
   });
   /* ---------- grote mantelmeeuw ---------- */
   Object.assign(SOORT.grotemantelmeeuw.kleed, {
-    m: meeuw({
+    m: mantel({
       rug: '#33363b',
       rand: '#54585e',
       snavel: ['#ecc65a', '#cba23e'],

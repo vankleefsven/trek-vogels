@@ -185,7 +185,12 @@ const WANDEL = (() => {
       zwarteroodstaart: [0.42, 0.34],
       tuinfluiter: [0.42, 0.34],
       rietzanger: [0.42, 0.34],
-      grotegelekwikstaart: [0.4, 0.32]
+      grotegelekwikstaart: [0.4, 0.32],
+      stormmeeuw: [0.42, 0.44],
+      kleinemantelmeeuw: [0.42, 0.44],
+      grotemantelmeeuw: [0.42, 0.44],
+      grotestern: [0.42, 0.48],
+      zwartestern: [0.42, 0.48]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

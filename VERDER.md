@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.35.0 (Langs beek en muur). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.36.0 (Meeuwen en sterns). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.36.0
+
+Vijf vogels: stormmeeuw, kleine mantelmeeuw, grote mantelmeeuw, grote stern en zwarte stern, met een nieuw hoofdstuk, verhaal en de branding als achtergrond.
 
 ## Af in 5.35.0
 

@@ -32,7 +32,8 @@ const DECOR = {
   smient: ['smient', 'tafeleend', 'pijlstaart', 'krakeend', 'bergeend'],
   glanskop: ['glanskop', 'matkop', 'holenduif', 'roek', 'boompieper'],
   kolgans: ['kolgans', 'brandgans', 'rotgans', 'toendrarietgans', 'canadesegans'],
-  oeverzwaluw: ['oeverzwaluw', 'zwarteroodstaart', 'tuinfluiter', 'rietzanger', 'grotegelekwikstaart']
+  oeverzwaluw: ['oeverzwaluw', 'zwarteroodstaart', 'tuinfluiter', 'rietzanger', 'grotegelekwikstaart'],
+  stormmeeuw: ['stormmeeuw', 'kleinemantelmeeuw', 'grotemantelmeeuw', 'grotestern', 'zwartestern']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
 const rietSrc = id => `${TREK.app}fotos/${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`;
