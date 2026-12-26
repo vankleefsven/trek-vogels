@@ -291,6 +291,7 @@ const spar = (c, P, w, n = 420, l = 30) => {
   zet(0.35, 1.15, 1.02);
 };
 
+const HULP5 = {};
 const DUIF = [
   [126, 120],
   [132, 88],
@@ -2234,4 +2235,5 @@ Object.assign(SOORT, {
     v: goud('#8a8b57', '#b8b29a', '#e6e1cf', '#f2d541', { stuit: '#93955a' }),
     j: goud('#8c8a62', '#b5ad95', '#e4dcc7', null, { dons: 1.26, mondhoek: '#ecca86' })
   });
+  Object.assign(HULP5, { pig, zwart, halsvlek });
 }

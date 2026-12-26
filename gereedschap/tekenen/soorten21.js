@@ -1536,4 +1536,5 @@ function graan(B, H2) {
       mondhoek: '#efcb72'
     })
   });
+  Object.assign(HULP6, { pieper });
 }

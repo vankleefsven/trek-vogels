@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.31.0 (op de akker: vijf nieuwe vogels). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.32.0 (Eenden op de plas). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.32.0
+
+Vijf nieuwe eenden: smient, tafeleend, pijlstaart, krakeend en bergeend, met een nieuw hoofdstuk en verhaal.
 
 ## Af in 5.31.0
 
