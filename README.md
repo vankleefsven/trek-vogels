@@ -1,6 +1,6 @@
 # Trek
 
-Een app om Nederlandse vogels te leren en te spotten, als WordPress-plugin. 86 soorten, allemaal zelf getekend; er staat geen enkele foto in de app. Vogels uit andere landen staan met al hun gegevens in `later/buitenland/`. De app staat na activeren op `/trek/` en werkt offline op een iPhone.
+Een app om Nederlandse vogels te leren en te spotten, als WordPress-plugin. 91 soorten, allemaal zelf getekend; er staat geen enkele foto in de app. Vogels uit andere landen staan met al hun gegevens in `later/buitenland/`. De app staat na activeren op `/trek/` en werkt offline op een iPhone.
 
 - `trek-vogels/`: de plugin met de app.
 - `trek-vogels-<versie>.zip`: het bestand om in WordPress te uploaden.

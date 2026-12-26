@@ -99,6 +99,8 @@ erin(
   per(i => ({ en: G.wiki[i] || stop(i + ': wiki') }))
 );
 schrijf('fotos.js', F);
+// een tekst over de vrouw vraagt om een beeld van de vrouw, en een over het jong om een beeld van het jong
+for (const i of I) for (const [veld, k] of [['f', 'v'], ['j', 'j']]) if (!!G.vogels[i][veld] !== !!G.platen[i].kl[k]) stop(`${i}: tekst ${veld} en kleed ${k} horen bij elkaar`);
 // lessen: hoofdstuk, korte regels en verhaal
 let U = lees('uitleg.js');
 const [sl, naam] = G.hoofd,

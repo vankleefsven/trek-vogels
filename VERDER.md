@@ -1,6 +1,11 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.26.0 (vijf vogels boven de daken). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.27.0 (vijf vogels diep in het bos). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.27.0
+
+- **Hoofdstuk 18, Diep in het bos** (`woud`), met verhaal (`nwoud`, "Geheimen van het bos"): zwarte specht, groene specht, koekoek, havik (volwassen en jong) en vuurgoudhaan. Tekeningen in `soorten17.js`.
+- Nieuwe achtergrond `zwartespecht-riet.webp`: hoge stammen met ochtendlicht, voor alle vijf.
 
 ## Af in 5.26.0
 
