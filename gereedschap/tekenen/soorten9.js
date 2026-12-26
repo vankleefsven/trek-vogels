@@ -1613,4 +1613,5 @@ const zeekraal = (c, x, y, h, s = 0) => {
       stl: 0.62
     })
   });
+  Object.assign(HULP6, { stern, VI9: VI, KAPV9: KAPV, vorm9 });
 }

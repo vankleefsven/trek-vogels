@@ -252,7 +252,7 @@ function beek(B, H2) {
     grotegelekwikstaart: {
       ...WK,
       decor: beek,
-      staart: { van: [452, 456], naar: [770, 740], dik: 0.74 },
+      staart: { van: [452, 456], naar: [748, 720], dik: 0.74 },
       poot: '#b08c78',
       zit: c => {
         kei(
@@ -393,8 +393,8 @@ function beek(B, H2) {
         vlek: [[MASK18, '#1d1c1e', 4]]
       });
       // het witte vlak in de vleugel
-      k.w.tert = { ...k.w.tert, rand: '#f1eee6', randr: '#f1eee6', randdik: 0.42 };
-      k.w.arm = { ...(k.w.arm || {}), rand: '#f1eee6', randdik: 0.5 };
+      k.w.tert = { ...k.w.tert, rand: '#f1eee6', randr: '#f1eee6', randdik: 0.3 };
+      k.w.arm = { ...(k.w.arm || {}), rand: '#dcd9d2', randdik: 0.24 };
       return k;
     })(),
     v: roodst({
@@ -436,7 +436,7 @@ function beek(B, H2) {
     m: tuinf({
       kop: '#95866e',
       rug: '#91826a',
-      keel: '#eee6d5',
+      keel: '#e9dec8',
       borst: '#e2d5bd',
       flank: '#d8c8ab',
       buik: '#f1eadb',
@@ -448,7 +448,7 @@ function beek(B, H2) {
       dons: 1.1,
       kop: '#9b8768',
       rug: '#978264',
-      keel: '#f0e6ce',
+      keel: '#ecdfc2',
       borst: '#e6d6b4',
       flank: '#dcc9a2',
       buik: '#f3ead4',
@@ -511,10 +511,10 @@ function beek(B, H2) {
           0.75,
           9
         );
-        strepen(c, e, { vak: [160, 84, 290, 150], n: 80, kl: '#2f251c', lang: 11, a: 0.6, waar: (x, y) => y < 128 + Math.max(0, x - 232) * 0.6 });
+        strepen(c, e, { vak: [160, 84, 290, 150], n: 50, kl: '#3b2f23', lang: 11, a: 0.5, waar: (x, y) => y < 128 + Math.max(0, x - 232) * 0.6 });
       },
       over: (c, e) => {
-        strepen(c, e, { vak: [262, 170, 450, 370], n: 110, kl: '#4a3a2a', lang: 17, a: 0.55, waar: (x, y) => e.buiten(x, y) && y < x * 0.94 - 60 });
+        strepen(c, e, { vak: [262, 170, 450, 370], n: 80, kl: '#54442f', lang: 17, a: 0.45, waar: (x, y) => e.buiten(x, y) && y < x * 0.94 - 60 });
         if (o.spat) strepen(c, e, { vak: [140, 232, 250, 330], n: 70, kl: '#7a6248', lang: 9, a: 0.6, waar: (x, y) => e.buiten(x, y) });
       },
       onder: o.buik,
@@ -596,7 +596,7 @@ function beek(B, H2) {
         keel: '#1d1c1e',
         borst: '#f2d533',
         buik: '#f4dc4c',
-        flank: '#eee0a0',
+        flank: '#f1dc78',
         dek: '#7d878c'
       },
       '#1d1c1e'

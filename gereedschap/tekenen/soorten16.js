@@ -1156,5 +1156,5 @@ function stad(B, H2) {
       iris: '#6a5a4a'
     })
   });
-  Object.assign(HULP6, { vorkje });
+  Object.assign(HULP6, { vorkje, meeuw, stip16: stip, spikkel16: spikkel, KOPZ16: KOPZ, meeuwpoot, muurtje16: muurtje });
 }

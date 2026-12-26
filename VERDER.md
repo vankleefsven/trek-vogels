@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.34.0 (Ganzen in de polder). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.35.0 (Langs beek en muur). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.35.0
+
+Vijf vogels: oeverzwaluw, zwarte roodstaart, tuinfluiter, rietzanger en grote gele kwikstaart, met een nieuw hoofdstuk, verhaal en een beek als achtergrond. Ook hersteld: bij ongeveer twintig oefenvragen stond het verkeerde lidwoord ("de wit gezicht" is nu "het witte gezicht").
 
 ## Af in 5.34.0
 

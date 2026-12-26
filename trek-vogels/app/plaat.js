@@ -31,7 +31,8 @@ const DECOR = {
   fazant: ['fazant', 'patrijs', 'kwartel', 'gelekwikstaart', 'graspieper'],
   smient: ['smient', 'tafeleend', 'pijlstaart', 'krakeend', 'bergeend'],
   glanskop: ['glanskop', 'matkop', 'holenduif', 'roek', 'boompieper'],
-  kolgans: ['kolgans', 'brandgans', 'rotgans', 'toendrarietgans', 'canadesegans']
+  kolgans: ['kolgans', 'brandgans', 'rotgans', 'toendrarietgans', 'canadesegans'],
+  oeverzwaluw: ['oeverzwaluw', 'zwarteroodstaart', 'tuinfluiter', 'rietzanger', 'grotegelekwikstaart']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
 const rietSrc = id => `${TREK.app}fotos/${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`;
@@ -192,6 +193,31 @@ const stukje = (id, k, i) => {
   const [x, y, s] = detail(id, k, i).z;
   return `<div class="pl-toon">${uitsnede(id, k, [x, y], 800 / s)}</div>`;
 };
+// zet het goede lidwoord voor een detail: 'wit gezicht' wordt 'het witte gezicht', 'lange staart' wordt 'de lange staart'
+const HETWOORD = /\b(gezicht|voorhoofd|masker|achterwerk|hoefijzer|anker|oog|vlak|achterlijf|dons)$|je$/;
+const metLid = t => {
+  const kern = t.split(/ (?:met|van|op|in|aan|bij|zonder|onder|achter|vol|die)\b/)[0],
+    w = kern.split(' ');
+  if (!HETWOORD.test(kern) && !/^(wit|geel|goud|rood|blauw|groen|zwart)$/.test(kern)) return 'de ' + t;
+  const buig = b => {
+    const [, x, k] = b.match(/^(.*?)(,?)$/);
+    if (/(e|bijna|heel|erg)$/.test(x)) return b;
+    for (const [van, naar] of [
+      ['wit', 'witte'],
+      ['grijs', 'grijze'],
+      ['rood', 'rode'],
+      ['geel', 'gele'],
+      ['groot', 'grote'],
+      ['dun', 'dunne'],
+      ['dik', 'dikke'],
+      ['dof', 'doffe'],
+      ['smal', 'smalle']
+    ])
+      if (x.endsWith(van)) return x.slice(0, -van.length) + naar + k;
+    return x + 'e' + k;
+  };
+  return 'het ' + [...w.slice(0, -1).map(buig), w.at(-1)].join(' ') + t.slice(kern.length);
+};
 function plaatVraag(st, na) {
   const P = PLATEN[st.sp],
     naam = k => P.heel[k][0].toLowerCase(),
@@ -199,7 +225,7 @@ function plaatVraag(st, na) {
   if (st.t === 'tik') {
     const [a, b, c, d] = detail(st.sp, st.kl, st.d).vak[0],
       [x, y] = Q.gek ? Q.gek.split(' ') : [],
-      wat = P.d[st.d].q?.[st.kl] || 'de ' + P.d[st.d].t[st.kl][0].toLowerCase();
+      wat = P.d[st.d].q?.[st.kl] || metLid(P.d[st.d].t[st.kl][0].toLowerCase());
     return `<h2>Tik op ${wat.slice(0, wat.indexOf(' '))} <mark>${wat.slice(wat.indexOf(' ') + 1)}</mark></h2><p class="pl-wie">${P.heel[st.kl][0]}</p><button class="pl-tik" data-a="${na ? '' : 'plaattik'}" ${dis} aria-label="Tekening, tik op het juiste detail">${decor(st.sp)}<img src="${laagSrc(st.sp, st.kl)}" alt="" draggable="false">${na ? `<i class="pl-doel" style="left:${(a - c) / 8}%;top:${(b - d) / 7.6}%;width:${c / 4}%;height:${d / 3.8}%"></i>` : ''}${Q.gek ? `<i class="pl-tip ${na ? (Q.ok ? 'ok' : 'mis') : ''}" style="left:${x / 8}%;top:${y / 7.6}%"></i>` : ''}</button>`;
   }
   const kl = c => `${Q.gek === c ? 'gek' : ''} ${na && c === st.juist ? 'ok' : na && Q.gek === c ? 'mis' : ''}`;
