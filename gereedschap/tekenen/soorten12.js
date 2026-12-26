@@ -1122,6 +1122,7 @@ function akker(B, H2) {
     veld: rveld(o),
     vlek: o.vlek || [],
     na: (c, e) => {
+      if (o.na) return o.na(c, e);
       strepen(c, e, { vak: [234, 160, 300, 206], n: 60, kl: o.keelstreep, lang: 12, a: 0.36, dik: 2 });
       rijen(
         c,
@@ -1184,7 +1185,7 @@ function akker(B, H2) {
           [336, 562],
           [312, 524]
         ],
-        { kl: o.band, stap: 12, br: 22, dik: 4, bol: 3, a: 0.5, richting: () => [0.1, 0.99] }
+        { kl: o.band, stap: o.bs || 12, br: 22, dik: 4, bol: 3, a: o.broekband ?? 0.5, richting: () => [0.1, 0.99] }
       );
       dekveren(
         c,
@@ -1561,4 +1562,5 @@ function akker(B, H2) {
     v: vis({ ...VISK, rug: '#5b4634', zoom: '#7b6550', iris: '#f0c32c', bn: 54, ba: 0.62 }),
     j: vis({ ...VISK, borst: '#f6ecd8', rug: '#59442f', zoom: '#ecdcb8', zd: 0.26, iris: '#e08a2e', bn: 38, ba: 0.46 })
   });
+  Object.assign(HULP6, { sper, rijen, broek12: broek, frons, huid, vlekjes12: vlekjes, basis12, rveld });
 }

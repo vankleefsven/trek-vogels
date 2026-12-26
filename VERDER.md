@@ -1,6 +1,12 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.25.0 (vijf kleine zangers). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.26.0 (vijf vogels boven de daken). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.26.0
+
+- **Hoofdstuk 17, Boven de daken** (`dak`), met verhaal (`ndak`, "Boven je hoofd"): kokmeeuw (zomer, winter, jong), zilvermeeuw (zomer, winter, jong), gierzwaluw, huiszwaluw en halsbandparkiet (id `parkiet`).
+- Nieuwe achtergrond `kokmeeuw-riet.webp`: grachtenhuizen in avondlicht, voor alle vijf.
+- `groep.js` stopt nu als een hoofdstuk of naam al bestaat.
 
 ## Af in 5.25.0
 
