@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.28.0 (in de heg). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.29.0 (gasten in de winter). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.29.0
+
+Hoofdstuk 20 'Gasten in de winter' (sleutel `winter`, verhaal 'Bezoek uit het noorden'): kramsvogel, koperwiek, grote lijster (id `grotelijster`), pestvogel, keep. Tekeningen in `gereedschap/tekenen/soorten19.js` met een nieuwe achtergrond (sneeuwveld).
 
 ## Af in 5.28.0
 

@@ -150,7 +150,12 @@ const WANDEL = (() => {
       kneu: [0.4, 0.32],
       grasmus: [0.4, 0.32],
       gekraagderoodstaart: [0.4, 0.32],
-      nachtegaal: [0.4, 0.32]
+      nachtegaal: [0.4, 0.32],
+      kramsvogel: [0.4, 0.32],
+      koperwiek: [0.4, 0.32],
+      grotelijster: [0.4, 0.32],
+      pestvogel: [0.4, 0.32],
+      keep: [0.4, 0.32]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */
