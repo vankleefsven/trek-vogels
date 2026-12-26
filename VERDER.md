@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.27.0 (vijf vogels diep in het bos). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.27.1 (herstel leefgebied). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.27.1
+
+Bij zeven vogels (karekiet, fitis, zwarte mees, halsbandparkiet, groene specht, koekoek, vuurgoudhaan) stonden woorden bij leefgebied of kleur die de app niet kent; daar verscheen 'undefined'. Hersteld. Nieuw: `gereedschap/keur.js` keurt alle vogelgegevens; `uitgeven.py` en `groep.js` weigeren onbekende woorden en ontbrekende beelden.
 
 ## Af in 5.27.0
 

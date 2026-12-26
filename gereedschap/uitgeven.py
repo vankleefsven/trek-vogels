@@ -1,11 +1,12 @@
 """Nieuwe versie uitgeven: python3 gereedschap/uitgeven.py 4.2.0
 Zet het versienummer in de plugin, maakt de zip en versie.json. Na een push naar main haalt de site hem zelf op."""
-import hashlib, json, pathlib, re, sys, zipfile
+import hashlib, json, pathlib, re, subprocess, sys, zipfile
 import beeldversie
 R = pathlib.Path(__file__).resolve().parent.parent
 v = sys.argv[1]
 assert re.fullmatch(r'\d+\.\d+\.\d+', v), 'gebruik een nummer als 4.2.0'
 P = R / 'trek-vogels'
+subprocess.run(['node', str(R / 'gereedschap/keur.js')], check=True)  # onbekende woorden of ontbrekende beelden: geen uitgave
 print('nieuwe beeldnummers:', ', '.join(beeldversie.bij()) or 'geen')
 for naam, regels in {
     'trek-vogels.php': [(r'(\* Version: )[\d.]+', 1), (r"(TREK_VERSIE = ')[\d.]+", 1)],

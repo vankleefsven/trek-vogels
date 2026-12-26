@@ -4,6 +4,7 @@
 const fs = require('fs'),
   path = require('path'),
   A = path.join(__dirname, '../trek-vogels/app/');
+const { MAG } = require('./keur.js');
 const G = require(path.resolve(process.argv[2])),
   I = Object.keys(G.platen),
   q = x => JSON.stringify(x);
@@ -26,6 +27,7 @@ for (const id of I) {
   if (!v) stop(id + ': geen vogel');
   for (const k of ['nl', 'sci', 'cm', 'b', 'h', 'c', 'g', 'm', 'j', 's', 'ft', 'v', 'vt', 'p', 'k'])
     if (v[k] === undefined || v[k] === '') stop(`${id}: ${k} ontbreekt`);
+  for (const k in MAG) for (const x of [v[k]].flat()) if (!MAG[k].includes(x)) stop(`${id}: ${k} "${x}" kent de app niet`);
   if (p.d.length !== 6) stop(id + ': geen zes details');
   for (const k of Object.keys(p.kl)) {
     if (!p.kop[k] || !p.heel[k]) stop(`${id} ${k}: kop of heel`);
