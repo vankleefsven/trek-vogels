@@ -36,11 +36,11 @@ const DECOR = {
   stormmeeuw: ['stormmeeuw', 'kleinemantelmeeuw', 'grotemantelmeeuw', 'grotestern', 'zwartestern']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
-const rietSrc = id => `${TREK.app}fotos/${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`;
+const rietSrc = id => media(rietVan(id), `${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`);
 const lagenVan = id => [rietSrc(id), ...Object.keys(PLATEN[id].kl).flatMap(k => [laagSrc(id, k), kopSrc(id, k)])];
 // een klein kopje, gemaakt met gereedschap/koppen.py
-const kopSrc = (id, k) => `${TREK.app}fotos/${id}-${k}k.webp?f=${beeldNr(id)}`;
-const laagSrc = (id, k) => `${TREK.app}fotos/${id}-${k}l.webp?f=${beeldNr(id)}`;
+const kopSrc = (id, k) => media(id, `${id}-${k}k.webp?f=${beeldNr(id)}`);
+const laagSrc = (id, k) => media(id, `${id}-${k}l.webp?f=${beeldNr(id)}`);
 const decor = id => `<img class="pl-riet" src="${rietSrc(id)}" alt="" draggable="false">`;
 // een rond of vierkant uitsnede van de tekening: m = midden, en hoeveel eenheden er in de breedte passen
 const uitsnede = (id, k, [x, y], breed) =>

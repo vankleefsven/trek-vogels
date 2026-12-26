@@ -13,7 +13,7 @@ def bij(kijk=False):
     anders = []
     for soort, map_, begin in (('beeld', 'fotos', 2), ('geluid', 'geluid', 1)):
         per = {}
-        for f in sorted((A / map_).iterdir()):
+        for f in sorted((R.parent / 'media' / map_).iterdir()):
             if f.suffix in ('.webp', '.mp3'):
                 per.setdefault(f.stem.split('-')[0], []).append(f)
         for id_, l in per.items():

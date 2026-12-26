@@ -1,6 +1,10 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.36.0 (Meeuwen en sterns). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.37.0 (Vogelpakketten). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.37.0
+
+**De beelden zitten niet meer in de plugin** (afgesproken bij 80 MB). Ze staan in `media/` en gaan per hoofdstuk als pakket naar `pakketten/` (`gereedschap/pakketten.py`, draait vanzelf bij `uitgeven.py`). De zip van de plugin is daardoor ruim 1 MB. De site zet pakketten in `uploads/trek-media/` en haalt bij een update eerst alleen de nieuwe op; pas daarna komt de nieuwe app. Missen er pakketten, dan geeft /trek/ een 503 met een wachtpagina en houden telefoons hun oude, volledige versie. Op de telefoon heet een bestand nog steeds `app/fotos/naam?f=nummer` (`opToestel` in kern.js, `sleutel` in sw.js), dus niets wordt opnieuw opgehaald. Pakketten mogen webp, avif en mp3 bevatten. AVIF is gemeten: maar 12% kleiner bij gelijke kwaliteit, dus niet gedaan. Later mogelijk zonder handmatige upload: de telefoon laten kiezen welke pakketten hij bewaart. Test: `test/pakketten5.js`, `test/bijwerken.sh` en `test/inbraak.php`.
 
 ## Af in 5.36.0
 
@@ -180,11 +184,9 @@ Bij zeven vogels (karekiet, fitis, zwarte mees, halsbandparkiet, groene specht, 
 - De telefoon ruimt media op die de app niet meer gebruikt (`haalNu`). Test: `test/nl5.js`. Zip nu 31,2 MB.
 - Gemeten: foto's kunnen niet kleiner zonder zichtbaar verlies. **Tekeningen wel: AVIF kwaliteit 40 is de helft van WebP** en bij de sterkste zoom bijna niet te onderscheiden.
 
-## Voorstel voor heel veel vogels (afgesproken: later, bij een zip van ongeveer 80 MB; dan de gebruiker een seintje geven)
+## Heel veel vogels
 
-- Tekeningen naar AVIF. De bijwerker op de site laat alleen webp, png en mp3 toe, dus dit vraagt andere servercode en een handmatige upload.
-- De app zelf klein, met vogels in pakketten van ongeveer twintig, elk met een eigen controlecode in `versie.json`. De site haalt alleen gewijzigde pakketten op, de telefoon alleen de pakketten die je kiest.
-- Beide in dezelfde upload, dan hoeft de gebruiker het maar een keer te doen.
+Gedaan in 5.37.0: de app is klein en elk hoofdstuk is een los pakket. Nog mogelijk: de telefoon laten kiezen welke pakketten hij bewaart (alleen app-code, dus geen handmatige upload).
 
 ## Af in 5.10.0
 

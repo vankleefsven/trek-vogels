@@ -4,6 +4,7 @@ const fs = require('fs'),
   path = require('path'),
   vm = require('vm');
 const A = path.join(__dirname, '../trek-vogels/app/'),
+  B = path.join(__dirname, '../media/'),
   lees = f => fs.readFileSync(A + f, 'utf8');
 const MAG = {
   h: ['weide', 'moeras', 'kust', 'akker', 'heide', 'stad', 'water', 'droog', 'rivier', 'bos', 'berg'],
@@ -23,8 +24,9 @@ if (require.main === module) {
     const K = FOTOS[v.id] || {};
     if (!K.m) fout.push(`${v.id}: geen beeld`);
     if (!v.f && K.v) fout.push(`${v.id}: beeld van de vrouw zonder tekst`);
-    for (const k in K) for (const s of ['', '-s']) if (!fs.existsSync(`${A}fotos/${v.id}-${k}${s}.webp`)) fout.push(`${v.id}-${k}${s}.webp ontbreekt`);
-    if (v.snd !== undefined && !fs.existsSync(`${A}geluid/${v.id}.mp3`)) fout.push(`${v.id}: geluid ontbreekt`);
+    for (const k in K)
+      for (const s of ['', '-s']) if (!fs.existsSync(`${B}fotos/${v.id}-${k}${s}.webp`)) fout.push(`${v.id}-${k}${s}.webp ontbreekt`);
+    if (v.snd !== undefined && !fs.existsSync(`${B}geluid/${v.id}.mp3`)) fout.push(`${v.id}: geluid ontbreekt`);
   }
   if (fout.length) {
     console.error(fout.join('\n'));

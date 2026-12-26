@@ -687,10 +687,11 @@ async function haalNu() {
         )
       ],
       heb = new Set((await c.keys()).map(r => r.url)),
-      rest = l.filter(u => !heb.has(new URL(u, location).href));
+      op = u => new URL(opToestel(u), location).href,
+      rest = l.filter(u => !heb.has(op(u)));
     off = { n: l.length - rest.length, t: l.length };
     // wat de app niet meer gebruikt, hoeft ook geen ruimte op de telefoon te kosten
-    const nodig = new Set(l.map(u => new URL(u, location).href));
+    const nodig = new Set(l.map(op));
     for (const u of heb) if (!nodig.has(u)) await c.delete(u);
     const haal = async () => {
       let u;
@@ -698,7 +699,7 @@ async function haalNu() {
         try {
           const r = await fetch(u);
           if (!r.ok) continue;
-          await c.put(u, r);
+          await c.put(op(u), r);
           off.n++;
           const e = $('#offl');
           if (e) e.textContent = offTekst();

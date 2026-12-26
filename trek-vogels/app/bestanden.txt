@@ -4,6 +4,7 @@ vogels.js
 soorten.js
 teken.js
 fotos.js
+pakken.js
 uitleg.js
 wereld.js
 bol.js

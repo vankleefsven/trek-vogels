@@ -10,7 +10,7 @@
 <link rel="manifest" href="{{PAGINA}}?trek=manifest"><link rel="apple-touch-icon" href="{{APP}}trek-180.png"><link rel="icon" href="{{APP}}trek-192.png">
 <script src="{{APP}}thema.js?v={{V}}"></script>
 <link rel="stylesheet" href="{{APP}}app.css?v={{V}}">
-</head><body data-app="{{APP}}" data-pagina="{{PAGINA}}" data-v="{{V}}">
+</head><body data-app="{{APP}}" data-media="{{MEDIA}}" data-pagina="{{PAGINA}}" data-v="{{V}}">
 <div id="lucht" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="rand" aria-hidden="true"></div>
 <div id="kopje" aria-hidden="true"></div>
@@ -22,6 +22,7 @@
 <script src="{{APP}}soorten.js?v={{V}}"></script>
 <script src="{{APP}}teken.js?v={{V}}"></script>
 <script src="{{APP}}fotos.js?v={{V}}"></script>
+<script src="{{APP}}pakken.js?v={{V}}"></script>
 <script src="{{APP}}uitleg.js?v={{V}}"></script>
 <script src="{{APP}}wereld.js?v={{V}}"></script>
 <script src="{{APP}}bol.js?v={{V}}"></script>

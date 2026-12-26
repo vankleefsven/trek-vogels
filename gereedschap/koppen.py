@@ -6,6 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 
 APP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'trek-vogels', 'app')
+MEDIA = os.path.join(APP, '..', '..', 'media')
 MAAT = 420
 LEES = """const s=require('fs').readFileSync(process.argv[1],'utf8');const P=new Function(s+';return PLATEN')();
 console.log(JSON.stringify(Object.entries(P).flatMap(([id,p])=>Object.keys(p.kl).map(k=>[id,k,p.uitk?.[k]||p.uit]))))"""
@@ -13,12 +14,12 @@ console.log(JSON.stringify(Object.entries(P).flatMap(([id,p])=>Object.keys(p.kl)
 
 def kop(x):
     id, k, (mx, my, breed) = x
-    a = Image.open(f'{APP}/fotos/{id}-{k}l.webp').convert('RGBA')
+    a = Image.open(f'{MEDIA}/fotos/{id}-{k}l.webp').convert('RGBA')
     s = a.width / 800
     vak = tuple(round(v * s) for v in (mx - breed / 2, my - breed / 2, mx + breed / 2, my + breed / 2))
     # eerst met voorvermenigvuldigde doorzichtigheid verkleinen, anders krijgen veren een donker randje
     b = a.crop(vak).convert('RGBa').resize((MAAT, MAAT), Image.LANCZOS).convert('RGBA')
-    naam = f'{APP}/fotos/{id}-{k}k.webp'
+    naam = f'{MEDIA}/fotos/{id}-{k}k.webp'
     b.save(naam, 'WEBP', quality=78, alpha_quality=85, method=6)
     return os.path.getsize(naam)
 

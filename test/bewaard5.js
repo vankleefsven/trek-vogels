@@ -21,13 +21,13 @@ const U = 'http://localhost:8099/trek/';
   // alles wat de oude app van een vogel kan tonen, komt zo in het geheugen van de telefoon
   const haal = () => p.evaluate(async () => {
     const l = [...new Set(VOGELS.flatMap(v => [...Object.keys(FOTOS[v.id] || {}).flatMap(k => [src(v, k), src(v, k, 1)]), ...(typeof lagenVan === 'function' && PLATEN[v.id] ? lagenVan(v.id) : []), ...(v.snd ? [typeof geluidSrc === 'function' ? geluidSrc(v.id) : `${TREK.app}geluid/${v.id}.mp3`] : [])]))], uit = [];
-    const een = async () => { let u; while ((u = l.shift())) { const r = await fetch(u), h = await crypto.subtle.digest('SHA-256', await r.arrayBuffer()); uit.push([u.split('/app/')[1], [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''), r.headers.get('cache-control')]); } };
+    const een = async () => { let u; while ((u = l.shift())) { const r = await fetch(u), h = await crypto.subtle.digest('SHA-256', await r.arrayBuffer()); uit.push([u, [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''), r.headers.get('cache-control')]); } };
     await Promise.all([een(), een(), een(), een()]); return uit;
   });
   const o = await haal(); console.log('oud', await versie(), o.length, 'bestanden'); ok('server laat een jaar bewaren', o.every(x => /31557600/.test(x[2])));
   await zet(NIEUW);
   await p.goto(U); await p.waitForTimeout(4000); await p.reload(); await p.waitForTimeout(2000);
-  const n = await haal(), mis = n.filter(([u, h]) => createHash('sha256').update(fs.readFileSync(`${NIEUW}/app/${u.split('?')[0]}`)).digest('hex') !== h).map(x => x[0]);
+  const n = await haal(), mis = n.filter(([u, h]) => createHash('sha256').update(fs.readFileSync(`${__dirname}/../media/${u.includes('.mp3') ? 'geluid' : 'fotos'}/${u.split('?')[0].split('/').pop()}`)).digest('hex') !== h).map(x => x[0]);
   console.log('nieuw', await versie(), n.length, 'bestanden'); ok('nieuwe versie draait', await versie() === fs.readFileSync(`${NIEUW}/trek-vogels.php`, 'utf8').match(/Version: (.+)/)[1]); ok(`geen oude beelden of geluiden (${mis.length}) ${mis.slice(0, 6).join(' ')}`, !mis.length);
   await p.evaluate(() => DOE.soort('grutto')); await p.waitForTimeout(1200); await p.screenshot({ path: __dirname + '/_bewaard.png' });
   console.log('fouten', fout); await b.close(); luik.close();

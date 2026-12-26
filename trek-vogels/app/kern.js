@@ -1,6 +1,6 @@
 // Kern: hulpjes, opslag op het toestel, afgeleide gegevens, iconen, beeld en geluid.
 'use strict';
-const TREK = (({ app, pagina, v }) => ({ app, v, sw: pagina + '?trek=sw', scope: pagina }))(document.body.dataset);
+const TREK = (({ app, media, pagina, v }) => ({ app, media, v, sw: pagina + '?trek=sw', scope: pagina }))(document.body.dataset);
 const $ = (s, e = document) => e.querySelector(s),
   $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -286,8 +286,13 @@ const RL = { LC: 'Niet bedreigd', NT: 'Bijna bedreigd', VU: 'Kwetsbaar', EN: 'Be
 const heeft = (v, k) => !!FOTOS[v.id]?.[k];
 // f is het versienummer van een tekening: alleen een vernieuwde wordt opnieuw opgehaald
 const beeldNr = id => BEELDV[id] || 2;
-const src = (v, k = 'm', klein) => `${TREK.app}fotos/${v.id}-${k}${klein ? '-s' : ''}.webp?f=${beeldNr(v.id)}`;
-const geluidSrc = id => `${TREK.app}geluid/${id}.mp3${GELUIDV[id] ? `?f=${GELUIDV[id]}` : ''}`;
+// Tekeningen en geluiden staan per hoofdstuk in een vogelpakket (pakken.js), in een map die per versie anders heet.
+const PAK = Object.fromEntries(Object.entries(PAKKEN).flatMap(([p, ids]) => ids.split(' ').map(id => [id, p])));
+const media = (id, naam) => `${TREK.media}${PAK[id]}/${naam}`;
+// Zo heet een bestand op de telefoon. Daar doet de map van het pakket er niet toe, dus wat hij al heeft haalt hij nooit nog eens op. Hoort bij sleutel in sw.js.
+const opToestel = u => u.replace(/^.*\/(?=[^/]+$)/, TREK.app + (/\.mp3(\?|$)/.test(u) ? 'geluid/' : 'fotos/'));
+const src = (v, k = 'm', klein) => media(v.id, `${v.id}-${k}${klein ? '-s' : ''}.webp?f=${beeldNr(v.id)}`);
+const geluidSrc = id => media(id, `${id}.mp3${GELUIDV[id] ? `?f=${GELUIDV[id]}` : ''}`);
 const beeld = (v, k = 'm', klein, alt = '') =>
   heeft(v, k)
     ? `<img src="${src(v, k, klein)}" alt="${esc(alt)}" ${klein ? 'loading="lazy"' : `style="object-position:${FOTOS[v.id][k].x}% ${FOTOS[v.id][k].y}%;--r:${(FOTOS[v.id][k].w / FOTOS[v.id][k].h).toFixed(3)}"`} decoding="async" draggable="false">`

@@ -10,7 +10,7 @@ from PIL import Image
 from scipy.ndimage import uniform_filter
 
 BOEK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kleiner.json')  # wat al klein is, met controlegetal
-MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'trek-vogels', 'app', 'fotos')
+MAP = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'media', 'fotos')
 
 
 def vlak(beeld, grond):
