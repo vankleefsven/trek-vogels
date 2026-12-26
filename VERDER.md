@@ -1,8 +1,8 @@
 # Hier verder (stand 25 december 2026)
 
-Live gezet op 26 december: 5.37.0 (Vogelpakketten). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 26 december: 5.37.1 (telling per groep). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
 
-## Klaar, nog niet uitgegeven (5.37.1)
+## Af in 5.37.1
 
 **Telling per groep** (verzoek van de gebruiker: 748 is niet het aantal vogels van Nederland): bij Vogel toevoegen staat achter elke kop hoeveel je er hebt gezien, 306 gewone soorten, 273 zeldzame gasten, 149 ontsnapt of verwilderd en 20 ondersoorten en vormen. De landenlijst telt voor Nederland alleen wilde soorten (579).
 
