@@ -28,6 +28,10 @@ if (require.main === module) {
       for (const s of ['', '-s']) if (!fs.existsSync(`${B}fotos/${v.id}-${k}${s}.webp`)) fout.push(`${v.id}-${k}${s}.webp ontbreekt`);
     if (v.snd !== undefined && !fs.existsSync(`${B}geluid/${v.id}.mp3`)) fout.push(`${v.id}: geluid ontbreekt`);
   }
+  // een verhaal mag alleen een kleed tonen dat als los beeld bestaat, anders staat er 'Geen tekening'
+  const UITLEG = vm.runInContext(`${lees('uitleg.js')}\n;UITLEG`, c);
+  for (const u in UITLEG)
+    for (const [id, kleed, , kop] of UITLEG[u].d || []) if (!FOTOS[id]?.[kleed]) fout.push(`verhaal ${u} "${kop}": geen los beeld van ${id}-${kleed}`);
   if (fout.length) {
     console.error(fout.join('\n'));
     process.exit(1);

@@ -11025,5 +11025,266 @@ const PLATEN = {
       }
     ],
     les: () => plaatRij('velduil', ['tik m 1', 'kleed v', 'tik m 0', 'kop v', 'tik m 2', 'kleed m', 'kop m', 'tik v 2'])
+  },
+  steenloper: {
+    kl: { m: 'Zomer', w: 'Winter' },
+    kop: { m: 'Zwart-witte kop', w: 'Grijsbruine kop' },
+    heel: { m: ['Zomerkleed', 'Kastanjebruin, zwart en wit.'], w: ['Winterkleed', 'Grijsbruin, maar nog steeds met een slab.'] },
+    uit: [255, 240, 280],
+    d: [
+      {
+        n: 'snavel',
+        p: [160, 264],
+        z: [185, 245, 2.8],
+        vak: [[172, 256, 46, 28]],
+        t: { m: ['Korte wigsnavel', 'Een handig breekijzer.'], w: ['Korte wigsnavel', 'Een handig breekijzer.'] }
+      },
+      {
+        n: 'kop',
+        p: [286, 178],
+        z: [258, 205, 2.8],
+        vak: [[262, 196, 56, 48]],
+        t: { m: ['Zwart-witte kop', 'Elke vogel heeft een eigen tekening.'], w: ['Grijsbruine kop', 'Zonder scherpe tekening.'] }
+      },
+      {
+        n: 'slab',
+        p: [320, 398],
+        z: [300, 350, 2.4],
+        vak: [[300, 350, 72, 86]],
+        t: { m: ['Zwarte slab', 'Alsof hij gaat eten.'], w: ['Donkerbruine slab', 'Ook in de winter goed te zien.'] }
+      },
+      {
+        n: 'rug',
+        p: [480, 342],
+        z: [460, 340, 2.1],
+        vak: [[460, 340, 120, 58]],
+        t: { m: ['Kastanjebruine rug', 'Met zwarte vlekken.'], w: ['Grijsbruine rug', 'Met lichte randen.'] }
+      },
+      {
+        n: 'buik',
+        p: [440, 488],
+        z: [420, 480, 2.3],
+        vak: [[420, 488, 130, 36]],
+        t: { m: ['Witte buik', 'Zonder vlekken.'], w: ['Witte buik', 'Zonder vlekken.'] }
+      },
+      {
+        n: 'poten',
+        p: [424, 620],
+        z: [440, 610, 2.3],
+        vak: [[448, 606, 70, 82]],
+        t: { m: ['Oranje poten', 'Kort en fel van kleur.'], w: ['Oranje poten', 'Iets minder fel dan in de zomer.'] }
+      }
+    ],
+    les: () => plaatRij('steenloper', ['tik m 5', 'kleed w', 'tik m 2', 'kop w', 'tik m 3', 'kleed m', 'kop m', 'tik w 2'])
+  },
+  kanoet: {
+    kl: { m: 'Zomer', w: 'Winter' },
+    kop: { m: 'Steenrode kop', w: 'Lichtgrijze kop met een witte wenkbrauw' },
+    heel: { m: ['Zomerkleed', 'Zo zie je hem in mei.'], w: ['Winterkleed', 'Grijs als het wad.'] },
+    uit: [250, 240, 300],
+    d: [
+      {
+        n: 'snavel',
+        p: [150, 276],
+        z: [180, 250, 2.7],
+        vak: [[164, 260, 54, 34]],
+        t: { m: ['Rechte snavel', 'Zo lang als zijn kop.'], w: ['Rechte snavel', 'Zo lang als zijn kop.'] }
+      },
+      {
+        n: 'kop',
+        p: [286, 182],
+        z: [258, 205, 2.8],
+        vak: [[262, 196, 56, 44]],
+        t: { m: ['Rode kop met een bruine kruin', 'Met fijne streepjes.'], w: ['Lichtgrijze kop', 'Met een witte wenkbrauw.'] }
+      },
+      {
+        n: 'borst',
+        p: [270, 350],
+        z: [290, 350, 2.4],
+        vak: [[290, 350, 58, 86]],
+        t: { m: ['Steenrode borst', 'Van zijn snavel tot zijn buik.'], w: ['Grijs gestreepte borst', 'Met fijne streepjes.'] }
+      },
+      {
+        n: 'rug',
+        p: [480, 342],
+        z: [460, 340, 2.1],
+        vak: [[460, 340, 120, 58]],
+        t: { m: ['Zwart en roestbruin gevlekte rug', 'Met lichte randen.'], w: ['Effen grijze rug', 'Met een dun wit randje aan elke veer.'] }
+      },
+      {
+        n: 'buik',
+        p: [440, 488],
+        z: [420, 480, 2.3],
+        vak: [[420, 488, 130, 36]],
+        t: { m: ['Lichtrode buik', 'Naar achteren steeds lichter.'], w: ['Witte buik', 'Met grijze bandjes op de flank.'] }
+      },
+      {
+        n: 'poten',
+        p: [424, 620],
+        z: [440, 610, 2.3],
+        vak: [[448, 606, 70, 82]],
+        t: { m: ['Grijsgroene poten', 'Tamelijk kort.'], w: ['Groenige poten', 'Tamelijk kort.'] }
+      }
+    ],
+    les: () => plaatRij('kanoet', ['tik m 2', 'kleed w', 'tik m 3', 'kop w', 'tik w 2', 'kleed m', 'kop m', 'tik w 3'])
+  },
+  drieteenstrandloper: {
+    kl: { m: 'Zomer', w: 'Winter' },
+    kop: { m: 'Roestbruine kop', w: 'Bijna witte kop' },
+    heel: { m: ['Zomerkleed', 'Zo zie je hem even in mei.'], w: ['Winterkleed', 'De witste strandloper van het strand.'] },
+    uit: [255, 240, 280],
+    d: [
+      {
+        n: 'snavel',
+        p: [160, 264],
+        z: [185, 245, 2.8],
+        vak: [[172, 256, 46, 28]],
+        t: { m: ['Zwarte, rechte snavel', 'Hij prikt ermee in het natte zand.'], w: ['Zwarte, rechte snavel', 'Hij prikt ermee in het natte zand.'] }
+      },
+      {
+        n: 'kop',
+        p: [286, 182],
+        z: [258, 205, 2.8],
+        vak: [[262, 196, 56, 44]],
+        t: { m: ['Roestbruine kop', 'Met donkere streepjes.'], w: ['Lichtgrijze kruin', 'Verder is zijn kop wit.'] }
+      },
+      {
+        n: 'borst',
+        p: [270, 350],
+        z: [290, 350, 2.4],
+        vak: [[290, 350, 58, 86]],
+        t: { m: ['Roestbruine borst met streepjes', 'Met een scherpe grens naar de witte buik.'], w: ['Sneeuwwitte borst', 'Zonder één streepje.'] }
+      },
+      {
+        n: 'schouder',
+        p: [372, 376],
+        z: [375, 350, 2.6],
+        vak: [[366, 348, 36, 58]],
+        t: {
+          m: ['Schouder met donkere vlekken', 'Elke veer heeft een lichte rand.'],
+          w: ['Zwarte schoudervlek', 'Die zit soms verstopt onder de veren.']
+        }
+      },
+      {
+        n: 'rug',
+        p: [510, 342],
+        z: [490, 340, 2.1],
+        vak: [[500, 340, 94, 58]],
+        t: { m: ['Bont gevlekte rug', 'Zwart, roest en wit door elkaar.'], w: ['Lichtgrijze rug', 'Bijna wit van een afstand.'] }
+      },
+      {
+        n: 'poten',
+        p: [424, 620],
+        z: [440, 610, 2.3],
+        vak: [[448, 606, 70, 82]],
+        t: { m: ['Zwarte poten met drie tenen', 'De achterteen ontbreekt.'], w: ['Zwarte poten met drie tenen', 'De achterteen ontbreekt.'] }
+      }
+    ],
+    les: () => plaatRij('drieteenstrandloper', ['tik w 5', 'kleed m', 'tik w 3', 'kop m', 'tik m 2', 'kleed w', 'kop w', 'tik w 4'])
+  },
+  zilverplevier: {
+    kl: { m: 'Zomer', w: 'Winter' },
+    kop: { m: 'Zwart gezicht met een witte band', w: 'Grijze kop met een zware snavel' },
+    heel: { m: ['Zomerkleed', 'Zwart, wit en zilver.'], w: ['Winterkleed', 'Grijs, met een lichte buik.'] },
+    uit: [235, 300, 280],
+    d: [
+      {
+        n: 'snavel',
+        p: [140, 276],
+        z: [170, 265, 2.8],
+        vak: [[156, 270, 44, 30]],
+        t: { m: ['Zware zwarte snavel', 'Groter dan bij de goudplevier.'], w: ['Zware zwarte snavel', 'Groter dan bij de goudplevier.'] }
+      },
+      {
+        n: 'kop',
+        p: [238, 208],
+        z: [220, 225, 2.8],
+        vak: [[226, 226, 54, 40]],
+        t: { m: ['Witte band over de kop', 'Die loopt door langs zijn hals.'], w: ['Grijs gevlekte kop', 'Met grote donkere ogen.'] }
+      },
+      {
+        n: 'borst',
+        p: [236, 380],
+        z: [250, 380, 2.4],
+        vak: [[250, 384, 58, 80]],
+        t: {
+          m: ['Pikzwarte borst', 'Het zwart loopt door tot op zijn buik.'],
+          w: ['Lichte borst met grijze vlekjes', 'In de zomer wordt die zwart.']
+        }
+      },
+      {
+        n: 'rug',
+        p: [440, 392],
+        z: [430, 390, 2.1],
+        vak: [[430, 384, 130, 58]],
+        t: { m: ['Rug vol zilveren spikkels', 'Zwart en wit door elkaar.'], w: ['Rug vol grijze spikkels', 'Zonder goud.'] }
+      },
+      {
+        n: 'flank',
+        p: [430, 484],
+        z: [400, 475, 2.3],
+        vak: [[424, 486, 84, 36]],
+        t: { m: ['Witte flank', 'In de vlucht zie je een zwarte oksel.'], w: ['Lichte flank', 'In de vlucht zie je een zwarte oksel.'] }
+      },
+      {
+        n: 'poten',
+        p: [390, 628],
+        z: [400, 620, 2.4],
+        vak: [[396, 620, 84, 70]],
+        t: { m: ['Donkergrijze poten', 'Hij rent, stopt en pikt.'], w: ['Donkergrijze poten', 'Hij rent, stopt en pikt.'] }
+      }
+    ],
+    les: () => plaatRij('zilverplevier', ['tik m 3', 'kleed w', 'tik m 2', 'kop w', 'tik m 1', 'kleed m', 'kop m', 'tik w 2'])
+  },
+  goudplevier: {
+    kl: { m: 'Zomer', w: 'Winter' },
+    kop: { m: 'Zwart gezicht met een witte band', w: 'Geelbruine kop' },
+    heel: { m: ['Zomerkleed', 'Zwart, wit en goud.'], w: ['Winterkleed', 'Geelbruin, met een witte buik.'] },
+    uit: [235, 300, 280],
+    d: [
+      {
+        n: 'snavel',
+        p: [146, 276],
+        z: [175, 265, 2.8],
+        vak: [[162, 270, 40, 28]],
+        t: { m: ['Kleine zwarte snavel', 'Kleiner dan bij de zilverplevier.'], w: ['Kleine zwarte snavel', 'Kleiner dan bij de zilverplevier.'] }
+      },
+      {
+        n: 'kop',
+        p: [238, 208],
+        z: [220, 225, 2.8],
+        vak: [[226, 226, 54, 40]],
+        t: { m: ['Witte band over de kop', 'Met gouden spikkels op de kruin.'], w: ['Geelbruine kop', 'Met een lichte wenkbrauw.'] }
+      },
+      {
+        n: 'borst',
+        p: [236, 380],
+        z: [250, 380, 2.4],
+        vak: [[250, 384, 58, 80]],
+        t: { m: ['Zwarte borst', 'Het zwart loopt door tot op zijn buik.'], w: ['Geelbruin gestreepte borst', 'In de zomer wordt die zwart.'] }
+      },
+      {
+        n: 'rug',
+        p: [440, 392],
+        z: [430, 390, 2.1],
+        vak: [[430, 384, 130, 58]],
+        t: { m: ['Rug vol gouden spikkels', 'Alsof er goud op gestrooid is.'], w: ['Rug vol gouden spikkels', 'Ook in de winter.'] }
+      },
+      {
+        n: 'flank',
+        p: [430, 484],
+        z: [400, 475, 2.3],
+        vak: [[424, 486, 84, 36]],
+        t: { m: ['Witte flank', 'Tussen het zwart en het goud.'], w: ['Witte flank', 'Ook zijn oksel is wit.'] }
+      },
+      {
+        n: 'poten',
+        p: [390, 628],
+        z: [400, 620, 2.4],
+        vak: [[396, 620, 84, 70]],
+        t: { m: ['Grijze poten', 'Hij rent, stopt en pikt.'], w: ['Grijze poten', 'Hij rent, stopt en pikt.'] }
+      }
+    ],
+    les: () => plaatRij('goudplevier', ['tik m 3', 'kleed w', 'tik m 2', 'kop w', 'tik w 2', 'kleed m', 'kop m', 'tik m 1'])
   }
 };

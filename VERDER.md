@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.42.0 (jagers in het open veld). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.43.0 (langs de vloedlijn). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.43.0
+
+Vijf nieuwe strandvogels met eigen platen: steenloper, kanoet, drieteenstrandloper, zilverplevier en goudplevier, elk in zomer- en winterkleed. Nieuw hoofdstuk "Langs de vloedlijn" (sleutel `zeewind`) met een eigen verhaal en als achtergrond een strand met branding. Tekeningen in `gereedschap/tekenen/soorten32.js`.
 
 ## Af in 5.42.0
 

@@ -158,6 +158,7 @@ function beukenbos(B, H2) {
   Object.assign(SOORT, {
     raaf: {
       ...KR,
+      schuif: [40, 0],
       decor: beukenbos,
       romp: KR.romp.map(([x, y]) => (y < 100 && x < 260 ? [x, y - 3] : x < 140 && y > 180 && y < 280 ? [x - 9, y] : [x, y])),
       ...snavelmaat(KR, [132, 143], 1.24),
@@ -186,12 +187,12 @@ function beukenbos(B, H2) {
         [140, 144]
       ],
       basis: [125, 112, 174],
-      staart: { van: [454, 456], naar: [700, 700], dik: 1.3, vork: -1 },
+      staart: { van: [454, 456], naar: [676, 684], dik: 1.3, vork: -1 },
       zit: c => {
         beuk(
           c,
           [
-            [-20, 590],
+            [-90, 590],
             [150, 606],
             [320, 606],
             [530, 616],

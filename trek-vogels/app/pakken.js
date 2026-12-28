@@ -32,5 +32,6 @@ const PAKKEN = {
   "trek-9328a832": "witgat oeverloper groenpootruiter kleineplevier regenwulp",
   "moeras-a10b653c": "roerdomp purperreiger waterral snor groterekarekiet",
   "jagers-43f8653b": "zeearend blauwekiekendief wespendief rodewouw velduil",
+  "zeewind-ea0bb60e": "steenloper kanoet drieteenstrandloper zilverplevier goudplevier",
   "extra-85ba15bf": "baardman"
 };
