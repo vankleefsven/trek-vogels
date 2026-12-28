@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.46.0 (avond op de hei). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.47.0 (mist boven de plas). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.47.0
+
+Vijf vogels met eigen platen in het hoofdstuk "Mist boven de plas" (sleutel `mistplas`, `soorten37.js`, achtergrond `ochtendplas`): kleine zwaan, wilde zwaan, krooneend, zomertaling en geoorde fuut (nog zonder geluid).
 
 ## Af in 5.46.0
 

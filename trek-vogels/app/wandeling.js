@@ -240,7 +240,12 @@ const WANDEL = (() => {
       boomleeuwerik: [0.42, 0.42],
       nachtzwaluw: [0.42, 0.5],
       klapekster: [0.42, 0.42],
-      sprinkhaanzanger: [0.42, 0.42]
+      sprinkhaanzanger: [0.42, 0.42],
+      kleinezwaan: [0.42, 0.42],
+      wildezwaan: [0.42, 0.42],
+      krooneend: [0.42, 0.46],
+      zomertaling: [0.42, 0.46],
+      geoordefuut: [0.42, 0.5]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */
