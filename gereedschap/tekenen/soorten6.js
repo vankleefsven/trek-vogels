@@ -2225,4 +2225,5 @@ Object.assign(SOORT, {
   });
   // ook voor de andere eenden
   Object.assign(HULP6, { lijf, golfjes, spiegelw, FLANK, reiger6: reiger });
+  Object.assign(HULP6, { futen6: futen });
 }

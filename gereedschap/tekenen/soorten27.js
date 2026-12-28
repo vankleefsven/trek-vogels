@@ -776,4 +776,5 @@ function zomeravond(B, H2) {
       return k;
     })()
   });
+  Object.assign(HULP6, { zilver27: zilver });
 }

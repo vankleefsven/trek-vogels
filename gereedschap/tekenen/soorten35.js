@@ -849,4 +849,5 @@ function openzee(B, H2) {
       })
     )
   });
+  Object.assign(HULP6, { ZEE35: ZEE });
 }

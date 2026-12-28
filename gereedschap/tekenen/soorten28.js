@@ -1029,4 +1029,16 @@ function vorst(B, H2) {
     })
   });
   Object.assign(HULP6, { dod28: dod });
+  Object.assign(HULP6, {
+    ZAAG28: ZAAG,
+    kopvorm28: kopvorm,
+    grijsbeest28: grijsbeest,
+    glans28: glans,
+    kuif28: kuif,
+    zijde28: zijde,
+    schouder28: schouder,
+    KOP28: KOP,
+    KONT28: KONT,
+    BORST28: BORST
+  });
 }

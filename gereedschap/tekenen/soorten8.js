@@ -1798,5 +1798,6 @@ const lepel = (a, b, maat = 1) => {
     m: stork({ wit: '#f6f3ec', zwart: '#1d1c22', glans: '#46425a', snavel: ['#e2452e', '#b92f1f'], poot: '#cf4a36', bef: 1 }),
     j: stork({ wit: '#f2eee5', zwart: '#2f2823', glans: '#5d5046', snavel: ['#a5604a', '#6f3b2f'], punt: '#241d1c', poot: '#b0705c' })
   });
+  Object.assign(HULP6, { stork8: stork, OO8: OO });
 }
 SOORT.watersnip.kleed.j.vorm = { ...SOORT.watersnip.kleed.j.vorm, ...snavelmaat(SOORT.watersnip.kleed.j.vorm, [246, 312], 0.8) };

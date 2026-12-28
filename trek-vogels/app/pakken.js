@@ -38,5 +38,7 @@ const PAKKEN = {
   "noordzee-cdc0d838": "eider janvangent zeekoet alk drieteenmeeuw",
   "stillehei-e4373b14": "echtetapuit boomleeuwerik nachtzwaluw klapekster sprinkhaanzanger",
   "mistplas-9d9e6eaf": "kleinezwaan wildezwaan krooneend zomertaling geoordefuut",
+  "modder-c8a6d4f8": "zwarteruiter bosruiter krombek kleinestrandloper strandplevier",
+  "bui-28dd6305": "zwartkopmeeuw dwergmeeuw geelpootmeeuw noordsestern grotejager",
   "extra-85ba15bf": "baardman"
 };

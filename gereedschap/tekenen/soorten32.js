@@ -767,4 +767,5 @@ function vloedlijn(B, H2) {
     })
   });
   void ST9;
+  Object.assign(HULP6, { snav32: snav, schelpen32: schelpen, veeg32: veeg });
 }

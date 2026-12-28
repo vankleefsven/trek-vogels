@@ -629,4 +629,5 @@ function plasdras(B, H2) {
     m: rw({}),
     j: rw({ schub: '#4b3a2c', zoom: '#d9bb86', zd: 0.3, wang: '#d9c19a', hals: '#d9c097', borst: '#dcc59b', sn: 760 })
   });
+  Object.assign(HULP6, { loper29: loper, bek29: bek, hoog29: hoog, poten29: poten, POL29: POL, stipjes29: stipjes, RUGT29: RUGT });
 }

@@ -428,4 +428,5 @@ function branding(B, H2) {
       return k;
     })()
   });
+  Object.assign(HULP6, { mantelj26: mantelj, strandpaal26: strandpaal, snavelpunt26: snavelpunt });
 }

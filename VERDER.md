@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.47.0 (mist boven de plas). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.48.0 (op doorreis en voor de bui). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.48.0
+
+Tien vogels met eigen platen in twee hoofdstukken: "Modder aan je poten" (sleutel `modder`, `soorten38.js`, achtergrond `nazomerplas`) met zwarte ruiter, bosruiter, krombekstrandloper, kleine strandloper en strandplevier, en "Vlak voor de bui" (sleutel `bui`, `soorten39.js`, achtergrond `buienzee`) met zwartkopmeeuw, dwergmeeuw, geelpootmeeuw, noordse stern en grote jager. Vijf daarvan zijn nog zonder geluid.
 
 ## Af in 5.47.0
 
