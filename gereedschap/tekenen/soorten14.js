@@ -899,4 +899,5 @@
     })
   });
   Object.assign(HULP6, { GANS, GANSHALS, dunner, hoog, randen, RUG14: RUG, ZIJ14: ZIJ });
+  Object.assign(HULP6, { zwaan14: zwaan });
 }

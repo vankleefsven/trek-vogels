@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.45.0 (op open zee). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.46.0 (avond op de hei). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.46.0
+
+Vijf heivogels met eigen platen in het hoofdstuk "Avond op de hei" (sleutel `stillehei`, `soorten36.js`, achtergrond `avondhei`): tapuit (id `echtetapuit`, want `tapuit` is de roodborsttapuit), boomleeuwerik, nachtzwaluw, klapekster en sprinkhaanzanger.
 
 ## Af in 5.45.0
 

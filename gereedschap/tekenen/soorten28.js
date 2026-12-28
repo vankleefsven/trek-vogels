@@ -1028,4 +1028,5 @@ function vorst(B, H2) {
       onder: ['#d3b88c', '#b09468']
     })
   });
+  Object.assign(HULP6, { dod28: dod });
 }

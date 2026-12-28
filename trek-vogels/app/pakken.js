@@ -36,5 +36,6 @@ const PAKKEN = {
   "beuk-2abac701": "raaf houtsnip fluiter kleinebontespecht middelstebontespecht",
   "kleur-65c6f92f": "bijeneter hop draaihals zomertortel grauweklauwier",
   "noordzee-cdc0d838": "eider janvangent zeekoet alk drieteenmeeuw",
+  "stillehei-e4373b14": "echtetapuit boomleeuwerik nachtzwaluw klapekster sprinkhaanzanger",
   "extra-85ba15bf": "baardman"
 };
