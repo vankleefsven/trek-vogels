@@ -33,5 +33,7 @@ const PAKKEN = {
   "moeras-a10b653c": "roerdomp purperreiger waterral snor groterekarekiet",
   "jagers-43f8653b": "zeearend blauwekiekendief wespendief rodewouw velduil",
   "zeewind-ea0bb60e": "steenloper kanoet drieteenstrandloper zilverplevier goudplevier",
+  "beuk-2abac701": "raaf houtsnip fluiter kleinebontespecht middelstebontespecht",
+  "kleur-65c6f92f": "bijeneter hop draaihals zomertortel grauweklauwier",
   "extra-85ba15bf": "baardman"
 };

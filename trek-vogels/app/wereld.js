@@ -37,8 +37,6 @@ const OUDLAND = {
 const OUDSOORT = {
   // Nederlandse vogels die nog getekend moeten worden
   // vogels uit andere landen
-  bijeneter: 'Bijeneter',
-  hop: 'Hop',
   scharrelaar: 'Scharrelaar',
   grijzewouw: 'Grijze wouw',
   valegier: 'Vale gier',

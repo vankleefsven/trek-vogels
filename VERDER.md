@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.43.0 (langs de vloedlijn). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.44.0 (oude beuken en zomergasten). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.44.0
+
+Tien nieuwe vogels met eigen platen, in twee hoofdstukken. "Onder de oude beuken" (sleutel `beuk`, `soorten33.js`): raaf, houtsnip, fluiter, kleine en middelste bonte specht. "Kleuren van de zomer" (sleutel `kleur`, `soorten34.js`): bijeneter, hop, draaihals, zomertortel en grauwe klauwier. De keuring controleert nu ook of elk verhaal een bestaand beeld toont.
 
 ## Af in 5.43.0
 
