@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.51.0 (Tien nieuwe vogels: rovers en verstoppers). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.52.0 (Tien nieuwe vogels: bijzondere watervogels en storm bij de pier). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.52.0
+
+Tien nieuwe getekende vogels: bijzondere eenden en ganzen, zoals de mandarijneend en de roodhalsgans, en vogels bij de pier, zoals de noordse stormvogel en de paarse strandloper.
 
 ## Af in 5.51.0
 

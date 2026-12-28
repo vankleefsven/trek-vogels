@@ -44,7 +44,7 @@ const DECOR = {
   steenloper: ['steenloper', 'kanoet', 'drieteenstrandloper', 'zilverplevier', 'goudplevier'],
   raaf: ['raaf', 'houtsnip', 'fluiter', 'kleinebontespecht', 'middelstebontespecht'],
   bijeneter: ['bijeneter', 'hop', 'draaihals', 'zomertortel', 'grauweklauwier'],
-  eider: ['eider', 'janvangent', 'zeekoet', 'alk', 'drieteenmeeuw'],
+  eider: ['eider', 'janvangent', 'zeekoet', 'alk', 'drieteenmeeuw', 'ijseend'],
   echtetapuit: ['echtetapuit', 'boomleeuwerik', 'nachtzwaluw', 'klapekster', 'sprinkhaanzanger'],
   kleinezwaan: ['kleinezwaan', 'wildezwaan', 'krooneend', 'zomertaling', 'geoordefuut'],
   zwarteruiter: ['zwarteruiter', 'bosruiter', 'krombek', 'kleinestrandloper', 'strandplevier'],
@@ -54,7 +54,9 @@ const DECOR = {
   braamsluiper: ['braamsluiper', 'cettiszanger', 'graszanger', 'buidelmees', 'kanarie'],
   sneeuwgors: ['sneeuwgors', 'strandleeuwerik', 'frater', 'oeverpieper', 'barmsijs'],
   zwartewouw: ['zwartewouw', 'grauwekiekendief', 'ruigpootbuizerd', 'smelleken', 'roodpootvalk'],
-  porseleinhoen: ['porseleinhoen', 'kwartelkoning', 'bokje', 'waterpieper', 'beflijster']
+  porseleinhoen: ['porseleinhoen', 'kwartelkoning', 'bokje', 'waterpieper', 'beflijster'],
+  mandarijneend: ['mandarijneend', 'witoogeend', 'kleinerietgans', 'roodhalsgans'],
+  stormvogel: ['stormvogel', 'kleinejager', 'grotezeeeend', 'parelduiker', 'paarsestrandloper']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
 const rietSrc = id => media(rietVan(id), `${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`);

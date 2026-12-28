@@ -29,7 +29,7 @@ const { chromium } = require('playwright'),
           'soorten10.js',
           'soorten11.js',
           'soorten12.js',
-          'soorten13.js', 'soorten14.js', 'soorten15.js', 'soorten16.js', 'soorten17.js', 'soorten18.js', 'soorten19.js', 'soorten20.js', 'soorten21.js', 'soorten22.js', 'soorten23.js', 'soorten24.js', 'soorten25.js', 'soorten26.js', 'soorten27.js', 'soorten28.js', 'soorten29.js', 'soorten30.js', 'soorten31.js', 'soorten32.js', 'soorten33.js', 'soorten34.js', 'soorten35.js', 'soorten36.js', 'soorten37.js', 'soorten38.js', 'soorten39.js', 'soorten40.js', 'soorten41.js', 'soorten42.js', 'soorten43.js', 'soorten44.js', 'soorten45.js', 'soorten46.js', 'soorten47.js',
+          'soorten13.js', 'soorten14.js', 'soorten15.js', 'soorten16.js', 'soorten17.js', 'soorten18.js', 'soorten19.js', 'soorten20.js', 'soorten21.js', 'soorten22.js', 'soorten23.js', 'soorten24.js', 'soorten25.js', 'soorten26.js', 'soorten27.js', 'soorten28.js', 'soorten29.js', 'soorten30.js', 'soorten31.js', 'soorten32.js', 'soorten33.js', 'soorten34.js', 'soorten35.js', 'soorten36.js', 'soorten37.js', 'soorten38.js', 'soorten39.js', 'soorten40.js', 'soorten41.js', 'soorten42.js', 'soorten43.js', 'soorten44.js', 'soorten45.js', 'soorten46.js', 'soorten47.js', 'soorten48.js', 'soorten49.js',
           'decor.js'
         ]
           .map(lees)

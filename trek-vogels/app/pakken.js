@@ -46,5 +46,7 @@ const PAKKEN = {
   "sneeuw-13f6c975": "sneeuwgors strandleeuwerik frater oeverpieper barmsijs",
   "rovers-ac889672": "zwartewouw grauwekiekendief ruigpootbuizerd smelleken roodpootvalk",
   "stiekem-ade7bd28": "porseleinhoen kwartelkoning bokje waterpieper beflijster",
+  "bijzonder-9436a903": "mandarijneend ijseend witoogeend kleinerietgans roodhalsgans",
+  "pier-aaa96b3e": "stormvogel kleinejager grotezeeeend parelduiker paarsestrandloper",
   "extra-85ba15bf": "baardman"
 };

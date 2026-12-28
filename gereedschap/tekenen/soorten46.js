@@ -1,6 +1,6 @@
 // Zesenveertigste groep, bijzonder op het water: mandarijneend, ijseend, witoogeend, kleine rietgans en roodhalsgans.
 // Achtergrond: een parkvijver in de herfst, met goudgele bomen die in het water spiegelen.
-function parkvijver(B, H2) {
+function parkvijver(B, H2, lente) {
   const k = document.createElement('canvas');
   k.width = B;
   k.height = H2;
@@ -9,11 +9,13 @@ function parkvijver(B, H2) {
     h = 0.42 * H2;
   zaad = 4603;
   const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#dfe3d6');
-  g.addColorStop(1, '#f3e4c0');
+  g.addColorStop(0, lente ? '#bcd6de' : '#dfe3d6');
+  g.addColorStop(1, lente ? '#edf0da' : '#f3e4c0');
   c.fillStyle = g;
   c.fillRect(0, 0, B, h + 2);
-  const KLEUR = ['#d9a24a', '#c98a3c', '#e3bb62', '#a9a458', '#8f9a58', '#b8703a'];
+  const KLEUR = lente
+    ? ['#9dbb6a', '#86a95a', '#b4c97e', '#76995a', '#eec3cb', '#e3a9b6']
+    : ['#d9a24a', '#c98a3c', '#e3bb62', '#a9a458', '#8f9a58', '#b8703a'];
   // boomkronen, met hun spiegelbeeld in het water
   const kronen = (spiegel, waas) => {
     c.filter = `blur(${waas * s}px)`;
@@ -34,7 +36,7 @@ function parkvijver(B, H2) {
   };
   kronen(0, 11);
   const w = c.createLinearGradient(0, h, 0, H2);
-  w.addColorStop(0, '#a7a57e');
+  w.addColorStop(0, lente ? '#a3b893' : '#a7a57e');
   w.addColorStop(0.3, '#8fa09a');
   w.addColorStop(1, '#5f7f84');
   c.fillStyle = w;

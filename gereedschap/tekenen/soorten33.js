@@ -850,4 +850,5 @@ function beukenbos(B, H2) {
       streep: '#5a4b3e'
     })
   });
+  Object.assign(HULP6, { fluit33: fluit });
 }
