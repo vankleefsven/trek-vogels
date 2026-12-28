@@ -1439,6 +1439,7 @@ const lepel = (a, b, maat = 1) => {
         }
       }
     };
+  Object.assign(HULP6, { HALSS8: HALSS, FLANKS8: FLANKS, kopstreep8: kopstreep, bandjes8: bandjes });
   Object.assign(SOORT.watersnip.kleed, {
     m: {
       dons: 0.86,

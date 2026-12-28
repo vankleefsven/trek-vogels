@@ -337,4 +337,5 @@ function buienzee(B, H2) {
       n: 160
     })
   });
+  Object.assign(HULP6, { jager39: jager, maat39: maat });
 }

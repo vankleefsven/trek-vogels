@@ -655,7 +655,7 @@ function ochtendriet(B, H2) {
       // zwarte streepjes op kruin en nek
       for (let i = 0; i < 150; i++) {
         const t = R();
-        pluk(c, 186 + t * 84 + rr(-8, 8), 128 + t * t * 86 + rr(-8, 10), 0.3 + t * 0.9, rr(9, 15), hex(o.zwart), 0.62, 1.2, 3, 0.2);
+        pluk(c, 186 + t * 84 + rr(-8, 8), 128 + t * t * 86 + rr(-8, 10), 0.3 + t * 0.9, rr(9, 15), hex(o.pet || o.zwart), 0.62, 1.2, 3, 0.2);
       }
     },
     over: c => {
@@ -684,6 +684,7 @@ function ochtendriet(B, H2) {
     staart: { kl: '#3a2d20', rand: o.rug, buiten: '#f0ede4' },
     poot: o.poot
   });
+  Object.assign(HULP6, { ral30: ral, FL30: FL });
   Object.assign(SOORT.waterral.kleed, {
     m: ral({
       kruin: '#6b5434',

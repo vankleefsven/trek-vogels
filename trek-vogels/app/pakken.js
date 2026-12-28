@@ -44,5 +44,7 @@ const PAKKEN = {
   "reigers-388b55cf": "kleinezilverreiger koereiger kwak woudaap zwarteooievaar",
   "struik-04ff6958": "braamsluiper cettiszanger graszanger buidelmees kanarie",
   "sneeuw-13f6c975": "sneeuwgors strandleeuwerik frater oeverpieper barmsijs",
+  "rovers-ac889672": "zwartewouw grauwekiekendief ruigpootbuizerd smelleken roodpootvalk",
+  "stiekem-ade7bd28": "porseleinhoen kwartelkoning bokje waterpieper beflijster",
   "extra-85ba15bf": "baardman"
 };

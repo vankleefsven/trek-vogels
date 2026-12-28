@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.50.0 (Tien nieuwe vogels: sneeuw en struiken). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.51.0 (Tien nieuwe vogels: rovers en verstoppers). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.51.0
+
+Tien nieuwe getekende vogels: zeldzame rovers, zoals de ruigpootbuizerd en de roodpootvalk, en verstoppers uit het natte gras, zoals het bokje en de kwartelkoning.
 
 ## Af in 5.50.0
 

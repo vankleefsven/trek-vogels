@@ -776,4 +776,5 @@ function ochtend(B, H2) {
     })
   });
   SOORT.bergeend.kleed.j.vlek = SOORT.casarca.kleed.j.vlek;
+  Object.assign(HULP6, { pennen22: pennen, spikkel22: spikkel });
 }

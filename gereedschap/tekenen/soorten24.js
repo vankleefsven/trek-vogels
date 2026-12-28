@@ -575,4 +575,5 @@ function winterpolder(B, H2) {
       bek: {}
     })
   });
+  Object.assign(HULP6, { grijs24: grijs, zwartg24: zwartg, snavelband24: snavelband, hals24: hals, bek24: bek, laag24: laag, KRAAGR24: KRAAGR });
 }

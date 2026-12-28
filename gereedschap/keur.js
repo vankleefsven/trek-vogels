@@ -32,6 +32,9 @@ if (require.main === module) {
   const UITLEG = vm.runInContext(`${lees('uitleg.js')}\n;UITLEG`, c);
   for (const u in UITLEG)
     for (const [id, kleed, , kop] of UITLEG[u].d || []) if (!FOTOS[id]?.[kleed]) fout.push(`verhaal ${u} "${kop}": geen los beeld van ${id}-${kleed}`);
+  // elke achtergrond moet als los beeld bestaan
+  const DECOR = vm.runInContext(`(${lees('plaat.js').match(/const DECOR = (\{[\s\S]*?\n\});/)[1]})`, c);
+  for (const k of [...Object.keys(DECOR), 'baardman', 'roodborst']) if (!fs.existsSync(`${B}fotos/${k}-riet.webp`)) fout.push(`${k}-riet.webp ontbreekt`);
   if (fout.length) {
     console.error(fout.join('\n'));
     process.exit(1);

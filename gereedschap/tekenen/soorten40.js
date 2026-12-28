@@ -731,4 +731,5 @@ function winterzee(B, H2) {
       staart: { kl: '#41352d', rand: '#6d5b4d', buiten: '#41352d' }
     }
   });
+  Object.assign(HULP6, { duiker40: duiker, strepenlijn40: strepenlijn, fuutvorm40: fuutvorm });
 }
