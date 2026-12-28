@@ -52,5 +52,7 @@ const PAKKEN = {
   "exoot-a567c281": "zwartezwaan indischegans flamingo alexanderparkiet stekelstaart",
   "lelie-96cb55d9": "witwangstern witvleugelstern reuzenstern lachstern grauwefranjepoot",
   "verzee-e2809f32": "papegaaiduiker kleinealk ijsduiker middelstejager rossefranjepoot",
+  "duinvallei-bf3a31ef": "grotepieper duinpieper roodkeelpieper citroenkwikstaart rozespreeuw",
+  "nevelvlakte-c117a703": "korhoen bontekraai slangenarend griel morinelplevier",
   "extra-85ba15bf": "baardman"
 };
