@@ -42,5 +42,7 @@ const PAKKEN = {
   "bui-28dd6305": "zwartkopmeeuw dwergmeeuw geelpootmeeuw noordsestern grotejager",
   "winterzee-bc2985d7": "roodkeelduiker kuifduiker roodhalsfuut middelstezaagbek zwartezeeeend",
   "reigers-388b55cf": "kleinezilverreiger koereiger kwak woudaap zwarteooievaar",
+  "struik-04ff6958": "braamsluiper cettiszanger graszanger buidelmees kanarie",
+  "sneeuw-13f6c975": "sneeuwgors strandleeuwerik frater oeverpieper barmsijs",
   "extra-85ba15bf": "baardman"
 };

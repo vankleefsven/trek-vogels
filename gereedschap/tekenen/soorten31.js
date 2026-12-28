@@ -383,7 +383,7 @@ function openland(B, H2) {
     k.over = (c, e) => {
       over(c, e);
       // de diepe vork: een paar lange buitenste staartveren naast de kortere middelste
-      for (const [a, b, w] of [
+      for (const [a, b, w] of o.vork || [
         [[516, 484], [668, 640], 15],
         [[514, 490], [692, 664], 15],
         [[510, 496], [716, 690], 15],
@@ -496,4 +496,5 @@ function openland(B, H2) {
     })
   });
   void basis12;
+  Object.assign(HULP6, { wouw31: wouw, snav31: snav });
 }

@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.49.0 (reigers en wintervogels op zee). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.50.0 (Tien nieuwe vogels: sneeuw en struiken). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.50.0
+
+Tien nieuwe getekende vogels: gasten uit de kou, zoals de sneeuwgors en de strandleeuwerik, en geheimzinnige zangers uit de struiken, zoals de buidelmees.
 
 ## Af in 5.49.0
 

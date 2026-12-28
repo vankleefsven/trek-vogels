@@ -973,12 +973,12 @@ function akker(B, H2) {
         [o.baard, 7.5, 0.8]
       );
       vlekjes(c, ROOD, {
-        n: o.vn || 70,
+        n: o.vn ?? 70,
         br: o.vb || 19,
         stap: o.vs || 30,
-        lang: (x, y) => (y < 330 ? o.vl || 17 : 13),
+        lang: (x, y) => (y < 330 ? o.vl || 17 : o.vl2 || 13),
         dik: o.vd || 3,
-        kl: '#33241b',
+        kl: o.vk || '#33241b',
         a: 0.72,
         richting: e.richting,
         M: e.M
@@ -1016,7 +1016,11 @@ function akker(B, H2) {
             o.rug,
             o.zoom,
             0.12,
-            o.dwars ? t => (Math.sin(t * 15 + 1) > 0.3 ? hex(o.dwars) : null) : (t, s) => (t > 0.62 && t < 0.86 ? hex('#2a1c16') : null)
+            o.dwars
+              ? t => (Math.sin(t * 15 + 1) > 0.3 ? hex(o.dwars) : null)
+              : o.effen
+                ? null
+                : (t, s) => (t > 0.62 && t < 0.86 ? hex('#2a1c16') : null)
           ]
         }
       );
@@ -1562,5 +1566,19 @@ function akker(B, H2) {
     v: vis({ ...VISK, rug: '#5b4634', zoom: '#7b6550', iris: '#f0c32c', bn: 54, ba: 0.62 }),
     j: vis({ ...VISK, borst: '#f6ecd8', rug: '#59442f', zoom: '#ecdcb8', zd: 0.26, iris: '#e08a2e', bn: 38, ba: 0.46 })
   });
-  Object.assign(HULP6, { sper, rijen, broek12: broek, frons, huid, vlekjes12: vlekjes, basis12, rveld, slecht12: slecht, buiz12: buiz });
+  Object.assign(HULP6, {
+    sper,
+    rijen,
+    broek12: broek,
+    frons,
+    huid,
+    vlekjes12: vlekjes,
+    basis12,
+    rveld,
+    slecht12: slecht,
+    buiz12: buiz,
+    toren12: toren,
+    banden12: banden,
+    HALM12: halmen
+  });
 }
