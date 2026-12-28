@@ -1108,6 +1108,7 @@ const lepel = (a, b, maat = 1) => {
       w: o.w,
       staart: o.staart
     });
+  Object.assign(HULP6, { dief8: dief });
   Object.assign(SOORT.kiekendief.kleed, {
     m: dief({
       kruin: '#dcc598',

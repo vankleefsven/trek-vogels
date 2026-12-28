@@ -193,6 +193,7 @@ function ochtendriet(B, H2) {
       ],
       basis: [161, 181, 211],
       staart: { van: [566, 340], naar: [660, 288], dik: 1.1 },
+      band: '#a8745c',
       kleed: {}
     },
     snor: { ...KK, ...snav(KK, [150, 158], 0.94, 0.96), decor: ochtendriet, poot: '#a5886e', kleed: {} },
@@ -599,6 +600,7 @@ function ochtendriet(B, H2) {
   ];
   const ral = o => ({
     dons: o.dons || 0.92,
+    vorm: o.vorm,
     veld: [
       [190, 134, o.kruin, 1.4],
       [236, 140, o.kruin, 1.3],
@@ -704,6 +706,7 @@ function ochtendriet(B, H2) {
       poot: '#a8745c'
     }),
     j: ral({
+      vorm: { band: '#a28468' },
       dons: 1.06,
       kruin: '#75603f',
       kop: '#b3a488',

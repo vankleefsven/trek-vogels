@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.39.0 (duikers in de winter). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.40.0 (vogels op doorreis). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.40.0
+
+Vijf nieuwe steltlopers met eigen platen: witgat, oeverloper, groenpootruiter, kleine plevier en regenwulp. Nieuw hoofdstuk "Op doorreis" (sleutel `trek`) met een eigen verhaal en als achtergrond een plas in een drassig weiland. Tekeningen in `gereedschap/tekenen/soorten29.js`.
 
 ## Af in 5.39.0
 

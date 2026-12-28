@@ -1562,5 +1562,5 @@ function akker(B, H2) {
     v: vis({ ...VISK, rug: '#5b4634', zoom: '#7b6550', iris: '#f0c32c', bn: 54, ba: 0.62 }),
     j: vis({ ...VISK, borst: '#f6ecd8', rug: '#59442f', zoom: '#ecdcb8', zd: 0.26, iris: '#e08a2e', bn: 38, ba: 0.46 })
   });
-  Object.assign(HULP6, { sper, rijen, broek12: broek, frons, huid, vlekjes12: vlekjes, basis12, rveld, slecht12: slecht });
+  Object.assign(HULP6, { sper, rijen, broek12: broek, frons, huid, vlekjes12: vlekjes, basis12, rveld, slecht12: slecht, buiz12: buiz });
 }

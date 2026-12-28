@@ -1311,6 +1311,7 @@ function schemer(B, H2) {
     }),
     staart: { kl: o.zoom, buiten: o.zoom, rand: o.zoom, kleurT: t => (Math.sin(t * 44) > 0.4 ? hex(o.streep) : null) }
   });
+  Object.assign(HULP6, { oor13: oor });
   Object.assign(SOORT.ransuil.kleed, {
     m: oor({
       kruin: '#9a7a54',
