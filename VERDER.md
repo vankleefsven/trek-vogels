@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.52.0 (Tien nieuwe vogels: bijzondere watervogels en storm bij de pier). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.53.0 (Dwaalgasten in de duindoorn en exoten in het park). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.53.0
+
+Twee nieuwe hoofdstukken: Dwaalgasten in de duindoorn (bladkoning, roodmus, roodkopklauwier, grauwe gors en ortolaan) en Exoten in het park (zwarte zwaan, Indische gans, flamingo, grote alexanderparkiet en rosse stekelstaart).
 
 ## Af in 5.52.0
 

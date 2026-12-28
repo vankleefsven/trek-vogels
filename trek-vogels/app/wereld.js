@@ -49,7 +49,6 @@ const OUDSOORT = {
   rotslijster: 'Blauwe rotslijster',
   heremiet: 'Heremietibis',
   marmereend: 'Marmereend',
-  flamingo: 'Europese flamingo',
   diadeem: 'Diadeemroodstaart',
   tjagra: 'Zwartkruintjagra',
   buulbuul: 'Grauwe buulbuul',

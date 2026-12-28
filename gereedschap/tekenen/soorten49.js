@@ -351,12 +351,12 @@ function lentevijver(B, H2) {
       [232, 124]
     ]),
     BAR2 = q([
-      [256, 150],
-      [270, 144],
-      [286, 146],
-      [288, 158],
-      [276, 164],
-      [260, 162]
+      [242, 160],
+      [258, 150],
+      [286, 142],
+      [290, 156],
+      [274, 162],
+      [254, 169]
     ]),
     STREEPH = q([
       [226, 196],
@@ -454,7 +454,7 @@ function lentevijver(B, H2) {
     };
     k.staart = { kl: o.kl, rand: o.rand };
     k.over = c =>
-      dekveren(c, OO8, { lang: 64, br: 15, rijen: 6, u: [-0.06, 0.6], v: [-30, 34], kl: () => [mixs(o.kl, o.schaduw, R() * 0.4), o.rand, 0.2] });
+      dekveren(c, OO8, { lang: 64, br: 15, rijen: 6, u: [-0.06, 0.6], v: [-30, 6], kl: () => [mixs(o.kl, o.schaduw, R() * 0.4), o.rand, 0.2] });
     return k;
   };
   Object.assign(FO.kleed, {

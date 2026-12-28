@@ -48,5 +48,7 @@ const PAKKEN = {
   "stiekem-ade7bd28": "porseleinhoen kwartelkoning bokje waterpieper beflijster",
   "bijzonder-9436a903": "mandarijneend ijseend witoogeend kleinerietgans roodhalsgans",
   "pier-aaa96b3e": "stormvogel kleinejager grotezeeeend parelduiker paarsestrandloper",
+  "doorn-4863c108": "bladkoning roodmus roodkopklauwier grauwegors ortolaan",
+  "exoot-a567c281": "zwartezwaan indischegans flamingo alexanderparkiet stekelstaart",
   "extra-85ba15bf": "baardman"
 };
