@@ -30,5 +30,6 @@ const PAKKEN = {
   "strand-ae227dc9": "spotvogel bosrietzanger boomvalk grotezilverreiger dwergstern",
   "ijs-8c9978b3": "nonnetje grotezaagbek brilduiker topper dodaars",
   "trek-9328a832": "witgat oeverloper groenpootruiter kleineplevier regenwulp",
+  "moeras-a10b653c": "roerdomp purperreiger waterral snor groterekarekiet",
   "extra-85ba15bf": "baardman"
 };

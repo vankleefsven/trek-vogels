@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.40.0 (vogels op doorreis). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.41.0 (verstopt in het riet). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.41.0
+
+Vijf nieuwe moerasvogels met eigen platen: roerdomp, purperreiger, waterral, snor en grote karekiet. Nieuw hoofdstuk "Verstopt in het riet" (sleutel `moeras`) met een eigen verhaal en als achtergrond een rietkraag in de ochtendnevel. Tekeningen in `gereedschap/tekenen/soorten30.js`.
 
 ## Af in 5.40.0
 
