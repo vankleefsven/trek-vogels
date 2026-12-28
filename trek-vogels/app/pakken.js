@@ -40,5 +40,7 @@ const PAKKEN = {
   "mistplas-9d9e6eaf": "kleinezwaan wildezwaan krooneend zomertaling geoordefuut",
   "modder-c8a6d4f8": "zwarteruiter bosruiter krombek kleinestrandloper strandplevier",
   "bui-28dd6305": "zwartkopmeeuw dwergmeeuw geelpootmeeuw noordsestern grotejager",
+  "winterzee-bc2985d7": "roodkeelduiker kuifduiker roodhalsfuut middelstezaagbek zwartezeeeend",
+  "reigers-388b55cf": "kleinezilverreiger koereiger kwak woudaap zwarteooievaar",
   "extra-85ba15bf": "baardman"
 };

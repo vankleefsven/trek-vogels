@@ -889,4 +889,5 @@
     })
   });
   Object.assign(HULP6, { RIETZIT, rietlijn: lijntje, rietz15: rietz });
+  Object.assign(HULP6, { zwmees15: zwmees });
 }

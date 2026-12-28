@@ -49,8 +49,7 @@ function reigerhoek(B, H2) {
     BR = SOORT.blauwereiger,
     ZR = SOORT.grotezilverreiger,
     RD = SOORT.roerdomp,
-    OV = SOORT.ooievaar,
-    zwartg = '#22252c';
+    OV = SOORT.ooievaar;
   // snavel vanaf de basis: f = lengte, g = dikte
   const maat = (V, [bx, by], f, g) => {
     const q = ([x, y]) => [bx + (x - bx) * f, by + (y - by) * g];
@@ -61,32 +60,107 @@ function reigerhoek(B, H2) {
       basis: [V.basis[0], by + (V.basis[1] - by) * g, by + (V.basis[2] - by) * g]
     };
   };
-  // zwarte poten met gele tenen
-  const sokken = y0 => (c, kl) => {
-    for (const [a, b, k] of [
-      [0, y0, kl],
-      [y0, 800, hex('#e6bf38')]
-    ]) {
-      c.save();
+  // een oever van gras en modder om op te staan
+  const OEVER = kl => c => {
+    zaad = 77;
+    rietkant(
+      c,
+      [
+        [716, 110, 11, 22],
+        [768, 220, 10, 10],
+        [28, 330, 10, -14]
+      ],
+      690
+    );
+    const g = c.createLinearGradient(0, 690, 0, 800);
+    g.addColorStop(0, kl[0]);
+    g.addColorStop(1, kl[1]);
+    c.fillStyle = g;
+    c.beginPath();
+    c.moveTo(-10, 716);
+    c.bezierCurveTo(140, 690, 300, 700, 430, 694);
+    c.bezierCurveTo(580, 688, 700, 706, 810, 690);
+    c.lineTo(810, 810);
+    c.lineTo(-10, 810);
+    c.closePath();
+    c.fill();
+    for (let i = 0; i < 900; i++) {
+      const x = rr(-10, 810),
+        y = rr(708, 800);
+      c.fillStyle = css(hex(kl[2 + ((R() * 3) | 0)]), rr(0.2, 0.6));
       c.beginPath();
-      c.rect(0, a, 800, b - a);
-      c.clip();
-      BR.voet(c, k, BR);
-      c.restore();
+      c.ellipse(x, y, rr(2, 9), rr(0.8, 2.4), 0, 0, 7);
+      c.fill();
+    }
+    for (let i = 0; i < 150; i++) {
+      const x = R() < 0.6 ? rr(520, 810) : rr(-10, 300);
+      pluk(c, x, 704 + rr(-4, 90), -1.57 + rr(-0.4, 0.4), rr(16, 46), hex(['#8a9c50', '#a5ad5e', '#74893f'][(R() * 3) | 0]), 0.85, 2.2, 5, 0.2);
     }
   };
+  const MODDER = OEVER(['#8f7c58', '#6f5f43', '#a8946c', '#5f5139', '#bba77e']),
+    WEITJE = OEVER(['#8fa055', '#6d8142', '#a4b266', '#5f7439', '#b9bf78']);
+  // poten op de oever; tenen in een eigen kleur kan
+  const poten41 = (V, d, teen) => (c, kl) => {
+    const t2 = teen && hex(teen);
+    for (const [a, b, p, w, ver] of [
+      [V[0], [V[0] + 20, 592], [V[0] + 6, 716], d, 1],
+      [V[1], [V[1] + 10, 596], [V[1] - 6, 734], d * 1.04, 0]
+    ]) {
+      stelt(c, [[a, 470], b, p], kl, w, { ver, gras: teen ? 1 : 0, teen: 1.15 });
+      if (!teen) continue;
+      const k = ver ? t2.map(v => v * 0.82) : t2,
+        [x, y] = p;
+      for (const [dx, dy] of [
+        [26, 6],
+        [-34, 15],
+        [-54, 6],
+        [-46, -5]
+      ])
+        buis(
+          c,
+          [
+            [x + 1, y - 3],
+            [x + dx * 0.5, y - 5 + dy * 0.45],
+            [x + dx, y + dy]
+          ],
+          w * 0.86,
+          w * 0.5,
+          k
+        );
+      buis(
+        c,
+        [
+          [x + 1, y - 22],
+          [x, y - 10],
+          [x, y - 1]
+        ],
+        w * 0.98,
+        w * 0.98,
+        k
+      );
+    }
+  };
+  const schaduw41 = c => {
+    c.fillStyle = 'rgba(40,40,20,.16)';
+    c.filter = 'blur(6px)';
+    c.beginPath();
+    c.ellipse(440, 742, 190, 12, 0, 0, 7);
+    c.fill();
+    c.filter = 'none';
+  };
+  const op = (z, V, d, teen) => ({ zit: c => (z(c), schaduw41(c)), voor: () => {}, voet: poten41(V, d, teen) });
   const RB = [RD.basis[0], (RD.basis[1] + RD.basis[2]) / 2];
   Object.assign(SOORT, {
     kleinezilverreiger: {
       ...ZR,
       ...maat(ZR, [ZR.basis[0], (ZR.basis[1] + ZR.basis[2]) / 2], 0.92, 0.74),
       decor: reigerhoek,
-      voet: sokken(724),
+      ...op(MODDER, [470, 400], 12, '#e8c23a'),
       kleed: {}
     },
-    koereiger: { ...RD, ...maat(RD, RB, 0.72, 0.94), decor: reigerhoek, poot: '#6f7a4e', kleed: {} },
-    kwak: { ...RD, ...maat(RD, RB, 0.82, 1.2), decor: reigerhoek, poot: '#dcbf52', kleed: {} },
-    woudaap: { ...RD, ...maat(RD, RB, 0.92, 0.9), decor: reigerhoek, poot: '#a9ad52', kleed: {} },
+    koereiger: { ...RD, ...maat(RD, RB, 0.72, 0.94), decor: reigerhoek, ...op(WEITJE, [470, 402], 14), poot: '#7d8552', kleed: {} },
+    kwak: { ...RD, ...maat(RD, RB, 0.82, 1.2), decor: reigerhoek, ...op(MODDER, [470, 402], 15), poot: '#dcbf52', kleed: {} },
+    woudaap: { ...RD, ...maat(RD, RB, 0.92, 0.9), decor: reigerhoek, ...op(MODDER, [470, 402], 14), poot: '#a9ad52', kleed: {} },
     zwarteooievaar: { ...OV, decor: reigerhoek, kleed: {} }
   });
   /* ---------- kleine zilverreiger ---------- */
@@ -309,31 +383,34 @@ function reigerhoek(B, H2) {
     ]
   ];
   // bruine strepen over hals en borst van jonge vogels
-  const halsstrepen = (kl, n, a) => (c, e) =>
-    strepen7(
-      c,
-      [
-        [184, 190],
-        [220, 180],
-        [262, 200],
-        [292, 260],
-        [310, 330],
-        [390, 440],
-        [470, 474],
-        [390, 466],
-        [310, 430],
-        [250, 370],
-        [210, 300],
-        [194, 240]
-      ],
-      { n, richting: e.richting, lang: 26, kl, a, br: 3.2 }
-    );
+  const halsstrepen = (kl, n, a) => c => {
+    // onderbroken strepen die met de hals mee naar de borst lopen
+    for (let i = 0; i < 6; i++) {
+      const t = i / 5,
+        u = lijn(
+          [
+            [188 + t * 66, 196 - t * 8],
+            [200 + t * 76, 262],
+            [224 + t * 82, 330],
+            [268 + t * 76, 396],
+            [326 + t * 70, 446]
+          ],
+          0,
+          40
+        );
+      for (let j = 1; j < u.length - 2; j++) {
+        if (Math.sin(j * 0.5 + i * 2.1) < -0.2) continue;
+        const h = Math.atan2(u[j + 1][1] - u[j][1], u[j + 1][0] - u[j][0]);
+        for (let m = 0; m < n; m++) pluk(c, u[j][0] + rr(-1.7, 1.7), u[j][1] + rr(-3, 3), h + rr(-0.12, 0.12), rr(9, 17), hex(kl), a, 0.8, 4, 0.15);
+      }
+    }
+  };
   const druppels = c => {
     // lichte druppels op rug en vleugel
     for (let i = 0; i < 130; i++) {
       const t = R(),
-        x = 330 + t * 230 + rr(-14, 14),
-        y = 270 + t * 140 + (R() + R() - 1) * 56;
+        x = 344 + t * 200,
+        y = 262 + t * 142 + R() * (74 - t * 30);
       c.save();
       c.translate(x, y);
       c.rotate(0.66);
@@ -383,8 +460,7 @@ function reigerhoek(B, H2) {
       iris: '#d98a2a',
       ring: '#c4c79a',
       poot: '#a3a35c',
-      na: halsstrepen('#6b523d', 330, 0.7),
-      over: druppels
+      over: c => (halsstrepen('#6b523d', 5, 0.62)(c), druppels(c))
     })
   });
   const paneel = (a, b, r) => ({
@@ -433,7 +509,7 @@ function reigerhoek(B, H2) {
       iris: '#dba32e',
       ring: '#dcc98c',
       poot: '#a3a654',
-      na: halsstrepen('#8a5f3a', 250, 0.66)
+      over: halsstrepen('#8a5f3a', 4, 0.55)
     })
   });
   /* ---------- zwarte ooievaar ---------- */
@@ -514,5 +590,4 @@ function reigerhoek(B, H2) {
       poot: '#9da27c'
     })
   });
-  void zwartg;
 }

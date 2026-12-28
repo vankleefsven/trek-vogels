@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.48.0 (op doorreis en voor de bui). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.49.0 (reigers en wintervogels op zee). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.49.0
+
+Tien nieuwe vogels: roodkeelduiker, kuifduiker, roodhalsfuut, middelste zaagbek, zwarte zee-eend, kleine zilverreiger, koereiger, kwak, woudaap en zwarte ooievaar. Nieuwe hoofdstukken: IJskoude golven en Wachten op een vis.
 
 ## Af in 5.48.0
 

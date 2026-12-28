@@ -1709,6 +1709,7 @@ Object.assign(SOORT, {
     staart: { kl: '#26251f', buiten: o.geel, rand: '#6d6e4c', buitenT: t => (t > 0.62 ? hex('#26251f') : null) },
     mondhoek: o.mondhoek
   });
+  HULP5.sij = sij;
   Object.assign(SOORT.sijs.kleed, {
     m: sij('#b9b23c', '#7f8746', '#d5c839', '#f1efdf', '#3e4128', {
       stuit: '#cbc242',

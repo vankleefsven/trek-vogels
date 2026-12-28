@@ -1430,5 +1430,6 @@ function zandbult(c, P) {
     borstel: '#b5743f',
     poot: '#a58a84'
   };
+  Object.assign(HULP6, { gors10: gors, KOPG10: KOPG });
   Object.assign(HULP6, { paap10: paap, leeuw10: leeuw, lijntje10: lijntje });
 }

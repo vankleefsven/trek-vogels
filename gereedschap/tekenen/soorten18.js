@@ -840,4 +840,5 @@ function heg(B, H2) {
     })
   });
   Object.assign(HULP6, { roodst, braam18: braam, MASK18: MASK, gras18 });
+  Object.assign(HULP6, { kneu18: kneu, VOORHK18: VOORHK, BORSTK18: BORSTK });
 }

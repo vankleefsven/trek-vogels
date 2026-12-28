@@ -255,7 +255,17 @@ const WANDEL = (() => {
       dwergmeeuw: [0.42, 0.48],
       geelpootmeeuw: [0.42, 0.48],
       noordsestern: [0.42, 0.48],
-      grotejager: [0.42, 0.48]
+      grotejager: [0.42, 0.48],
+      roodkeelduiker: [0.4, 0.36],
+      kuifduiker: [0.42, 0.5],
+      roodhalsfuut: [0.4, 0.38],
+      middelstezaagbek: [0.42, 0.44],
+      zwartezeeeend: [0.42, 0.42],
+      kleinezilverreiger: [0.4, 0.34],
+      koereiger: [0.42, 0.38],
+      kwak: [0.42, 0.38],
+      woudaap: [0.42, 0.38],
+      zwarteooievaar: [0.42, 0.36]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

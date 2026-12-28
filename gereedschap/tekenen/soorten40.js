@@ -199,16 +199,12 @@ function winterzee(B, H2) {
   const spikkels = c => {
     for (let i = 0; i < 330; i++) {
       const t = R(),
-        x = 300 + t * 380,
-        y = 440 + t * 62 + (R() + R() - 1) * 42;
-      c.save();
-      c.translate(x, y);
-      c.rotate(0.7);
+        x = 306 + t * 350,
+        y = 440 + t * 62 + (R() + R() - 1) * 34;
       c.fillStyle = css(hex('#f4f2ea'), rr(0.7, 0.95));
-      c.fillRect(0, 0, rr(4, 7), rr(1.6, 2.4));
-      c.rotate(-1.2);
-      c.fillRect(0, 0, rr(4, 7), rr(1.6, 2.4));
-      c.restore();
+      c.beginPath();
+      c.ellipse(x, y, rr(2, 3.4), rr(1.2, 1.9), 0.3, 0, 7);
+      c.fill();
     }
   };
   Object.assign(RK.kleed, {
