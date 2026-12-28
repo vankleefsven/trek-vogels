@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.44.0 (oude beuken en zomergasten). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.45.0 (op open zee). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.45.0
+
+Vijf zeevogels met eigen platen in het hoofdstuk "Op open zee" (sleutel `noordzee`, `soorten35.js`, achtergrond `openzee`): eider, jan-van-gent, zeekoet, alk en drieteenmeeuw. Van de alk is er nog geen vrije opname.
 
 ## Af in 5.44.0
 

@@ -963,4 +963,5 @@ function zomerheuvel(B, H2) {
       staart: { kl: '#7a4f36', rand: '#a4795a', buiten: '#e2d3ba', buitenT: t => (t > 0.7 ? hex('#7a4f36') : null) }
     })
   });
+  Object.assign(HULP6, { klauw34: klauw });
 }

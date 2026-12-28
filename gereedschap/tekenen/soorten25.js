@@ -632,4 +632,5 @@ function beek(B, H2) {
       mondhoek: '#efcf8a'
     })
   });
+  Object.assign(HULP6, { riet25 });
 }

@@ -230,7 +230,12 @@ const WANDEL = (() => {
       hop: [0.4, 0.42],
       draaihals: [0.42, 0.42],
       zomertortel: [0.42, 0.42],
-      grauweklauwier: [0.42, 0.42]
+      grauweklauwier: [0.42, 0.42],
+      eider: [0.4, 0.46],
+      janvangent: [0.42, 0.44],
+      zeekoet: [0.4, 0.46],
+      alk: [0.4, 0.46],
+      drieteenmeeuw: [0.42, 0.48]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */
