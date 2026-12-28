@@ -28,5 +28,6 @@ const PAKKEN = {
   "beek-2fffd1c3": "oeverzwaluw zwarteroodstaart tuinfluiter rietzanger grotegelekwikstaart",
   "kust-a77f4e92": "stormmeeuw kleinemantelmeeuw grotemantelmeeuw grotestern zwartestern",
   "strand-ae227dc9": "spotvogel bosrietzanger boomvalk grotezilverreiger dwergstern",
+  "ijs-8c9978b3": "nonnetje grotezaagbek brilduiker topper dodaars",
   "extra-85ba15bf": "baardman"
 };

@@ -1,6 +1,10 @@
-# Hier verder (stand 25 december 2026)
+# Hier verder (stand 28 december 2026)
 
-Live gezet op 26 december: 5.38.0 (van riet tot strand). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.39.0 (duikers in de winter). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.39.0
+
+Vijf nieuwe vogels met eigen platen: nonnetje, grote zaagbek, brilduiker, topper en dodaars. Nieuw hoofdstuk "Winter op het water" (sleutel `ijs`) met een eigen verhaal en een achtergrond met rijp en ijsschotsen. Tekeningen in `gereedschap/tekenen/soorten28.js`. De eerste vier hebben geen eigen jeugdkleed (`jongGelijk`). Van het nonnetje en de topper is geen goed vrij geluid gevonden.
 
 ## Af in 5.38.0
 

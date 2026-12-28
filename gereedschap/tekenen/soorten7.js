@@ -1731,4 +1731,5 @@ const velden = (g, o) => {
     SOORT.wulp.kleed.v.vorm = slank7(V, 290, 0.82);
   }
   SOORT.wulp.kleed.j.vorm = snavelmaat(SOORT.wulp, [282, 104], 0.66, 0.8);
+  Object.assign(HULP6, { tureluur7: tureluur, wulp7: wulp, wulpm7: wulpm, TU7: TU, WU7: WU, snavelmaat7: snavelmaat, strepen7 });
 }
