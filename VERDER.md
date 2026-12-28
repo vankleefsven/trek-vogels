@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.53.0 (Dwaalgasten in de duindoorn en exoten in het park). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.54.0 (Sterns boven de plas en vogels ver op zee). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.54.0
+
+Twee nieuwe hoofdstukken: Sterns boven de plas (witwangstern, witvleugelstern, reuzenstern, lachstern en grauwe franjepoot) en Ver op zee (papegaaiduiker, kleine alk, ijsduiker, middelste jager en rosse franjepoot).
 
 ## Af in 5.53.0
 

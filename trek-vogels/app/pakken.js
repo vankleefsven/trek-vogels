@@ -50,5 +50,7 @@ const PAKKEN = {
   "pier-aaa96b3e": "stormvogel kleinejager grotezeeeend parelduiker paarsestrandloper",
   "doorn-4863c108": "bladkoning roodmus roodkopklauwier grauwegors ortolaan",
   "exoot-a567c281": "zwartezwaan indischegans flamingo alexanderparkiet stekelstaart",
+  "lelie-96cb55d9": "witwangstern witvleugelstern reuzenstern lachstern grauwefranjepoot",
+  "verzee-e2809f32": "papegaaiduiker kleinealk ijsduiker middelstejager rossefranjepoot",
   "extra-85ba15bf": "baardman"
 };

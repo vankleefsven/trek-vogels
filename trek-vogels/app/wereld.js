@@ -111,7 +111,6 @@ const OUDSOORT = {
   'zeearend-am': 'Amerikaanse zeearend',
   kuifpapegaaiduiker: 'Kuifpapegaaiduiker',
   harlekijneend: 'Harlekijneend',
-  ijsduiker: 'IJsduiker',
   bandijsvogel: 'Bandijsvogel',
   'canadese-kraan': 'Canadese kraanvogel',
   sneeuwuil: 'Sneeuwuil',
