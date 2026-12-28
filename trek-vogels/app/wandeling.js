@@ -210,7 +210,12 @@ const WANDEL = (() => {
       purperreiger: [0.42, 0.38],
       waterral: [0.45, 0.45],
       snor: [0.42, 0.42],
-      groterekarekiet: [0.42, 0.42]
+      groterekarekiet: [0.42, 0.42],
+      zeearend: [0.45, 0.4],
+      blauwekiekendief: [0.45, 0.4],
+      wespendief: [0.45, 0.4],
+      rodewouw: [0.45, 0.4],
+      velduil: [0.42, 0.42]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

@@ -67,7 +67,6 @@ const OUDSOORT = {
   malachiet: 'Malachietijsvogel',
   zwartereiger: 'Zwarte reiger',
   tok: 'Westelijke roodsnaveltok',
-  zeearend: 'Afrikaanse zeearend',
   kroonkraan: 'Zwarte kroonkraan',
   slangenhals: 'Afrikaanse slangenhalsvogel',
   goliath: 'Reuzenreiger',

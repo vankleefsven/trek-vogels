@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.41.0 (verstopt in het riet). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.42.0 (jagers in het open veld). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.42.0
+
+Vijf nieuwe roofvogels met eigen platen: zeearend, blauwe kiekendief, wespendief, rode wouw en velduil. Nieuw hoofdstuk "Jagers in het open veld" (sleutel `jagers`) met een eigen verhaal en als achtergrond open land bij zonsondergang. Tekeningen in `gereedschap/tekenen/soorten31.js`.
 
 ## Af in 5.41.0
 
