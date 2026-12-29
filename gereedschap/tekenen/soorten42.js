@@ -577,4 +577,5 @@ function sneeuwduin(B, H2) {
       rand: '#d0ba9a'
     })
   });
+  Object.assign(HULP6, { barm42: barm });
 }

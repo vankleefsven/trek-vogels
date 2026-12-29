@@ -1158,5 +1158,6 @@ function stad(B, H2) {
   });
   Object.assign(HULP6, { vorkje, meeuw, stip16: stip, spikkel16: spikkel, KOPZ16: KOPZ, meeuwpoot, muurtje16: muurtje });
   Object.assign(HULP6, { KAPK16: KAPK, WENKEN16: WENKEN });
+  Object.assign(HULP6, { gier16: gier });
   Object.assign(HULP6, { park16: park, RING16: RING });
 }

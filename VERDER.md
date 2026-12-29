@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.56.0 (Zangers langs de bosbeek en verrassingen in de vrieskou). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.57.0 (Storm op zee en kleine gasten in goud). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.57.0
+
+Tien nieuwe getekende vogels. Op open zee: de noordse, vale en grauwe pijlstormvogel en de twee stormvogeltjes. In het gouden bos: Humes bladkoning, Pallas’ boszanger, grauwe fitis, taigaboomkruiper en kleine barmsijs.
 
 ## Af in 5.56.0
 

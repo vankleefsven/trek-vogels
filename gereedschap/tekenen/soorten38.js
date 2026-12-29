@@ -350,4 +350,5 @@ function nazomerplas(B, H2) {
       poot: '#5a5450'
     })
   });
+  Object.assign(HULP6, { ks38: ks });
 }

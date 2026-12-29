@@ -600,4 +600,5 @@ function doornduin(B, H2) {
       rand: '#cfb492'
     })
   });
+  Object.assign(HULP6, { bladk48: bladk });
 }

@@ -56,5 +56,7 @@ const PAKKEN = {
   "nevelvlakte-c117a703": "korhoen bontekraai slangenarend griel morinelplevier",
   "bosbeek-186b54ee": "waterspreeuw krekelzanger orpheusspotvogel sperwergrasmus iberischetjiftjaf",
   "rijpochtend-16b8cd00": "dwerggans sneeuwgans taigarietgans pontischemeeuw amerikaansesmient",
+  "goudbos-868cd422": "humesbladkoning pallasboszanger grauwefitis taigaboomkruiper kleinebarmsijs",
+  "zwarezee-5f9197f4": "noordsepijlstormvogel stormvogeltje vaalstormvogeltje valepijlstormvogel grauwepijlstormvogel",
   "extra-85ba15bf": "baardman"
 };

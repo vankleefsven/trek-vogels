@@ -571,4 +571,5 @@ function berken(B, H2) {
       '#dcae9c'
     )
   });
+  Object.assign(HULP6, { holen23: holen });
 }
