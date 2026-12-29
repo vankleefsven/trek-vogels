@@ -120,7 +120,15 @@ function bosbeek(B, H2) {
       kleed: {}
     },
     krekelzanger: { ...SN, decor: bosbeek, kleed: {} },
-    orpheusspotvogel: { ...SV, decor: bosbeek, poot: '#a08a72', kleed: {} },
+    orpheusspotvogel: {
+      ...SV,
+      romp: SOORT.karekiet.romp,
+      vleugel: SOORT.karekiet.vleugel,
+      staart: { van: [456, 464], naar: [648, 650], dik: 1.02 },
+      decor: bosbeek,
+      poot: '#a08a72',
+      kleed: {}
+    },
     sperwergrasmus: { ...GM, decor: bosbeek, romp: slank(GM.romp, 1.06), poot: '#8d8478', kleed: {} },
     iberischetjiftjaf: { ...TJ, decor: bosbeek, poot: '#54433a', kleed: {} }
   });
