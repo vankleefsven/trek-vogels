@@ -54,5 +54,7 @@ const PAKKEN = {
   "verzee-e2809f32": "papegaaiduiker kleinealk ijsduiker middelstejager rossefranjepoot",
   "duinvallei-bf3a31ef": "grotepieper duinpieper roodkeelpieper citroenkwikstaart rozespreeuw",
   "nevelvlakte-c117a703": "korhoen bontekraai slangenarend griel morinelplevier",
+  "bosbeek-186b54ee": "waterspreeuw krekelzanger orpheusspotvogel sperwergrasmus iberischetjiftjaf",
+  "rijpochtend-16b8cd00": "dwerggans sneeuwgans taigarietgans pontischemeeuw amerikaansesmient",
   "extra-85ba15bf": "baardman"
 };

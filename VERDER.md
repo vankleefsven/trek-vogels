@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.55.0 (Gasten in de duinen en stilte op de vlakte). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.56.0 (Zangers langs de bosbeek en verrassingen in de vrieskou). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.56.0
+
+Tien nieuwe getekende vogels: vijf langs de bosbeek, zoals de waterspreeuw en de krekelzanger, en vijf tussen de winterse ganzen, zoals de dwerggans, de sneeuwgans en de Amerikaanse smient.
 
 ## Af in 5.55.0
 
