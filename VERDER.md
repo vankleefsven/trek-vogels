@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.57.0 (Storm op zee en kleine gasten in goud). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.58.0 (Gasten in de ruigte en zeldzaam achter de dijk). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.58.0
+
+Tien nieuwe getekende vogels. In de ruigte: dwerggors, bosgors, ijsgors, Siberische boompieper en waterrietzanger. Achter de dijk: klein en kleinst waterhoen, Temmincks strandloper, steppekiekendief en kleinste jager.
 
 ## Af in 5.57.0
 

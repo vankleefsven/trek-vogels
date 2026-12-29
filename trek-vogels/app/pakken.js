@@ -58,5 +58,7 @@ const PAKKEN = {
   "rijpochtend-16b8cd00": "dwerggans sneeuwgans taigarietgans pontischemeeuw amerikaansesmient",
   "goudbos-868cd422": "humesbladkoning pallasboszanger grauwefitis taigaboomkruiper kleinebarmsijs",
   "zwarezee-5f9197f4": "noordsepijlstormvogel stormvogeltje vaalstormvogeltje valepijlstormvogel grauwepijlstormvogel",
+  "ruigteveld-b6d4055a": "dwerggors bosgors ijsgors siberischeboompieper waterrietzanger",
+  "dijkplas-39dceb27": "kleinwaterhoen kleinstwaterhoen temmincksstrandloper steppekiekendief kleinstejager",
   "extra-85ba15bf": "baardman"
 };
