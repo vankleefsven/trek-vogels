@@ -67,8 +67,9 @@ const DECOR = {
   dwerggans: ['dwerggans', 'sneeuwgans', 'taigarietgans', 'pontischemeeuw', 'amerikaansesmient'],
   humesbladkoning: ['humesbladkoning', 'pallasboszanger', 'grauwefitis', 'taigaboomkruiper', 'kleinebarmsijs'],
   noordsepijlstormvogel: ['noordsepijlstormvogel', 'stormvogeltje', 'vaalstormvogeltje', 'valepijlstormvogel', 'grauwepijlstormvogel'],
-  dwerggors: ['dwerggors', 'bosgors', 'ijsgors', 'siberischeboompieper', 'waterrietzanger'],
-  kleinwaterhoen: ['kleinwaterhoen', 'kleinstwaterhoen', 'temmincksstrandloper', 'steppekiekendief', 'kleinstejager']
+  dwerggors: ['dwerggors', 'bosgors', 'ijsgors', 'siberischeboompieper', 'waterrietzanger', 'bruinkopdiksnavelmees'],
+  kleinwaterhoen: ['kleinwaterhoen', 'kleinstwaterhoen', 'temmincksstrandloper', 'steppekiekendief', 'kleinstejager'],
+  alpengierzwaluw: ['alpengierzwaluw', 'valegierzwaluw', 'rotsduif', 'monniksparkiet']
 };
 const rietVan = id => (id === 'baardman' ? id : Object.keys(DECOR).find(k => DECOR[k].includes(id)) || 'roodborst');
 const rietSrc = id => media(rietVan(id), `${rietVan(id)}-riet.webp?f=${beeldNr(rietVan(id))}`);

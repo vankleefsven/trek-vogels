@@ -355,7 +355,12 @@ const WANDEL = (() => {
       kleinstwaterhoen: [0.46, 0.44],
       temmincksstrandloper: [0.48, 0.5],
       steppekiekendief: [0.5, 0.46],
-      kleinstejager: [0.48, 0.5]
+      kleinstejager: [0.48, 0.5],
+      alpengierzwaluw: [0.5, 0.46],
+      valegierzwaluw: [0.5, 0.46],
+      rotsduif: [0.44, 0.48],
+      monniksparkiet: [0.4, 0.48],
+      bruinkopdiksnavelmees: [0.46, 0.5]
     }; // welk punt van het beeld midden in de kijker komt
 
   /* ---------- plaatjes: één keer tekenen, daarna alleen neerzetten ---------- */

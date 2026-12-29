@@ -1,6 +1,10 @@
 # Hier verder (stand 28 december 2026)
 
-Live gezet op 28 december: 5.58.0 (Gasten in de ruigte en zeldzaam achter de dijk). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+Live gezet op 28 december: 5.59.0 (Van toren tot tuin). Live zetten gebeurt alleen na "updaten" of "zet live" in de chat.
+
+## Af in 5.59.0
+
+De laatste vijf: alpengierzwaluw, vale gierzwaluw, rotsduif, monniksparkiet en bruinkopdiksnavelmees. Alle 306 gewone vogels van Nederland zijn nu getekend.
 
 ## Af in 5.58.0
 

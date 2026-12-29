@@ -60,5 +60,6 @@ const PAKKEN = {
   "zwarezee-5f9197f4": "noordsepijlstormvogel stormvogeltje vaalstormvogeltje valepijlstormvogel grauwepijlstormvogel",
   "ruigteveld-b6d4055a": "dwerggors bosgors ijsgors siberischeboompieper waterrietzanger",
   "dijkplas-39dceb27": "kleinwaterhoen kleinstwaterhoen temmincksstrandloper steppekiekendief kleinstejager",
+  "avonddaken-8646bffe": "alpengierzwaluw valegierzwaluw rotsduif monniksparkiet bruinkopdiksnavelmees",
   "extra-85ba15bf": "baardman"
 };
